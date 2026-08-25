@@ -2325,46 +2325,254 @@ section#revision-hub.content-section {
 }
 
 @media print {
-    /* Hide global layout elements */
-    body > header, body > nav, body > footer, .breadcrumb-nav { display: none !important; }
-    
-    /* Hide sidebar and override layout grid to full width */
-    .topic-sidebar { display: none !important; }
-    .topic-layout { display: block !important; margin: 0 !important; padding: 0 !important; }
-    .topic-content { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; border: none !important; }
-    .container { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-    
-    /* Hide topic headers, toc, and standard sections */
-    .topic-header, .toc-section { display: none !important; }
-    .content-section { display: none !important; }
-    
-    /* SHOW ONLY the Revision Hub */
-    section#revision-hub { display: block !important; margin: 0 !important; padding: 0 !important; }
-    
-    /* Hide all cards inside the hub */
-    .rev-card { display: none !important; }
-    
-    /* SHOW ONLY the Cheatsheet Card */
-    .rev-card#printable-cheat-sheet { 
-        display: block !important;
-        box-shadow: none !important;
-        border: 2px solid #000 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        page-break-inside: avoid;
+    /* 1. Hide all website chrome, navigation, headers, footers, and interactive UI */
+    header, nav, footer, .header, .navbar, .breadcrumb-nav, .footer,
+    .no-print, .print-btn, .btn-print, .print-action-btn, .print-btn-bar,
+    .related-topics, .topic-sidebar, .toc-card, .toc-section, .coaching-meta-grid,
+    .topic-tags, .topic-banner, .topic-meta, #searchModal, .search-container,
+    .theme-toggle, .dark-mode-toggle {
+        display: none !important;
     }
     
-    /* Hide the print button itself */
-    .print-action-btn { display: none !important; }
+    /* 2. Page & Body Setup */
+    @page {
+        margin: 10mm 10mm;
+        size: auto;
+    }
     
-    /* Force high contrast and white background */
-    body { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; }
-    .rev-card-cheat { border-top: none !important; background: #fff !important; }
-    .rev-card-cheat .rev-card-header { background: #f8fafc !important; border-bottom: 2px solid #000 !important; }
-    .rev-card-cheat .rev-card-title { color: #000 !important; }
-    .rev-card-cheat .badge-cheat { background: transparent !important; color: #000 !important; border: 1px solid #000 !important; box-shadow: none !important; }
-    .rev-cheat-col { border: 1px solid #000 !important; box-shadow: none !important; background: #fff !important; }
-    .rev-cheat-col-header { background: #f8fafc !important; border-bottom: 1px solid #000 !important; color: #000 !important; }
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .container, .topic-layout, .topic-content, main, .topic-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        display: block !important;
+    }
+
+    /* 3. CASE A: Topic Study Pages - Hide theory/drills and isolate ONLY the Rapid Revision Sheet */
+    .topic-header,
+    .content-section:not(#rapid-revision):not(#revision-hub) {
+        display: none !important;
+    }
+    
+    /* Rapid Revision Section (Unit 2 & 3 Standard) */
+    #rapid-revision.content-section {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+    
+    #rapid-revision .section-heading {
+        display: none !important;
+    }
+    
+    .printable-sheet {
+        display: block !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 8px !important;
+        padding: 12px 16px !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    
+    .printable-sheet-header {
+        border-bottom: 2px solid #0f172a !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+        text-align: center !important;
+    }
+    
+    .printable-sheet-title {
+        color: #0f172a !important;
+        font-size: 13pt !important;
+        font-weight: 800 !important;
+        margin: 0 !important;
+    }
+    
+    .printable-sheet-sub {
+        color: #475569 !important;
+        font-size: 8.5pt !important;
+        margin-top: 2px !important;
+    }
+    
+    /* Revision Hub (Unit 1 Standard) */
+    #revision-hub.content-section {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #revision-hub .rev-card:not(#printable-cheat-sheet) {
+        display: none !important;
+    }
+    .rev-card#printable-cheat-sheet {
+        display: block !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .rev-card-header {
+        background: #f8fafc !important;
+        border-bottom: 1.5px solid #0f172a !important;
+    }
+    .rev-card-title {
+        color: #0f172a !important;
+        font-size: 12pt !important;
+    }
+    .rev-cheat-col {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .rev-cheat-col-header {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    /* 4. CASE B: Standalone Formula Cheat Sheet Pages (.formula-grid) */
+    .cheat-header {
+        display: block !important;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 8px !important;
+        padding: 10px 14px !important;
+        margin: 0 0 12px 0 !important;
+        text-align: center !important;
+        box-shadow: none !important;
+    }
+    .cheat-header h1 {
+        font-size: 14pt !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+    }
+    .cheat-header p {
+        font-size: 8.5pt !important;
+        color: #475569 !important;
+        margin: 3px 0 0 0 !important;
+    }
+    .formula-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .formula-card {
+        border: 1px solid #94a3b8 !important;
+        border-radius: 6px !important;
+        padding: 6px 10px !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .formula-card .formula-name {
+        color: #0f172a !important;
+        font-size: 9pt !important;
+        font-weight: 700 !important;
+        margin-bottom: 3px !important;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 2px;
+    }
+    .formula-card .formula {
+        font-size: 9pt !important;
+        color: #000000 !important;
+    }
+
+    /* 5. CASE C: Standalone Revision Notes Pages (.revision-card) */
+    .revision-header {
+        display: block !important;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 8px !important;
+        padding: 10px 14px !important;
+        margin: 0 0 12px 0 !important;
+        text-align: center !important;
+    }
+    .revision-header h1 {
+        font-size: 14pt !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+    }
+    .revision-header p {
+        font-size: 8.5pt !important;
+        color: #475569 !important;
+        margin: 3px 0 0 0 !important;
+    }
+    .revision-card {
+        border: 1px solid #94a3b8 !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
+        margin-bottom: 10px !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .revision-card h3 {
+        color: #0f172a !important;
+        font-size: 10.5pt !important;
+        border-bottom: 1.5px solid #e2e8f0;
+        padding-bottom: 3px;
+        margin-bottom: 5px;
+    }
+    .revision-card .key-point {
+        font-size: 8pt !important;
+        margin: 2px 0 !important;
+    }
+    .revision-card .formula-box {
+        background: #f8fafc !important;
+        border-left: 3px solid #0f172a !important;
+        font-size: 8.5pt !important;
+        padding: 3px 6px !important;
+        margin: 3px 0 !important;
+    }
+
+    /* 6. General Tables & Math Formatting */
+    .formula-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8pt !important;
+    }
+    .formula-table th, .formula-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 4px 6px !important;
+    }
+    .formula-table th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+    }
+    mjx-container {
+        font-size: 95% !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+    }
 }
 
 /* 🔗 Unit 1 Mathematical Physics Connection Callout */
