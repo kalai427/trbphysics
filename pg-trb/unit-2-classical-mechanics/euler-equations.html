@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Euler's Equations of Motion, Euler Angles &amp; Precession</h1>
                         <p class="topic-intro">
-                            Master rigid body dynamics in rotating frames for PG TRB Physics: Euler's dynamic equations, torque-free motion of a symmetric top, body and space cones, Euler angles ($\phi, \theta, \psi$), and Coriolis/Centrifugal fictitious forces.
+                            Master rigid body dynamics in rotating frames for PG TRB Physics: Euler's dynamic equations, torque-free motion of a symmetric top, Euler rotation matrices, heavy symmetric top under gravity, Coriolis force, and Chandler wobble stability.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -121,7 +124,8 @@
                             <span class="tag">TRB Core Unit</span>
                             <span class="tag">Euler's Equations</span>
                             <span class="tag">Euler Angles</span>
-                            <span class="tag">Coriolis Force</span>
+                            <span class="tag">Heavy Top</span>
+                            <span class="tag">Chandler Wobble</span>
                         </div>
                     </header>
 
@@ -138,11 +142,12 @@
                             <li><a href="#rotating-frames">1. Rotating Frames of Reference &amp; The Vector Operator Relation</a></li>
                             <li><a href="#euler-eqns">2. Euler's Equations of Motion (in Body Frame)</a></li>
                             <li><a href="#symmetric-top">3. Torque-Free Motion of a Symmetric Top (Precession Frequency)</a></li>
-                            <li><a href="#euler-angles">4. Euler Angles ($\phi, \theta, \psi$) Definition &amp; Transformation</a></li>
+                            <li><a href="#euler-angles">4. Euler Angles ($\phi, \theta, \psi$) Definition &amp; Kinematics</a></li>
                             <li><a href="#fictitious-forces">5. Fictitious Forces: Coriolis &amp; Centrifugal Forces</a></li>
-                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#euler-matrix">6. Explicit 3×3 Euler Rotation Matrix &amp; Angular Velocity</a></li>
+                            <li><a href="#heavy-symmetric-top">7. Heavy Symmetric Top Under Gravity &amp; Sleeping Top Stability</a></li>
+                            <li><a href="#chandler-wobble">8. Free Rotation Stability &amp; Chandler Wobble of Earth</a></li>
+                            <li><a href="#pyq-drill">9. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
                         </ol>
                     </nav>
 
@@ -154,11 +159,11 @@
                                 If a reference frame (body frame) is rotating with instantaneous angular velocity $\boldsymbol{\omega}$ relative to an inertial reference frame (space frame), the time derivative of any arbitrary vector $\mathbf{G}$ is related by the <strong>Fundamental Operator Equation</strong>:
                             </p>
                             $$\boxed{\left(\frac{d\mathbf{G}}{dt}\right)_{\text{space}} = \left(\frac{d\mathbf{G}}{dt}\right)_{\text{body}} + \boldsymbol{\omega} \times \mathbf{G}}$$
-                            <ul class="styled-list">
-                                <li>Applied to the position vector $\mathbf{r}$: $\mathbf{v}_{\text{space}} = \mathbf{v}_{\text{body}} + \boldsymbol{\omega}\times\mathbf{r}$.</li>
-                                <li>Applied to the angular momentum vector $\mathbf{L}$:
-                                $$\left(\frac{d\mathbf{L}}{dt}\right)_{\text{space}} = \left(\frac{d\mathbf{L}}{dt}\right)_{\text{body}} + \boldsymbol{\omega} \times \mathbf{L} = \mathbf{N}$$</li>
-                            </ul>
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The rotating vector derivative operator $\left(\frac{d\mathbf{G}}{dt}\right)_{\text{space}} = \left(\frac{d\mathbf{G}}{dt}\right)_{\text{body}} + \boldsymbol{\omega} \times \mathbf{G}$ relies on the geometric properties of the vector cross product. Review in <a href="../unit-1-mathematical-physics/vector-algebra.html">Vector Algebra →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
@@ -341,7 +346,11 @@
                                 <p>Along the body-fixed principal axes:</p>
                                 $$\omega_1 = \dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi$$
                                 $$\omega_2 = \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi$$
-                                $$\omega_3 = \dot{\phi}\cos\theta + \dot{\psi}$$
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The complete Euler rotation matrix $\mathbf{A} = \mathbf{B}\mathbf{C}\mathbf{D}$ is the product of three orthogonal rotation matrices with determinant $\det(\mathbf{A}) = +1$. Review matrix multiplication and orthogonality in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Linear Algebra →</a></p>
                             </div>
 
                         </div>
@@ -396,9 +405,105 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 6: EULER ROTATION MATRIX ================= -->
+                    <section class="content-section" id="euler-matrix">
+                        <h2 class="section-heading"><span class="section-number">6</span>Explicit 3×3 Euler Rotation Matrix &amp; Angular Velocity</h2>
+                        <div class="section-content">
+
+                            <p>
+                                The complete transformation matrix $\mathbf{A}$ transforming coordinates from the fixed space frame $(x,y,z)$ to the rotating body frame $(x',y',z')$ is the product of three successive planar rotation matrices:
+                                $$\mathbf{A} = \mathbf{B}(\psi)\,\mathbf{C}(\theta)\,\mathbf{D}(\phi)$$
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Complete 3×3 Euler Angle Transformation Matrix</span>
+                                <div class="definition-text">
+                                    $$\mathbf{A} = \begin{pmatrix} \cos\psi\cos\phi - \cos\theta\sin\phi\sin\psi & \cos\psi\sin\phi + \cos\theta\cos\phi\sin\psi & \sin\theta\sin\psi \\ -\sin\psi\cos\phi - \cos\theta\sin\phi\cos\psi & -\sin\psi\sin\phi + \cos\theta\cos\phi\cos\psi & \sin\theta\cos\psi \\ \sin\theta\sin\phi & -\sin\theta\cos\phi & \cos\theta \end{pmatrix}$$
+                                    <p>Since each factor is orthogonal, $\mathbf{A}$ is strictly orthogonal ($\mathbf{A}^T\mathbf{A} = \mathbf{I}$) with determinant $\det(\mathbf{A}) = +1$.</p>
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 3</span>
+                                    <h4 class="golden-rule-title">Angular Velocity Components in Body vs Space Axes</h4>
+                                </div>
+                                <p>Along the <strong>body-fixed principal axes</strong>:</p>
+                                $$\omega_1 = \dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi, \qquad \omega_2 = \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi, \qquad \omega_3 = \dot{\phi}\cos\theta + \dot{\psi}$$
+                                <p>Along the <strong>fixed space axes</strong>:</p>
+                                $$\omega_x = \dot{\theta}\cos\phi + \dot{\psi}\sin\theta\sin\phi, \qquad \omega_y = \dot{\theta}\sin\phi - \dot{\psi}\sin\theta\cos\phi, \qquad \omega_z = \dot{\phi} + \dot{\psi}\cos\theta$$
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: HEAVY SYMMETRIC TOP ================= -->
+                    <section class="content-section" id="heavy-symmetric-top">
+                        <h2 class="section-heading"><span class="section-number">7</span>Heavy Symmetric Top Under Gravity &amp; Sleeping Top Stability</h2>
+                        <div class="section-content">
+
+                            <p>
+                                A heavy symmetric top ($I_1 = I_2 \neq I_3$) with its tip pivoted at a fixed origin at distance $l$ from the center of mass in a uniform gravitational field $g$.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Lagrangian &amp; Conserved Momenta</span>
+                                <div class="definition-text">
+                                    $$L = \frac{1}{2}I_1(\dot{\theta}^2 + \dot{\phi}^2\sin^2\theta) + \frac{1}{2}I_3(\dot{\psi} + \dot{\phi}\cos\theta)^2 - Mgl\cos\theta$$
+                                    <p><strong>Two Cyclic Coordinates:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>$\phi$ is cyclic $\implies p_\phi = I_1\dot{\phi}\sin^2\theta + I_3\omega_3\cos\theta = L_z = \text{constant}$ (Space angular momentum).</li>
+                                        <li>$\psi$ is cyclic $\implies p_\psi = I_3(\dot{\psi} + \dot{\phi}\cos\theta) = I_3\omega_3 = L_3 = \text{constant}$ (Figure axis spin).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Precession Rates &amp; Sleeping Top Stability Condition</h4>
+                                </div>
+                                <p><strong>1. Steady Precession Rate (Fast Top Approximation $I_3^2\omega_3^2 \gg 4I_1 Mgl\cos\theta$):</strong></p>
+                                $$\boxed{\Omega_{\text{slow}} \approx \frac{Mgl}{I_3\omega_3} \quad (\text{Standard Precession Rate}), \qquad \Omega_{\text{fast}} \approx \frac{I_3\omega_3}{I_1\cos\theta}}$$
+                                <p><strong>2. Sleeping Top Stability Criterion (Vertical Spin $\theta = 0$):</strong></p>
+                                $$\boxed{\omega_3^2 > \frac{4I_1 Mgl}{I_3^2} \iff \omega_3 > \frac{2\sqrt{I_1 Mgl}}{I_3}}$$
+                                <p>If the spin rate drops below this critical speed due to friction, the sleeping top becomes dynamically unstable and begins to nutate ("wobble") before falling.</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: CHANDLER WOBBLE ================= -->
+                    <section class="content-section" id="chandler-wobble">
+                        <h2 class="section-heading"><span class="section-number">8</span>Free Rotation Stability &amp; Chandler Wobble of Earth</h2>
+                        <div class="section-content">
+
+                            <p>
+                                For torque-free rotation ($\mathbf{N} = 0$) of a symmetric body ($I_1 = I_2$):
+                                $$I_1\dot{\omega}_1 = (I_1 - I_3)\omega_2\omega_3, \qquad I_1\dot{\omega}_2 = -(I_1 - I_3)\omega_1\omega_3, \qquad \omega_3 = \text{constant}$$
+                                The angular velocity vector $\boldsymbol{\omega}$ precesses about the body's symmetry axis with frequency:
+                                $$\boxed{\Omega_b = \left(\frac{I_1 - I_3}{I_1}\right)\omega_3}$$
+                            </p>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 4</span>
+                                    <h4 class="golden-rule-title">Application: The Chandler Wobble of Earth</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li>The Earth is an <strong>oblate spheroid</strong> ($I_3 > I_1$) flattened at the poles, with oblateness $\frac{I_3 - I_1}{I_1} \approx \frac{1}{305}$.</li>
+                                    <li><strong>Euler's Theoretical Period (Rigid Body):</strong> $T_{\text{Euler}} = 305\text{ days} \approx 10\text{ months}$.</li>
+                                    <li><strong>Observed Chandler Period:</strong> $\mathbf{T_{\text{obs}} \approx 433\text{ days} \approx 14\text{ months}}$.</li>
+                                    <li><strong>Physical Explanation:</strong> The difference between 305 and 433 days arises because the Earth is NOT completely rigid — the elastic deformability of the Earth's mantle and fluid ocean movement increase the period by $\approx 128$ days!</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -497,9 +602,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 7: GRADED MCQ DRILL ================= -->
-                    <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">7</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                    <!-- ================= GRADED MCQ DRILL ================= -->
+                    <div class="content-section" id="mcq-drill">
+                        <h3 class="section-heading" style="font-size: 1.35rem; margin-top: 2rem;">📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h3>
                         <div class="section-content">
 
                             <!-- TIER 1 -->
@@ -638,9 +743,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 8: RAPID REVISION ================= -->
+                    <!-- ================= RAPID REVISION ================= -->
                     <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">8</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <h2 class="section-heading">🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
                         <div class="section-content">
 
                             <div class="printable-sheet">

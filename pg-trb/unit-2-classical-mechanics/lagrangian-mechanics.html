@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Lagrangian Mechanics &amp; Euler-Lagrange Dynamics</h1>
                         <p class="topic-intro">
-                            Master the scalar energy formulation of classical mechanics for PG TRB Physics: setting up $L = T - V$, Euler-Lagrange equations of motion, velocity-dependent potentials (EM field), Rayleigh dissipation function, gauge invariance, and cyclic coordinate conservations.
+                            Master the scalar energy formulation of classical mechanics for PG TRB Physics: setting up $L = T - V$, Euler-Lagrange equations of motion, velocity-dependent potentials (EM field), Rayleigh dissipation function, small oscillations, normal modes, central force problem, and cyclic coordinate conservations.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -120,8 +123,9 @@
                         <div class="topic-tags">
                             <span class="tag">TRB Core Unit</span>
                             <span class="tag">Euler-Lagrange Eqn</span>
-                            <span class="tag">Rayleigh Dissipation</span>
-                            <span class="tag">Gauge Invariance</span>
+                            <span class="tag">Small Oscillations</span>
+                            <span class="tag">Central Force</span>
+                            <span class="tag">Normal Modes</span>
                         </div>
                     </header>
 
@@ -139,9 +143,11 @@
                             <li><a href="#euler-lagrange-eqns">2. Euler-Lagrange Equations of Motion</a></li>
                             <li><a href="#special-systems">3. Special Systems: EM Potentials, Dissipative Forces &amp; Gauge Invariance</a></li>
                             <li><a href="#cyclic-conservations">4. Cyclic Coordinates &amp; Jacobi's Energy Integral</a></li>
-                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#derivation-dalembert">5. Rigorous Derivation of Euler-Lagrange Equations from D'Alembert's Principle</a></li>
+                            <li><a href="#small-oscillations">6. Small Oscillations, Normal Modes &amp; Secular Determinant</a></li>
+                            <li><a href="#central-force-lagrange">7. Central Force Problem &amp; Orbit Equations</a></li>
+                            <li><a href="#pyq-drill">8. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">9. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
                         </ol>
                     </nav>
 
@@ -233,6 +239,11 @@
                                 </ul>
                             </div>
 
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Hamilton's principle $\delta \int L\,dt = 0$ is formulated via the <strong>Calculus of Variations</strong> and Euler's variational lemma, transforming a functional minimization problem into 2nd-order ODEs. Review differential operators in <a href="../unit-1-mathematical-physics/differential-equations.html">Differential Equations →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
@@ -256,6 +267,11 @@
                                     <li><strong>Generalized Force:</strong> $\dot{p}_j = \frac{\partial L}{\partial q_j}$.</li>
                                     <li>The Euler-Lagrange equation simply states that the rate of change of generalized momentum equals the generalized force: $\frac{d p_j}{dt} = \frac{\partial L}{\partial q_j}$.</li>
                                 </ul>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The resulting equations of motion $\ddot{q}_j = f(q, \dot{q}, t)$ are systems of coupled 2nd-order ordinary differential equations. Review auxiliary equations and complementary functions in <a href="../unit-1-mathematical-physics/differential-equations.html">Differential Equations →</a></p>
                             </div>
 
                         </div>
@@ -350,9 +366,183 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 5: DERIVATION FROM D'ALEMBERT ================= -->
+                    <section class="content-section" id="derivation-dalembert">
+                        <h2 class="section-heading"><span class="section-number">5</span>Rigorous Derivation of Euler-Lagrange Equations from D'Alembert's Principle</h2>
+                        <div class="section-content">
+
+                            <p>
+                                The Euler-Lagrange equations can be rigorously derived from Newtonian mechanics using <strong>D'Alembert's Principle of Virtual Work</strong>, establishing the bridge between vector mechanics and analytical mechanics.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Step-by-Step Derivation</span>
+                                <div class="definition-text">
+                                    <p><strong>Step 1:</strong> Start from D'Alembert's principle for $N$ particles under workless holonomic constraints:</p>
+                                    $$\sum_{i=1}^N \left(\mathbf{F}_i^{(a)} - m_i\ddot{\mathbf{r}}_i\right)\cdot \delta\mathbf{r}_i = 0$$
+                                    <p><strong>Step 2:</strong> Express virtual displacements in terms of $f$ independent generalized coordinates $q_j$ ($\delta t = 0$):</p>
+                                    $$\delta\mathbf{r}_i = \sum_{j=1}^f \frac{\partial\mathbf{r}_i}{\partial q_j}\delta q_j \implies \sum_{i=1}^N \mathbf{F}_i^{(a)}\cdot\delta\mathbf{r}_i = \sum_{j=1}^f Q_j \delta q_j$$
+                                    <p><strong>Step 3:</strong> Transform the inertia term using the product rule of differentiation:</p>
+                                    $$\sum_{i=1}^N m_i\ddot{\mathbf{r}}_i \cdot \frac{\partial\mathbf{r}_i}{\partial q_j} = \frac{d}{dt}\left[\sum_{i=1}^N m_i\dot{\mathbf{r}}_i\cdot\frac{\partial\mathbf{r}_i}{\partial q_j}\right] - \sum_{i=1}^N m_i\dot{\mathbf{r}}_i\cdot\frac{d}{dt}\left(\frac{\partial\mathbf{r}_i}{\partial q_j}\right)$$
+                                    <p><strong>Step 4:</strong> Apply the two fundamental kinematic identities:</p>
+                                    $$\text{Cancellation of Dots: } \frac{\partial\mathbf{r}_i}{\partial q_j} = \frac{\partial\mathbf{v}_i}{\partial\dot{q}_j}, \qquad \text{Interchange of Derivatives: } \frac{d}{dt}\left(\frac{\partial\mathbf{r}_i}{\partial q_j}\right) = \frac{\partial\mathbf{v}_i}{\partial q_j}$$
+                                    <p>Substituting these gives:</p>
+                                    $$\sum_{i=1}^N m_i\ddot{\mathbf{r}}_i \cdot \frac{\partial\mathbf{r}_i}{\partial q_j} = \frac{d}{dt}\left[\sum_{i=1}^N \frac{\partial}{\partial\dot{q}_j}\left(\frac{1}{2}m_i v_i^2\right)\right] - \sum_{i=1}^N \frac{\partial}{\partial q_j}\left(\frac{1}{2}m_i v_i^2\right) = \frac{d}{dt}\left(\frac{\partial T}{\partial\dot{q}_j}\right) - \frac{\partial T}{\partial q_j}$$
+                                    <p><strong>Step 5:</strong> Combining into D'Alembert's equation yields:</p>
+                                    $$\sum_{j=1}^f \left[ \frac{d}{dt}\left(\frac{\partial T}{\partial\dot{q}_j}\right) - \frac{\partial T}{\partial q_j} - Q_j \right]\delta q_j = 0$$
+                                    <p>Since all $\delta q_j$ are <strong>mutually independent</strong>, each bracket must vanish separately:</p>
+                                    $$\frac{d}{dt}\left(\frac{\partial T}{\partial\dot{q}_j}\right) - \frac{\partial T}{\partial q_j} = Q_j$$
+                                    <p>For conservative forces $Q_j = -\frac{\partial V}{\partial q_j}$ with $V = V(q)$, $\frac{\partial V}{\partial\dot{q}_j} = 0$, giving with $L = T - V$:</p>
+                                    $$\boxed{\frac{d}{dt}\left(\frac{\partial L}{\partial\dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = 0 \quad (j=1, 2, \dots, f)}$$
+                                </div>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The vector calculus identities utilized in the chain rule transformations $\mathbf{v} = \dot{\mathbf{r}}$ and dot cancellation originate from curvilinear coordinates. Review in <a href="../unit-1-mathematical-physics/vector-algebra.html">Vector Algebra &amp; Coordinates →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: SMALL OSCILLATIONS & NORMAL MODES ================= -->
+                    <section class="content-section" id="small-oscillations">
+                        <h2 class="section-heading"><span class="section-number">6</span>Small Oscillations, Normal Modes &amp; Secular Determinant</h2>
+                        <div class="section-content">
+
+                            <p>
+                                Many complex dynamical systems oscillate with small amplitudes about a configuration of stable equilibrium. The Lagrangian formulation allows us to reduce any coupled $f$-degree-of-freedom system to a system of independent harmonic oscillators.
+                            </p>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">6.1 Kinetic and Potential Energy Matrices</h3>
+                                <p>
+                                    Let $q_{j0}$ be the stable equilibrium point where generalized forces vanish: $\left.\frac{\partial V}{\partial q_j}\right|_0 = 0$. Define displacement coordinates $\eta_j = q_j - q_{j0}$.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Potential Energy Expansion (Taylor Series):</strong>
+                                    $$V(\eta) \approx V_0 + \sum_j \left(\frac{\partial V}{\partial q_j}\right)_0 \eta_j + \frac{1}{2}\sum_{j,k} V_{jk}\eta_j\eta_k = \frac{1}{2}\sum_{j,k} V_{jk}\eta_j\eta_k$$
+                                    where $V_{jk} = \left.\frac{\partial^2 V}{\partial q_j \partial q_k}\right|_0 = V_{kj}$ is the symmetric, positive-definite <strong>stiffness matrix $\mathbf{V}$</strong>.</li>
+                                    <li><strong>Kinetic Energy Matrix:</strong>
+                                    $$T = \frac{1}{2}\sum_{j,k} T_{jk} \dot{\eta}_j \dot{\eta}_k$$
+                                    where $T_{jk} = T_{kj}$ is the symmetric, positive-definite <strong>mass matrix $\mathbf{T}$</strong> evaluated at equilibrium.</li>
+                                </ul>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Secular Determinant &amp; Normal Frequencies</h4>
+                                </div>
+                                <p>Substituting the harmonic trial solution $\eta_j(t) = A_j e^{i\omega t}$ into the Euler-Lagrange equations $\mathbf{T}\ddot{\boldsymbol{\eta}} + \mathbf{V}\boldsymbol{\eta} = 0$ gives the generalized eigenvalue equation $(\mathbf{V} - \omega^2\mathbf{T})\mathbf{A} = 0$.</p>
+                                <p>For non-trivial amplitudes $\mathbf{A} \neq 0$, the <strong>Secular Determinant</strong> must vanish:</p>
+                                $$\boxed{\det\left(\mathbf{V} - \omega^2\mathbf{T}\right) = 0}$$
+                                <ul class="styled-list">
+                                    <li>The $f$ roots $\omega_1^2, \omega_2^2, \dots, \omega_f^2$ are the <strong>eigenfrequencies (normal frequencies)</strong> of the system.</li>
+                                    <li>For stable equilibrium, all $\omega_k^2 > 0$ (real, positive frequencies).</li>
+                                    <li><strong>Normal Coordinates $\zeta_k$:</strong> Defined by linear transformation $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$ such that $L = \frac{1}{2}\sum_{k=1}^f (\dot{\zeta}_k^2 - \omega_k^2 \zeta_k^2)$. Each normal coordinate oscillates independently at a single pure frequency: $\ddot{\zeta}_k + \omega_k^2 \zeta_k = 0$.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Solved Example Box -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (TRB / CSIR Classic)</span>
+                                    <span class="example-level level-medium">Two Coupled Oscillators</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Two identical masses $m$ are connected to each other and to fixed walls by three identical springs of stiffness $k$. Find the normal frequencies and describe the normal modes.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Coordinates $x_1, x_2$ measure displacements of masses from equilibrium.</p>
+                                    <p><strong>Step 2:</strong> Kinetic energy: $T = \frac{1}{2}m\dot{x}_1^2 + \frac{1}{2}m\dot{x}_2^2 \implies \mathbf{T} = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$.</p>
+                                    <p><strong>Step 3:</strong> Potential energy: $V = \frac{1}{2}kx_1^2 + \frac{1}{2}k(x_2 - x_1)^2 + \frac{1}{2}kx_2^2 = kx_1^2 + kx_2^2 - kx_1x_2 \implies \mathbf{V} = \begin{pmatrix} 2k & -k \\ -k & 2k \end{pmatrix}$.</p>
+                                    <p><strong>Step 4:</strong> Secular equation $\det(\mathbf{V} - \omega^2\mathbf{T}) = 0$:</p>
+                                    $$\begin{vmatrix} 2k - m\omega^2 & -k \\ -k & 2k - m\omega^2 \end{vmatrix} = 0 \implies (2k - m\omega^2)^2 - k^2 = 0$$
+                                    $$2k - m\omega^2 = \pm k \implies \omega_1^2 = \frac{k}{m}, \quad \omega_2^2 = \frac{3k}{m}$$
+                                    <p><strong>Step 5:</strong> Normal Modes:</p>
+                                    <ul class="styled-list">
+                                        <li><strong>Mode 1 ($\omega_1 = \sqrt{k/m}$):</strong> In-phase mode ($x_1 = x_2$), middle spring is not stretched. Normal coordinate: $\zeta_1 = \frac{x_1 + x_2}{\sqrt{2}}$.</li>
+                                        <li><strong>Mode 2 ($\omega_2 = \sqrt{3k/m}$):</strong> Out-of-phase mode ($x_1 = -x_2$), middle spring undergoes maximum stretch. Normal coordinate: $\zeta_2 = \frac{x_1 - x_2}{\sqrt{2}}$.</li>
+                                    </ul>
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\omega_1 = \sqrt{\frac{k}{m}}}$ (Symmetric Mode) and $\mathbf{\omega_2 = \sqrt{\frac{3k}{m}}}$ (Antisymmetric Mode).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Finding normal modes is mathematically identical to simultaneous diagonalization of two real symmetric quadratic forms via eigenvalue analysis. Review eigenvalue properties and orthogonal eigenvectors in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: CENTRAL FORCE PROBLEM ================= -->
+                    <section class="content-section" id="central-force-lagrange">
+                        <h2 class="section-heading"><span class="section-number">7</span>Central Force Problem &amp; Orbit Equations</h2>
+                        <div class="section-content">
+
+                            <p>
+                                A <strong>central force</strong> is directed along the line joining the particle to a fixed origin and depends only on the distance $r$: $\mathbf{F}(\mathbf{r}) = f(r)\hat{\mathbf{r}}$ with potential $V = V(r)$.
+                            </p>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">7.1 Polar Lagrangian &amp; First Integrals</h3>
+                                <p>
+                                    Since torque $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F} = 0$, angular momentum $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ is conserved in magnitude and direction. Hence the motion is strictly confined to a <strong>fixed 2D plane</strong> ($\theta = \pi/2$).
+                                </p>
+                                <p>In plane polar coordinates $(r, \theta)$, the Lagrangian is:</p>
+                                $$\boxed{L = \frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\theta}^2\right) - V(r)}$$
+                                <ul class="styled-list">
+                                    <li><strong>$\theta$ is Cyclic:</strong> $\frac{\partial L}{\partial\theta} = 0 \implies p_\theta = \frac{\partial L}{\partial\dot{\theta}} = mr^2\dot{\theta} = \ell = \text{constant}$ (Conservation of Angular Momentum).</li>
+                                    <li><strong>Kepler's Second Law:</strong> The areal velocity is constant: $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{\ell}{2m} = \text{constant}$.</li>
+                                    <li><strong>Total Energy Conservation:</strong> Since $\frac{\partial L}{\partial t} = 0$, $E = T + V = \frac{1}{2}m\dot{r}^2 + \frac{\ell^2}{2mr^2} + V(r) = \text{constant}$.</li>
+                                </ul>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Effective Potential &amp; Differential Equation for Orbit</span>
+                                <div class="definition-text">
+                                    The radial equation of motion $\frac{d}{dt}(m\dot{r}) - mr\dot{\theta}^2 + V'(r) = 0$ reduces to 1D equivalent motion in an <strong>Effective Potential $V_{\text{eff}}(r)$</strong>:
+                                    $$\boxed{m\ddot{r} = -\frac{d V_{\text{eff}}}{dr}, \quad \text{where } V_{\text{eff}}(r) = V(r) + \frac{\ell^2}{2mr^2}}$$
+                                    Using the transformation $u = 1/r$ and replacing $\frac{d}{dt} = \frac{\ell u^2}{m}\frac{d}{d\theta}$, the differential equation of the orbit is:
+                                    $$\boxed{\frac{d^2 u}{d\theta^2} + u = -\frac{m}{\ell^2 u^2} f(1/u)}$$
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Inverse-Square Gravitational Orbits ($V = -k/r$)</h4>
+                                </div>
+                                <p>For $f(r) = -k/r^2$, the orbit equation is $\frac{d^2 u}{d\theta^2} + u = \frac{mk}{\ell^2}$, yielding the conic section:</p>
+                                $$\boxed{\frac{1}{r} = \frac{mk}{\ell^2}\left[1 + e\cos(\theta - \theta_0)\right] \iff \frac{p}{r} = 1 + e\cos\theta}$$
+                                <table class="formula-table" style="font-size:0.875rem;">
+                                    <thead><tr><th>Energy Condition</th><th>Eccentricity ($e$)</th><th>Orbit Geometry</th><th>Nature of Motion</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>$E = E_{\text{min}} = -\frac{mk^2}{2\ell^2}$</td><td>$e = 0$</td><td>Circle</td><td>Bound (Periodic)</td></tr>
+                                        <tr><td>$-\frac{mk^2}{2\ell^2} < E < 0$</td><td>$0 < e < 1$</td><td>Ellipse</td><td>Bound (Keplerian)</td></tr>
+                                        <tr><td>$E = 0$</td><td>$e = 1$</td><td>Parabola</td><td>Marginally Unbound</td></tr>
+                                        <tr><td>$E > 0$</td><td>$e > 1$</td><td>Hyperbola</td><td>Unbound (Scattering)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The central orbit ODE $\frac{d^2 u}{d\theta^2} + u = \frac{mk}{\ell^2}$ is solved via 2nd-order non-homogeneous linear ODE methods (Complementary Function + Particular Integral). Review in <a href="../unit-1-mathematical-physics/differential-equations.html">Differential Equations →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">8</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -455,9 +645,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <!-- ================= SECTION 9: GRADED MCQ DRILL ================= -->
                     <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
                         <div class="section-content">
 
                             <!-- TIER 1 -->

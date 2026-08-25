@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Special Theory of Relativity &amp; Relativistic Dynamics</h1>
                         <p class="topic-intro">
-                            Master relativistic kinematics and dynamics for PG TRB Physics: Lorentz transformations, length contraction, time dilation, velocity addition theorem, energy-momentum invariant relation $E^2 = p^2c^2 + m_0^2c^4$, massless particles, and 4-vector invariants.
+                            Master relativistic kinematics and dynamics for PG TRB Physics: Lorentz transformations, length contraction, time dilation, velocity addition theorem, energy-momentum invariant $E^2 = p^2c^2 + m_0^2c^4$, 4-vectors, relativistic Doppler effect, particle threshold energies, and covariant electrodynamics.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -122,6 +125,8 @@
                             <span class="tag">Lorentz Transformations</span>
                             <span class="tag">E² = p²c² + m₀²c⁴</span>
                             <span class="tag">4-Vectors</span>
+                            <span class="tag">Relativistic Doppler</span>
+                            <span class="tag">Threshold Energies</span>
                         </div>
                     </header>
 
@@ -140,9 +145,10 @@
                             <li><a href="#relativistic-kinematics">3. Relativistic Kinematics (Length Contraction, Time Dilation, Velocity Addition)</a></li>
                             <li><a href="#relativistic-dynamics">4. Relativistic Dynamics &amp; Energy-Momentum Invariants ($E^2 = p^2c^2 + m_0^2c^4$)</a></li>
                             <li><a href="#four-vectors">5. 4-Vectors in Minkowski Spacetime</a></li>
-                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#relativistic-doppler">6. Relativistic Doppler Effect &amp; Optical Aberration</a></li>
+                            <li><a href="#relativistic-collisions">7. Relativistic Collisions, Threshold Energies &amp; Compton Scattering</a></li>
+                            <li><a href="#covariant-electrodynamics">8. Relativistic Lagrangian &amp; Covariant Electrodynamics</a></li>
+                            <li><a href="#pyq-drill">9. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
                         </ol>
                     </nav>
 
@@ -258,6 +264,11 @@
                                         <strong>Figure 8.1:</strong> Minkowski Spacetime Light Cone: Events inside the light cone are causally connectable (Timelike, $\Delta s^2 > 0$); events on the cone boundary represent photons ($v = c$, Lightlike, $\Delta s^2 = 0$); events in "Elsewhere" cannot be influenced without superluminal signals (Spacelike, $\Delta s^2 < 0$).
                                     </div>
                                 </div>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>A Lorentz boost is a hyperbolic spacetime rotation with rapidity $\theta = \tanh^{-1}(v/c)$. Spacetime intervals are preserved under the Minkowski metric $\eta_{\mu\nu} = \text{diag}(1,-1,-1,-1)$. Review matrix invariants and diagonalisation in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
                             </div>
 
                         </div>
@@ -417,12 +428,133 @@
                                 </table>
                             </div>
 
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The 4-gradient $\partial_\mu = \left(\frac{1}{c}\frac{\partial}{\partial t}, \nabla\right)$ and the 4-divergence $\partial_\mu A^\mu = 0$ generalize gradient and divergence operators to 4D Minkowski space. The d'Alembertian $\Box = \partial_\mu \partial^\mu = \frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2$ is the spacetime wave operator. Review differential vector operators in <a href="../unit-1-mathematical-physics/gradient.html">Gradient &amp; Divergence →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 6: RELATIVISTIC DOPPLER ================= -->
+                    <section class="content-section" id="relativistic-doppler">
+                        <h2 class="section-heading"><span class="section-number">6</span>Relativistic Doppler Effect &amp; Optical Aberration</h2>
+                        <div class="section-content">
+
+                            <p>
+                                The relativistic Doppler effect accounts for both the classical source motion and relativistic **time dilation** of the moving emitter.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Longitudinal &amp; Transverse Doppler Formulas</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Longitudinal Doppler Shift (Motion Along Line of Sight $\beta = v/c$):</strong></p>
+                                    $$\text{Receding (Redshift): } \boxed{\nu' = \nu \sqrt{\frac{1 - \beta}{1 + \beta}} \iff \lambda' = \lambda \sqrt{\frac{1 + \beta}{1 - \beta}}}$$
+                                    $$\text{Approaching (Blueshift): } \boxed{\nu' = \nu \sqrt{\frac{1 + \beta}{1 - \beta}} \iff \lambda' = \lambda \sqrt{\frac{1 - \beta}{1 + \beta}}}$$
+                                    <p><strong>2. Transverse Doppler Shift ($\theta = 90^\circ$ in Observer Frame):</strong></p>
+                                    $$\boxed{\nu' = \nu \sqrt{1 - \beta^2} = \frac{\nu}{\gamma}}$$
+                                    <p>This is a purely relativistic effect caused by time dilation ($\Delta t' = \gamma \Delta t$) — there is NO classical counterpart!</p>
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Relativistic Aberration and Beaming</h4>
+                                </div>
+                                <p>If a source emits light at angle $\theta$ in its rest frame, an observer moving past at speed $v$ observes light at angle $\theta'$:</p>
+                                $$\boxed{\cos\theta' = \frac{\cos\theta - \beta}{1 - \beta\cos\theta}}$$
+                                <ul class="styled-list">
+                                    <li><strong>Relativistic Headlight Effect:</strong> For ultra-relativistic particles ($\beta \to 1$), radiation is focused forward into a narrow cone of opening half-angle $\Delta\theta \approx \frac{1}{\gamma} = \sqrt{1 - \beta^2}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RELATIVISTIC COLLISIONS ================= -->
+                    <section class="content-section" id="relativistic-collisions">
+                        <h2 class="section-heading"><span class="section-number">7</span>Relativistic Collisions, Threshold Energies &amp; Compton Scattering</h2>
+                        <div class="section-content">
+
+                            <p>
+                                In high-energy particle physics, 4-momentum conservation enables rapid calculation of threshold energies for particle creation and scattering cross-sections.
+                            </p>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 3</span>
+                                    <h4 class="golden-rule-title">Universal Threshold Energy Formula (Stationary Target $m_2$)</h4>
+                                </div>
+                                <p>To produce new particles in reaction $m_1 + m_2 \to M_1 + M_2 + \dots + M_n$ with target particle $m_2$ at rest:</p>
+                                <div class="equation">
+                                    $$\boxed{E_1^{\text{thresh}} = \frac{(\sum M_f)^2 - m_1^2 - m_2^2}{2m_2}c^2 \iff T_1^{\text{thresh}} = E_1^{\text{thresh}} - m_1 c^2}$$
+                                </div>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead><tr><th>Reaction</th><th>Particles Produced</th><th>Threshold Kinetic Energy ($T^{\text{thresh}}$)</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Neutral Pion ($p + p \to p + p + \pi^0$)</strong></td><td>$\sum M = 2m_p + m_\pi$</td><td>$T_{\text{thresh}} = 2m_\pi c^2 + \frac{m_\pi^2 c^2}{2m_p} \approx \mathbf{280\text{ MeV}}$</td></tr>
+                                            <tr><td><strong>Antiproton ($p + p \to p + p + p + \bar{p}$)</strong></td><td>$\sum M = 4m_p$</td><td>$T_{\text{thresh}} = 6 m_p c^2 \approx \mathbf{5.63\text{ GeV}}$</td></tr>
+                                            <tr><td><strong>Electron Pair ($\gamma + e^- \to e^- + e^+ + e^-$)</strong></td><td>$\sum M = 3m_e$</td><td>$E_\gamma^{\text{thresh}} = 4m_e c^2 \approx \mathbf{2.04\text{ MeV}}$</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">7.1 Compton Scattering Kinematics via 4-Momenta</h3>
+                                <p>Conservation of total 4-momentum $P_\gamma + P_e = P'_\gamma + P'_e$ gives the invariant Compton shift:</p>
+                                $$\boxed{\Delta\lambda = \lambda' - \lambda = \frac{h}{m_e c}(1 - \cos\theta) = \lambda_C(1 - \cos\theta)}$$
+                                <ul class="styled-list">
+                                    <li><strong>Electron Compton Wavelength:</strong> $\lambda_C = \frac{h}{m_e c} \approx 0.02426\text{ \AA} = 2.426\times 10^{-12}\text{ m}$.</li>
+                                    <li>Maximum wavelength shift occurs at backscattering $\theta = 180^\circ$: $\Delta\lambda_{\max} = 2\lambda_C \approx 0.0485\text{ \AA}$.</li>
+                                    <li>At $\theta = 90^\circ$: $\Delta\lambda = \lambda_C \approx 0.0243\text{ \AA}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: COVARIANT ELECTRODYNAMICS ================= -->
+                    <section class="content-section" id="covariant-electrodynamics">
+                        <h2 class="section-heading"><span class="section-number">8</span>Relativistic Lagrangian &amp; Covariant Electrodynamics</h2>
+                        <div class="section-content">
+
+                            <p>
+                                The relativistic dynamics of a charged particle of rest mass $m_0$ and charge $q$ moving in an electromagnetic field $(\Phi, \mathbf{A})$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Relativistic Lagrangian &amp; Hamiltonian</span>
+                                <div class="definition-text">
+                                    $$\boxed{L = -m_0 c^2\sqrt{1 - \frac{v^2}{c^2}} - q\Phi + q\mathbf{A}\cdot\mathbf{v}}$$
+                                    $$\mathbf{P} = \frac{\partial L}{\partial\mathbf{v}} = \gamma m_0 \mathbf{v} + q\mathbf{A} \implies \boxed{H = \sqrt{(\mathbf{P} - q\mathbf{A})^2 c^2 + m_0^2 c^4} + q\Phi}$$
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 4</span>
+                                    <h4 class="golden-rule-title">Electromagnetic Field Invariants under Lorentz Transformations</h4>
+                                </div>
+                                <p>The electromagnetic field tensor $F^{\mu\nu}$ possesses two fundamental scalar invariants:</p>
+                                <div class="equation">
+                                    $$\boxed{I_1 = \mathbf{B}^2 - \frac{\mathbf{E}^2}{c^2} = \text{constant in all inertial frames}}$$
+                                    $$\boxed{I_2 = \mathbf{E}\cdot\mathbf{B} = \text{constant in all inertial frames}}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>If $\mathbf{E} \perp \mathbf{B}$ in one frame ($\mathbf{E}\cdot\mathbf{B} = 0$), they are orthogonal in <strong>ALL inertial frames</strong>.</li>
+                                    <li>If $|\mathbf{E}| = c|\mathbf{B}|$ in one frame ($I_1 = 0$, as in a plane EM wave), this equality holds in <strong>ALL inertial frames</strong>.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -522,9 +654,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 7: GRADED MCQ DRILL ================= -->
-                    <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">7</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                    <!-- ================= GRADED MCQ DRILL ================= -->
+                    <div class="content-section" id="mcq-drill">
+                        <h3 class="section-heading" style="font-size: 1.35rem; margin-top: 2rem;">📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h3>
                         <div class="section-content">
 
                             <!-- TIER 1 -->
@@ -666,9 +798,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 8: RAPID REVISION ================= -->
+                    <!-- ================= RAPID REVISION ================= -->
                     <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">8</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <h2 class="section-heading">🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
                         <div class="section-content">
 
                             <div class="printable-sheet">

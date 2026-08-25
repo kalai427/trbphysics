@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Rigid Body Dynamics, Inertia Tensor &amp; Principal Axes</h1>
                         <p class="topic-intro">
-                            Master rigid body rotational dynamics for PG TRB Physics: Inertia tensor matrix $I_{ij}$, products of inertia, principal moments of inertia, principal axes diagonalisation, spherical/symmetric tops classification, and parallel/perpendicular axis theorems.
+                            Master rigid body rotational dynamics for PG TRB Physics: Inertia tensor matrix $I_{ij}$, products of inertia, principal moments of inertia, principal axes diagonalisation, spherical/symmetric tops classification, Euler's theorem, rotation matrices, and Poinsot's construction.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -121,7 +124,8 @@
                             <span class="tag">TRB Core Unit</span>
                             <span class="tag">Inertia Tensor</span>
                             <span class="tag">Principal Axes</span>
-                            <span class="tag">Tops Classification</span>
+                            <span class="tag">Rotation Matrices</span>
+                            <span class="tag">Poinsot Construction</span>
                         </div>
                     </header>
 
@@ -139,9 +143,11 @@
                             <li><a href="#principal-axes">2. Principal Moments of Inertia &amp; Principal Axes</a></li>
                             <li><a href="#tops-classification">3. Classification of Rigid Rotators (Spherical, Symmetric, Asymmetric)</a></li>
                             <li><a href="#angular-momentum-ke">4. Angular Momentum &amp; Rotational Kinetic Energy</a></li>
-                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#rotation-matrices">5. Euler's Rotation Theorem &amp; 3×3 Orthogonal Rotation Matrices</a></li>
+                            <li><a href="#poinsot-construction">6. Poinsot's Geometrical Construction &amp; Intermediate Axis Instability</a></li>
+                            <li><a href="#pyq-drill">7. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">8. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">9. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
                         </ol>
                     </nav>
 
@@ -213,6 +219,9 @@
                                     <li><strong>Triangular Inequality for Moments of Inertia:</strong> The sum of any two principal moments of inertia is always greater than or equal to the third:
                                     $$\boxed{I_1 + I_2 \ge I_3, \qquad I_2 + I_3 \ge I_1, \qquad I_3 + I_1 \ge I_2}$$</li>
                                 </ul>
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Finding principal moments of inertia and principal axes is mathematically identical to <strong>diagonalizing a real symmetric matrix</strong> via its eigenvalues and orthogonal eigenvectors. Review characteristic polynomials and Cayley-Hamilton theorem in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
                             </div>
 
                         </div>
@@ -361,9 +370,85 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 5: ROTATION MATRICES ================= -->
+                    <section class="content-section" id="rotation-matrices">
+                        <h2 class="section-heading"><span class="section-number">5</span>Euler's Rotation Theorem &amp; 3×3 Orthogonal Rotation Matrices</h2>
+                        <div class="section-content">
+
+                            <p>
+                                <strong>Euler's Theorem:</strong> The general displacement of a rigid body with one point fixed is equivalent to a single rotation through an angle $\Phi$ about some axis passing through the fixed point.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">3D Elementary Coordinate Rotation Matrices</span>
+                                <div class="definition-text">
+                                    <p>Rotations about Cartesian axes in counterclockwise direction:</p>
+                                    $$\mathbf{R}_z(\theta) = \begin{pmatrix} \cos\theta & \sin\theta & 0 \\ -\sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad \mathbf{R}_x(\theta) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & \sin\theta \\ 0 & -\sin\theta & \cos\theta \end{pmatrix}, \quad \mathbf{R}_y(\theta) = \begin{pmatrix} \cos\theta & 0 & -\sin\theta \\ 0 & 1 & 0 \\ \sin\theta & 0 & \cos\theta \end{pmatrix}$$
+                                    <p><strong>Orthogonality &amp; Group Properties ($SO(3)$):</strong></p>
+                                    $$\boxed{\mathbf{R}^T \mathbf{R} = \mathbf{I} \iff \mathbf{R}^{-1} = \mathbf{R}^T, \qquad \det(\mathbf{R}) = +1}$$
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Trace and Rotation Angle Quick Formula</h4>
+                                </div>
+                                <p>For ANY 3D proper rotation matrix $\mathbf{R}$ representing a net rotation through angle $\Phi$ about an arbitrary axis:</p>
+                                $$\boxed{\text{Tr}(\mathbf{R}) = R_{11} + R_{22} + R_{33} = 1 + 2\cos\Phi \implies \cos\Phi = \frac{\text{Tr}(\mathbf{R}) - 1}{2}}$$
+                                <ul class="styled-list">
+                                    <li>The eigenvalues of ANY 3D rotation matrix are always: $\lambda_1 = 1$ (the invariant rotation axis) and $\lambda_{2,3} = e^{\pm i\Phi} = \cos\Phi \pm i\sin\Phi$.</li>
+                                </ul>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Properties of orthogonal rotation matrices ($\mathbf{R}^T = \mathbf{R}^{-1}, \det\mathbf{R}=+1$) and trace formulas directly apply eigenvalue theorems. Review orthogonal matrices in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Linear Algebra →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: POINSOT'S CONSTRUCTION ================= -->
+                    <section class="content-section" id="poinsot-construction">
+                        <h2 class="section-heading"><span class="section-number">6</span>Poinsot's Geometrical Construction &amp; Intermediate Axis Instability</h2>
+                        <div class="section-content">
+
+                            <p>
+                                For a rigid body rotating freely in the absence of external torques ($\mathbf{N} = 0$), both total kinetic energy $T = \frac{1}{2}\boldsymbol{\omega}\cdot\mathbf{L}$ and angular momentum vector $\mathbf{L}$ are <strong>strictly conserved constants</strong>.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Poinsot's Ellipsoid &amp; Invariable Plane</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Inertia / Energy Ellipsoid (Body Frame):</strong> Equation in angular velocity space:</p>
+                                    $$\boxed{I_1 \omega_1^2 + I_2 \omega_2^2 + I_3 \omega_3^2 = 2T = \text{constant}}$$
+                                    <p><strong>2. Invariable Plane (Space Frame):</strong> A stationary plane in space perpendicular to the constant vector $\mathbf{L}$ at distance $d = \frac{2T}{|\mathbf{L}|}$ from the origin.</p>
+                                    <p><strong>3. Polhode:</strong> The closed curve traced by the instantaneous angular velocity $\boldsymbol{\omega}$ on the surface of the inertia ellipsoid (in the body frame).</p>
+                                    <p><strong>4. Herpolhode:</strong> The path traced by $\boldsymbol{\omega}$ on the invariable plane (in the space frame).</p>
+                                    <p><strong>Kinematic Motion:</strong> The inertia ellipsoid <strong>rolls without slipping</strong> on the stationary invariable plane!</p>
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Intermediate Axis Instability Theorem (Tennis Racket Effect)</h4>
+                                </div>
+                                <p>For an asymmetric top with ordered principal moments of inertia $I_1 < I_2 < I_3$:</p>
+                                <ul class="styled-list">
+                                    <li>Rotation about the <strong>axis of minimum moment of inertia ($I_1$)</strong> is strictly <strong>STABLE</strong>.</li>
+                                    <li>Rotation about the <strong>axis of maximum moment of inertia ($I_3$)</strong> is strictly <strong>STABLE</strong>.</li>
+                                    <li>Rotation about the <strong>intermediate principal axis ($I_2$)</strong> is dynamically <strong>UNSTABLE</strong> (small perturbations cause the body to flip 180° periodically!).</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">7</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -463,9 +548,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <!-- ================= SECTION 8: GRADED MCQ DRILL ================= -->
                     <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <h2 class="section-heading"><span class="section-number">8</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
                         <div class="section-content">
 
                             <!-- TIER 1 -->
@@ -608,9 +693,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <!-- ================= SECTION 9: RAPID REVISION ================= -->
                     <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
                         <div class="section-content">
 
                             <div class="printable-sheet">

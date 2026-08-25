@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Applications: Simple Pendulum, Atwood's Machine, Harmonic Oscillator &amp; Electrical Circuits</h1>
                         <p class="topic-intro">
-                            Master the 4 core syllabus applications of the Lagrangian and Hamiltonian formulations for PG TRB Physics: Simple Pendulum dynamics, Atwood's Machine accelerations, 1D/Damped Harmonic Oscillators, and Electrical LC/LCR Circuit analogies.
+                            Master the core syllabus applications of the Lagrangian and Hamiltonian formulations for PG TRB Physics: Simple Pendulum dynamics, Atwood's Machine, Coupled Oscillators &amp; Normal Modes, Driven Damped Oscillations, Planetary Orbits, Bead on Rotating Wire, and Electrical LC/LCR Circuit analogies.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -121,7 +124,8 @@
                             <span class="tag">TRB Core Unit</span>
                             <span class="tag">Simple Pendulum</span>
                             <span class="tag">Atwood Machine</span>
-                            <span class="tag">Harmonic Oscillator</span>
+                            <span class="tag">Coupled Oscillators</span>
+                            <span class="tag">Rotating Wire Bead</span>
                             <span class="tag">Electrical LC Circuit</span>
                         </div>
                     </header>
@@ -140,9 +144,11 @@
                             <li><a href="#atwood-machine">2. Application 2: Atwood's Machine (Simple &amp; Pulley Inertia)</a></li>
                             <li><a href="#harmonic-oscillator">3. Application 3: Harmonic Oscillator (1D, Damped &amp; Phase Space)</a></li>
                             <li><a href="#electrical-circuits">4. Application 4: Electrical Circuits (LC &amp; LCR Circuit Analogies)</a></li>
-                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#coupled-oscillators">5. Application 5: Coupled Oscillators, Normal Modes &amp; Secular Determinant</a></li>
+                            <li><a href="#driven-oscillator">6. Application 6: Driven Damped Oscillator, Q-Factor &amp; Fourier Harmonics</a></li>
+                            <li><a href="#planetary-bead">7. Application 7: Planetary Central Orbits &amp; Bead on a Rotating Wire Hoop</a></li>
+                            <li><a href="#pyq-drill">8. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">9. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
                         </ol>
                     </nav>
 
@@ -324,6 +330,11 @@
                                 <p>Damped angular frequency: $\mathbf{\omega_d = \sqrt{\omega_0^2 - \left(\frac{c}{2m}\right)^2}}$.</p>
                             </div>
 
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The damped oscillator equation $m\ddot{x} + c\dot{x} + kx = 0$ is a 2nd-order linear ODE with constant coefficients solved via characteristic roots $\lambda = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$. Review the underdamped, critically damped, and overdamped regimes in <a href="../unit-1-mathematical-physics/differential-equations.html">Differential Equations →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
@@ -426,12 +437,128 @@
                                 $$\frac{d}{dt}\left(\frac{\partial L_{\text{circuit}}}{\partial \dot{q}}\right) - \frac{\partial L_{\text{circuit}}}{\partial q} + \frac{\partial \mathcal{F}_e}{\partial \dot{q}} = 0 \implies \boxed{L\ddot{q} + R\dot{q} + \frac{q}{C} = 0}$$
                             </div>
 
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>AC circuits driven by periodic non-sinusoidal voltages (square waves, triangular pulses) are analyzed by expanding the source into a <strong>Fourier harmonic series</strong> and applying linear impedance superposition. Review Fourier expansion theorems in <a href="../unit-1-mathematical-physics/fourier-series.html">Fourier Series →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 5: COUPLED OSCILLATORS ================= -->
+                    <section class="content-section" id="coupled-oscillators">
+                        <h2 class="section-heading"><span class="section-number">5</span>Application 5: Coupled Oscillators, Normal Modes &amp; Secular Determinant</h2>
+                        <div class="section-content">
+
+                            <p>
+                                Consider two equal masses $m$ sliding horizontally on a frictionless track, anchored to fixed walls by outer springs of constant $k$, and coupled to each other by a central spring of constant $k'$.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Lagrangian &amp; Secular Determinant</span>
+                                <div class="definition-text">
+                                    $$T = \frac{1}{2}m(\dot{x}_1^2 + \dot{x}_2^2), \qquad V = \frac{1}{2}kx_1^2 + \frac{1}{2}k'(x_2 - x_1)^2 + \frac{1}{2}kx_2^2$$
+                                    <p>The normal mode frequencies $\omega$ satisfy the matrix secular determinant equation:</p>
+                                    $$\det(\mathbf{V} - \omega^2\mathbf{T}) = \begin{vmatrix} (k+k') - m\omega^2 & -k' \\ -k' & (k+k') - m\omega^2 \end{vmatrix} = 0$$
+                                    $$[(k+k') - m\omega^2]^2 - (k')^2 = 0 \implies m\omega^2 = (k+k') \pm k'$$
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 3</span>
+                                    <h4 class="golden-rule-title">Normal Modes &amp; Normal Coordinates Decomposition</h4>
+                                </div>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead><tr><th>Mode</th><th>Frequency ($\omega$)</th><th>Physical Motion</th><th>Normal Coordinate ($Q$)</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Mode 1 (Symmetric)</strong></td><td>$\mathbf{\omega_1 = \sqrt{\frac{k}{m}}}$</td><td>$x_1(t) = x_2(t)$ (In-phase; central coupling spring remains unextended!)</td><td>$Q_1 = \frac{x_1 + x_2}{\sqrt{2}}$</td></tr>
+                                            <tr><td><strong>Mode 2 (Antisymmetric)</strong></td><td>$\mathbf{\omega_2 = \sqrt{\frac{k + 2k'}{m}}}$</td><td>$x_1(t) = -x_2(t)$ (Out-of-phase; center of coupling spring is a stationary node)</td><td>$Q_2 = \frac{x_1 - x_2}{\sqrt{2}}$</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>In terms of normal coordinates, the Lagrangian splits into two completely independent harmonic oscillators: $L = \sum_{i=1}^2 \left[\frac{1}{2}\dot{Q}_i^2 - \frac{1}{2}\omega_i^2 Q_i^2\right]$.</p>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Finding normal modes and normal coordinates is an exact application of <strong>generalized eigenvalue problems</strong> $\mathbf{V}\mathbf{a} = \lambda\mathbf{T}\mathbf{a}$. Review secular equations and orthogonal eigenvectors in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: DRIVEN OSCILLATOR ================= -->
+                    <section class="content-section" id="driven-oscillator">
+                        <h2 class="section-heading"><span class="section-number">6</span>Application 6: Driven Damped Oscillator &amp; Quality Factor ($Q$)</h2>
+                        <div class="section-content">
+
+                            <p>
+                                A damped harmonic oscillator driven by an external harmonic driving force $F(t) = F_0\cos(\omega t)$:
+                                $$\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\omega t)$$
+                            </p>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Resonance Frequencies &amp; Quality Factor Master Formulas</h4>
+                                </div>
+                                <table class="formula-table">
+                                    <thead><tr><th>Physical Feature</th><th>Formula</th><th>Key Exam Takeaway</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Amplitude Resonance Frequency ($\omega_R$)</strong></td><td>$\mathbf{\omega_R = \sqrt{\omega_0^2 - 2\gamma^2}}$</td><td>Always less than natural frequency $\omega_0$; occurs only if $\gamma < \omega_0/\sqrt{2}$</td></tr>
+                                        <tr><td><strong>Velocity Resonance Frequency</strong></td><td>$\mathbf{\omega = \omega_0}$</td><td>Velocity and driving force are strictly in phase ($\delta = 0$), independent of damping</td></tr>
+                                        <tr><td><strong>Quality Factor ($Q$)</strong></td><td>$\mathbf{Q = \frac{\omega_0}{2\gamma} = \frac{\omega_0}{\Delta\omega} = 2\pi\frac{\text{Energy Stored}}{\text{Energy Loss / cycle}}}$</td><td>Dimensionless sharpness indicator; higher $Q \implies$ sharper resonance peak</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: PLANETARY & ROTATING HOOP ================= -->
+                    <section class="content-section" id="planetary-bead">
+                        <h2 class="section-heading"><span class="section-number">7</span>Application 7: Planetary Central Orbits &amp; Bead on a Rotating Wire Hoop</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">7.1 Planetary Central Force Orbits (Kepler Problem)</h3>
+                                <p>Using Binet's differential equation with $u = 1/r$, the orbit equation in polar coordinates is:</p>
+                                $$\boxed{u(\theta) = \frac{1}{r} = \frac{\mu k}{L^2}[1 + e\cos(\theta - \theta_0)]}$$
+                                <p>The eccentricity $e$ is determined by the total energy $E$ and angular momentum $L$:</p>
+                                $$\boxed{e = \sqrt{1 + \frac{2EL^2}{\mu k^2}}}$$
+                                <ul class="styled-list">
+                                    <li>$E < 0 \iff e < 1$: <strong>Ellipse</strong> (Bound planetary orbit; $E = -k/(2a)$).</li>
+                                    <li>$E = 0 \iff e = 1$: <strong>Parabola</strong> (Escape velocity threshold $v_{\text{esc}} = \sqrt{2GM/R}$).</li>
+                                    <li>$E > 0 \iff e > 1$: <strong>Hyperbola</strong> (Unbound Rutherford scattering trajectory).</li>
+                                    <li>$E = E_{\min} = -\frac{\mu k^2}{2L^2} \iff e = 0$: <strong>Circle</strong>.</li>
+                                </ul>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 4</span>
+                                    <h4 class="golden-rule-title">Bead on a Rotating Vertical Wire Hoop (Spontaneous Symmetry Breaking)</h4>
+                                </div>
+                                <p>A bead of mass $m$ slides frictionlessly on a circular wire hoop of radius $R$ rotating with constant angular velocity $\omega$ about its vertical diameter.</p>
+                                <div class="equation">
+                                    $$L = \frac{1}{2}m R^2\dot{\theta}^2 + \frac{1}{2}m R^2\omega^2\sin^2\theta - mgR(1 - \cos\theta)$$
+                                    $$\ddot{\theta} + \left(\frac{g}{R} - \omega^2\cos\theta\right)\sin\theta = 0$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Slow Rotation ($\omega \le \sqrt{g/R}$):</strong> Only ONE stable equilibrium position exists at the bottom $\theta = 0$.</li>
+                                    <li><strong>Fast Rotation ($\omega > \sqrt{g/R}$):</strong> The bottom position $\theta = 0$ becomes <strong>UNSTABLE</strong>! Two new symmetrically displaced stable equilibrium points emerge at:
+                                    $$\boxed{\cos\theta_0 = \frac{g}{R\omega^2} \iff \theta_0 = \pm\arccos\left(\frac{g}{R\omega^2}\right)}$$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">8</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -533,9 +660,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <!-- ================= SECTION 9: GRADED MCQ DRILL ================= -->
                     <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
                         <div class="section-content">
 
                             <!-- TIER 1 -->
@@ -681,9 +808,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <!-- ================= RAPID REVISION ================= -->
                     <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <h2 class="section-heading">🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
                         <div class="section-content">
 
                             <div class="printable-sheet">

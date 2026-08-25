@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Conservation Laws, Symmetries &amp; Noether's Theorem</h1>
                         <p class="topic-intro">
-                            Master the deep connection between continuous space-time symmetries and physical conservation laws: linear and angular momentum conservation, energy conservation, Noether's theorem, Virial theorem, center of mass dynamics, and past TRB exam question drills.
+                            Master the deep connection between continuous space-time symmetries and physical conservation laws: linear and angular momentum conservation, energy conservation, Noether's theorem, Virial theorem, two-body central problem reduction, Runge-Lenz vector, and past TRB exam question drills.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -121,7 +124,8 @@
                             <span class="tag">TRB High Yield</span>
                             <span class="tag">Noether's Theorem</span>
                             <span class="tag">Virial Theorem</span>
-                            <span class="tag">Symmetries</span>
+                            <span class="tag">Two-Body Problem</span>
+                            <span class="tag">Runge-Lenz Vector</span>
                         </div>
                     </header>
 
@@ -138,11 +142,12 @@
                             <li><a href="#noether-theorem">1. Noether's Theorem &amp; Space-Time Symmetries (The Master Matrix)</a></li>
                             <li><a href="#linear-momentum">2. Conservation of Linear Momentum &amp; Space Homogeneity</a></li>
                             <li><a href="#angular-momentum">3. Conservation of Angular Momentum &amp; Space Isotropy</a></li>
-                            <li><a href="#energy-conservation">4. Conservation of Energy &amp; Time Homogeneity</a></li>
+                            <li><a href="#energy-conservation">4. Conservation of Energy, Time Homogeneity &amp; Conservative Fields</a></li>
                             <li><a href="#virial-theorem">5. The Virial Theorem ($2\langle T \rangle = n\langle V \rangle$)</a></li>
-                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#two-body-reduction">6. Two-Body Problem &amp; Center of Mass / Reduced Mass Dynamics</a></li>
+                            <li><a href="#runge-lenz-vector">7. Runge-Lenz Vector &amp; Hidden $SO(4)$ Symmetry</a></li>
+                            <li><a href="#pyq-drill">8. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">9. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
                         </ol>
                     </nav>
 
@@ -322,11 +327,11 @@
                                 Total mechanical energy $E = T + V$ is conserved if all applied forces are conservative ($\nabla \times \mathbf{F} = 0 \implies \mathbf{F} = -\nabla V$) and the constraints are scleronomic (time-independent).
                             </p>
                             $$\frac{dE}{dt} = 0 \implies \boxed{T + V = \text{constant}}$$
-                            <ul class="styled-list">
-                                <li>Work-Energy Theorem: $W_{\text{net}} = \Delta T = T_f - T_i$.</li>
-                                <li>For conservative systems: $W_{\text{cons}} = -\Delta V = -(V_f - V_i) \implies \Delta(T + V) = 0$.</li>
-                                <li>If non-conservative forces $\mathbf{F}_{\text{nc}}$ (like friction) act: $\Delta E = W_{\text{nc}} < 0$ (mechanical energy dissipates).</li>
-                            </ul>
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>A force field $\mathbf{F}$ is conservative if and only if its curl vanishes identically: $\nabla\times\mathbf{F} = \mathbf{0} \iff \oint \mathbf{F}\cdot d\mathbf{r} = 0 \iff \mathbf{F} = -\nabla V$. Review Stokes' theorem and curl calculations in <a href="../unit-1-mathematical-physics/curl.html">Curl &amp; Conservative Vector Fields →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
@@ -401,9 +406,92 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 6: TWO-BODY PROBLEM ================= -->
+                    <section class="content-section" id="two-body-reduction">
+                        <h2 class="section-heading"><span class="section-number">6</span>Two-Body Problem &amp; Center of Mass / Reduced Mass Dynamics</h2>
+                        <div class="section-content">
+
+                            <p>
+                                An isolated two-body system interacting via an internal central force depends only on the separation vector $\mathbf{r} = \mathbf{r}_1 - \mathbf{r}_2$. By choosing appropriate coordinates, the 6-degree-of-freedom system decomposes into two independent 3D problems.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Center of Mass &amp; Reduced Mass Coordinates</span>
+                                <div class="definition-text">
+                                    <p>Define the <strong>Center of Mass (CM) coordinate $\mathbf{R}$</strong> and <strong>Relative position coordinate $\mathbf{r}$</strong>:</p>
+                                    $$\mathbf{R} = \frac{m_1\mathbf{r}_1 + m_2\mathbf{r}_2}{m_1+m_2} = \frac{m_1\mathbf{r}_1 + m_2\mathbf{r}_2}{M}, \qquad \mathbf{r} = \mathbf{r}_1 - \mathbf{r}_2$$
+                                    <p>The total kinetic energy transforms as $T = \frac{1}{2}m_1\dot{\mathbf{r}}_1^2 + \frac{1}{2}m_2\dot{\mathbf{r}}_2^2 = \frac{1}{2}M\dot{\mathbf{R}}^2 + \frac{1}{2}\mu\dot{\mathbf{r}}^2$.</p>
+                                    <p>The total Lagrangian decouples cleanly into two independent parts:</p>
+                                    $$\boxed{L = L_{\text{CM}} + L_{\text{rel}} = \left[\frac{1}{2}M\dot{\mathbf{R}}^2\right] + \left[\frac{1}{2}\mu\dot{\mathbf{r}}^2 - V(r)\right]}$$
+                                    <p>where the <strong>Reduced Mass $\mu$</strong> is given by:</p>
+                                    $$\boxed{\mu = \frac{m_1 m_2}{m_1 + m_2} \iff \frac{1}{\mu} = \frac{1}{m_1} + \frac{1}{m_2}}$$
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 3</span>
+                                    <h4 class="golden-rule-title">Reduction Theorem &amp; High-Yield TRB Reduced Masses</h4>
+                                </div>
+                                <p><strong>Equivalence Theorem:</strong> The relative motion of two interacting particles is mathematically equivalent to the motion of a <strong>single fictitious particle of mass $\mu$</strong> in a fixed central force field $V(r)$ centered at the origin.</p>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead><tr><th>System</th><th>Component Masses</th><th>Reduced Mass ($\mu$)</th><th>Exam Consequence</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Positronium ($e^+ e^-$)</strong></td><td>$m_1 = m_e, m_2 = m_e$</td><td>$\mathbf{\mu = \frac{1}{2}m_e}$</td><td>Rydberg energy halved: $E_n = -6.8\text{ eV}/n^2$</td></tr>
+                                            <tr><td><strong>Hydrogen Atom ($p + e^-$)</strong></td><td>$m_p \approx 1836 m_e, m_e$</td><td>$\mathbf{\mu \approx 0.99945\,m_e}$</td><td>Slight isotope shift from infinite mass nucleus</td></tr>
+                                            <tr><td><strong>Deuterium Atom ($d + e^-$)</strong></td><td>$m_d \approx 3670 m_e, m_e$</td><td>$\mathbf{\mu \approx 0.99973\,m_e}$</td><td>Spectral lines shifted slightly to shorter wavelength</td></tr>
+                                            <tr><td><strong>Muonic Hydrogen ($\mu^- + p$)</strong></td><td>$m_\mu \approx 207 m_e, m_p$</td><td>$\mathbf{\mu \approx 186\,m_e}$</td><td>Bohr radius is $\sim 186$ times smaller than standard H!</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RUNGE-LENZ VECTOR ================= -->
+                    <section class="content-section" id="runge-lenz-vector">
+                        <h2 class="section-heading"><span class="section-number">7</span>Runge-Lenz Vector &amp; Hidden $SO(4)$ Symmetry</h2>
+                        <div class="section-content">
+
+                            <p>
+                                For the special case of an <strong>inverse-square central force field</strong> ($V = -k/r$), the system possesses an additional conserved vector quantity: the <strong>Laplace-Runge-Lenz (LRL) Vector $\mathbf{A}$</strong>.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Definition of Runge-Lenz Vector</span>
+                                <div class="definition-text">
+                                    $$\boxed{\mathbf{A} = \mathbf{p}\times\mathbf{L} - mk\hat{\mathbf{r}} = m(\mathbf{v}\times\mathbf{L}) - mk\frac{\mathbf{r}}{r}}$$
+                                    <p>For an attractive gravitational or electrostatic force ($V = -k/r$ with $k > 0$), $\frac{d\mathbf{A}}{dt} = \mathbf{0}$ identically.</p>
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 3</span>
+                                    <h4 class="speed-hack-title">Runge-Lenz Vector Properties &amp; Exam Shortcuts</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Orientation:</strong> $\mathbf{A}$ lies strictly in the orbital plane and points along the major axis from the focus to the <strong>perihelion</strong> (point of closest approach).</li>
+                                    <li><strong>Orthogonality:</strong> $\mathbf{A}\cdot\mathbf{L} = 0$ (orthogonal to angular momentum vector).</li>
+                                    <li><strong>Magnitude Formula:</strong> $A^2 = m^2 k^2 + 2m E L^2 \implies \mathbf{|\mathbf{A}| = mk e}$, where $e$ is the orbital eccentricity.</li>
+                                    <li><strong>Closed Orbit Guarantee (Bertrand's Theorem):</strong> The conservation of $\mathbf{A}$ ensures that the major axis of the Keplerian ellipse does NOT rotate in space. If the potential deviates even slightly from $1/r$ (e.g. $V = -\frac{k}{r} + \frac{\alpha}{r^2}$ or General Relativity), $\mathbf{A}$ precesses ($\dot{\mathbf{A}} \neq 0$), leading to <strong>perihelion precession</strong>.</li>
+                                    <li><strong>Hidden $SO(4)$ Symmetry:</strong> In quantum mechanics, $[\hat{\mathbf{A}}, \hat{H}] = 0$ creates the 4-dimensional rotational symmetry group $SO(4)$ explaining the $n^2$-fold degenerate energy spectrum of hydrogen!</li>
+                                </ul>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The vector triple product $\mathbf{p}\times(\mathbf{r}\times\mathbf{p})$ used in evaluating the Runge-Lenz magnitude identity uses the BAC-CAB rule: $\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})$. Review vector identities in <a href="../unit-1-mathematical-physics/vector-algebra.html">Vector Algebra →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">8</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -507,9 +595,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 7: GRADED MCQ DRILL ================= -->
+                    <!-- ================= SECTION 9: GRADED MCQ DRILL ================= -->
                     <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">7</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
                         <div class="section-content">
 
                             <!-- TIER 1 -->

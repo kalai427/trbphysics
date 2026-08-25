@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -139,9 +142,11 @@
                             <li><a href="#dof-rules">2. Degrees of Freedom ($f = 3N - k$) &amp; Standard Systems</a></li>
                             <li><a href="#gen-coordinates">3. Generalized Coordinates, Velocities &amp; Generalized Forces</a></li>
                             <li><a href="#virtual-work">4. Principle of Virtual Work &amp; D'Alembert's Principle</a></li>
-                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#lagrange-multipliers">5. Lagrange Undetermined Multipliers &amp; Forces of Constraint</a></li>
+                            <li><a href="#config-phase-space">6. Configuration Space ($\mathcal{C}$) &amp; Phase Space Geometry</a></li>
+                            <li><a href="#pyq-drill">7. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">8. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">9. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
                         </ol>
                     </nav>
 
@@ -380,6 +385,11 @@
                                 </table>
                             </div>
 
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Counting independent degrees of freedom reduces systems of equations to their rank. Review linear independence and rank in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Linear Algebra →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
@@ -402,6 +412,11 @@
                                     <li><strong>Cancellation of Dots:</strong> $\frac{\partial \mathbf{v}_i}{\partial \dot{q}_j} = \frac{\partial \mathbf{r}_i}{\partial q_j}$</li>
                                     <li><strong>Time Derivative Relation:</strong> $\frac{d}{dt}\left(\frac{\partial \mathbf{r}_i}{\partial q_j}\right) = \frac{\partial \mathbf{v}_i}{\partial q_j}$</li>
                                 </ul>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The transformation vectors $\frac{\partial \mathbf{r}}{\partial q_j}$ are covariant tangent basis vectors from curvilinear coordinates. Review gradient and metric scale factors in <a href="../unit-1-mathematical-physics/gradient.html">Gradient &amp; Curvilinear Coordinates →</a></p>
                             </div>
 
                             <div class="concept-block">
@@ -468,9 +483,150 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 5: LAGRANGE MULTIPLIERS ================= -->
+                    <section class="content-section" id="lagrange-multipliers">
+                        <h2 class="section-heading"><span class="section-number">5</span>Lagrange Undetermined Multipliers &amp; Forces of Constraint</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Lagrange Multipliers Formulation</span>
+                                <div class="definition-text">
+                                    When constraints cannot be eliminated by a clever choice of generalized coordinates (such as non-holonomic constraints $\sum_j a_{\ell j} dq_j + a_{\ell t} dt = 0$), or when the <strong>forces of constraint are explicitly required</strong>, Lagrange's undetermined multipliers method is employed:
+                                    $$\boxed{\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = Q_j^{(a)} + \sum_{\ell=1}^m \lambda_\ell a_{\ell j} \quad (j=1, 2, \dots, n)}$$
+                                    where $\lambda_\ell(t)$ are $m$ undetermined multipliers, and $a_{\ell j} = \frac{\partial f_\ell}{\partial q_j}$ for holonomic constraints $f_\ell(q_1,\dots,q_n,t)=0$.
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 3</span>
+                                    <h4 class="golden-rule-title">Physical Significance of Multipliers $\lambda_\ell$</h4>
+                                </div>
+                                <p>The term $Q_j^{(c)} = \sum_{\ell=1}^m \lambda_\ell a_{\ell j}$ represents the <strong>generalized force of constraint</strong> corresponding to coordinate $q_j$.</p>
+                                <ul class="styled-list">
+                                    <li>For a radial constraint $r - R = 0$ ($a_r = 1$), $\lambda$ is directly related to the <strong>normal reaction force</strong> $N = -\lambda$.</li>
+                                    <li>When the constraint force becomes zero ($N=0 \implies \lambda = 0$), the body <strong>breaks contact</strong> or departs from the constraining surface.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Solved Example Box -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Standard TRB Problem)</span>
+                                    <span class="example-level level-medium">Particle Sliding on a Sphere</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A point mass $m$ slides down from the top of a smooth stationary sphere of radius $R$ under gravity. Using Lagrange multipliers, find the normal reaction force and the angle $\theta_0$ at which the particle leaves the sphere.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Generalized coordinates are $(r, \theta)$. The holonomic constraint is $f(r) = r - R = 0 \implies a_r = 1, a_\theta = 0$.</p>
+                                    <p><strong>Step 2:</strong> Lagrangian of the particle (datum at center of sphere):</p>
+                                    $$L = T - V = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - mgr\cos\theta$$
+                                    <p><strong>Step 3:</strong> Lagrange equation for $r$ with multiplier $\lambda$:</p>
+                                    $$\frac{d}{dt}(m\dot{r}) - mr\dot{\theta}^2 + mg\cos\theta = \lambda(1)$$
+                                    <p>Setting $r = R, \dot{r} = \ddot{r} = 0 \implies \lambda = mg\cos\theta - mR\dot{\theta}^2$.</p>
+                                    <p><strong>Step 4:</strong> From conservation of energy ($E = mgR$):</p>
+                                    $$\frac{1}{2}mR^2\dot{\theta}^2 + mgR\cos\theta = mgR \implies R\dot{\theta}^2 = 2g(1 - \cos\theta)$$
+                                    <p>Substituting into $\lambda$:</p>
+                                    $$\lambda = mg\cos\theta - 2mg(1-\cos\theta) = mg(3\cos\theta - 2)$$
+                                    <p><strong>Step 5:</strong> Particle flies off the surface when the normal reaction $N = -\lambda = 0$:</p>
+                                    $$3\cos\theta_0 - 2 = 0 \implies \cos\theta_0 = \frac{2}{3} \implies \theta_0 = \cos^{-1}\left(\frac{2}{3}\right) \approx 48.2^\circ$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\cos\theta_0 = \frac{2}{3}}$ and the vertical height of detachment is $\mathbf{h = \frac{2}{3}R}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Lagrange multiplier coefficients $a_{\ell j}$ form a matrix system $\mathbf{A}\,\delta\mathbf{q} = 0$. Review linear constraint matrices and orthogonality in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: CONFIGURATION & PHASE SPACE ================= -->
+                    <section class="content-section" id="config-phase-space">
+                        <h2 class="section-heading"><span class="section-number">6</span>Configuration Space ($\mathcal{C}$) &amp; Phase Space Geometry</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">6.1 Configuration Space vs. State Space vs. Phase Space</h3>
+                                <p>
+                                    In classical mechanics, the state of a dynamical system with $f$ degrees of freedom is represented geometrically in three distinct spaces:
+                                </p>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Feature</th>
+                                                <th>Configuration Space ($\mathcal{C}$)</th>
+                                                <th>State Space / Velocity Phase Space</th>
+                                                <th>Canonical Phase Space ($\Gamma$)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Coordinates</strong></td>
+                                                <td>$q_1, q_2, \dots, q_f$</td>
+                                                <td>$q_1, \dots, q_f, \dot{q}_1, \dots, \dot{q}_f$</td>
+                                                <td>$q_1, \dots, q_f, p_1, \dots, p_f$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Dimension</strong></td>
+                                                <td>$f$ dimensions</td>
+                                                <td>$2f$ dimensions (Tangent Bundle $T\mathcal{C}$)</td>
+                                                <td>$2f$ dimensions (Cotangent Bundle $T^*\mathcal{C}$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Dynamical Law</strong></td>
+                                                <td>$f$ second-order ODEs (Lagrange)</td>
+                                                <td>$2f$ first-order ODEs</td>
+                                                <td>$2f$ first-order Hamilton equations</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Do Trajectories Cross?</strong></td>
+                                                <td><strong>YES!</strong> Trajectories can intersect at the same position with different velocities.</td>
+                                                <td><strong>NO!</strong> Uniquely determined by initial $(q_0, \dot{q}_0)$.</td>
+                                                <td><strong>NO!</strong> Uniquely determined by $(q_0, p_0)$ (Uniqueness theorem of ODEs).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Phase Volume Invariant</strong></td>
+                                                <td>No invariant volume element</td>
+                                                <td>Volume not invariant under time flow</td>
+                                                <td><strong>YES!</strong> Invariant by <strong>Liouville's Theorem</strong> ($d\Gamma = \prod dq_k dp_k$)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 3</span>
+                                    <h4 class="speed-hack-title">Phase Space Geometry Rules for PG TRB</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li>For a <strong>1D Simple Harmonic Oscillator</strong> ($E = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$), the phase trajectory is an <strong>ellipse</strong> with semi-axes $a = \sqrt{2E/m\omega^2}$ and $b = \sqrt{2mE}$.</li>
+                                    <li>The area of the phase space ellipse equals $\mathbf{\text{Area} = \pi a b = \frac{2\pi E}{\omega} = \frac{E}{\nu} = J}$ (Action variable).</li>
+                                    <li>Phase paths of conservative systems <strong>never cross each other</strong>; crossing would violate the uniqueness theorem of differential equations!</li>
+                                </ul>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The non-intersection of trajectories in phase space is a direct consequence of the <strong>Picard-Lindelöf Existence and Uniqueness Theorem</strong> for systems of 1st order ODEs. Review in <a href="../unit-1-mathematical-physics/differential-equations.html">Differential Equations →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">7</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
@@ -575,9 +731,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <!-- ================= SECTION 8: GRADED MCQ DRILL ================= -->
                     <section class="content-section" id="mcq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <h2 class="section-heading"><span class="section-number">8</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
                         <div class="section-content">
 
                             <!-- TIER 1 -->
@@ -720,9 +876,9 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <!-- ================= SECTION 9: RAPID REVISION ================= -->
                     <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
                         <div class="section-content">
 
                             <div class="printable-sheet">

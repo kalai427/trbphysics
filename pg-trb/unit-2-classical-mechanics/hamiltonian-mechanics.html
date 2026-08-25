@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../../css/style.css?v=5">
     <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
     <link rel="stylesheet" href="../../css/search.css">
 
     <!-- MathJax for rendering math equations -->
@@ -26,12 +26,15 @@
         MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
 </head>
 
 <body>
@@ -82,7 +85,7 @@
                         </div>
                         <h1 class="topic-title">Hamiltonian Dynamics, Canonical Transformations &amp; Poisson Brackets</h1>
                         <p class="topic-intro">
-                            Master phase-space canonical mechanics for PG TRB Physics: Legendre transformations, Hamilton's canonical equations, generating functions ($F_1, F_2, F_3, F_4$), Poisson bracket algebra, Jacobi identity, and Liouville's theorem.
+                            Master phase-space canonical mechanics for PG TRB Physics: Legendre transformations, Hamilton's canonical equations, generating functions ($F_1, F_2, F_3, F_4$), Poisson bracket algebra, Liouville's theorem, Hamilton-Jacobi equation, action-angle variables, and symplectic geometry.
                         </p>
 
                         <!-- Coaching Meta Dashboard -->
@@ -122,6 +125,8 @@
                             <span class="tag">Hamilton's Equations</span>
                             <span class="tag">Canonical Transformations</span>
                             <span class="tag">Poisson Brackets</span>
+                            <span class="tag">Hamilton-Jacobi Eqn</span>
+                            <span class="tag">Action-Angle Variables</span>
                         </div>
                     </header>
 
@@ -140,9 +145,10 @@
                             <li><a href="#canonical-trans">3. Canonical Transformations &amp; The 4 Generating Functions ($F_1\text{–}F_4$)</a></li>
                             <li><a href="#poisson-brackets">4. Poisson Brackets, Jacobi Identity &amp; Poisson's Theorem</a></li>
                             <li><a href="#phase-space">5. Phase Space Dynamics &amp; Liouville's Theorem</a></li>
-                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
-                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#hamilton-jacobi">6. Hamilton-Jacobi Equation &amp; Hamilton's Principal Function</a></li>
+                            <li><a href="#action-angle">7. Action-Angle Variables &amp; Adiabatic Invariants</a></li>
+                            <li><a href="#symplectic-matrix">8. Symplectic Matrix Structure of Phase Space</a></li>
+                            <li><a href="#pyq-drill">9. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
                         </ol>
                     </nav>
 
@@ -182,6 +188,11 @@
                                     <li><strong>2D Polar:</strong> $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - V(r) \iff \mathbf{H = \frac{p_r^2}{2m} + \frac{p_\theta^2}{2mr^2} + V(r)}$</li>
                                     <li><strong>Relativistic:</strong> $L = -m_0 c^2\sqrt{1-v^2/c^2} - V \iff \mathbf{H = \sqrt{p^2c^2 + m_0^2c^4} + V}$</li>
                                 </ul>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The Legendre transformation $H(q,p) = \sum p_j\dot{q}_j - L(q,\dot{q})$ is the convex dual transformation between conjugate differential variables. Review total differentials and gradient fields in <a href="../unit-1-mathematical-physics/gradient.html">Gradient &amp; Total Differentials →</a></p>
                             </div>
 
                         </div>
@@ -353,6 +364,12 @@
                                     </tbody>
                                 </table>
                             </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>Poisson bracket algebra satisfies the identical structural axioms (antisymmetry, linearity, Leibniz product rule, Jacobi identity) as matrix commutators $[A, B] = AB - BA$. Review Lie algebra and commutator identities in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
+                            </div>
+
                         </div>
                     </section>
 
@@ -452,9 +469,181 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <!-- ================= SECTION 6: HAMILTON-JACOBI EQUATION ================= -->
+                    <section class="content-section" id="hamilton-jacobi">
+                        <h2 class="section-heading"><span class="section-number">6</span>Hamilton-Jacobi Equation &amp; Hamilton's Principal Function</h2>
+                        <div class="section-content">
+
+                            <p>
+                                The <strong>Hamilton-Jacobi (H-J) theory</strong> is the pinnacle of classical mechanics. Instead of solving differential equations of motion step by step, it seeks a canonical transformation $(q, p) \to (Q, P)$ where the new Hamiltonian $K \equiv 0$, transforming all new coordinates and momenta into <strong>constants of motion</strong>:
+                                $$\dot{Q}_j = \frac{\partial K}{\partial P_j} = 0 \implies Q_j = \beta_j, \qquad \dot{P}_j = -\frac{\partial K}{\partial Q_j} = 0 \implies P_j = \alpha_j$$
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Hamilton-Jacobi Partial Differential Equation</span>
+                                <div class="definition-text">
+                                    Using a type-2 generating function $F_2(q, P, t) = S(q_1,\dots,q_n, \alpha_1,\dots,\alpha_n, t)$ called <strong>Hamilton's Principal Function</strong>, where $p_j = \frac{\partial S}{\partial q_j}$ and $K = H + \frac{\partial S}{\partial t} = 0$:
+                                    $$\boxed{H\left(q_1, \dots, q_n, \frac{\partial S}{\partial q_1}, \dots, \frac{\partial S}{\partial q_n}, t\right) + \frac{\partial S}{\partial t} = 0}$$
+                                    For conservative systems ($\frac{\partial H}{\partial t} = 0$), the time dependence separates as $S(q, \alpha, t) = W(q, \alpha) - E t$, yielding the <strong>Time-Independent H-J Equation for Hamilton's Characteristic Function $W$</strong>:
+                                    $$\boxed{H\left(q_1, \dots, q_n, \frac{\partial W}{\partial q_1}, \dots, \frac{\partial W}{\partial q_n}\right) = E = \alpha_1}$$
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Bridge from Classical Mechanics to Schrödinger Quantum Mechanics</h4>
+                                </div>
+                                <p>Substitute the semi-classical wavefunction $\psi(\mathbf{r}, t) = A(\mathbf{r}, t)e^{iS(\mathbf{r}, t)/\hbar}$ into the time-dependent Schrödinger equation $i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi$:</p>
+                                <div class="equation">
+                                    $$\frac{\partial S}{\partial t} + \frac{1}{2m}(\nabla S)^2 + V(\mathbf{r}) - \frac{i\hbar}{2m}\nabla^2 S = 0$$
+                                </div>
+                                <p>In the classical limit $\hbar \to 0$, the imaginary term vanishes, reproducing the <strong>Hamilton-Jacobi equation identically</strong>! Thus, Hamilton's Principal Function $S$ is the <strong>classical limit of the quantum mechanical phase</strong>.</p>
+                            </div>
+
+                            <!-- Solved Example Box -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Standard TRB Problem)</span>
+                                    <span class="example-level level-medium">1D Simple Harmonic Oscillator via H-J Equation</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the complete solution for a 1D simple harmonic oscillator ($H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$) using the Hamilton-Jacobi method.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Since $H$ is conservative, set $S(q, \alpha, t) = W(q, \alpha) - \alpha t$, where $\alpha = E$ is the new constant momentum.</p>
+                                    <p><strong>Step 2:</strong> Substitute $p = \frac{dW}{dq}$ into $H = E$:</p>
+                                    $$\frac{1}{2m}\left(\frac{dW}{dq}\right)^2 + \frac{1}{2}m\omega^2 q^2 = E \implies \frac{dW}{dq} = \sqrt{2mE - m^2\omega^2 q^2}$$
+                                    <p><strong>Step 3:</strong> Characteristic function $W(q, E)$:</p>
+                                    $$W(q, E) = \int \sqrt{2mE - m^2\omega^2 q^2}\,dq$$
+                                    <p><strong>Step 4:</strong> Differentiate with respect to the new momentum $\alpha = E$ to obtain the new coordinate $\beta$ (constant):</p>
+                                    $$\beta = \frac{\partial S}{\partial E} = \frac{\partial W}{\partial E} - t = \int \frac{m\,dq}{\sqrt{2mE - m^2\omega^2 q^2}} - t = \frac{1}{\omega}\sin^{-1}\left(q\sqrt{\frac{m\omega^2}{2E}}\right) - t$$
+                                    <p><strong>Step 5:</strong> Inverting for position $q(t)$:</p>
+                                    $$\sin^{-1}\left(q\sqrt{\frac{m\omega^2}{2E}}\right) = \omega(t + \beta) \implies q(t) = \sqrt{\frac{2E}{m\omega^2}}\sin(\omega t + \phi)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{q(t) = A\sin(\omega t + \phi)}$ where amplitude $A = \sqrt{\frac{2E}{m\omega^2}}$ and phase constant $\phi = \omega\beta$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The Hamilton-Jacobi equation is a 1st-order non-linear partial differential equation solved using the <strong>Separation of Variables</strong> technique. Review in <a href="../unit-1-mathematical-physics/differential-equations.html">Differential Equations &amp; PDEs →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: ACTION-ANGLE VARIABLES ================= -->
+                    <section class="content-section" id="action-angle">
+                        <h2 class="section-heading"><span class="section-number">7</span>Action-Angle Variables &amp; Adiabatic Invariants</h2>
+                        <div class="section-content">
+
+                            <p>
+                                <strong>Action-Angle variables $(J_k, w_k)$</strong> are specialized canonical coordinates designed to determine the <strong>frequencies of periodic systems</strong> directly without having to compute the full trajectory $q(t)$.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Definition of Action and Angle Variables</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Action Variable $J_k$:</strong> Defined as the line integral of momentum over one complete period of libration/rotation divided by $2\pi$:</p>
+                                    $$\boxed{J_k \equiv \frac{1}{2\pi}\oint p_k\,dq_k = \frac{1}{2\pi}\oint \frac{\partial W_k}{\partial q_k}\,dq_k = \frac{\text{Area of Phase Orbit}}{2\pi}}$$
+                                    <p>The transformed Hamiltonian depends <strong>only on action variables</strong>: $H = H(J_1, J_2, \dots, J_n)$.</p>
+                                    <p><strong>2. Angle Variable $w_k$:</strong> Defined canonically conjugate to $J_k$:</p>
+                                    $$w_k = \frac{\partial W}{\partial J_k} \implies \dot{w}_k = \frac{\partial H}{\partial J_k} \equiv \nu_k \implies \boxed{w_k(t) = \nu_k t + \beta_k}$$
+                                    <p>where $\mathbf{\nu_k = \frac{\partial H}{\partial J_k}}$ is the <strong>fundamental frequency of oscillation/revolution</strong> of the $k$-th mode.</p>
+                                </div>
+                            </div>
+
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Action-Angle Flash Table for Standard Systems</h4>
+                                </div>
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Physical System</th>
+                                            <th>Action Variable ($J$)</th>
+                                            <th>Hamiltonian $H(J)$</th>
+                                            <th>Frequency $\nu = \frac{\partial H}{\partial J}$</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>1D Harmonic Oscillator</strong></td>
+                                            <td>$J = \frac{E}{\omega}$</td>
+                                            <td>$H = \omega J = 2\pi\nu J$</td>
+                                            <td>$\nu = \frac{\omega}{2\pi} = \frac{1}{2\pi}\sqrt{\frac{k}{m}}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Particle in 1D Box of length $L$</strong></td>
+                                            <td>$J = \frac{2L\sqrt{2mE}}{\pi}$</td>
+                                            <td>$H = \frac{\pi^2 J^2}{8mL^2}$</td>
+                                            <td>$\nu = \frac{\pi J}{4mL^2} = \frac{\sqrt{2E/m}}{2L}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Kepler Problem ($V = -k/r$)</strong></td>
+                                            <td>$J = J_r + J_\theta + J_\phi$</td>
+                                            <td>$H = -\frac{2\pi^2 m k^2}{J^2}$</td>
+                                            <td>$\nu = \frac{4\pi^2 m k^2}{J^3}$ (Kepler's 3rd Law!)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">7.1 Adiabatic Invariants in Classical Mechanics</h3>
+                                <p>
+                                    If a system parameter $\lambda$ (such as spring constant $k(t)$, pendulum length $l(t)$, or magnetic field $B(t)$) is changed <strong>very slowly compared to the natural period of the system</strong> ($\frac{1}{\nu}\left|\frac{d\lambda}{dt}\right| \ll \lambda$), the action variable remains constant:
+                                </p>
+                                $$\boxed{\frac{dJ}{dt} = 0 \iff \frac{E}{\nu} = \text{constant} \quad (\text{Adiabatic Invariant})}$$
+                                <ul class="styled-list">
+                                    <li><strong>Slowly Shortening Pendulum ($l \to l/2$):</strong> Frequency $\nu \propto 1/\sqrt{l}$ increases by $\sqrt{2} \implies$ Energy $E \propto \nu$ increases by $\sqrt{2}$. Amplitude $A \propto l^{1/4}$.</li>
+                                    <li><strong>Charged Particle in Slowly Varying Magnetic Field $B$:</strong> The magnetic moment $\mu = \frac{E_\perp}{B} = \text{constant}$ is an adiabatic invariant.</li>
+                                    <li><strong>Bohr-Sommerfeld Quantum Condition:</strong> The action integral quantization $\oint p\,dq = n h \iff J = n\hbar$ directly identifies action variables as the classical foundation of quantum numbers!</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: SYMPLECTIC MATRIX STRUCTURE ================= -->
+                    <section class="content-section" id="symplectic-matrix">
+                        <h2 class="section-heading"><span class="section-number">8</span>Symplectic Matrix Structure of Phase Space</h2>
+                        <div class="section-content">
+
+                            <p>
+                                In advanced classical mechanics and field theory, phase space is formulated compactly using <strong>symplectic linear algebra</strong>.
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Symplectic Formulation</span>
+                                <div class="definition-text">
+                                    <p>Define the $2n$-dimensional phase space state vector $\boldsymbol{\eta}$ and the <strong>Fundamental Symplectic Matrix $\mathbf{J}$</strong>:</p>
+                                    $$\boldsymbol{\eta} = \begin{pmatrix} q_1 \\ \vdots \\ q_n \\ p_1 \\ \vdots \\ p_n \end{pmatrix}, \qquad \mathbf{J} = \begin{pmatrix} \mathbf{0} & \mathbf{I}_n \\ -\mathbf{I}_n & \mathbf{0} \end{pmatrix}_{2n \times 2n}$$
+                                    <p>Properties of $\mathbf{J}$:</p>
+                                    $$\mathbf{J}^T = -\mathbf{J} = \mathbf{J}^{-1}, \qquad \mathbf{J}^2 = -\mathbf{I}_{2n}, \qquad \det(\mathbf{J}) = +1$$
+                                    <p><strong>Hamilton's canonical equations</strong> become a single matrix equation:</p>
+                                    $$\boxed{\dot{\boldsymbol{\eta}} = \mathbf{J}\,\nabla_{\boldsymbol{\eta}} H}$$
+                                    <p><strong>Symplectic Condition for Canonical Transformations:</strong> A Jacobian matrix $\mathbf{M} = \frac{\partial\boldsymbol{\zeta}}{\partial\boldsymbol{\eta}}$ represents a canonical transformation if and only if:</p>
+                                    $$\boxed{\mathbf{M}^T \mathbf{J} \mathbf{M} = \mathbf{J}}$$
+                                </div>
+                            </div>
+
+                            <div class="unit1-link-box">
+                                <span class="unit1-link-badge">🔗 Unit 1 Connection</span>
+                                <p>The condition $\mathbf{M}^T \mathbf{J} \mathbf{M} = \mathbf{J}$ defines the <strong>Symplectic Matrix Group $Sp(2n, \mathbb{R})$</strong>, analogous to the orthogonal group $O(n)$ where $\mathbf{R}^T \mathbf{R} = \mathbf{I}$. Review orthogonal and block matrices in <a href="../unit-1-mathematical-physics/matrices-eigenvalues.html">Matrices &amp; Eigenvalues →</a></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: PYQ DRILL ================= -->
                     <section class="content-section" id="pyq-drill">
-                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <h2 class="section-heading"><span class="section-number">9</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
                         <div class="section-content">
 
                             <!-- PYQ 1 -->
