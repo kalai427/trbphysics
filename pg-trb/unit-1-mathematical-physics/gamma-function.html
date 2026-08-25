@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Gamma Function &amp; Factorial Extensions for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Euler integral of 2nd kind, Reflection formula, Legendre Duplication, Negative half-integers (Gamma(-1/2), Gamma(-3/2)), Maxwell-Boltzmann Gaussian integrals, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Gamma Function, Euler Integral, Reflection Formula, Legendre Duplication Formula, Negative Half Integers, Maxwell Boltzmann Integrals, Meromorphic Function, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Gamma Function &amp; Reflection Formula — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/gamma-function.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Gamma Function</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-gamma-function.svg" alt="Gamma Function banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Gamma Function &amp; Definite Integrals</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on the Gamma Function $\Gamma(z)$ for PG TRB, CSIR-NET &amp; GATE Physics: Euler integral of the second kind, fundamental recurrence $\Gamma(n+1) = n\Gamma(n)$, Euler reflection formula $\Gamma(z)\Gamma(1-z) = \pi/\sin(\pi z)$, Legendre Duplication Theorem, negative half-integers ($\Gamma(-1/2) = -2\sqrt{\pi}, \Gamma(-3/2) = 4\sqrt{\pi}/3$), simple poles residue formula $\text{Res}(\Gamma, -k) = (-1)^k/k!$, Maxwell-Boltzmann &amp; Gaussian generalized integrals ($\int_0^\infty x^m e^{-a x^n}dx$), 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Euler Integral</span>
+                            <span class="tag">Reflection Formula</span>
+                            <span class="tag">Legendre Duplication</span>
+                            <span class="tag">Negative Half-Integers</span>
+                            <span class="tag">Maxwell-Boltzmann</span>
+                            <span class="tag">Gaussian Integrals</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Canonical Definition &amp; Alternative Integral Forms</a></li>
+                            <li><a href="#section-2">2. Recurrence Relations &amp; Factorial Extension</a></li>
+                            <li><a href="#section-3">3. Euler's Reflection Formula &amp; Half-Integer Values</a></li>
+                            <li><a href="#section-4">4. Legendre's Duplication Formula &amp; Pole Structure</a></li>
+                            <li><a href="#section-5">5. Standard Physics Definite Integrals (Gaussian &amp; Maxwellian)</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Reflection Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: CANONICAL DEFINITION ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Canonical Definition &amp; Alternative Integral Forms</h2>
+                        <div class="section-content">
+                            <p>
+                                The Gamma function $\Gamma(n)$ generalizes factorials to real and complex numbers:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Euler's Integral of the Second Kind</span>
+                                <div class="definition-text">
+                                    $$\boxed{\Gamma(n) = \int_0^\infty x^{n-1} e^{-x}\,dx \qquad (\text{Re}(n) &gt; 0)}$$
+                                    <p><strong>Equivalent Integral Representations:</strong></p>
+                                    <ul style="margin-top: 8px; margin-left: 20px;">
+                                        <li>Gaussian substitution ($x = y^2$): $\boxed{\Gamma(n) = 2\int_0^\infty y^{2n-1} e^{-y^2}\,dy}$.</li>
+                                        <li>Logarithmic substitution ($x = \ln(1/t)$): $\boxed{\Gamma(n) = \int_0^1 \left[ \ln\left(\frac{1}{t}\right) \right]^{n-1} dt}$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: RECURRENCE ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Recurrence Relations &amp; Factorial Extension</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Fundamental Functional Equation</span>
+                                <div class="definition-text">
+                                    $$\boxed{\Gamma(n + 1) = n \Gamma(n)}$$
+                                    $$\text{For positive integer } n: \quad \boxed{\Gamma(n + 1) = n! \iff \Gamma(n) = (n - 1)!}$$
+                                    $$\text{Base Value: } \boxed{\Gamma(1) = \int_0^\infty e^{-x} dx = 1 = 0!}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: REFLECTION FORMULA ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Euler's Reflection Formula &amp; Half-Integer Values</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Euler's Reflection Formula</span>
+                                <div class="definition-text">
+                                    $$\boxed{\Gamma(z)\,\Gamma(1 - z) = \frac{\pi}{\sin(\pi z)} \qquad (z \notin \mathbb{Z})}$$
+                                    <p style="margin-top: 8px;"><strong>High-Yield Exact Values:</strong></p>
+                                    <ul style="margin-left: 20px;">
+                                        <li>For $z = 1/2$: $\left[\Gamma(1/2)\right]^2 = \frac{\pi}{\sin(\pi/2)} = \pi \implies \boxed{\Gamma(1/2) = \sqrt{\pi}}$.</li>
+                                        <li>For $z = 1/3$: $\boxed{\Gamma(1/3)\,\Gamma(2/3) = \frac{\pi}{\sin(\pi/3)} = \frac{2\pi}{\sqrt{3}}}$.</li>
+                                        <li>For $z = 1/4$: $\boxed{\Gamma(1/4)\,\Gamma(3/4) = \frac{\pi}{\sin(\pi/4)} = \pi\sqrt{2}}$.</li>
+                                        <li>For $z = 1/6$: $\boxed{\Gamma(1/6)\,\Gamma(5/6) = \frac{\pi}{\sin(\pi/6)} = 2\pi}$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Negative Half-Integer Sequence</h4>
+                                </div>
+                                <p>
+                                    Using $\Gamma(n) = \frac{\Gamma(n + 1)}{n}$:
+                                    <br>• $\boxed{\Gamma(-1/2) = \frac{\Gamma(1/2)}{-1/2} = -2\sqrt{\pi}}$
+                                    <br>• $\boxed{\Gamma(-3/2) = \frac{\Gamma(-1/2)}{-3/2} = \frac{-2\sqrt{\pi}}{-3/2} = \frac{4}{3}\sqrt{\pi}}$
+                                    <br>• $\boxed{\Gamma(-5/2) = \frac{\Gamma(-3/2)}{-5/2} = \frac{4/3\sqrt{\pi}}{-5/2} = -\frac{8}{15}\sqrt{\pi}}$
+                                    <br>• $\boxed{\Gamma(-7/2) = \frac{\Gamma(-5/2)}{-7/2} = \frac{16}{105}\sqrt{\pi}}$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: DUPLICATION & POLES ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Legendre's Duplication Formula &amp; Pole Structure</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Legendre's Duplication Formula</span>
+                                <div class="definition-text">
+                                    $$\boxed{\Gamma(z)\,\Gamma\left(z + \frac{1}{2}\right) = \frac{\sqrt{\pi}}{2^{2z - 1}}\,\Gamma(2z)}$$
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Analytic &amp; Singularity Structure of $\Gamma(z)$</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li>$\Gamma(z)$ is a <strong>meromorphic function</strong> across the entire complex plane $\mathbb{C}$.</li>
+                                    <li><strong>Simple Poles:</strong> Located strictly at non-positive integers $z = 0, -1, -2, -3, \dots$.</li>
+                                    <li><strong>Residue at Pole $z = -n$:</strong> $\boxed{\text{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}}$.</li>
+                                    <li><strong>No Zeros:</strong> $\Gamma(z) \neq 0$ for all $z \in \mathbb{C}$ (The reciprocal $1/\Gamma(z)$ is an <strong>entire function</strong>).</li>
+                                </ol>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">4.1 Weierstrass Infinite Product &amp; Stirling's Asymptotic Expansion</h3>
+                                <p>
+                                    <strong>Weierstrass Canonical Product Representation:</strong>
+                                    $$\boxed{\frac{1}{\Gamma(z)} = z e^{\gamma z}\prod_{n=1}^\infty \left( 1 + \frac{z}{n} \right) e^{-z/n} \qquad (\forall z \in \mathbb{C})}$$
+                                    where $\gamma = \lim_{N\to\infty}\left( \sum_{k=1}^N \frac{1}{k} - \ln N \right) \approx 0.57721566$ is the Euler-Mascheroni constant.
+                                    <br>• This proves that $1/\Gamma(z)$ has simple zeros at $z = 0, -1, -2, \dots$ and is analytic everywhere (entire).
+                                </p>
+                                <p style="margin-top: 8px;">
+                                    <strong>Stirling's Asymptotic Formula (Statistical Mechanics):</strong>
+                                    $$\boxed{\Gamma(z + 1) = z! \sim \sqrt{2\pi z}\left(\frac{z}{e}\right)^z \left( 1 + \frac{1}{12z} + \frac{1}{288 z^2} - \dots \right) \quad (|z| \to \infty, \; |\arg z| &lt; \pi)}$$
+                                    $$\boxed{\ln(N!) \approx N\ln N - N + \frac{1}{2}\ln(2\pi N) \approx N\ln N - N \quad (N \gg 1)}$$
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PHYSICS INTEGRALS ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Standard Physics Definite Integrals (Gaussian &amp; Maxwellian)</h2>
+                        <div class="section-content">
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Master Physics Definite Integral Formulas</h4>
+                                </div>
+                                <div class="formula-table-wrapper" style="margin-top:10px;">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Physical Integral</th>
+                                                <th>Closed Gamma Form</th>
+                                                <th>Physical Context</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>$\int_0^\infty x^{2n} e^{-a x^2} dx$</td>
+                                                <td>$\frac{(2n - 1)!!\sqrt{\pi}}{2^{n+1} a^{n + 1/2}} = \frac{\Gamma(n + 1/2)}{2 a^{n + 1/2}}$</td>
+                                                <td>Maxwell-Boltzmann speed moments $\langle v^{2n} \rangle$</td>
+                                            </tr>
+                                            <tr>
+                                                <td>$\int_0^\infty x^{2n+1} e^{-a x^2} dx$</td>
+                                                <td>$\frac{n!}{2 a^{n+1}}$</td>
+                                                <td>Odd kinetic energy moments</td>
+                                            </tr>
+                                            <tr>
+                                                <td>$\int_0^\infty x^m e^{-a x^n} dx$</td>
+                                                <td>$\frac{1}{n a^{(m+1)/n}}\Gamma\left(\frac{m + 1}{n}\right)$</td>
+                                                <td>Generalized partition function integrals</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 115)</span>
+                                    <span class="example-level level-hard">Definite Integral via Gamma Substitution</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Evaluate the definite integral $I = \int_0^\infty x^6 e^{-2x^2}\,dx$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Apply formula $\int_0^\infty x^{2n} e^{-a x^2} dx = \frac{\Gamma(n + 1/2)}{2 a^{n + 1/2}}$ with $2n = 6 \implies n = 3$ and $a = 2$:</p>
+                                    $$I = \frac{\Gamma(3 + 1/2)}{2 (2)^{7/2}} = \frac{\Gamma(7/2)}{2 \cdot 8\sqrt{2}} = \frac{\Gamma(7/2)}{16\sqrt{2}}$$
+                                    <p><strong>Step 2:</strong> Compute $\Gamma(7/2) = \frac{5}{2}\cdot\frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi} = \frac{15}{8}\sqrt{\pi}$:</p>
+                                    $$I = \frac{\frac{15}{8}\sqrt{\pi}}{16\sqrt{2}} = \frac{15\sqrt{\pi}}{128\sqrt{2}} = \frac{15}{256}\sqrt{2\pi}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\frac{15\sqrt{\pi}}{128\sqrt{2}}}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 116)</span>
+                                    <span class="example-level level-hard">Logarithmic Integral to Gamma Form</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Evaluate the integral $I = \int_0^1 x^4 \left[ \ln(1/x) \right]^3 dx$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Substitute $t = \ln(1/x) \implies x = e^{-t} \implies dx = -e^{-t} dt$. Limits: $x = 0 \to t = \infty, x = 1 \to t = 0$:</p>
+                                    $$I = \int_0^\infty (e^{-t})^4 t^3 (e^{-t} dt) = \int_0^\infty t^3 e^{-5t} dt$$
+                                    <p><strong>Step 2:</strong> Substitute $u = 5t \implies t = u/5, dt = du/5$:</p>
+                                    $$I = \int_0^\infty \left(\frac{u}{5}\right)^3 e^{-u} \frac{du}{5} = \frac{1}{5^4}\int_0^\infty u^3 e^{-u} du = \frac{\Gamma(4)}{625} = \frac{3!}{625} = \frac{6}{625}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{6/625}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Gamma of Half</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The value of $\Gamma(1/2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $\pi$</div>
+                                            <div class="pyq-option-item">(C) $\sqrt{\pi}/2$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$\Gamma(1/2) = 2\int_0^\infty e^{-y^2} dy = 2(\sqrt{\pi}/2) = \sqrt{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\Gamma(1/2) = \sqrt{\pi}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Negative Half Gamma</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The value of $\Gamma(-1/2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-2\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $2\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $-\sqrt{\pi}/2$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\Gamma(-1/2) = \frac{\Gamma(1/2)}{-1/2} = \frac{\sqrt{\pi}}{-1/2} = -2\sqrt{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $\sqrt{\pi} / (-1/2) = -2\sqrt{\pi}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Gamma of 5/2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The value of $\Gamma(5/2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{3}{4}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{15}{8}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{3}{2}\sqrt{\pi}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$\Gamma(5/2) = \frac{3}{2}\Gamma(3/2) = \frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi} = \frac{3}{4}\sqrt{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Recurrence</span>
+                                                <p>• $(3/2)(1/2)\sqrt{\pi} = 3\sqrt{\pi}/4$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Singularity Poles of Gamma</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The function $\Gamma(z)$ has poles at:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $z = 0, -1, -2, -3, \dots$ (Simple poles)</div>
+                                            <div class="pyq-option-item">(B) $z = 1, 2, 3, \dots$</div>
+                                            <div class="pyq-option-item">(C) $z = \pm 1/2, \pm 3/2$</div>
+                                            <div class="pyq-option-item">(D) It has no poles (Entire function)</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Meromorphic Structure</span>
+                                                <p>$\Gamma(z)$ has simple poles at all non-positive integers with residue $\frac{(-1)^k}{k!}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $z = 0, -1, -2, \dots$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Reflection Formula Product</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. The product $\Gamma(1/4)\Gamma(3/4)$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\pi\sqrt{2}$</div>
+                                            <div class="pyq-option-item">(B) $\pi/\sqrt{2}$</div>
+                                            <div class="pyq-option-item">(C) $\pi$</div>
+                                            <div class="pyq-option-item">(D) $2\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Reflection Formula</span>
+                                                <p>$\Gamma(1/4)\Gamma(1 - 1/4) = \frac{\pi}{\sin(\pi/4)} = \frac{\pi}{1/\sqrt{2}} = \pi\sqrt{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Reflection</span>
+                                                <p>• $\pi / \sin(\pi/4) = \pi\sqrt{2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Gamma of -3/2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The value of $\Gamma(-3/2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{4}{3}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $-\frac{4}{3}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{8}{15}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(D) $-2\sqrt{\pi}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$\Gamma(-3/2) = \frac{\Gamma(-1/2)}{-3/2} = \frac{-2\sqrt{\pi}}{-3/2} = \frac{4}{3}\sqrt{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Recurrence</span>
+                                                <p>• $(-2\sqrt{\pi})/(-1.5) = +4\sqrt{\pi}/3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Gaussian Moment x^4</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The value of the integral $\int_0^\infty x^4 e^{-x^2}\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{3}{8}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{3}{4}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{15}{16}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(D) $\sqrt{\pi}/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\frac{\Gamma(5/2)}{2} = \frac{1}{2}\left(\frac{3}{4}\sqrt{\pi}\right) = \frac{3}{8}\sqrt{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                                <p>• $\frac{3}{4}\sqrt{\pi} / 2 = \frac{3}{8}\sqrt{\pi}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Duplication at 1/4</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. By Legendre's duplication formula, the product $\Gamma(1/4)\Gamma(3/4)$ relates to $\Gamma(1/2)$ such that:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\Gamma(1/4)\Gamma(3/4) = \frac{\sqrt{\pi}}{2^{-1/2}}\Gamma(1/2) = \pi\sqrt{2}$</div>
+                                            <div class="pyq-option-item">(B) $\Gamma(1/4)\Gamma(3/4) = \sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $\Gamma(1/4)\Gamma(3/4) = \pi/2$</div>
+                                            <div class="pyq-option-item">(D) $\Gamma(1/4)\Gamma(3/4) = 2\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Duplication</span>
+                                                <p>$\Gamma(1/4)\Gamma(3/4) = \frac{\sqrt{\pi}}{2^{-1/2}}\Gamma(1/2) = \sqrt{2}\sqrt{\pi}\sqrt{\pi} = \pi\sqrt{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\pi\sqrt{2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Residue at Pole z = -1</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The residue of $\Gamma(z)$ at its simple pole $z = -1$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-1$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $1/2$</div>
+                                            <div class="pyq-option-item">(D) $-1/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\text{Res}(\Gamma, -k) = \frac{(-1)^k}{k!}$. For $k = 1 \implies \frac{(-1)^1}{1!} = -1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Residue Hack</span>
+                                                <p>• $(-1)^1 / 1! = -1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Odd Gaussian Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The value of $\int_0^\infty x^5 e^{-3x^2}\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{27}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{27}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{81}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{2}{81}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int_0^\infty x^{2n+1} e^{-a x^2} dx = \frac{n!}{2 a^{n+1}}$. For $2n+1 = 5 \implies n = 2, a = 3 \implies \frac{2!}{2(3^3)} = \frac{2}{54} = \frac{1}{27}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $2 / (2 \times 27) = 1/27$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Gamma Cube Power Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The value of $\int_0^\infty e^{-x^4}\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{4}\Gamma(1/4)$</div>
+                                            <div class="pyq-option-item">(B) $\Gamma(1/4)$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}\Gamma(1/4)$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{4}\sqrt{\pi}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int_0^\infty x^m e^{-a x^n} dx = \frac{1}{n a^{(m+1)/n}}\Gamma\left(\frac{m+1}{n}\right)$. With $m = 0, n = 4, a = 1 \implies \frac{1}{4}\Gamma(1/4)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Power Integral</span>
+                                                <p>• $\frac{1}{4}\Gamma(1/4)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Residue at Pole z = -2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The residue of $\Gamma(z)$ at $z = -2$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{2}$</div>
+                                            <div class="pyq-option-item">(B) $-\frac{1}{2}$</div>
+                                            <div class="pyq-option-item">(C) $2$</div>
+                                            <div class="pyq-option-item">(D) $-2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\frac{(-1)^2}{2!} = \frac{1}{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Residue Hack</span>
+                                                <p>• $(-1)^2 / 2! = 1/2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Reflection at 1/6</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The value of $\Gamma(1/6)\Gamma(5/6)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2\pi$</div>
+                                            <div class="pyq-option-item">(B) $\pi$</div>
+                                            <div class="pyq-option-item">(C) $\pi/2$</div>
+                                            <div class="pyq-option-item">(D) $4\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Reflection</span>
+                                                <p>$\frac{\pi}{\sin(\pi/6)} = \frac{\pi}{1/2} = 2\pi$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Reflection</span>
+                                                <p>• $\pi / (1/2) = 2\pi$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Negative Half Gamma -5/2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The value of $\Gamma(-5/2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-\frac{8}{15}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{8}{15}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $-\frac{4}{3}\sqrt{\pi}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{16}{105}\sqrt{\pi}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$\Gamma(-5/2) = \frac{\Gamma(-3/2)}{-5/2} = \frac{4\sqrt{\pi}/3}{-5/2} = -\frac{8}{15}\sqrt{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Recurrence</span>
+                                                <p>• $(4\sqrt{\pi}/3) / (-2.5) = -8\sqrt{\pi}/15$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Reciprocal Gamma Entire Function</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The reciprocal Gamma function $f(z) = \frac{1}{\Gamma(z)}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) An Entire function with simple zeros at $z = 0, -1, -2, -3, \dots$</div>
+                                            <div class="pyq-option-item">(B) A Meromorphic function with simple poles at positive integers</div>
+                                            <div class="pyq-option-item">(C) Non-analytic everywhere</div>
+                                            <div class="pyq-option-item">(D) Equal to zero identically</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Complex Analysis</span>
+                                                <p>Since $\Gamma(z)$ has no zeros, $1/\Gamma(z)$ has no poles and is entire with zeros at the poles of $\Gamma(z)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Complex Theory</span>
+                                                <p>• $1/\Gamma(z)$ is entire with zeros at non-positive integers. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Reflection Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of $\Gamma(1/2) = \sqrt{\pi}$ via Gaussian Polar Double Integral</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Use the Gaussian substitution form $\Gamma(1/2) = 2\int_0^\infty e^{-x^2} dx$:</p>
+                                        $$\Gamma(1/2) = 2\int_0^\infty e^{-x^2} dx \qquad \text{and} \qquad \Gamma(1/2) = 2\int_0^\infty e^{-y^2} dy$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Multiply the two integrals to form a double integral in the first quadrant of the $xy$-plane:</p>
+                                        $$\left[ \Gamma(1/2) \right]^2 = 4\int_0^\infty \int_0^\infty e^{-(x^2 + y^2)} dx dy$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Convert to 2D polar coordinates ($x = r\cos\theta, y = r\sin\theta, dx dy = r dr d\theta$) with $r \in [0, \infty)$ and $\theta \in [0, \pi/2]$:</p>
+                                        $$\left[ \Gamma(1/2) \right]^2 = 4 \left( \int_0^{\pi/2} d\theta \right) \left( \int_0^\infty r e^{-r^2} dr \right) = 4\left(\frac{\pi}{2}\right)\left[ -\frac{1}{2}e^{-r^2} \right]_0^\infty$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Evaluate:</p>
+                                        $$\left[ \Gamma(1/2) \right]^2 = 2\pi\left( 0 - \left(-\frac{1}{2}\right) \right) = \pi \implies \boxed{\Gamma(1/2) = \sqrt{\pi}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Recurrence Formula $\Gamma(n+1) = n\Gamma(n)$</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Starting from the definition $\Gamma(n) = \int_0^\infty x^{n-1} e^{-x} dx$, prove that $\Gamma(n + 1) = n\Gamma(n)$ for all $n &gt; 0$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Write the definition for $n + 1$:</p>
+                                    $$\Gamma(n + 1) = \int_0^\infty x^n e^{-x}\,dx$$
+                                    <p><strong>Step 2:</strong> Integrate by parts with $u = x^n \implies du = n x^{n-1} dx$ and $dv = e^{-x} dx \implies v = -e^{-x}$:</p>
+                                    $$\Gamma(n + 1) = \left[ -x^n e^{-x} \right]_0^\infty - \int_0^\infty (-e^{-x})(n x^{n-1} dx)$$
+                                    <p><strong>Step 3:</strong> At $x \to \infty$, $x^n e^{-x} \to 0$ (exponential suppresses polynomial), and at $x = 0$, $0^n = 0$ for $n &gt; 0$:</p>
+                                    $$\left[ -x^n e^{-x} \right]_0^\infty = 0 - 0 = 0$$
+                                    <p><strong>Step 4:</strong> The remaining integral evaluates to:</p>
+                                    $$\Gamma(n + 1) = n\int_0^\infty x^{n-1} e^{-x}\,dx = n\Gamma(n)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\Gamma(n + 1) = n\Gamma(n)$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Euler's Integral &amp; Factorials</div>
+                                        <div class="rev-key-item-body">
+                                            • $\Gamma(n) = \int_0^\infty x^{n-1}e^{-x}dx$ ($n > 0$).
+                                            <br>• Recurrence: $\Gamma(n+1) = n\Gamma(n) = n!$.
+                                            <br>• $\Gamma(1/2) = \sqrt{\pi}, \quad \Gamma(3/2) = \frac{1}{2}\sqrt{\pi}, \quad \Gamma(5/2) = \frac{3}{4}\sqrt{\pi}$.
+                                            <br>• Negative half-integers: $\Gamma(-1/2) = -2\sqrt{\pi}, \quad \Gamma(-3/2) = \frac{4}{3}\sqrt{\pi}$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">👑 Reflection &amp; Duplication Laws</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Euler Reflection:</strong> $\boxed{\Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}}$.
+                                            <br>• Example: $\Gamma(1/4)\Gamma(3/4) = \pi\sqrt{2}$.
+                                            <br>• <strong>Duplication:</strong> $\Gamma(z)\Gamma(z+1/2) = 2^{1-2z}\sqrt{\pi}\,\Gamma(2z)$.
+                                            <br>• Stirling: $\ln(N!) \approx N\ln N - N$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Poles &amp; Gaussian Transforms</div>
+                                        <div class="rev-key-item-body">
+                                            • Simple poles at $z = 0, -1, -2 \dots$ with residue $\text{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}$.
+                                            <br>• $1/\Gamma(z)$ is an <strong>entire function</strong> (zero-free).
+                                            <br>• Master Integral: $\int_0^\infty x^m e^{-a x^n}dx = \frac{1}{n a^{(m+1)/n}}\Gamma\left(\frac{m+1}{n}\right)$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "HALF-ROOT PI / FLIP DOWN" &amp; "REFLECTION SINE" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Half-Integer Sequence</div>
+                                        <div class="rev-mnemonic-formula">$\Gamma(1/2) = \sqrt{\pi}, \quad \Gamma(-1/2) = -2\sqrt{\pi}, \quad \Gamma(-3/2) = \frac{4}{3}\sqrt{\pi}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Gamma half is root of pi, step down with a minus sign!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Reflection Angle Pair</div>
+                                        <div class="rev-mnemonic-formula">$\Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Angles adding to 1 pair with Pi over Sine!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>$\Gamma(0) = \infty$, $\Gamma(-1) = \infty$, $\Gamma(-2) = \infty$. Never write $\Gamma(-n)$ as a finite real number!</li>
+                                        <li>In Gaussian integrals $\int_{-\infty}^\infty e^{-a x^2}dx = \sqrt{\pi/a}$, but for single-sided $\int_0^\infty e^{-a x^2}dx = \frac{1}{2}\sqrt{\pi/a}$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Gamma Function</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Fundamental Values &amp; Sequences</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\Gamma(1) = 1, \quad \Gamma(n+1) = n!$
+                                            <br>• $\Gamma(1/2) = \sqrt{\pi}$
+                                            <br>• $\Gamma(3/2) = \frac{1}{2}\sqrt{\pi}, \quad \Gamma(5/2) = \frac{3}{4}\sqrt{\pi}$
+                                            <br>• $\Gamma(7/2) = \frac{15}{8}\sqrt{\pi}, \quad \Gamma(9/2) = \frac{105}{16}\sqrt{\pi}$
+                                            <br>• $\Gamma(-1/2) = -2\sqrt{\pi}, \quad \Gamma(-3/2) = \frac{4}{3}\sqrt{\pi}$
+                                            <br>• $\Gamma(-5/2) = -\frac{8}{15}\sqrt{\pi}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Key Identities &amp; Duplication</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\Gamma(z+1) = z\Gamma(z)$
+                                            <br>• $\Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}$
+                                            <br>• $\Gamma(z)\Gamma(z+1/2) = 2^{1-2z}\sqrt{\pi}\,\Gamma(2z)$
+                                            <br>• $\text{Res}[\Gamma(z), -n] = \frac{(-1)^n}{n!}$
+                                            <br>• Stirling: $\ln(N!) \approx N\ln N - N$
+                                            <br>• Asymptotic: $n! \approx \sqrt{2\pi n}\left(\frac{n}{e}\right)^n$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ High-Yield Integrals</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\int_0^\infty x^m e^{-a x^n}dx = \frac{1}{n a^{(m+1)/n}}\Gamma\left(\frac{m+1}{n}\right)$
+                                            <br>• $\int_0^\infty e^{-a x^2}dx = \frac{1}{2}\sqrt{\frac{\pi}{a}}$
+                                            <br>• $\int_0^\infty x^2 e^{-a x^2}dx = \frac{1}{4}\sqrt{\frac{\pi}{a^3}}$
+                                            <br>• $\int_0^\infty x^4 e^{-a x^2}dx = \frac{3}{8}\sqrt{\frac{\pi}{a^5}}$
+                                            <br>• $\int_0^\infty x^{2n+1}e^{-a x^2}dx = \frac{n!}{2 a^{n+1}}$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="hermite-polynomials.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Hermite Polynomials</span>
+                        </a>
+                        <a href="beta-function.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Beta Function ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

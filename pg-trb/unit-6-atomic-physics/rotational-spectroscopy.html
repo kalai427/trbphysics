@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Comprehensive guide to Rotational Spectroscopy (Microwave Spectroscopy) for PG TRB Physics. Covers rigid rotor model, energy levels, selection rules, non-rigid rotor, centrifugal distortion, intensity distribution, derivations, solved examples, and practice problems.">
+    <meta name="keywords" content="Rotational Spectroscopy, Microwave Spectroscopy, Rigid Rotor, Rotational Constant, TRB Physics, Moment of Inertia, Selection Rules">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Rotational Spectroscopy - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Rotational Spectroscopy with detailed explanations, formulas, and practice questions.">
+    <meta property="og:type" content="article">
+
+    <title>Rotational Spectroscopy - Atomic Physics &amp; Spectroscopy</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-6-atomic-physics/rotational-spectroscopy.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit VI: Atomic Physics &amp; Spectroscopy</a></li>
+                <li class="current" aria-current="page">Rotational Spectroscopy</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-rotational-spectroscopy.svg" alt="Rotational Spectroscopy — Unit VI: Atomic Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VI: Atomic Physics &amp; Spectroscopy</span>
+                            <span class="topic-reading-time">📖 29 min read</span>
+                        </div>
+                        <h1 class="topic-title">Rotational Spectroscopy</h1>
+                        <p class="topic-intro">
+                            A comprehensive study of molecular rotation and microwave spectra. Rotational spectroscopy probes the quantized rotational energy levels of molecules by observing absorption or emission in the microwave and far-infrared regions. It is a powerful tool for determining molecular bond lengths, moments of inertia, and identifying molecules in interstellar space. This topic is essential for the PG TRB Physics examination.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Rigid Diatomic Rotor</a></li>
+                                    <li><a href="#concept-2">2.2 Selection Rules &amp; Spectrum</a></li>
+                                    <li><a href="#concept-3">2.3 Non-Rigid Rotor &amp; Centrifugal Distortion</a></li>
+                                    <li><a href="#concept-4">2.4 Intensity Distribution</a></li>
+                                    <li><a href="#concept-5">2.5 Isotope Effect</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <!-- ============ SECTION 1: DEFINITION ============ -->
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Rotational Spectroscopy</strong> (also called <strong>Microwave Spectroscopy</strong>) is the branch of molecular spectroscopy that studies the absorption and emission of electromagnetic radiation (typically in the microwave region, \(\lambda \sim 1\) mm to \(30\) cm) arising from transitions between quantized rotational energy levels of molecules.
+                                </p>
+                            </div>
+                            <p>
+                                For a molecule to exhibit a pure rotational spectrum, it must possess a <strong>permanent electric dipole moment</strong> (\(\mu \neq 0\)). This means heteronuclear diatomic molecules like HCl, CO, and NO are rotationally active, while homonuclear diatomics like H\(_2\), O\(_2\), and N\(_2\) are <strong>microwave inactive</strong>.
+                            </p>
+                            <p>
+                                Rotational spectroscopy provides one of the most precise methods for determining molecular geometry — specifically, <strong>bond lengths</strong> and <strong>moments of inertia</strong> — with accuracies up to \(\pm 0.001\) Å.
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Electromagnetic Spectrum Context:</strong> Rotational transitions correspond to the <strong>microwave</strong> region (\(\bar{\nu} \approx 1 - 100\) cm\(^{-1}\)), which lies between radio waves and infrared. The energy quanta are small (\(\sim 10^{-23}\) to \(10^{-21}\) J), so these transitions are the lowest energy molecular transitions.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 2: KEY CONCEPTS ============ -->
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Rigid Diatomic Rotor Model</h3>
+                                <p>
+                                    The simplest model treats the diatomic molecule as two point masses (\(m_1\) and \(m_2\)) connected by a rigid, massless rod of fixed length \(r_0\) (the equilibrium bond length). This is the <strong>rigid rotor</strong> approximation.
+                                </p>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="rrBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                            <radialGradient id="atom1" cx="50%" cy="40%" r="50%">
+                                                <stop offset="0%" stop-color="#818cf8"/>
+                                                <stop offset="100%" stop-color="#4f46e5"/>
+                                            </radialGradient>
+                                            <radialGradient id="atom2" cx="50%" cy="40%" r="50%">
+                                                <stop offset="0%" stop-color="#f472b6"/>
+                                                <stop offset="100%" stop-color="#db2777"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <rect width="500" height="250" rx="16" fill="url(#rrBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="250" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">Rigid Diatomic Rotor Model</text>
+
+                                        <!-- Bond -->
+                                        <line x1="140" y1="130" x2="360" y2="130" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+
+                                        <!-- Centre of mass -->
+                                        <circle cx="250" cy="130" r="4" fill="#ef4444"/>
+                                        <text x="250" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#ef4444" font-weight="600">C.M.</text>
+
+                                        <!-- Atom 1 -->
+                                        <circle cx="140" cy="130" r="28" fill="url(#atom1)" stroke="#4338ca" stroke-width="2"/>
+                                        <text x="140" y="135" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="white" font-weight="700">m₁</text>
+
+                                        <!-- Atom 2 -->
+                                        <circle cx="360" cy="130" r="22" fill="url(#atom2)" stroke="#be185d" stroke-width="2"/>
+                                        <text x="360" y="135" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="white" font-weight="700">m₂</text>
+
+                                        <!-- Distance labels -->
+                                        <line x1="140" y1="190" x2="360" y2="190" stroke="#1e293b" stroke-width="1.5"/>
+                                        <line x1="140" y1="185" x2="140" y2="195" stroke="#1e293b" stroke-width="1.5"/>
+                                        <line x1="360" y1="185" x2="360" y2="195" stroke="#1e293b" stroke-width="1.5"/>
+                                        <text x="250" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#1e293b" font-weight="600">r₀ (bond length)</text>
+
+                                        <!-- Rotation arrow -->
+                                        <path d="M 280 70 A 50 50 0 0 1 220 70" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,3"/>
+                                        <polygon points="218,72 222,62 228,74" fill="#7c3aed"/>
+                                        <text x="250" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#7c3aed" font-weight="600">ω</text>
+
+                                        <!-- Formula -->
+                                        <text x="250" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#64748b">I = μr₀² ,  μ = m₁m₂/(m₁+m₂)</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 3:</strong> The rigid diatomic rotor model — two point masses separated by a fixed bond length r₀, rotating about the centre of mass.</figcaption>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Reduced Mass:</strong> \(\mu = \frac{m_1 m_2}{m_1 + m_2}\) — replaces the two-body problem with a one-body equivalent.</li>
+                                    <li><strong>Moment of Inertia:</strong> \(I = \mu r_0^2\) — determines the rotational inertia of the molecule.</li>
+                                    <li><strong>Rotational Energy Levels:</strong> Solving the Schrödinger equation for the rigid rotor yields quantized energies:
+                                        <div class="equation">\[ E_J = \frac{\hbar^2}{2I} J(J+1) \quad \text{where } J = 0, 1, 2, 3, \dots \]</div>
+                                    </li>
+                                    <li><strong>Rotational Constant:</strong> Expressed in wavenumbers (cm\(^{-1}\)):
+                                        <div class="equation">\[ B = \frac{h}{8\pi^2 I c} \quad \text{so that } F(J) = \frac{E_J}{hc} = BJ(J+1) \]</div>
+                                    </li>
+                                    <li><strong>Degeneracy:</strong> Each level \(J\) has a degeneracy of \(g_J = 2J + 1\), corresponding to the \((2J+1)\) values of the magnetic quantum number \(M_J = -J, \dots, +J\).</li>
+                                </ul>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="rgBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                            <marker id="arrowRot" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+                                                <path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/>
+                                            </marker>
+                                        </defs>
+                                        <rect width="700" height="420" rx="16" fill="url(#rgBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#1e293b">Rotational Energy Levels of a Rigid Diatomic Rotor</text>
+
+                                        <!-- Energy levels -->
+                                        <line x1="120" y1="380" x2="380" y2="380" stroke="#1e293b" stroke-width="3"/>
+                                        <text x="100" y="385" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1e293b" font-weight="600">J = 0</text>
+                                        <text x="400" y="385" font-family="Inter,sans-serif" font-size="12" fill="#6366f1">E = 0</text>
+
+                                        <line x1="120" y1="330" x2="380" y2="330" stroke="#2563eb" stroke-width="3"/>
+                                        <text x="100" y="335" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1e293b" font-weight="600">J = 1</text>
+                                        <text x="400" y="335" font-family="Inter,sans-serif" font-size="12" fill="#6366f1">E = 2B</text>
+
+                                        <line x1="120" y1="260" x2="380" y2="260" stroke="#7c3aed" stroke-width="3"/>
+                                        <text x="100" y="265" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1e293b" font-weight="600">J = 2</text>
+                                        <text x="400" y="265" font-family="Inter,sans-serif" font-size="12" fill="#6366f1">E = 6B</text>
+
+                                        <line x1="120" y1="170" x2="380" y2="170" stroke="#9333ea" stroke-width="3"/>
+                                        <text x="100" y="175" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1e293b" font-weight="600">J = 3</text>
+                                        <text x="400" y="175" font-family="Inter,sans-serif" font-size="12" fill="#6366f1">E = 12B</text>
+
+                                        <line x1="120" y1="60" x2="380" y2="60" stroke="#a855f7" stroke-width="3"/>
+                                        <text x="100" y="65" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1e293b" font-weight="600">J = 4</text>
+                                        <text x="400" y="65" font-family="Inter,sans-serif" font-size="12" fill="#6366f1">E = 20B</text>
+
+                                        <!-- Transitions arrows -->
+                                        <line x1="510" y1="375" x2="510" y2="335" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRot)"/>
+                                        <text x="535" y="360" font-family="Inter,sans-serif" font-size="11" fill="#ef4444">2B</text>
+
+                                        <line x1="540" y1="325" x2="540" y2="265" stroke="#f97316" stroke-width="2" marker-end="url(#arrowRot)"/>
+                                        <text x="565" y="300" font-family="Inter,sans-serif" font-size="11" fill="#f97316">4B</text>
+
+                                        <line x1="570" y1="255" x2="570" y2="175" stroke="#eab308" stroke-width="2" marker-end="url(#arrowRot)"/>
+                                        <text x="595" y="220" font-family="Inter,sans-serif" font-size="11" fill="#eab308">6B</text>
+
+                                        <line x1="600" y1="165" x2="600" y2="65" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowRot)"/>
+                                        <text x="625" y="120" font-family="Inter,sans-serif" font-size="11" fill="#22c55e">8B</text>
+
+                                        <!-- Degeneracy labels -->
+                                        <text x="490" y="385" font-family="Inter,sans-serif" font-size="11" fill="#94a3b8">g = 1</text>
+                                        <text x="490" y="335" font-family="Inter,sans-serif" font-size="11" fill="#94a3b8">g = 3</text>
+                                        <text x="490" y="265" font-family="Inter,sans-serif" font-size="11" fill="#94a3b8">g = 5</text>
+                                        <text x="490" y="175" font-family="Inter,sans-serif" font-size="11" fill="#94a3b8">g = 7</text>
+                                        <text x="490" y="65" font-family="Inter,sans-serif" font-size="11" fill="#94a3b8">g = 9</text>
+
+                                        <text x="560" y="405" font-family="Inter,sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Transitions (ΔJ = +1)</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 1:</strong> Rotational energy levels of a rigid diatomic molecule. Energy spacing increases as E = BJ(J+1). Degeneracy of each level is (2J+1).</figcaption>
+                                </div>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Important:</strong> The energy levels are <em>not</em> equally spaced. The <em>spacing between consecutive levels</em> increases as \(E_{J+1} - E_J = 2B(J+1)\hbar c\). However, the <em>spectral lines</em> (absorption transitions \(J \to J+1\)) <em>are</em> equally spaced by \(2B\).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Selection Rules &amp; The Rotational Spectrum</h3>
+                                <p>
+                                    For a molecule to undergo a pure rotational transition via absorption or emission of radiation:
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Gross Selection Rule:</strong> The molecule must possess a <strong>permanent electric dipole moment</strong> (\(\mu_0 \neq 0\)).</li>
+                                    <li><strong>Specific Selection Rule:</strong> \(\Delta J = \pm 1\) (only transitions between adjacent rotational levels are allowed).</li>
+                                </ul>
+                                <p>
+                                    For an absorption transition \(J \to J+1\):
+                                </p>
+                                <div class="equation">\[ \bar{\nu}_{J \to J+1} = F(J+1) - F(J) = B(J+1)(J+2) - BJ(J+1) = 2B(J+1) \]</div>
+                                <p>
+                                    This means the first line (\(J = 0 \to 1\)) appears at \(2B\), the second (\(J = 1 \to 2\)) at \(4B\), and so on. <strong>All lines are equally spaced by \(2B\)</strong>.
+                                </p>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="specBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="280" rx="16" fill="url(#specBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#1e293b">Pure Rotational Absorption Spectrum (Rigid Rotor)</text>
+
+                                        <!-- Axes -->
+                                        <line x1="60" y1="220" x2="660" y2="220" stroke="#1e293b" stroke-width="2"/>
+                                        <line x1="60" y1="220" x2="60" y2="50" stroke="#1e293b" stroke-width="2"/>
+                                        <text x="360" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#64748b">Wavenumber (cm⁻¹) →</text>
+                                        <text x="25" y="135" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#64748b" transform="rotate(-90, 25, 135)">Absorption</text>
+
+                                        <!-- Spectral lines - equally spaced -->
+                                        <line x1="130" y1="220" x2="130" y2="80" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="130" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6366f1">2B</text>
+                                        <text x="130" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">0→1</text>
+
+                                        <line x1="220" y1="220" x2="220" y2="80" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="220" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6366f1">4B</text>
+                                        <text x="220" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">1→2</text>
+
+                                        <line x1="310" y1="220" x2="310" y2="80" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="310" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6366f1">6B</text>
+                                        <text x="310" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">2→3</text>
+
+                                        <line x1="400" y1="220" x2="400" y2="80" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="400" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6366f1">8B</text>
+                                        <text x="400" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">3→4</text>
+
+                                        <line x1="490" y1="220" x2="490" y2="80" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="490" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6366f1">10B</text>
+                                        <text x="490" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">4→5</text>
+
+                                        <line x1="580" y1="220" x2="580" y2="80" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="580" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6366f1">12B</text>
+                                        <text x="580" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">5→6</text>
+
+                                        <!-- Spacing annotation -->
+                                        <line x1="130" y1="55" x2="220" y2="55" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+                                        <text x="175" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#ef4444" font-weight="600">2B spacing</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 2:</strong> The pure rotational absorption spectrum of a rigid diatomic molecule. Lines are equally spaced by 2B wavenumbers.</figcaption>
+                                </div>
+                                <div class="info-box info-box-green">
+                                    <div class="info-icon">✅</div>
+                                    <div class="info-content">
+                                        <strong>Key Result:</strong> Measuring the spacing between consecutive lines directly gives \(2B\), from which \(B\), then \(I\), and finally the bond length \(r_0 = \sqrt{I/\mu}\) can be determined.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Non-Rigid Rotor &amp; Centrifugal Distortion</h3>
+                                <p>
+                                    Real molecules are not perfectly rigid — as the molecule rotates faster (higher \(J\)), the centrifugal force stretches the bond, increasing \(r_0\) and hence \(I\). This is modeled by adding a <strong>centrifugal distortion correction</strong>:
+                                </p>
+                                <div class="equation">\[ F(J) = BJ(J+1) - DJ^2(J+1)^2 \]</div>
+                                <p>where \(D\) is the <strong>centrifugal distortion constant</strong>:</p>
+                                <div class="equation">\[ D = \frac{4B^3}{\bar{\omega}^2} \]</div>
+                                <ul class="styled-list">
+                                    <li>\(D\) is always positive and \(D \ll B\) (typically \(D/B \sim 10^{-4}\) to \(10^{-6}\)).</li>
+                                    <li>The transition wavenumber becomes: \(\bar{\nu} = 2B(J+1) - 4D(J+1)^3\).</li>
+                                    <li>Spectral lines are no longer exactly equally spaced — spacing <strong>decreases slightly</strong> at high \(J\).</li>
+                                    <li>\(\bar{\omega}\) is the vibrational wavenumber of the molecule, linking rotational and vibrational properties.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Intensity Distribution of Rotational Lines</h3>
+                                <p>
+                                    Not all rotational lines have equal intensity. The intensity of a line is proportional to the <strong>population</strong> of the starting level \(J\):
+                                </p>
+                                <div class="equation">\[ N_J \propto (2J+1) \exp\left(-\frac{BJ(J+1)hc}{k_BT}\right) \]</div>
+                                <ul class="styled-list">
+                                    <li>The factor \((2J+1)\) is the degeneracy — higher \(J\) levels have more orientational states.</li>
+                                    <li>The exponential (Boltzmann factor) causes population to decrease at high \(J\).</li>
+                                    <li>These two competing effects produce a <strong>maximum intensity</strong> at an intermediate value:
+                                        <div class="equation">\[ J_{max} = \sqrt{\frac{k_BT}{2Bhc}} - \frac{1}{2} \]</div>
+                                    </li>
+                                    <li>At room temperature, many rotational levels are populated, so the spectrum shows many lines with a characteristic bell-shaped intensity envelope.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-5">
+                                <h3 class="concept-title">2.5 Isotope Effect in Rotational Spectroscopy</h3>
+                                <p>
+                                    Isotopic substitution changes the reduced mass \(\mu\) without significantly altering the bond length \(r_0\). Since \(B \propto 1/I = 1/(\mu r_0^2)\):
+                                </p>
+                                <ul class="styled-list">
+                                    <li>A heavier isotope increases \(\mu\), thereby <strong>decreasing \(B\)</strong>.</li>
+                                    <li>The line spacing \(2B\) decreases for the heavier isotopologue.</li>
+                                    <li>For example, \(H^{35}Cl\) and \(H^{37}Cl\) produce closely spaced doublets in the microwave spectrum, resolved under high resolution.</li>
+                                    <li>Ratio of rotational constants: \(\frac{B'}{B} = \frac{\mu}{\mu'}\), allowing precise determination of isotopic masses.</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>TRB Tip:</strong> Questions on isotope effects are common. Remember: only the <em>reduced mass</em> changes, not the bond length. Use the ratio \(B'/B = \mu/\mu'\) for quick calculations.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 3: FORMULAS ============ -->
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>Master these formulas for the PG TRB exam. They cover both rigid and non-rigid rotor models.</p>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Reduced Mass</td>
+                                            <td class="formula-cell"><span class="formula">\( \mu = \frac{m_1 m_2}{m_1 + m_2} \)</span></td>
+                                            <td>Equivalent one-body mass</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Moment of Inertia</td>
+                                            <td class="formula-cell"><span class="formula">\( I = \mu r_0^2 \)</span></td>
+                                            <td>Rotational inertia of the molecule</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Rotational Constant</td>
+                                            <td class="formula-cell"><span class="formula">\( B = \frac{h}{8\pi^2 I c} \)</span></td>
+                                            <td>In cm\(^{-1}\); determines line spacing</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Energy Term (Rigid)</td>
+                                            <td class="formula-cell"><span class="formula">\( F(J) = BJ(J+1) \)</span></td>
+                                            <td>Energy in cm\(^{-1}\) for rigid rotor</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Transition Wavenumber</td>
+                                            <td class="formula-cell"><span class="formula">\( \bar{\nu} = 2B(J+1) \)</span></td>
+                                            <td>Position of spectral line (\(J \to J+1\))</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Non-Rigid Rotor</td>
+                                            <td class="formula-cell"><span class="formula">\( F(J) = BJ(J+1) - DJ^2(J+1)^2 \)</span></td>
+                                            <td>Centrifugal distortion correction</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Centrifugal Constant</td>
+                                            <td class="formula-cell"><span class="formula">\( D = \frac{4B^3}{\bar{\omega}^2} \)</span></td>
+                                            <td>Relates D to B and vibrational frequency</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Most Populated Level</td>
+                                            <td class="formula-cell"><span class="formula">\( J_{max} = \sqrt{\frac{k_BT}{2Bhc}} - \frac{1}{2} \)</span></td>
+                                            <td>J with maximum population at temperature T</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Unit Caution:</strong> When using \(B = h/(8\pi^2 Ic)\), ensure \(c\) is in cm/s if you want \(B\) in cm\(^{-1}\). If \(c\) is in m/s, \(B\) will be in m\(^{-1}\).
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 4: DERIVATIONS ============ -->
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Energy Levels of the Rigid Diatomic Rotor</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Model:</strong> Two atoms of masses \(m_1\) and \(m_2\) connected by a rigid bond of length \(r_0\), rotating about their centre of mass.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Classical Energy</span>
+                                        <p>The rotational kinetic energy of a rigid body is:</p>
+                                        <div class="equation">\[ E = \frac{1}{2}I\omega^2 = \frac{L^2}{2I} \]</div>
+                                        <p>where \(L = I\omega\) is the angular momentum and \(I = \mu r_0^2\).</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Quantization of Angular Momentum</span>
+                                        <p>In quantum mechanics, the angular momentum is quantized:</p>
+                                        <div class="equation">\[ L^2 = J(J+1)\hbar^2 \quad \text{where } J = 0, 1, 2, \dots \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Quantized Energy Levels</span>
+                                        <p>Substituting into the energy expression:</p>
+                                        <div class="equation">\[ E_J = \frac{J(J+1)\hbar^2}{2I} = \frac{h^2}{8\pi^2 I} J(J+1) \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Spectroscopic Term Value</span>
+                                        <p>Dividing by \(hc\) to express in wavenumber units:</p>
+                                        <div class="equation">\[ F(J) = \frac{E_J}{hc} = \frac{h}{8\pi^2 I c} J(J+1) = BJ(J+1) \]</div>
+                                        <p>where \(B = \frac{h}{8\pi^2 I c}\) is the rotational constant in cm\(^{-1}\).</p>
+                                    </div>
+                                    <p><strong>Hence, \(F(J) = BJ(J+1)\) with each level having degeneracy \(g_J = 2J+1\).</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Equal Spacing of Rotational Spectral Lines</h4>
+                                <div class="derivation-steps">
+                                    <p>For the absorption transition \(J \to J+1\):</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>The transition wavenumber is:</p>
+                                        <div class="equation">\[ \bar{\nu} = F(J+1) - F(J) = B(J+1)(J+2) - BJ(J+1) \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Expanding and simplifying:</p>
+                                        <div class="equation">\[ \bar{\nu} = B[(J+1)(J+2) - J(J+1)] = B(J+1)[(J+2) - J] = 2B(J+1) \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>The spacing between consecutive lines is:</p>
+                                        <div class="equation">\[ \Delta\bar{\nu} = \bar{\nu}_{J+1} - \bar{\nu}_J = 2B(J+2) - 2B(J+1) = 2B \]</div>
+                                    </div>
+                                    <p><strong>Therefore, all spectral lines are equally spaced by \(2B\) in the rigid rotor approximation.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 5: SOLVED EXAMPLES ============ -->
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The first rotational transition of \(^{12}C^{16}O\) is observed at \(3.8424\) cm\(^{-1}\). Calculate the bond length of CO. Given: \(m_C = 12\) u, \(m_O = 16\) u, \(1\) u \(= 1.6605 \times 10^{-27}\) kg.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> The first line (\(J = 0 \to 1\)) appears at \(\bar{\nu} = 2B = 3.8424\) cm\(^{-1}\).</p>
+                                    <div class="calculation-steps">
+                                        <p>\(B = \frac{3.8424}{2} = 1.9212\) cm\(^{-1}\)</p>
+                                        <p>Reduced mass: \(\mu = \frac{12 \times 16}{12 + 16} = \frac{192}{28} = 6.857\) u \(= 6.857 \times 1.6605 \times 10^{-27} = 1.139 \times 10^{-26}\) kg</p>
+                                        <p>From \(B = \frac{h}{8\pi^2 I c}\): \(I = \frac{h}{8\pi^2 Bc} = \frac{6.626 \times 10^{-34}}{8 \times (3.1416)^2 \times 1.9212 \times 10^2 \times 3 \times 10^{10}}\)</p>
+                                        <p>\(I = \frac{6.626 \times 10^{-34}}{4.553 \times 10^{14}} = 1.455 \times 10^{-46}\) kg·m\(^2\)</p>
+                                        <p>\(r_0 = \sqrt{I/\mu} = \sqrt{\frac{1.455 \times 10^{-46}}{1.139 \times 10^{-26}}} = \sqrt{1.278 \times 10^{-20}} = 1.131 \times 10^{-10}\) m</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> \(r_0 = 1.131\) Å \(= 113.1\) pm</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The rotational constant of \(^1H^{35}Cl\) is \(B = 10.59\) cm\(^{-1}\). At what wavenumbers will the first three lines of the rotational absorption spectrum appear?</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Using \(\bar{\nu} = 2B(J+1)\):</p>
+                                    <div class="calculation-steps">
+                                        <p>Line 1 (\(J = 0 \to 1\)): \(\bar{\nu} = 2 \times 10.59 \times 1 = 21.18\) cm\(^{-1}\)</p>
+                                        <p>Line 2 (\(J = 1 \to 2\)): \(\bar{\nu} = 2 \times 10.59 \times 2 = 42.36\) cm\(^{-1}\)</p>
+                                        <p>Line 3 (\(J = 2 \to 3\)): \(\bar{\nu} = 2 \times 10.59 \times 3 = 63.54\) cm\(^{-1}\)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> First three lines appear at 21.18, 42.36, and 63.54 cm\(^{-1}\), equally spaced by \(2B = 21.18\) cm\(^{-1}\).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The rotational constant of \(H^{35}Cl\) is 10.59 cm\(^{-1}\). Calculate the rotational constant of \(D^{35}Cl\) (deuterium chloride). Assume the bond length remains unchanged. Given: \(m_H = 1\) u, \(m_D = 2\) u, \(m_{Cl} = 35\) u.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Approach:</strong> Since \(B \propto 1/I = 1/(\mu r_0^2)\) and \(r_0\) is constant, \(B'/B = \mu/\mu'\).</p>
+                                    <div class="calculation-steps">
+                                        <p>\(\mu_{HCl} = \frac{1 \times 35}{1 + 35} = \frac{35}{36} = 0.9722\) u</p>
+                                        <p>\(\mu_{DCl} = \frac{2 \times 35}{2 + 35} = \frac{70}{37} = 1.8919\) u</p>
+                                        <p>\(B_{DCl} = B_{HCl} \times \frac{\mu_{HCl}}{\mu_{DCl}} = 10.59 \times \frac{0.9722}{1.8919}\)</p>
+                                        <p>\(B_{DCl} = 10.59 \times 0.5139 = 5.44\) cm\(^{-1}\)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> \(B_{DCl} = 5.44\) cm\(^{-1}\). The line spacing halves when H is replaced by D.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 4</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>At what temperature will the rotational level \(J = 4\) be most populated for CO, given \(B = 1.9212\) cm\(^{-1}\)?</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>From the formula \(J_{max} = \sqrt{\frac{k_BT}{2Bhc}} - \frac{1}{2}\), setting \(J_{max} = 4\):</p>
+                                    <div class="calculation-steps">
+                                        <p>\(4 + 0.5 = \sqrt{\frac{k_BT}{2Bhc}}\)</p>
+                                        <p>\(4.5^2 = \frac{k_BT}{2Bhc}\)</p>
+                                        <p>\(T = \frac{20.25 \times 2 \times 1.9212 \times 10^2 \times 6.626 \times 10^{-34} \times 3 \times 10^{10}}{1.381 \times 10^{-23}}\)</p>
+                                        <p>\(T = \frac{20.25 \times 2 \times 192.12 \times 1.988 \times 10^{-23}}{1.381 \times 10^{-23}}\)</p>
+                                        <p>\(T \approx 112\) K</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> \(T \approx 112\) K</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 6: APPLICATIONS ============ -->
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>Rotational spectroscopy has profound applications in physics, chemistry, and astronomy:</p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">📏</div>
+                                    <h4>Precise Bond Length Measurement</h4>
+                                    <p>Provides bond lengths accurate to \(\pm 0.001\) Å from \(B\) values. The most precise method for diatomic molecules.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔭</div>
+                                    <h4>Radioastronomy</h4>
+                                    <p>Identifies interstellar molecules (CO, HCN, NH\(_3\)) via their microwave emission spectra. Over 200 molecules discovered in space.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚗️</div>
+                                    <h4>Isotope Analysis</h4>
+                                    <p>Determines isotopic abundances and masses from line splitting. Used in geochemistry and nuclear science.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌡️</div>
+                                    <h4>Atmospheric Science</h4>
+                                    <p>Monitors atmospheric gases (O\(_3\), H\(_2\)O, ClO) via microwave remote sensing for weather and climate studies.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 7: SUMMARY ============ -->
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span> Rotational spectra occur in the <strong>microwave</strong> region (\(\sim 1-100\) cm\(^{-1}\)).</li>
+                                    <li><span class="check-icon">✓</span> Requires a <strong>permanent dipole moment</strong> (\(\mu_0 \neq 0\)).</li>
+                                    <li><span class="check-icon">✓</span> Selection rule: \(\Delta J = \pm 1\). Energy: \(F(J) = BJ(J+1)\).</li>
+                                    <li><span class="check-icon">✓</span> Spectral lines of a rigid rotor are <strong>equally spaced by \(2B\)</strong>.</li>
+                                    <li><span class="check-icon">✓</span> \(B = h/(8\pi^2 Ic)\) gives the rotational constant.</li>
+                                    <li><span class="check-icon">✓</span> Bond length: \(r_0 = \sqrt{I/\mu}\) where \(I = h/(8\pi^2 Bc)\).</li>
+                                    <li><span class="check-icon">✓</span> Non-rigid rotors show <strong>centrifugal distortion</strong>: \(F(J) = BJ(J+1) - DJ^2(J+1)^2\).</li>
+                                    <li><span class="check-icon">✓</span> Line intensities follow a <strong>bell-shaped</strong> distribution due to degeneracy × Boltzmann factor.</li>
+                                    <li><span class="check-icon">✓</span> Isotope substitution changes \(B\) via \(\mu\), not \(r_0\).</li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Mnemonic for Line Position:</strong> "2B or not 2B" — the first rotational line always appears at \(2B\), and all subsequent lines are spaced by \(2B\).
+                                </p>
+                                <p>
+                                    <strong>Quick Unit Check:</strong> If \(B\) is in cm\(^{-1}\), then \(I\) in kg·m\(^2\) and \(c\) in cm/s. Don't mix SI and CGS!
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 8: FAQS ============ -->
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why are homonuclear diatomic molecules microwave inactive?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Homonuclear molecules like H\(_2\), O\(_2\), and N\(_2\) have <strong>no permanent electric dipole moment</strong> because the electron density is symmetrically distributed between identical atoms. Since the molecule cannot interact with the electric field of microwave radiation through a dipole, it cannot absorb or emit microwaves for rotational transitions.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does centrifugal distortion reduce line spacing at high J?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>As \(J\) increases, the molecule rotates faster and the centrifugal force stretches the bond slightly. This increases the moment of inertia \(I\), which effectively decreases the rotational constant \(B\). Since the line spacing depends on \(B\), the spacing between successive lines decreases at higher \(J\). The correction is \(-4D(J+1)^3\), which grows cubically.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Can polyatomic molecules show rotational spectra?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Yes! Any polyatomic molecule with a permanent dipole moment can show rotational spectra. For linear molecules (e.g., CO\(_2\), HCN), the spectrum resembles that of a diatomic. For symmetric tops (e.g., CH\(_3\)F) and asymmetric tops (e.g., H\(_2\)O), the spectra are more complex, involving two or three moments of inertia. Note: CO\(_2\) has no permanent dipole (\(\mu = 0\)), so it is microwave inactive.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the significance of the rotational constant B?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The rotational constant \(B\) is the single most important parameter: (1) it determines the spacing of all spectral lines (\(2B\)), (2) it gives the moment of inertia \(I = h/(8\pi^2Bc)\), and (3) from \(I\), the bond length \(r_0 = \sqrt{I/\mu}\) can be extracted. A larger \(B\) means a smaller moment of inertia (lighter atoms or shorter bond).</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the first rotational line not zero-frequency?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The \(J = 0\) level has zero rotational energy, but the first transition is \(J = 0 \to 1\), which requires energy \(E_1 - E_0 = 2B\hbar c\). So the first absorption line appears at \(\bar{\nu} = 2B\), not at zero. A transition with \(\Delta J = 0\) is forbidden by the selection rule.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ SECTION 9: PRACTICE ============ -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Rotational Spectroscopy. Covers moments of inertia, rigid rotor, and spectral line spacings.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-6" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">The spacing between consecutive rotational lines of a diatomic molecule is \(4 \times 10^{10}\) Hz. Calculate the moment of inertia of the molecule.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>The spacing is \(2B\) in frequency units. Use \(2B = \Delta\nu\) and \(B = h/(8\pi^2 I)\) (in Hz). Solve for \(I = h/(4\pi^2 \Delta\nu)\). Answer: \(I \approx 4.22 \times 10^{-45}\) kg·m\(^2\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A \(^{12}C^{16}O\) molecule has an internuclear distance of \(1.128\) Å. Find the fundamental rotational transition wavenumber (\(J = 0 \to 1\)) in cm\(^{-1}\).</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>First find \(\mu = 1.139 \times 10^{-26}\) kg, then \(I = \mu r_0^2\), then \(B = h/(8\pi^2Ic)\). First line is at \(2B \approx 3.84\) cm\(^{-1}\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Explain theoretically how the rotational spectrum of \(H^{35}Cl\) differs from \(H^{37}Cl\) under high resolution.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Isotopic substitution increases \(\mu\), decreasing \(B\) and hence the line spacing. The heavier isotopologue shows slightly closer-spaced lines. Calculate the ratio \(B'/B = \mu/\mu'\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The rotational constant of HF is \(B = 20.56\) cm\(^{-1}\). At what value of \(J\) will the population be maximum at \(T = 300\) K?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use \(J_{max} = \sqrt{k_BT/(2Bhc)} - 1/2\). With \(T = 300\) K and \(B = 20.56\) cm\(^{-1}\), calculate \(J_{max}\). Round to nearest integer.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For HCl, \(B = 10.59\) cm\(^{-1}\) and \(\bar{\omega} = 2886\) cm\(^{-1}\). Calculate the centrifugal distortion constant \(D\) and the wavenumber of the \(J = 5 \to 6\) transition including the distortion correction.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use \(D = 4B^3/\bar{\omega}^2\). Then \(\bar{\nu} = 2B(J+1) - 4D(J+1)^3\) with \(J = 5\). Answer: \(D \approx 5.7 \times 10^{-4}\) cm\(^{-1}\).</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Rotational energy: EJ = BJ(J+1) where B = hbar^2/(2I)</li>
+                                        <li>Selection rule: delta J = +/-1</li>
+                                        <li>Line spacing: 2B (constant for rigid rotor)</li>
+                                        <li>Moment of inertia: I = mu r^2 where mu = reduced mass</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Rotational energy levels and selection rules</li>
+                                        <li>TRB 2020: Calculate bond length from rotational spectrum</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Spacing = 2B</h4>
+                                    <p>Rotational lines are equally spaced by 2B - easy way to identify rotational spectrum</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>B = hbar^2/(2I)</h4>
+                                    <p>Rotational constant is inversely proportional to moment of inertia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$E_J = BJ(J+1)$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$B = \frac{\hbar^2}{2I}$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$\Delta E = 2B$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VI</h3>
+                        <div class="related-topics-grid">
+                            <a href="vibrational-spectroscopy.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Vibrational Spectroscopy</span>
+                            </a>
+                            <a href="hydrogen-spectrum.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Hydrogen Spectrum</span>
+                            </a>
+                            <a href="selection-rules.html" class="related-topic-card">
+                                <span class="related-icon">📙</span>
+                                <span class="related-title">Selection Rules</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                <a href="hydrogen-spectrum.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌈</span>
+                                    <span class="sidebar-topic-name">Hydrogen Spectrum</span>
+                                </a>
+                                <a href="spin-orbit-coupling.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Spin-Orbit Coupling</span>
+                                </a>
+                                <a href="zeeman-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧲</span>
+                                    <span class="sidebar-topic-name">Zeeman Effect</span>
+                                </a>
+                                <a href="stark-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Stark Effect</span>
+                                </a>
+                                <a href="nmr-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧲</span>
+                                    <span class="sidebar-topic-name">NMR Spectroscopy</span>
+                                </a>
+                                <a href="esr-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">ESR Spectroscopy</span>
+                                </a>
+                                <a href="rotational-spectroscopy.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🌀</span>
+                                    <span class="sidebar-topic-name">Rotational Spectroscopy</span>
+                                </a>
+                                <a href="vibrational-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〰️</span>
+                                    <span class="sidebar-topic-name">Vibrational Spectroscopy</span>
+                                </a>
+                                <a href="selection-rules.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">✓</span>
+                                    <span class="sidebar-topic-name">Selection Rules</span>
+                                </a>
+                                <a href="hund-rules.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📋</span>
+                                    <span class="sidebar-topic-name">Hund's Rules</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

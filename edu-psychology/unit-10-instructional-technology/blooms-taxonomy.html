@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Bloom's Taxonomy is a hierarchical framework classifying educational objectives across cognitive, affective, and psychomotor domains — essential for curriculum design, lesson planning, and TRB question analysis.">
+    <meta name="keywords" content="Bloom's Taxonomy, Instructional Technology, PG TRB Paper II, Unit X">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Bloom's Taxonomy — Unit X | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-10-instructional-technology/blooms-taxonomy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;}
+        .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;}
+        .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;}
+        .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+
+        /* Stage overview cards */
+        .stage-overview-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+            gap:.85rem;
+            margin:1.25rem 0 1.75rem;
+        }
+        .stage-overview-card{
+            background:rgba(5,150,105,.06);
+            border:1px solid rgba(5,150,105,.2);
+            border-radius:10px;
+            padding:.9rem .85rem;
+            text-align:center;
+        }
+        .stage-overview-card .s-icon{font-size:2rem;display:block;margin-bottom:.35rem;}
+        .stage-overview-card .s-name{font-weight:700;font-size:.88rem;color:#059669;display:block;margin-bottom:.2rem;}
+        .stage-overview-card .s-age{font-size:.82rem;color:var(--text-muted,#6b7280);font-weight:600;display:block;margin-bottom:.15rem;}
+        .stage-overview-card .s-label{font-size:.78rem;color:var(--text-muted,#6b7280);line-height:1.35;}
+
+        /* Domain grid */
+        .domain-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+            gap:.75rem;
+            margin:1.1rem 0;
+        }
+        .domain-card{
+            border:1px solid rgba(5,150,105,.2);
+            border-radius:8px;
+            padding:.8rem .95rem;
+            background:rgba(5,150,105,.04);
+        }
+        .domain-card .d-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.35rem;}
+        .domain-card ul{margin:0;padding-left:1.1rem;font-size:.83rem;line-height:1.55;}
+        .domain-card ul li{margin-bottom:.25rem;}
+
+        /* Insight box */
+        .insight-box{
+            background:linear-gradient(135deg,rgba(5,150,105,.07),rgba(13,148,136,.05));
+            border-left:4px solid #059669;
+            border-radius:0 8px 8px 0;
+            padding:1rem 1.25rem;
+            margin:1.25rem 0;
+            font-size:.92rem;
+            line-height:1.65;
+            color:var(--text-secondary,#374151);
+        }
+        .insight-box strong{color:#059669;}
+
+        /* Concept chips */
+        .concept-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;}
+        .concept-chip{
+            background:rgba(5,150,105,.1);
+            color:#059669;
+            border:1px solid rgba(5,150,105,.25);
+            border-radius:20px;
+            padding:.28rem .75rem;
+            font-size:.8rem;
+            font-weight:600;
+        }
+
+        /* Comparison table */
+        .comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.87rem;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .85rem;text-align:left;}
+        .comp-table td{padding:.55rem .85rem;border-bottom:1px solid rgba(5,150,105,.15);vertical-align:top;line-height:1.5;}
+        .comp-table tr:last-child td{border-bottom:none;}
+        .comp-table tr:nth-child(even) td{background:rgba(5,150,105,.04);}
+
+        /* Marcia-style grid (used for level details) */
+        .level-detail-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+            gap:.75rem;
+            margin:1rem 0;
+        }
+        .level-detail-card{
+            border:1px solid rgba(5,150,105,.2);
+            border-radius:8px;
+            padding:.75rem .9rem;
+            background:rgba(5,150,105,.04);
+        }
+        .level-detail-card .ld-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.3rem;}
+        .level-detail-card .ld-def{font-size:.82rem;line-height:1.5;color:var(--text-secondary,#374151);}
+        .level-detail-card .ld-verbs{font-size:.78rem;color:#0d9488;font-weight:600;margin-top:.3rem;}
+
+        /* Section sub-heading */
+        .sub-heading{font-size:1rem;font-weight:700;color:#047857;margin:1.3rem 0 .55rem;border-bottom:2px solid #bbf7d0;padding-bottom:.3rem;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit X: Instructional Technology</a></li>
+                <li class="current" aria-current="page">Bloom's Taxonomy</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Instructional Technology</span>
+                            <span class="topic-reading-time">📖 18 min read</span>
+                        </div>
+                        <h1 class="topic-title">🧠 Bloom's Taxonomy</h1>
+                        <p class="topic-intro">Bloom's Taxonomy is a hierarchical framework classifying educational objectives across cognitive, affective, and psychomotor domains — essential for curriculum design, lesson planning, and PG TRB Paper II question analysis.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Unit X</span>
+                        </div>
+                    </header>
+
+                    <!-- Domain Overview Cards -->
+                    <div class="stage-overview-grid">
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🧠</span>
+                            <span class="s-name">Cognitive Domain</span>
+                            <span class="s-age">Bloom et al. (1956)</span>
+                            <span class="s-label">Thinking &amp; knowledge; 6 levels; Remember → Create</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">❤️</span>
+                            <span class="s-name">Affective Domain</span>
+                            <span class="s-age">Krathwohl et al. (1964)</span>
+                            <span class="s-label">Attitudes &amp; values; 5 levels; Receiving → Characterisation</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🏃</span>
+                            <span class="s-name">Psychomotor Domain</span>
+                            <span class="s-age">Simpson (1972)</span>
+                            <span class="s-label">Motor skills; 7 levels; Perception → Origination</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🔄</span>
+                            <span class="s-name">Revised Taxonomy</span>
+                            <span class="s-age">Anderson &amp; Krathwohl (2001)</span>
+                            <span class="s-label">Nouns → Verbs; Create at apex; 2-dimensional framework</span>
+                        </div>
+                    </div>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#cognitive-domain">1. Cognitive Domain &amp; Revised Taxonomy</a></li>
+                            <li><a href="#affective-psychomotor">2. Affective &amp; Psychomotor Domains</a></li>
+                            <li><a href="#application">3. Application in Curriculum &amp; Assessment</a></li>
+                            <li><a href="#comparison">4. Comparative Overview — All Three Domains</a></li>
+                            <li><a href="#practice">Practice Questions</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- SECTION 1: COGNITIVE DOMAIN -->
+                    <section class="content-section" id="cognitive-domain">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Cognitive Domain &amp; Revised Taxonomy
+                        </h2>
+                        <div class="section-content">
+                            <p>Benjamin Bloom and his colleagues published <em>Taxonomy of Educational Objectives, Handbook I: Cognitive Domain</em> in <strong>1956</strong>. The taxonomy organises educational objectives into a six-level hierarchy progressing from simple recall to complex evaluation. In <strong>2001</strong>, Lorin Anderson and David Krathwohl revised it — changing level names from nouns to verbs, swapping the top two levels, and adding a second dimension (Knowledge Types), placing <em>Create</em> at the apex.</p>
+
+                            <h3 class="sub-heading">Original (1956) vs Revised (2001) — Six Levels</h3>
+                            <table class="comp-table">
+                                <thead>
+                                    <tr><th>Level</th><th>Original Noun (1956)</th><th>Revised Verb (2001)</th><th>Type</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>Knowledge</td><td>Remember</td><td>LOTS</td></tr>
+                                    <tr><td>2</td><td>Comprehension</td><td>Understand</td><td>LOTS</td></tr>
+                                    <tr><td>3</td><td>Application</td><td>Apply</td><td>LOTS</td></tr>
+                                    <tr><td>4</td><td>Analysis</td><td>Analyse</td><td>HOTS</td></tr>
+                                    <tr><td>5</td><td>Synthesis</td><td>Evaluate</td><td>HOTS</td></tr>
+                                    <tr><td>6 — Highest</td><td>Evaluation</td><td>Create</td><td>HOTS</td></tr>
+                                </tbody>
+                            </table>
+
+                            <h3 class="sub-heading">Six Levels — Detailed Breakdown</h3>
+                            <div class="level-detail-grid">
+                                <div class="level-detail-card">
+                                    <div class="ld-title">1 — Remember (LOTS)</div>
+                                    <div class="ld-def">Retrieving facts and definitions from long-term memory. Involves recognition and recall.</div>
+                                    <div class="ld-verbs">Verbs: define, list, recall, identify, name, state, label, match</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">2 — Understand (LOTS)</div>
+                                    <div class="ld-def">Constructing meaning — interpreting, classifying, summarising, inferring, comparing, explaining.</div>
+                                    <div class="ld-verbs">Verbs: explain, summarise, classify, describe, interpret, paraphrase, compare</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">3 — Apply (LOTS)</div>
+                                    <div class="ld-def">Using procedures to carry out tasks or solve problems in new but familiar situations.</div>
+                                    <div class="ld-verbs">Verbs: solve, use, execute, demonstrate, calculate, carry out, show</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">4 — Analyse (HOTS)</div>
+                                    <div class="ld-def">Breaking material into parts; finding how each part relates to the whole structure.</div>
+                                    <div class="ld-verbs">Verbs: differentiate, organise, distinguish, examine, deconstruct, compare, contrast</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">5 — Evaluate (HOTS)</div>
+                                    <div class="ld-def">Making judgements based on criteria and standards; checking and critiquing.</div>
+                                    <div class="ld-verbs">Verbs: judge, critique, justify, assess, appraise, defend, recommend, prioritise</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">6 — Create (HOTS)</div>
+                                    <div class="ld-def">Generating something new — putting elements together to form a coherent original whole.</div>
+                                    <div class="ld-verbs">Verbs: design, construct, formulate, produce, devise, plan, invent, compose, generate</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Revised Taxonomy — Two-Dimensional Framework</h3>
+                            <p>Anderson &amp; Krathwohl (2001) added a <strong>Knowledge Dimension</strong> alongside the Cognitive Process Dimension, forming a 4×6 <em>Taxonomy Table</em>. Objectives are placed in the appropriate cell of this matrix.</p>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">📋 Factual Knowledge</div>
+                                    <ul>
+                                        <li>Basic elements — terminology, specific details and facts</li>
+                                        <li>Example: Chemical symbols, dates in history</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔗 Conceptual Knowledge</div>
+                                    <ul>
+                                        <li>Interrelationships among basics — categories, principles, theories, models</li>
+                                        <li>Example: Concept of photosynthesis, theory of evolution</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚙️ Procedural Knowledge</div>
+                                    <ul>
+                                        <li>How to do something — methods, algorithms, techniques, criteria</li>
+                                        <li>Example: Steps to solve a quadratic equation</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🪞 Metacognitive Knowledge</div>
+                                    <ul>
+                                        <li>Knowledge of one's own cognition and about cognition in general</li>
+                                        <li>Example: Knowing which study strategy works best for you</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📅 Original: 1956 (Bloom)</span>
+                                <span class="concept-chip">🔄 Revised: 2001 (Anderson &amp; Krathwohl)</span>
+                                <span class="concept-chip">📉 LOTS: Levels 1–3</span>
+                                <span class="concept-chip">📈 HOTS: Levels 4–6</span>
+                                <span class="concept-chip">🔁 Nouns → Verbs</span>
+                                <span class="concept-chip">🏆 Highest: Create (revised) / Evaluation (original)</span>
+                                <span class="concept-chip">📊 2-Dimensional Taxonomy Table</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> The most tested question: "Which is the highest level of Bloom's revised taxonomy?" → <strong>Create</strong>. In the <em>original</em>, highest = <strong>Evaluation</strong>. Key revision changes: (1) nouns → verbs; (2) Synthesis (5) and Evaluation (6) swapped — Evaluation moved down, Create placed at top. LOTS = Remember, Understand, Apply. HOTS = Analyse, Evaluate, Create.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2: AFFECTIVE & PSYCHOMOTOR -->
+                    <section class="content-section" id="affective-psychomotor">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Affective &amp; Psychomotor Domains
+                        </h2>
+                        <div class="section-content">
+                            <p>Bloom's 1956 work covered only the cognitive domain. Two companion volumes followed: the <strong>Affective Domain</strong> (Krathwohl, Bloom &amp; Masia, 1964) covering attitudes, values, and emotions; and the <strong>Psychomotor Domain</strong> (Simpson, 1972) covering physical and motor skills. Together, the three domains provide a holistic framework for complete educational objectives — often summarised as <em>Head (Cognitive), Heart (Affective), Hand (Psychomotor)</em>.</p>
+
+                            <h3 class="sub-heading">Affective Domain — Krathwohl, Bloom &amp; Masia (1964) — 5 Levels</h3>
+                            <div class="level-detail-grid">
+                                <div class="level-detail-card">
+                                    <div class="ld-title">1 — Receiving</div>
+                                    <div class="ld-def">Willingness to attend to a phenomenon; passive attention and awareness.</div>
+                                    <div class="ld-verbs">Verbs: listen, attend, notice, be aware of</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">2 — Responding</div>
+                                    <div class="ld-def">Active participation; reacting to the stimulus beyond just attending to it.</div>
+                                    <div class="ld-verbs">Verbs: participate, respond, comply, discuss, volunteer</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">3 — Valuing</div>
+                                    <div class="ld-def">Attaching worth or value to an object or behaviour; showing commitment.</div>
+                                    <div class="ld-verbs">Verbs: appreciate, value, demonstrate belief, prefer</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">4 — Organisation</div>
+                                    <div class="ld-def">Comparing, relating, and synthesising values into a coherent value system.</div>
+                                    <div class="ld-verbs">Verbs: organise, integrate, relate, prioritise, resolve conflicts</div>
+                                </div>
+                                <div class="level-detail-card">
+                                    <div class="ld-title">5 — Characterisation (Highest)</div>
+                                    <div class="ld-def">Values fully internalised into personality; consistent behaviour reflects deeply held value system.</div>
+                                    <div class="ld-verbs">Verbs: display, exemplify, practise, embody, revise lifestyle</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Psychomotor Domain — Simpson (1972) — 7 Levels</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">1️⃣ Perception</div>
+                                    <ul>
+                                        <li>Using sensory cues to guide motor activity</li>
+                                        <li>Becoming aware of environmental stimuli</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">2️⃣ Set</div>
+                                    <ul>
+                                        <li>Readiness to act — mental, physical, and emotional preparation</li>
+                                        <li>Knowing what to do before doing it</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">3️⃣ Guided Response</div>
+                                    <ul>
+                                        <li>Early stages of learning a complex skill under guidance</li>
+                                        <li>Trial and error; imitation of a model</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">4️⃣ Mechanism</div>
+                                    <ul>
+                                        <li>Intermediate stage — learned responses become habitual</li>
+                                        <li>Some confidence and proficiency in the skill</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">5️⃣ Complex Overt Response</div>
+                                    <ul>
+                                        <li>Skilled, automatic performance of complex movements</li>
+                                        <li>Accuracy, speed, and efficiency — no hesitation</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">6️⃣ Adaptation</div>
+                                    <ul>
+                                        <li>Well-developed skills modified to fit new or unusual situations</li>
+                                        <li>Adjusting performance to meet different conditions</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">7️⃣ Origination (Highest)</div>
+                                    <ul>
+                                        <li>Creating entirely new movement patterns for a specific situation</li>
+                                        <li>Highest creativity in physical performance</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p><strong>Harrow's Psychomotor Taxonomy (1972)</strong> provides an alternative 6-level classification: Reflex Movements → Basic Fundamental Movements → Perceptual Abilities → Physical Abilities → Skilled Movements → Non-Discursive Communication. Simpson's taxonomy is standard for PG TRB Paper II.</p>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">❤️ Affective: Krathwohl (1964) — 5 levels</span>
+                                <span class="concept-chip">🏆 Highest Affective: Characterisation</span>
+                                <span class="concept-chip">🏃 Psychomotor: Simpson (1972) — 7 levels</span>
+                                <span class="concept-chip">🏆 Highest Psychomotor: Origination</span>
+                                <span class="concept-chip">🔁 Harrow: 6-level alternative</span>
+                                <span class="concept-chip">🤝 Head + Heart + Hand</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> "Receiving, Responding, Valuing, Organisation, Characterisation" → <strong>Affective Domain</strong> by Krathwohl (1964), 5 levels. "Perception, Set, Guided Response, Mechanism, Complex Overt Response, Adaptation, Origination" → <strong>Psychomotor Domain</strong> by Simpson (1972), 7 levels. Highest affective = <strong>Characterisation</strong>. Highest psychomotor = <strong>Origination</strong>. Do not confuse Affective (5 levels) with Psychomotor (7 levels).
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: APPLICATION -->
+                    <section class="content-section" id="application">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Application in Curriculum &amp; Assessment
+                        </h2>
+                        <div class="section-content">
+                            <p>Bloom's Taxonomy is a practical tool teachers use daily for writing instructional objectives, designing lesson plans, selecting teaching strategies, and constructing evaluation tools. Understanding its application is central to PG TRB Paper II, which tests candidates' ability to link objectives to appropriate activities and assessment tasks.</p>
+
+                            <h3 class="sub-heading">Writing Behavioural Objectives (ABCD Model)</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">✏️ Remember-level Objective</div>
+                                    <ul>
+                                        <li>"Students will <strong>define</strong> osmosis without reference to notes."</li>
+                                        <li>Bloom verb: define, list, state, name</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">💬 Understand-level Objective</div>
+                                    <ul>
+                                        <li>"Students will <strong>explain</strong> photosynthesis in their own words."</li>
+                                        <li>Bloom verb: explain, describe, interpret</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔧 Apply-level Objective</div>
+                                    <ul>
+                                        <li>"Students will <strong>solve</strong> linear equations using substitution."</li>
+                                        <li>Bloom verb: solve, use, demonstrate</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔍 Analyse-level Objective</div>
+                                    <ul>
+                                        <li>"Students will <strong>compare</strong> economic policies of India and China."</li>
+                                        <li>Bloom verb: compare, contrast, differentiate</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚖️ Evaluate-level Objective</div>
+                                    <ul>
+                                        <li>"Students will <strong>justify</strong> the need for environmental legislation."</li>
+                                        <li>Bloom verb: justify, judge, critique, defend</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎨 Create-level Objective</div>
+                                    <ul>
+                                        <li>"Students will <strong>design</strong> a model of the solar system."</li>
+                                        <li>Bloom verb: design, construct, formulate, plan</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Bloom's in Lesson Planning &amp; Assessment Design</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">📋 Lesson Plan Application</div>
+                                    <ul>
+                                        <li>Begin with Remember (review prior knowledge)</li>
+                                        <li>Core instruction: Understand → Apply</li>
+                                        <li>Extension: Analyse → Evaluate → Create</li>
+                                        <li>LOTS scaffold HOTS — never skip the lower levels</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📝 Assessment Design</div>
+                                    <ul>
+                                        <li>Remember: MCQ recall, fill-in-blank, matching</li>
+                                        <li>Understand: short-answer explanations</li>
+                                        <li>Apply: problem-solving tasks</li>
+                                        <li>Analyse/Evaluate: essays, case studies, debates</li>
+                                        <li>Create: projects, design tasks, research reports</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">💻 Bloom's Digital Taxonomy (Churches, 2008)</div>
+                                    <ul>
+                                        <li>Remember: bookmarking, googling, tagging</li>
+                                        <li>Understand: blogging, annotating, categorising</li>
+                                        <li>Apply: running simulations, editing media</li>
+                                        <li>Analyse: mashing, linking, reverse-engineering</li>
+                                        <li>Evaluate: commenting, reviewing, moderating</li>
+                                        <li>Create: programming, publishing, designing</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎯 TRB Paper II Context</div>
+                                    <ul>
+                                        <li>Questions test HOTS — Analyse, Evaluate, Create</li>
+                                        <li>NCF 2005 recommends HOTS-based assessment</li>
+                                        <li>Bloom's Mastery Learning: all can learn given time</li>
+                                        <li>Vague verbs banned: "know," "understand" not acceptable in objectives</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📐 ABCD Model for Objectives</span>
+                                <span class="concept-chip">🏫 Lesson Plan Scaffolding</span>
+                                <span class="concept-chip">💻 Bloom's Digital Taxonomy (Churches)</span>
+                                <span class="concept-chip">🎯 TRB: HOTS Focus</span>
+                                <span class="concept-chip">📚 Bloom's Mastery Learning</span>
+                                <span class="concept-chip">🚫 No Vague Verbs in Objectives</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> "A teacher asks students to design a unit plan" → <strong>Create</strong> level. "Compare and contrast two theories" → <strong>Analyse</strong>. "Justify the revision of Bloom's taxonomy" → <strong>Evaluate</strong>. Bloom's taxonomy is used in: (1) writing objectives, (2) selecting strategies, (3) designing assessments. The <strong>ABCD model</strong> (Audience, Behaviour, Condition, Degree) is the standard format for writing Bloom's-aligned objectives.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: COMPARATIVE OVERVIEW -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Comparative Overview — All Three Domains
+                        </h2>
+                        <div class="section-content">
+                            <p>This master comparison table integrates all three taxonomic domains — the format most commonly tested in PG TRB Paper II. Know each row fully.</p>
+                            <table class="comp-table">
+                                <thead>
+                                    <tr>
+                                        <th>Aspect</th>
+                                        <th>🧠 Cognitive Domain</th>
+                                        <th>❤️ Affective Domain</th>
+                                        <th>🏃 Psychomotor Domain</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Author(s)</strong></td>
+                                        <td>Bloom et al.</td>
+                                        <td>Krathwohl, Bloom &amp; Masia</td>
+                                        <td>Simpson</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Year</strong></td>
+                                        <td>1956 (revised 2001)</td>
+                                        <td>1964</td>
+                                        <td>1972</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Focus</strong></td>
+                                        <td>Thinking, knowledge, intellectual skills</td>
+                                        <td>Attitudes, values, emotions, feelings</td>
+                                        <td>Physical movement, motor skills, coordination</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Number of Levels</strong></td>
+                                        <td>6</td>
+                                        <td>5</td>
+                                        <td>7</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lowest Level</strong></td>
+                                        <td>Remember (Knowledge)</td>
+                                        <td>Receiving</td>
+                                        <td>Perception</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Highest Level</strong></td>
+                                        <td>Create (original: Evaluation)</td>
+                                        <td>Characterisation</td>
+                                        <td>Origination</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Middle Levels</strong></td>
+                                        <td>Understand, Apply, Analyse, Evaluate</td>
+                                        <td>Responding, Valuing, Organisation</td>
+                                        <td>Set, Guided Response, Mechanism, Complex Overt Response, Adaptation</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Nickname</strong></td>
+                                        <td>Head (intellectual)</td>
+                                        <td>Heart (emotional)</td>
+                                        <td>Hand (physical)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Example Objective</strong></td>
+                                        <td>"Students will design a lesson plan"</td>
+                                        <td>"Students will demonstrate respect for cultural diversity"</td>
+                                        <td>"Students will perform a chemistry experiment accurately"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="insight-box">
+                                <strong>Quick Recall for TRB:</strong> 1. Cognitive = 6 levels, highest <strong>Create</strong> (revised) / <strong>Evaluation</strong> (original). 2. Affective = 5 levels, highest <strong>Characterisation</strong>. 3. Psychomotor (Simpson) = 7 levels, highest <strong>Origination</strong>. 4. LOTS = Levels 1–3; HOTS = Levels 4–6. 5. Revised taxonomy changed nouns → verbs and moved <strong>Create to apex</strong>. 6. Bloom's is used in objective writing, lesson planning, and assessment design.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">✎</span>
+                            Practice Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Bloom's Taxonomy for PG TRB Paper II.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit X</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>MCQ</strong> Format</span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit10&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            <a href="levels-of-teaching.html" class="related-topic-card">
+                                <span class="related-icon">📊</span>
+                                <span class="related-title">Levels of Teaching</span>
+                            </a>
+                            <a href="instructional-design.html" class="related-topic-card">
+                                <span class="related-icon">🎨</span>
+                                <span class="related-title">Instructional Design</span>
+                            </a>
+                            <a href="ict-tools-moocs-lms.html" class="related-topic-card">
+                                <span class="related-icon">🌐</span>
+                                <span class="related-title">ICT Tools, MOOCs &amp; LMS</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit X Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="blooms-taxonomy.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🧠</span>
+                                    <span class="sidebar-topic-name">Bloom's Taxonomy</span>
+                                </a>
+                                <a href="levels-of-teaching.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Levels of Teaching</span>
+                                </a>
+                                <a href="instructional-design.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🎨</span>
+                                    <span class="sidebar-topic-name">Instructional Design</span>
+                                </a>
+                                <a href="programmed-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Programmed Learning</span>
+                                </a>
+                                <a href="ict-tools-moocs-lms.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌐</span>
+                                    <span class="sidebar-topic-name">ICT Tools, MOOCs &amp; LMS</span>
+                                </a>
+                                <a href="smart-blended-flipped-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🏫</span>
+                                    <span class="sidebar-topic-name">SMART, Blended &amp; Flipped Learning</span>
+                                </a>
+                                <a href="ar-vr-virtual-modes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🥽</span>
+                                    <span class="sidebar-topic-name">AR, VR &amp; Virtual Modes of Learning</span>
+                                </a>
+                                <a href="ai-in-education.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🤖</span>
+                                    <span class="sidebar-topic-name">AI in Education</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+</body>
+</html>

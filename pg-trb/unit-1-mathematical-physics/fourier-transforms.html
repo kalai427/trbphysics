@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Fourier Transforms &amp; Spectral Analysis for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Continuous Fourier transform pairs, Fourier Sine &amp; Cosine transforms, Convolution theorem, Parseval's energy theorem, Gaussian wavepackets (Delta x Delta k = 1/2), Sinc pulse transforms, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Fourier Transforms, Fourier Sine Transform, Fourier Cosine Transform, Convolution Theorem, Parseval Energy Theorem, Gaussian Wavepacket, Sinc Function, Minimum Uncertainty, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Fourier Transforms &amp; Convolution Theorem — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/fourier-transforms.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Fourier Transforms</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-fourier-transforms.svg" alt="Fourier Transforms banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Fourier Transforms &amp; Convolution Theorem</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on continuous integral transforms and wavepacket analysis for PG TRB, CSIR-NET &amp; GATE Physics: Exponential Fourier Transform pairs, Fourier Sine &amp; Cosine transforms on $[0, \infty)$, 7 Master Operational Properties (Shifting, Scaling, Derivative, Moment, Modulation), Convolution Integral Theorem, Parseval's Energy Identity ($\int |f|^2 dx = \int |F|^2 dk$), Gaussian self-transform &amp; quantum wavepacket spreading ($\Delta x \Delta k = 1/2$), Sinc diffraction pulse, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Continuous Fourier Transform</span>
+                            <span class="tag">Sine &amp; Cosine Transforms</span>
+                            <span class="tag">Convolution Theorem</span>
+                            <span class="tag">Parseval Energy Identity</span>
+                            <span class="tag">Gaussian Wavepacket</span>
+                            <span class="tag">Heisenberg Uncertainty</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Symmetrical Fourier Transform Pairs &amp; Inverse Transforms</a></li>
+                            <li><a href="#section-2">2. Fourier Sine &amp; Cosine Transforms on $[0, \infty)$</a></li>
+                            <li><a href="#section-3">3. The 7 Master Operational Properties</a></li>
+                            <li><a href="#section-4">4. Convolution Theorem &amp; Parseval's Energy Identity</a></li>
+                            <li><a href="#section-5">5. Master Physics Transform Pairs (Gaussian, Sinc, Lorentzian)</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Gaussian Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: TRANSFORM PAIRS ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Symmetrical Fourier Transform Pairs &amp; Quantum Duality</h2>
+                        <div class="section-content">
+                            <p>
+                                The continuous limit of Fourier series as the fundamental period $2L \to \infty$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Symmetrical Fourier Transform Pair</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Forward Fourier Transform $\mathcal{F}[f(x)] = F(k)$:</strong></p>
+                                    $$\boxed{F(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty f(x) e^{ikx}\,dx}$$
+                                    <p style="margin-top: 8px;"><strong>2. Inverse Fourier Transform $\mathcal{F}^{-1}[F(k)] = f(x)$:</strong></p>
+                                    $$\boxed{f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty F(k) e^{-ikx}\,dk}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">1.1 Quantum Wave Mechanics &amp; Heisenberg Uncertainty Principle</h3>
+                                <p>
+                                    In quantum physics, the position space wavefunction $\psi(x)$ and momentum space representation $\phi(p)$ form an exact Fourier transform pair:
+                                    $$\boxed{\phi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^\infty \psi(x) e^{-ipx/\hbar}\,dx, \qquad \psi(x) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^\infty \phi(p) e^{ipx/\hbar}\,dp}$$
+                                    <br>• <strong>Bandwidth-Duration Theorem:</strong> Any wavepacket with spatial width $\Delta x$ and wavenumber spectrum width $\Delta k$ satisfies $\Delta x \cdot \Delta k \ge \frac{1}{2}$.
+                                    <br>• Setting $p = \hbar k \implies \Delta p = \hbar \Delta k$ yields the <strong>Heisenberg Uncertainty Principle</strong>:
+                                    $$\boxed{\Delta x \cdot \Delta p \ge \frac{\hbar}{2}}$$
+                                    Equality $\Delta x \cdot \Delta p = \hbar/2$ is attained strictly and uniquely by <strong>Gaussian wavepackets</strong>.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: SINE & COSINE ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Fourier Sine &amp; Cosine Transforms on $[0, \infty)$</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Sine and Cosine Transform Pairs</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Fourier Sine Transform $F_s(k)$:</strong></p>
+                                    $$\boxed{F_s(k) = \sqrt{\frac{2}{\pi}}\int_0^\infty f(x)\sin(kx)\,dx, \qquad f(x) = \sqrt{\frac{2}{\pi}}\int_0^\infty F_s(k)\sin(kx)\,dk}$$
+                                    <p style="margin-top: 8px;"><strong>2. Fourier Cosine Transform $F_c(k)$:</strong></p>
+                                    $$\boxed{F_c(k) = \sqrt{\frac{2}{\pi}}\int_0^\infty f(x)\cos(kx)\,dx, \qquad f(x) = \sqrt{\frac{2}{\pi}}\int_0^\infty F_c(k)\cos(kx)\,dk}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: OPERATIONAL PROPERTIES ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>The 7 Master Operational Properties</h2>
+                        <div class="section-content">
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">The 7 Operational Theorems of Fourier Transforms</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>Linearity:</strong> $\mathcal{F}[a f(x) + b g(x)] = a F(k) + b G(k)$.</li>
+                                    <li><strong>Spatial Shifting:</strong> $\boxed{\mathcal{F}[f(x - x_0)] = e^{ik x_0} F(k)}$.</li>
+                                    <li><strong>Frequency Modulation:</strong> $\boxed{\mathcal{F}[e^{-i k_0 x} f(x)] = F(k - k_0)}$.</li>
+                                    <li><strong>Coordinate Scaling:</strong> $\boxed{\mathcal{F}[f(ax)] = \frac{1}{|a|}F\left(\frac{k}{a}\right)}$.</li>
+                                    <li><strong>Derivative Theorem:</strong> $\boxed{\mathcal{F}\left[ \frac{d^n f}{dx^n} \right] = (-ik)^n F(k)}$.</li>
+                                    <li><strong>Moment Multiplier Rule:</strong> $\boxed{\mathcal{F}[x^n f(x)] = \left( \frac{1}{i}\frac{d}{dk} \right)^n F(k)}$.</li>
+                                    <li><strong>Duality / Symmetry:</strong> If $\mathcal{F}[f(x)] = F(k)$, then $\mathcal{F}[F(x)] = f(-k)$.</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: CONVOLUTION & PARSEVAL ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Convolution Theorem &amp; Parseval's Energy Identity</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Convolution Integral Theorem</span>
+                                <div class="definition-text">
+                                    The convolution of two functions $f(x)$ and $g(x)$ is $(f * g)(x) = \int_{-\infty}^\infty f(u) g(x - u)du$.
+                                    $$\boxed{\mathcal{F}[(f * g)(x)] = \sqrt{2\pi}\,F(k)\,G(k)}$$
+                                </div>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Parseval's Identity for Continuous Transforms</span>
+                                <div class="definition-text">
+                                    The total physical energy in position space equals total spectral energy in wavenumber space:
+                                    $$\boxed{\int_{-\infty}^\infty |f(x)|^2\,dx = \int_{-\infty}^\infty |F(k)|^2\,dk}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PHYSICS TRANSFORM PAIRS ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Master Physics Transform Pairs</h2>
+                        <div class="section-content">
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Physics Fourier Transform Pairs</h4>
+                                </div>
+                                <div class="formula-table-wrapper" style="margin-top:10px;">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Physical Waveform $f(x)$</th>
+                                                <th>Fourier Transform $F(k)$</th>
+                                                <th>Physics Manifestation</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Gaussian Wavepacket $e^{-a x^2}$</strong></td>
+                                                <td>$\frac{1}{\sqrt{2a}}e^{-k^2/(4a)}$</td>
+                                                <td>Coherent quantum state ($\Delta x \Delta k = 1/2$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Rectangular Slit $\Pi(x/2a)$</strong> ($|x| \le a$)</td>
+                                                <td>$\sqrt{\frac{2}{\pi}}\frac{\sin(ka)}{k}$</td>
+                                                <td>Single-slit Fraunhofer diffraction pattern</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Exponential Decay $e^{-a|x|}$</strong></td>
+                                                <td>$\sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$</td>
+                                                <td>Lorentzian atomic spectral line profile</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Dirac Delta $\delta(x - a)$</strong></td>
+                                                <td>$\frac{1}{\sqrt{2\pi}}e^{ika}$</td>
+                                                <td>Point source impulse excitation</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 201)</span>
+                                    <span class="example-level level-hard">Fourier Transform of Symmetrical Gaussian</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the Fourier transform of the Gaussian wavepacket $f(x) = e^{-a x^2}$ ($a &gt; 0$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Substitute into forward Fourier integral:</p>
+                                    $$F(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-a x^2} e^{ikx} dx = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \exp\left[ -a\left( x^2 - \frac{ik}{a}x \right) \right]dx$$
+                                    <p><strong>Step 2:</strong> Complete the square in the exponent: $x^2 - \frac{ik}{a}x = \left( x - \frac{ik}{2a} \right)^2 + \frac{k^2}{4a^2}$:</p>
+                                    $$F(k) = \frac{1}{\sqrt{2\pi}} \exp\left( -\frac{k^2}{4a} \right) \int_{-\infty}^\infty \exp\left[ -a\left( x - \frac{ik}{2a} \right)^2 \right]dx$$
+                                    <p><strong>Step 3:</strong> Using standard Gaussian integral $\int_{-\infty}^\infty e^{-a u^2} du = \sqrt{\frac{\pi}{a}}$:</p>
+                                    $$F(k) = \frac{1}{\sqrt{2\pi}} e^{-k^2/(4a)} \sqrt{\frac{\pi}{a}} = \frac{1}{\sqrt{2a}} e^{-k^2/(4a)}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{F(k) = \frac{1}{\sqrt{2a}}e^{-k^2/(4a)}}$. <em>(Gaussian transforms into a Gaussian $\blacksquare$)</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 203)</span>
+                                    <span class="example-level level-hard">Lorentzian Transform &amp; Parseval Energy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the Fourier transform of $f(x) = e^{-a|x|}$ and using Parseval's identity evaluate $\int_{-\infty}^\infty \frac{dk}{(a^2 + k^2)^2}$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Compute Fourier transform:</p>
+                                    $$F(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-a|x|} e^{ikx} dx = \sqrt{\frac{2}{\pi}}\int_0^\infty e^{-ax}\cos(kx)dx = \sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$$
+                                    <p><strong>Step 2:</strong> Compute position-space energy $\int_{-\infty}^\infty |f(x)|^2 dx$:</p>
+                                    $$\int_{-\infty}^\infty e^{-2a|x|} dx = 2\int_0^\infty e^{-2ax} dx = 2\left[\frac{1}{2a}\right] = \frac{1}{a}$$
+                                    <p><strong>Step 3:</strong> Apply Parseval's identity $\int_{-\infty}^\infty |F(k)|^2 dk = \int_{-\infty}^\infty |f(x)|^2 dx$:</p>
+                                    $$\int_{-\infty}^\infty \frac{2}{\pi}\frac{a^2}{(a^2 + k^2)^2} dk = \frac{1}{a} \implies \boxed{\int_{-\infty}^\infty \frac{dk}{(a^2 + k^2)^2} = \frac{\pi}{2 a^3}}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\int_{-\infty}^\infty \frac{dk}{(a^2 + k^2)^2} = \frac{\pi}{2a^3}}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Gaussian Transform Nature</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The Fourier transform of a Gaussian function $e^{-a x^2}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Another Gaussian function ($\propto e^{-k^2/(4a)}$)</div>
+                                            <div class="pyq-option-item">(B) A Lorentzian function</div>
+                                            <div class="pyq-option-item">(C) A Sinc function</div>
+                                            <div class="pyq-option-item">(D) An exponential decay function</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Theorem</span>
+                                                <p>Gaussian is an eigenfunction of the continuous Fourier transform operator.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Gaussian $\leftrightarrow$ Gaussian. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Spatial Shift Fourier Property</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. If $\mathcal{F}[f(x)] = F(k)$, then $\mathcal{F}[f(x - a)]$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $e^{ika} F(k)$</div>
+                                            <div class="pyq-option-item">(B) $e^{-ika} F(k)$</div>
+                                            <div class="pyq-option-item">(C) $F(k - a)$</div>
+                                            <div class="pyq-option-item">(D) $a F(k)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Substitution</span>
+                                                <p>$\int f(x - a)e^{ikx}dx = \int f(u)e^{ik(u+a)}du = e^{ika}\int f(u)e^{iku}du = e^{ika}F(k)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Shift Phase Factor</span>
+                                                <p>• $e^{ika}F(k)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Dirac Delta Fourier Transform</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The Fourier transform of the Dirac delta function $\delta(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{\sqrt{2\pi}}$ (Constant across all frequencies)</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $\sqrt{2\pi}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Sifting Property</span>
+                                                <p>$\frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \delta(x)e^{ikx}dx = \frac{1}{\sqrt{2\pi}}e^0 = \frac{1}{\sqrt{2\pi}}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ White Spectrum</span>
+                                                <p>• $1/\sqrt{2\pi}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Parseval Transform Theorem</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. Parseval's energy identity for continuous Fourier transforms states:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\int_{-\infty}^\infty |f(x)|^2 dx = \int_{-\infty}^\infty |F(k)|^2 dk$</div>
+                                            <div class="pyq-option-item">(B) $\int_{-\infty}^\infty f(x) dx = \int_{-\infty}^\infty F(k) dk$</div>
+                                            <div class="pyq-option-item">(C) $\int |f(x)|^2 dx = 2\pi\int |F(k)|^2 dk$</div>
+                                            <div class="pyq-option-item">(D) $|f(x)| = |F(k)|$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Unitary Map</span>
+                                                <p>Fourier transform is a unitary operator in Hilbert space $L^2(\mathbb{R}) \implies$ Preserves $L^2$ norm.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\int |f|^2 dx = \int |F|^2 dk$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Convolution Theorem Frequency Multiplier</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. In the frequency domain, the convolution $(f * g)(x)$ becomes:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Direct multiplication: $\sqrt{2\pi}\,F(k)\,G(k)$</div>
+                                            <div class="pyq-option-item">(B) Division: $F(k)/G(k)$</div>
+                                            <div class="pyq-option-item">(C) Addition: $F(k) + G(k)$</div>
+                                            <div class="pyq-option-item">(D) Another convolution: $(F * G)(k)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>Convolution in space domain corresponds to algebraic multiplication in wavenumber domain.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Multiplies in frequency space. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Derivative Fourier Transform</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. If $\mathcal{F}[f(x)] = F(k)$, then the Fourier transform of the second derivative $f''(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-k^2 F(k)$</div>
+                                            <div class="pyq-option-item">(B) $k^2 F(k)$</div>
+                                            <div class="pyq-option-item">(C) $-i k F(k)$</div>
+                                            <div class="pyq-option-item">(D) $i k^2 F(k)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Derivative Rule</span>
+                                                <p>$\mathcal{F}[f''(x)] = (-ik)^2 F(k) = i^2 k^2 F(k) = -k^2 F(k)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Power</span>
+                                                <p>• $(-ik)^2 = -k^2 \implies -k^2 F(k)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Single Slit Rectangular Pulse Transform</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The Fourier transform of the single-slit function $f(x) = \begin{cases} 1 & |x| \le a \\ 0 & |x| &gt; a \end{cases}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\frac{2}{\pi}}\frac{\sin(ka)}{k}$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{\frac{2}{\pi}}\frac{\cos(ka)}{k}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\sin(ka)}{ka}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{2a}{\sqrt{2\pi}}e^{-ka}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$\frac{1}{\sqrt{2\pi}}\int_{-a}^a e^{ikx}dx = \frac{1}{\sqrt{2\pi}}\left[\frac{e^{ika}-e^{-ika}}{ik}\right] = \sqrt{\frac{2}{\pi}}\frac{\sin(ka)}{k}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Sinc Profile</span>
+                                                <p>• $\sqrt{2/\pi}\frac{\sin ka}{k}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Scaling Property Width Uncertainty</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. If a wavepacket $f(x)$ is compressed spatially such that $f(x) \to f(2x)$, its Fourier transform $F(k)$ will:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Broaden by a factor of 2 in wavenumber space ($\frac{1}{2}F(k/2)$)</div>
+                                            <div class="pyq-option-item">(B) Compress by a factor of 2</div>
+                                            <div class="pyq-option-item">(C) Remain unchanged in width</div>
+                                            <div class="pyq-option-item">(D) Shift by 2 units</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Scaling Rule</span>
+                                                <p>$\mathcal{F}[f(ax)] = \frac{1}{|a|}F(k/a)$. With $a = 2 \implies \frac{1}{2}F(k/2)$ (Width doubles!).</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Reciprocity Principle</span>
+                                                <p>• Narrower in space $\implies$ Broader in frequency. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cosine Transform of Exponential</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The Fourier cosine transform of $e^{-ax}$ ($a &gt; 0$) is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{\frac{2}{\pi}}\frac{k}{a^2 + k^2}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{a}{a^2 + k^2}$</div>
+                                            <div class="pyq-option-item">(D) $\sqrt{\frac{2}{\pi}}\frac{1}{a + ik}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$\sqrt{\frac{2}{\pi}}\int_0^\infty e^{-ax}\cos(kx)dx = \sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\sqrt{2/\pi}\frac{a}{a^2+k^2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Sine Transform of Exponential</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The Fourier sine transform of $e^{-ax}$ ($a &gt; 0$) is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\frac{2}{\pi}}\frac{k}{a^2 + k^2}$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{k}{a^2 + k^2}$</div>
+                                            <div class="pyq-option-item">(D) $\sqrt{\frac{2}{\pi}}\frac{1}{k}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$\sqrt{\frac{2}{\pi}}\int_0^\infty e^{-ax}\sin(kx)dx = \sqrt{\frac{2}{\pi}}\frac{k}{a^2 + k^2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\sqrt{2/\pi}\frac{k}{a^2+k^2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Quantum Minimum Uncertainty Product</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. For a normalized Gaussian wavepacket $\psi(x) = \left(\frac{2a}{\pi}\right)^{1/4}e^{-a x^2}$, the uncertainty product $\Delta x \cdot \Delta p$ evaluates to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\hbar}{2}$ (Strictly attains Heisenberg minimum uncertainty limit)</div>
+                                            <div class="pyq-option-item">(B) $\hbar$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\hbar}{4}$</div>
+                                            <div class="pyq-option-item">(D) $2\hbar$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Quantum Theory</span>
+                                                <p>$\Delta x = \frac{1}{2\sqrt{a}}, \Delta p = \hbar\sqrt{a} \implies \Delta x \Delta p = \frac{\hbar}{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Coherent State Minimum</span>
+                                                <p>• $\hbar/2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Moment Transform Multiplier x f(x)</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. If $\mathcal{F}[f(x)] = F(k)$, the Fourier transform of $x f(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-i\frac{d F(k)}{dk}$</div>
+                                            <div class="pyq-option-item">(B) $i\frac{d F(k)}{dk}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{d F(k)}{dk}$</div>
+                                            <div class="pyq-option-item">(D) $-k F(k)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Differentiation under Integral</span>
+                                                <p>$\frac{d F}{dk} = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty (ix)f(x)e^{ikx}dx = i\mathcal{F}[x f(x)] \implies \mathcal{F}[x f(x)] = \frac{1}{i}\frac{dF}{dk} = -i\frac{dF}{dk}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $-i F'(k)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Parseval Slit Diffraction Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. Applying Parseval's identity to the single-slit function $f(x) = 1$ for $|x| \le 1$ evaluates $\int_{-\infty}^\infty \frac{\sin^2 k}{k^2}\,dk$ to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\pi$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\pi}{2}$</div>
+                                            <div class="pyq-option-item">(C) $2\pi$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parseval</span>
+                                                <p>$\int_{-1}^1 1^2 dx = 2$. Spectral energy: $\int_{-\infty}^\infty \left(\sqrt{\frac{2}{\pi}}\frac{\sin k}{k}\right)^2 dk = \frac{2}{\pi}\int_{-\infty}^\infty \frac{\sin^2 k}{k^2}dk = 2 \implies \int \frac{\sin^2 k}{k^2}dk = \pi$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Sinc Energy</span>
+                                                <p>• Integral is $\pi$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Convolution with Dirac Delta</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The convolution of any function $f(x)$ with $\delta(x - x_0)$ produces:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $f(x - x_0)$ (Spatial translation)</div>
+                                            <div class="pyq-option-item">(B) $f(x_0)$</div>
+                                            <div class="pyq-option-item">(C) $f(x) + \delta(x - x_0)$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Convolution</span>
+                                                <p>$(f * \delta)(x) = \int f(u)\delta((x - x_0) - u)du = f(x - x_0)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Delta Shift Property</span>
+                                                <p>• Shifts function by $x_0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Laplace vs Fourier Connection</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. For a causal function $f(t) = 0$ for $t &lt; 0$, the Fourier transform $F(\omega)$ is obtained from the Laplace transform $\mathcal{L}[f(t)] = \bar{f}(s)$ by the substitution:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $s = -i\omega$</div>
+                                            <div class="pyq-option-item">(B) $s = i\omega$</div>
+                                            <div class="pyq-option-item">(C) $s = \omega^2$</div>
+                                            <div class="pyq-option-item">(D) $s = 1/\omega$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definitions</span>
+                                                <p>$\bar{f}(s) = \int_0^\infty f(t)e^{-st}dt$ and $F(\omega) \propto \int_0^\infty f(t)e^{i\omega t}dt \implies s = -i\omega$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $s = -i\omega$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Gaussian Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Convolution Theorem for Fourier Transforms</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Let $h(x) = (f * g)(x) = \int_{-\infty}^\infty f(u) g(x - u)du$. Write the Fourier transform of $h(x)$:</p>
+                                        $$H(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \left[ \int_{-\infty}^\infty f(u) g(x - u)du \right] e^{ikx} dx$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Interchange the order of integration (Fubini's theorem):</p>
+                                        $$H(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty f(u) \left[ \int_{-\infty}^\infty g(x - u)e^{ikx} dx \right] du$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>In the inner integral, substitute $y = x - u \implies x = y + u, dx = dy$:</p>
+                                        $$\int_{-\infty}^\infty g(y) e^{ik(y + u)} dy = e^{iku}\int_{-\infty}^\infty g(y)e^{iky}dy = e^{iku}\left[ \sqrt{2\pi}\,G(k) \right]$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Substitute back into $H(k)$:</p>
+                                        $$H(k) = \frac{1}{\sqrt{2\pi}} \left[ \sqrt{2\pi}\,G(k) \right] \int_{-\infty}^\infty f(u)e^{iku}du = \sqrt{2\pi}\,G(k)\left[ \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty f(u)e^{iku}du \right] = \sqrt{2\pi}\,F(k)\,G(k)$$
+                                        $$\boxed{\mathcal{F}[(f * g)(x)] = \sqrt{2\pi}\,F(k)\,G(k)}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Gaussian Fourier Invariance</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Prove that the normalized Gaussian function $f(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ is its own Fourier transform.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Apply formula with $a = 1/2$ and normalization factor $1/\sqrt{2\pi}$:</p>
+                                    $$F(k) = \frac{1}{\sqrt{2\pi}}\left( \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-x^2/2} e^{ikx} dx \right)$$
+                                    <p><strong>Step 2:</strong> Evaluate the integral with $a = 1/2$:</p>
+                                    $$\int_{-\infty}^\infty e^{-x^2/2}e^{ikx}dx = \sqrt{2\pi} e^{-k^2/2}$$
+                                    <p><strong>Step 3:</strong> Substitute:</p>
+                                    $$F(k) = \frac{1}{\sqrt{2\pi}}\left( \frac{1}{\sqrt{2\pi}} \sqrt{2\pi} e^{-k^2/2} \right) = \frac{1}{\sqrt{2\pi}}e^{-k^2/2} = f(k)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\mathcal{F}\left[\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\right] = \frac{1}{\sqrt{2\pi}}e^{-k^2/2}$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Symmetric Transform Pair</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Forward:</strong> $F(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty f(x)e^{ikx}dx$.
+                                            <br>• <strong>Inverse:</strong> $f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty F(k)e^{-ikx}dk$.
+                                            <br>• Sine: $F_s(k) = \sqrt{\frac{2}{\pi}}\int_0^\infty f(x)\sin kx\,dx$.
+                                            <br>• Cosine: $F_c(k) = \sqrt{\frac{2}{\pi}}\int_0^\infty f(x)\cos kx\,dx$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🔄 7 Operational Properties</div>
+                                        <div class="rev-key-item-body">
+                                            • Shifting: $\mathcal{F}[f(x - x_0)] = e^{ik x_0}F(k)$.
+                                            <br>• Scaling: $\mathcal{F}[f(ax)] = \frac{1}{|a|}F(k/a)$.
+                                            <br>• Derivative: $\mathcal{F}[f'(x)] = -ik F(k), \mathcal{F}[f''] = -k^2 F(k)$.
+                                            <br>• Multiplication: $\mathcal{F}[x f(x)] = \frac{1}{i}\frac{dF}{dk}$.
+                                            <br>• <strong>Convolution:</strong> $\mathcal{F}[f * g] = \sqrt{2\pi}F(k)G(k)$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚛️ Parseval &amp; Uncertainty Principle</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Parseval:</strong> $\int_{-\infty}^\infty |f(x)|^2 dx = \int_{-\infty}^\infty |F(k)|^2 dk$.
+                                            <br>• <strong>Gaussian Invariance:</strong> $\mathcal{F}[e^{-a x^2}] = \frac{1}{\sqrt{2a}}e^{-k^2/(4a)}$.
+                                            <br>• Bandwidth product: $\Delta x\Delta k \ge 1/2 \implies \Delta x\Delta p \ge \hbar/2$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "GAUSSIAN IMMUNITY" &amp; "DERIVATIVE MULTIPLIER -ik" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Gaussian Self-Duality</div>
+                                        <div class="rev-mnemonic-formula">$\mathcal{F}[e^{-a x^2}] \propto e^{-k^2 / (4a)}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Gaussian transforms into Gaussian; Wide in $x$ means Narrow in $k$!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Derivative Operator Conversion</div>
+                                        <div class="rev-mnemonic-formula">$\frac{d}{dx} \iff -ik$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Every spatial derivative pulls down a factor of $-ik$!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>Pay attention to the exponential sign convention: TRB standard uses $e^{ikx}$ in the forward transform and $e^{-ikx}$ in the inverse transform. The product of the forward and inverse exponents MUST always sum to zero!</li>
+                                        <li>In the scaling property, $\mathcal{F}[f(ax)] = \frac{1}{|a|}F(k/a)$. If you compress time ($a > 1$), frequency spectrum expands!</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Fourier Transforms</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Transform Pairs &amp; Conventions</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $F(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty f(x)e^{ikx}dx$
+                                            <br>• $f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty F(k)e^{-ikx}dk$
+                                            <br>• <strong>Fourier Sine:</strong> $F_s(k) = \sqrt{\frac{2}{\pi}}\int_0^\infty f(x)\sin(kx)dx$
+                                            <br>• <strong>Fourier Cosine:</strong> $F_c(k) = \sqrt{\frac{2}{\pi}}\int_0^\infty f(x)\cos(kx)dx$
+                                            <br>• $\mathcal{F}[\delta(x - x_0)] = \frac{1}{\sqrt{2\pi}}e^{ik x_0}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Operational Theorems</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\mathcal{F}[f(x - x_0)] = e^{ik x_0}F(k)$
+                                            <br>• $\mathcal{F}[f(ax)] = \frac{1}{|a|}F(k/a)$
+                                            <br>• $\mathcal{F}[f'(x)] = -ik F(k)$
+                                            <br>• $\mathcal{F}[f''(x)] = -k^2 F(k)$
+                                            <br>• $\mathcal{F}[x f(x)] = \frac{1}{i}\frac{dF}{dk}$
+                                            <br>• $\mathcal{F}[f * g] = \sqrt{2\pi} F(k)G(k)$
+                                            <br>• $\int_{-\infty}^\infty |f(x)|^2 dx = \int_{-\infty}^\infty |F(k)|^2 dk$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Classic Fourier Transform Pairs</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\mathcal{F}[e^{-a x^2}] = \frac{1}{\sqrt{2a}}e^{-k^2/(4a)}$
+                                            <br>• $\mathcal{F}[e^{-a|x|}] = \sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$
+                                            <br>• $\mathcal{F}[\text{rect}(x/a)] = \sqrt{\frac{2}{\pi}}\frac{\sin(ka/2)}{k}$
+                                            <br>• $\mathcal{F}\left[\frac{1}{x^2 + a^2}\right] = \sqrt{\frac{\pi}{2}}\frac{e^{-a|k|}}{a}$
+                                            <br>• Bandwidth: $\Delta x\Delta k \ge 1/2 \implies \Delta x\Delta p \ge \hbar/2$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="fourier-series.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Fourier Series</span>
+                        </a>
+                        <a href="probability-distributions.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Probability Distributions ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

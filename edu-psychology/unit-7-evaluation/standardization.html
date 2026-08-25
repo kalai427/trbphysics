@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Standardisation of Tests — steps, norms, measures of central tendency, variability and normal distribution. Full notes for PG TRB Paper II Unit VII.">
+    <meta name="keywords" content="Standardisation Tests, Normal Distribution, Central Tendency, Mean Median Mode, Standard Deviation, Unit VII, PG TRB Paper II">
+    <title>Standardisation of Tests — Unit VII | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-7-evaluation/standardization.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .sub-heading{font-size:1.05rem;font-weight:700;color:#065f46;margin:1.4rem 0 0.5rem;border-left:4px solid #059669;padding-left:.7rem;}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        .formula-box{background:#064e3b;color:#fff;border-radius:12px;padding:1.1rem 1.4rem;margin:1rem 0;font-family:monospace;font-size:.92rem;line-height:1.9;}
+        .formula-box .f-label{font-size:.8rem;color:#6ee7b7;font-family:inherit;margin-bottom:.3rem;}
+        /* Step cards */
+        .step-list{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0;}
+        .step-item{display:flex;gap:1rem;align-items:flex-start;background:#f0fdf4;border-radius:10px;padding:.8rem 1rem;border-left:4px solid #059669;}
+        .step-num{background:#059669;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;}
+        .step-content{font-size:.87rem;color:#1e3a2f;line-height:1.6;}
+        .step-content strong{color:#065f46;}
+        /* Normal curve visual */
+        .normal-curve-box{background:#fff;border:1.5px solid #6ee7b7;border-radius:14px;padding:1.2rem;margin:1rem 0;text-align:center;}
+        .curve-row{display:flex;justify-content:center;gap:.3rem;flex-wrap:wrap;margin:.5rem 0;}
+        .curve-seg{padding:.3rem .7rem;border-radius:6px;font-size:.8rem;font-weight:700;}
+        .seg-dark{background:#064e3b;color:#fff;}
+        .seg-med{background:#059669;color:#fff;}
+        .seg-light{background:#6ee7b7;color:#065f46;}
+        /* Stat cards */
+        .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin:1rem 0;}
+        .stat-card{background:#fff;border:1.5px solid #6ee7b7;border-radius:12px;padding:.9rem 1rem;border-top:4px solid #059669;}
+        .stat-name{font-weight:700;color:#065f46;font-size:.9rem;margin-bottom:.3rem;}
+        .stat-formula{font-family:monospace;font-size:.85rem;background:#ecfdf5;padding:.3rem .5rem;border-radius:5px;color:#1e3a2f;margin-bottom:.3rem;}
+        .stat-note{font-size:.8rem;color:#374151;line-height:1.5;}
+        /* MCQ */
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit VII: Evaluation</a></li>
+                <li class="current" aria-current="page">Standardisation of Tests</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VII: Evaluation in Education</span>
+                            <span class="topic-reading-time">📖 17 min read</span>
+                        </div>
+                        <h1 class="topic-title">🏆 Standardisation of Tests</h1>
+                        <p class="topic-intro">Standardisation transforms a teacher-made test into a scientifically validated instrument. This page covers the 10-step standardisation process, statistical concepts (Central Tendency, Variability, Normal Distribution), standard scores, and norms — all essential for PG TRB Paper II Unit VII.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Statistics</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#meaning">1. Meaning of Standardisation</a></li>
+                            <li><a href="#steps">2. Steps in Standardisation</a></li>
+                            <li><a href="#central">3. Measures of Central Tendency</a></li>
+                            <li><a href="#variability">4. Measures of Variability</a></li>
+                            <li><a href="#normal">5. Normal Distribution</a></li>
+                            <li><a href="#scores">6. Standard Scores and Norms</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="meaning">
+                        <h2 class="section-heading"><span class="section-number">1</span>Meaning of Standardisation</h2>
+                        <div class="section-content">
+                            <p><strong>Standardisation</strong> is the process of establishing uniform procedures for administering, scoring, and interpreting a test, and developing norms by testing a representative sample of the target population. A standardised test gives every test-taker the same experience — same items, same instructions, same time, same scoring.</p>
+                            <div class="insight-box">
+                                <p><strong>Why Standardise?</strong><br>
+                                • Ensures <strong>comparability</strong> across different groups, schools, and time points<br>
+                                • Provides <strong>norms</strong> — meaningful reference data for score interpretation<br>
+                                • Establishes <strong>reliability and validity</strong> through rigorous statistical testing<br>
+                                • Creates a <strong>standard error of measurement</strong> — indicating score precision<br>
+                                • Enables <strong>equating</strong> across test forms (Form A = Form B in difficulty)</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="steps">
+                        <h2 class="section-heading"><span class="section-number">2</span>Steps in Standardisation (10 Steps)</h2>
+                        <div class="section-content">
+                            <div class="step-list">
+                                <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Define the purpose and population:</strong> What trait is measured? Who is the target group (age, grade, region)?</div></div>
+                                <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Prepare Table of Specifications (TOS):</strong> Blueprint linking content areas to cognitive levels (Bloom's taxonomy) — ensures content validity before writing a single item.</div></div>
+                                <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Write a large item pool:</strong> Draft 3–4× more items than the final test length; include all item types appropriate for the objective.</div></div>
+                                <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Expert review (Jury validation):</strong> Subject experts and measurement specialists review items for content validity, clarity, bias, and appropriateness.</div></div>
+                                <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Pilot testing (Try-out):</strong> Administer the preliminary test to a small representative sample. Collect responses for statistical analysis.</div></div>
+                                <div class="step-item"><div class="step-num">6</div><div class="step-content"><strong>Item analysis:</strong> Compute Difficulty Index (p) and Discrimination Index (D) for each item. Conduct distractor analysis for MCQs. Retain, revise, or reject items.</div></div>
+                                <div class="step-item"><div class="step-num">7</div><div class="step-content"><strong>Final test assembly:</strong> Select the best items (ideal p: 0.40–0.60; D ≥ 0.30). Arrange from easy to difficult. Ensure TOS coverage.</div></div>
+                                <div class="step-item"><div class="step-num">8</div><div class="step-content"><strong>Standardisation (Norming) administration:</strong> Administer final test to a large, representative standardisation sample (ideally 1,000+ per subgroup) with standardised procedures.</div></div>
+                                <div class="step-item"><div class="step-num">9</div><div class="step-content"><strong>Establish norms:</strong> Compute frequency distributions, central tendency, variability. Derive percentile ranks, Z-scores, T-scores, Stanine, age/grade norms.</div></div>
+                                <div class="step-item"><div class="step-num">10</div><div class="step-content"><strong>Prepare test manual:</strong> Administration instructions, timing, scoring guide, norm tables, reliability and validity data, interpretation guidelines, cautions.</div></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="central">
+                        <h2 class="section-heading"><span class="section-number">3</span>Measures of Central Tendency</h2>
+                        <div class="section-content">
+                            <p>Central tendency describes the centre or typical value of a distribution. Three measures are used in educational statistics:</p>
+                            <div class="stat-grid">
+                                <div class="stat-card">
+                                    <div class="stat-name">Mean (M or X̄)</div>
+                                    <div class="stat-formula">M = ΣX / N</div>
+                                    <div class="stat-note">Arithmetic average. Uses all scores. Most powerful but sensitive to extreme scores (outliers). Best for symmetrical distributions.</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-name">Median (Mdn)</div>
+                                    <div class="stat-formula">Middle score when ranked</div>
+                                    <div class="stat-note">50th percentile. Unaffected by extreme outliers. Best for skewed distributions (e.g., income data, highly skewed test scores).</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-name">Mode (Mo)</div>
+                                    <div class="stat-formula">Most frequently occurring score</div>
+                                    <div class="stat-note">Quick estimate; may be meaningless (multimodal). Best for nominal data or identifying the most common score in a class.</div>
+                                </div>
+                            </div>
+                            <table class="comp-table">
+                                <thead><tr><th>Distribution Shape</th><th>Relationship</th><th>Best Measure</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Normal (Symmetrical)</td><td>Mean = Median = Mode</td><td>Mean</td></tr>
+                                    <tr><td>Positively Skewed (tail right — few very high scores)</td><td>Mode &lt; Median &lt; Mean</td><td>Median</td></tr>
+                                    <tr><td>Negatively Skewed (tail left — few very low scores)</td><td>Mean &lt; Median &lt; Mode</td><td>Median</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Most-tested exam fact:</strong> In a perfectly normal distribution, Mean = Median = Mode. In positive skew, the Mean is pulled highest by the long right tail. In negative skew, the Mean is pulled lowest by the long left tail. The Median is always between the Mean and Mode in skewed distributions.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="variability">
+                        <h2 class="section-heading"><span class="section-number">4</span>Measures of Variability (Dispersion)</h2>
+                        <div class="section-content">
+                            <p>Variability measures tell us how spread out scores are around the central tendency. Two distributions can have the same mean but very different spreads.</p>
+                            <div class="stat-grid">
+                                <div class="stat-card">
+                                    <div class="stat-name">Range (R)</div>
+                                    <div class="stat-formula">R = Highest − Lowest</div>
+                                    <div class="stat-note">Simplest; uses only 2 scores. Highly sensitive to outliers. Quick estimate only.</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-name">Quartile Deviation (Q)</div>
+                                    <div class="stat-formula">Q = (Q3 − Q1) / 2</div>
+                                    <div class="stat-note">Semi-interquartile range. Based on middle 50% of scores. Resistant to outliers. Used with Median for skewed data.</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-name">Mean Deviation (MD)</div>
+                                    <div class="stat-formula">MD = Σ|X − M| / N</div>
+                                    <div class="stat-note">Average absolute deviation from the mean. Uses all scores; ignores signs. Less used than SD.</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-name">Standard Deviation (SD or σ)</div>
+                                    <div class="stat-formula">σ = √[Σ(X−M)² / N]</div>
+                                    <div class="stat-note">Most important measure. Uses all scores. Sensitive to outliers. Foundation of Z-scores, reliability, and correlation.</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-name">Variance (σ²)</div>
+                                    <div class="stat-formula">σ² = Σ(X−M)² / N</div>
+                                    <div class="stat-note">Square of SD. Used in analysis of variance (ANOVA). Not in original score units — less interpretable directly.</div>
+                                </div>
+                            </div>
+                            <div class="insight-box">
+                                <p><strong>Best pair for describing a distribution:</strong><br>
+                                Normal distribution → <strong>Mean + Standard Deviation</strong><br>
+                                Skewed distribution → <strong>Median + Quartile Deviation</strong><br>
+                                Both pairs are commonly examined together in TRB questions on statistics.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="normal">
+                        <h2 class="section-heading"><span class="section-number">5</span>Normal Distribution (Bell Curve)</h2>
+                        <div class="section-content">
+                            <p>The <strong>Normal Distribution</strong> (Gaussian curve) is a symmetrical, bell-shaped distribution of scores around the mean. Many human traits (height, IQ, test scores in large populations) approximate normal distributions.</p>
+                            <div class="normal-curve-box">
+                                <div style="font-weight:700;color:#065f46;margin-bottom:.5rem;">Normal Curve — Area Under Curve</div>
+                                <div class="curve-row">
+                                    <span class="curve-seg seg-dark">−3σ to −2σ: 2.14%</span>
+                                    <span class="curve-seg seg-med">−2σ to −1σ: 13.59%</span>
+                                    <span class="curve-seg seg-light">−1σ to 0: 34.13%</span>
+                                    <span class="curve-seg seg-light">0 to +1σ: 34.13%</span>
+                                    <span class="curve-seg seg-med">+1σ to +2σ: 13.59%</span>
+                                    <span class="curve-seg seg-dark">+2σ to +3σ: 2.14%</span>
+                                </div>
+                                <div style="font-size:.85rem;color:#374151;margin-top:.5rem;">
+                                    Mean ± 1σ covers <strong>68.26%</strong> of cases &nbsp;|&nbsp;
+                                    Mean ± 2σ covers <strong>95.44%</strong> of cases &nbsp;|&nbsp;
+                                    Mean ± 3σ covers <strong>99.72%</strong> of cases
+                                </div>
+                            </div>
+                            <p class="sub-heading">Properties of the Normal Curve</p>
+                            <ul class="key-points-list">
+                                <li>Perfectly symmetrical about the mean</li>
+                                <li>Mean = Median = Mode (all at the centre)</li>
+                                <li>Bell-shaped (unimodal); tails extend to infinity but never touch the x-axis</li>
+                                <li>Total area under the curve = 1.00 (100% of cases)</li>
+                                <li>Kurtosis = 0 (mesokurtic); Skewness = 0</li>
+                                <li>Defined by only two parameters: Mean (μ) and Standard Deviation (σ)</li>
+                            </ul>
+                            <p class="sub-heading">Skewness and Kurtosis</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Concept</th><th>Positive</th><th>Zero (Normal)</th><th>Negative</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Skewness</strong></td><td>Tail on right; most scores low; Mode &lt; Median &lt; Mean</td><td>Symmetrical; Mean = Median = Mode</td><td>Tail on left; most scores high; Mean &lt; Median &lt; Mode</td></tr>
+                                    <tr><td><strong>Kurtosis</strong></td><td>Leptokurtic — tall, thin peak; heavy tails</td><td>Mesokurtic — normal bell shape</td><td>Platykurtic — flat, broad peak; light tails</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="scores">
+                        <h2 class="section-heading"><span class="section-number">6</span>Standard Scores and Norms</h2>
+                        <div class="section-content">
+                            <div class="formula-box">
+                                <div class="f-label">STANDARD SCORE CONVERSIONS</div>
+                                Z-Score    = (X − M) / SD          [Mean=0, SD=1]<br>
+                                T-Score    = 50 + 10(Z)             [Mean=50, SD=10]<br>
+                                IQ Score   = 100 + 15(Z)            [Mean=100, SD=15]<br>
+                                Stanine    = 5 + 2(Z) → round to 1–9 [Mean=5, SD=2]<br>
+                                Scaled Score = 10 + 3(Z)            [Mean=10, SD=3]
+                            </div>
+                            <table class="comp-table">
+                                <thead><tr><th>Score Type</th><th>Mean</th><th>SD</th><th>Range</th><th>Primary Use</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Z-Score</strong></td><td>0</td><td>1</td><td>−3 to +3</td><td>Foundation for all standard scores; statistical analyses</td></tr>
+                                    <tr><td><strong>T-Score</strong></td><td>50</td><td>10</td><td>20–80</td><td>Personality tests (MMPI); eliminates negative values</td></tr>
+                                    <tr><td><strong>IQ Score</strong></td><td>100</td><td>15</td><td>55–145</td><td>Intelligence tests; deviation IQ</td></tr>
+                                    <tr><td><strong>Stanine</strong></td><td>5</td><td>2</td><td>1–9</td><td>Aptitude batteries; student grouping; coarse classification</td></tr>
+                                    <tr><td><strong>NCE (Normal Curve Equivalent)</strong></td><td>50</td><td>21.06</td><td>1–99</td><td>Federal programme evaluation (Title I USA)</td></tr>
+                                    <tr><td><strong>Percentile Rank</strong></td><td>50th PR</td><td>—</td><td>1–99</td><td>Most interpretable for parents and students</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="sub-heading">Worked Example — Score Conversion</p>
+                            <div class="insight-box">
+                                <p><strong>Problem:</strong> A student scores 72 on a test with Mean = 60 and SD = 12. Find Z-score, T-score, and IQ equivalent.<br><br>
+                                <strong>Z-score</strong> = (72 − 60) / 12 = 12/12 = <strong>+1.0</strong><br>
+                                <strong>T-score</strong> = 50 + 10(1.0) = <strong>60</strong><br>
+                                <strong>IQ equivalent</strong> = 100 + 15(1.0) = <strong>115</strong><br>
+                                <strong>Stanine</strong> = 5 + 2(1.0) = 7 → <strong>Above average</strong><br>
+                                <strong>Percentile rank</strong> ≈ 84th (Z = +1.0 = 50% + 34.13% = 84.13th percentile)</p>
+                            </div>
+                            <p class="sub-heading">Correlation and Its Role in Standardisation</p>
+                            <ul class="key-points-list">
+                                <li><strong>Pearson's r:</strong> Most common correlation coefficient. Ranges −1 to +1. Measures linear relationship between two variables (e.g., test score and criterion).</li>
+                                <li><strong>r = 0:</strong> No linear relationship; <strong>r = +1:</strong> Perfect positive; <strong>r = −1:</strong> Perfect negative</li>
+                                <li><strong>Reliability coefficient (r₁₁):</strong> Correlation between two administrations or two halves of the same test</li>
+                                <li><strong>Validity coefficient (r_xy):</strong> Correlation between test scores and criterion scores; validity ≤ √r₁₁</li>
+                                <li><strong>Standard Error of Measurement (SEM):</strong> SEM = SD × √(1 − r₁₁) — indicates the precision of an individual score; used to create confidence intervals around a score</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q1. In a normal distribution, what percentage of scores falls within ±1 standard deviation of the mean?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) 50%</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) 68.26%</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) 95.44%</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) 99.72%</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 The empirical rule for normal distributions: ±1σ = 68.26%; ±2σ = 95.44%; ±3σ = 99.72%. Each segment between SDs: 34.13% (±1σ), 13.59% (1–2σ), 2.14% (2–3σ). These percentages are fundamental to interpreting Z-scores, IQ, and any standard score system.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q2. A student scores 80 on a test with Mean = 65 and SD = 10. What is the T-score?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) 65</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) 70</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) 80</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) 60</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Step 1: Z = (80−65)/10 = 15/10 = 1.5. Step 2: T = 50 + 10(1.5) = 50 + 15 = 65. T-scores have Mean=50, SD=10. A T-score of 65 means the student is 1.5 SDs above average — equivalent to roughly the 93rd percentile.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q3. In a positively skewed distribution of test scores, which statement about central tendency measures is CORRECT?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Mean = Median = Mode</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Mean &lt; Median &lt; Mode</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Mode &gt; Mean &gt; Median</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Mode &lt; Median &lt; Mean</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Positive skew = tail on the RIGHT (a few very HIGH scores pull the distribution). The Mean is pulled highest by those extreme high values. Order: Mode &lt; Median &lt; Mean. Negative skew = tail on the LEFT → Mean &lt; Median &lt; Mode. Normal distribution → Mean = Median = Mode.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q4. The Standard Error of Measurement (SEM) tells us:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) How much a test correlates with an external criterion</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) The average score error due to sampling</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) The range of error around an individual's obtained score due to measurement imprecision</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) How many standard deviations a score is from the mean</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 SEM = SD × √(1−r₁₁). It indicates the precision (reliability) of an individual score — the interval within which the true score likely falls. Lower SEM = more precise measurement. If SEM = 3, a student scoring 70 has a true score likely between 67–73 (±1 SEM). Option D describes the Z-score, not SEM.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q5. For a skewed distribution of scores, which pair of statistics is MOST appropriate to describe the data?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) Median and Quartile Deviation</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) Mean and Standard Deviation</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) Mode and Range</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) Mean and Variance</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 For skewed distributions: Median is preferred over Mean (outliers distort the Mean), and Quartile Deviation is preferred over SD (QD is based on the middle 50% and is unaffected by extreme scores). For normal distributions: Mean + SD is the ideal pair. This pairing rule is a classic exam question in educational statistics.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit VII Evaluation topics in TRB pattern.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit VII</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>30 MCQs</strong></span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit7&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span><span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VII</h3>
+                        <div class="related-topics-grid">
+                            <a href="item-analysis.html" class="related-topic-card">
+                                <span class="related-icon">📊</span>
+                                <span class="related-title">Item Analysis</span>
+                            </a>
+                            <a href="characteristics-of-test.html" class="related-topic-card">
+                                <span class="related-icon">✅</span>
+                                <span class="related-title">Characteristics of a Good Test</span>
+                            </a>
+                            <a href="achievement-diagnostic-tests.html" class="related-topic-card">
+                                <span class="related-icon">🔍</span>
+                                <span class="related-title">Achievement &amp; Diagnostic Tests</span>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit VII Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="test-measurement-evaluation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📏</span><span class="sidebar-topic-name">Test, Measurement &amp; Evaluation</span></a>
+                                <a href="characteristics-of-test.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">✅</span><span class="sidebar-topic-name">Characteristics of a Good Test</span></a>
+                                <a href="types-of-tests.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📋</span><span class="sidebar-topic-name">Types of Tests</span></a>
+                                <a href="tools-for-assessment.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🛠️</span><span class="sidebar-topic-name">Tools for Assessment</span></a>
+                                <a href="item-analysis.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📊</span><span class="sidebar-topic-name">Item Analysis</span></a>
+                                <a href="standardization.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">🏆</span><span class="sidebar-topic-name">Standardisation of Tests</span></a>
+                                <a href="achievement-diagnostic-tests.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔍</span><span class="sidebar-topic-name">Achievement &amp; Diagnostic Tests</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

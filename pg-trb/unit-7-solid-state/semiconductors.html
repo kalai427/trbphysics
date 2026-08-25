@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Intrinsic and extrinsic semiconductors, carrier concentration, Fermi level, Hall effect in semiconductors, p-n junction, and the physics of modern electronic devices.">
+    <meta name="keywords" content="Semiconductors, Intrinsic, Extrinsic, Doping, Fermi Level, Hall Effect, p-n Junction, TRB Physics, PG TRB Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Semiconductors - Unit VII: Solid State Physics | TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Semiconductors with intrinsic and extrinsic doping, carrier concentration, Fermi level, Hall effect, and p-n junction physics.">
+    <meta property="og:type" content="article">
+
+    <title>Semiconductors - Unit VII: Solid State Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-7-solid-state/semiconductors.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit VII: Solid State Physics</a></li>
+                <li class="current" aria-current="page">Semiconductors</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-semiconductors.svg" alt="Semiconductors — Unit VII: Solid State Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VII: Solid State Physics</span>
+                            <span class="topic-reading-time">📖 22 min read</span>
+                        </div>
+                        <h1 class="topic-title">Semiconductors</h1>
+                        <p class="topic-intro">
+                            Intrinsic and extrinsic semiconductors, carrier concentration, Fermi level, Hall effect in semiconductors, p-n junction, and the physics of modern electronic devices.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Intrinsic Semiconductors</a></li>
+                            <li><a href="#key-concepts">2. Extrinsic Semiconductors &amp; Fermi Level</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#n-type">2.1 n-type Doping (Donors)</a></li>
+                                    <li><a href="#p-type">2.2 p-type Doping (Acceptors)</a></li>
+                                    <li><a href="#mass-action">2.3 Mass Action Law</a></li>
+                                    <li><a href="#fermi-position">2.4 Fermi Level Position</a></li>
+                                    <li><a href="#conductivity">2.5 Conductivity</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Key Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation — Intrinsic Carrier Concentration</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Intrinsic Semiconductors
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>semiconductor</strong> is a material with electrical conductivity between that of a conductor and an insulator, with a band gap $E_g$ typically in the range 0.1–3 eV. The most important semiconductors are Si ($E_g = 1.12$ eV), Ge ($E_g = 0.67$ eV), GaAs ($E_g = 1.43$ eV), and InSb ($E_g = 0.17$ eV).
+                                </p>
+                            </div>
+                            <p>An <strong>intrinsic semiconductor</strong> is a pure (undoped) semiconductor. At 0 K, all electrons fill the valence band and the conduction band is empty — the material is an insulator. At finite temperature $T$, thermal energy promotes some electrons across the gap, leaving equal numbers of electrons ($n$) in the conduction band and holes ($p$) in the valence band:</p>
+                            <div class="equation">$$n = p = n_i(T) \propto T^{3/2}\exp\left(-\frac{E_g}{2k_BT}\right)$$</div>
+                            <p>where $n_i$ is the <strong>intrinsic carrier concentration</strong>. For Si at 300 K: $n_i \approx 1.5\times10^{10}$ cm⁻³ (compared to $5\times10^{22}$ atoms/cm³ — only 1 in $3\times10^{12}$ bonds is broken!).</p>
+                            <p>The Fermi level $E_F$ in an intrinsic semiconductor lies approximately at the middle of the band gap: $E_F \approx E_g/2$ (exactly midgap when effective masses of electrons and holes are equal).</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Extrinsic Semiconductors &amp; Fermi Level
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="n-type">
+                                <h3 class="concept-title">2.1 n-type Doping (Donors)</h3>
+                                <p>Adding pentavalent impurities (P, As, Sb) to Si introduces donor levels just below the conduction band (ionization energy ~0.045 eV for P in Si). Even at room temperature, essentially all donors are ionized, providing free electrons: $n \approx N_D$ (donor concentration). The majority carriers are electrons; holes are minority carriers. Fermi level moves up toward the conduction band.</p>
+                            </div>
+
+                            <div class="concept-block" id="p-type">
+                                <h3 class="concept-title">2.2 p-type Doping (Acceptors)</h3>
+                                <p>Adding trivalent impurities (B, Al, Ga) creates acceptor levels just above the valence band. Acceptors are ionized at room temperature, creating holes: $p \approx N_A$. Majority carriers are holes. Fermi level moves down toward the valence band.</p>
+                            </div>
+
+                            <div class="concept-block" id="mass-action">
+                                <h3 class="concept-title">2.3 Mass Action Law</h3>
+                                <p>Regardless of doping type, at thermal equilibrium:</p>
+                                <div class="equation">$$np = n_i^2$$</div>
+                                <p>This is the <strong>mass action law</strong>. For n-type: $n \approx N_D$, $p \approx n_i^2/N_D$. Adding donors increases electrons but drastically reduces holes. For Si with $N_D = 10^{16}$ cm⁻³: $p = (1.5\times10^{10})^2/10^{16} = 2.25\times10^4$ cm⁻³ (negligible).</p>
+                            </div>
+
+                            <div class="concept-block" id="fermi-position">
+                                <h3 class="concept-title">2.4 Fermi Level Position</h3>
+                                <p>For n-type: $E_F = E_c - k_BT\ln(N_c/N_D)$ where $N_c$ is the effective density of states in the conduction band. As $N_D$ increases, $E_F$ moves toward $E_c$. For p-type: $E_F = E_v + k_BT\ln(N_v/N_A)$, moving toward $E_v$.</p>
+                            </div>
+
+                            <div class="concept-block" id="conductivity">
+                                <h3 class="concept-title">2.5 Conductivity</h3>
+                                <p>Total electrical conductivity from both carriers:</p>
+                                <div class="equation">$$\sigma = ne\mu_e + pe\mu_h$$</div>
+                                <p>where $\mu_e$ and $\mu_h$ are electron and hole mobilities (Si: $\mu_e = 1350$, $\mu_h = 480$ cm²/V·s). For intrinsic Si: $\sigma = n_ie(\mu_e+\mu_h) = 1.5\times10^{10}\times1.6\times10^{-19}\times1830 \approx 4.4\times10^{-6}$ S/cm.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Key Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>#</th><th>Quantity</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Intrinsic carrier conc.</td><td class="formula-cell">$n_i = \sqrt{N_cN_v}\,e^{-E_g/2k_BT}$</td><td>Doubles every ~10°C for Si</td></tr>
+                                        <tr><td>2</td><td>Effective DOS (CB)</td><td class="formula-cell">$N_c = 2(2\pi m_e^* k_BT/h^2)^{3/2}$</td><td>Si: $N_c\approx 2.8\times10^{19}$ cm⁻³</td></tr>
+                                        <tr><td>3</td><td>Mass action law</td><td class="formula-cell">$np = n_i^2$</td><td>Holds at thermal equilibrium</td></tr>
+                                        <tr><td>4</td><td>Conductivity</td><td class="formula-cell">$\sigma = ne\mu_e + pe\mu_h$</td><td>S/m</td></tr>
+                                        <tr><td>5</td><td>Hall coefficient</td><td class="formula-cell">$R_H = -1/ne$ (n-type); $+1/pe$ (p-type)</td><td>Sign reveals carrier type</td></tr>
+                                        <tr><td>6</td><td>Hall voltage</td><td class="formula-cell">$V_H = R_H IB/t$</td><td>$t$ = sample thickness</td></tr>
+                                        <tr><td>7</td><td>Einstein relation</td><td class="formula-cell">$D = \mu k_BT/e$</td><td>Links diffusion to mobility</td></tr>
+                                        <tr><td>8</td><td>Fermi level (n-type)</td><td class="formula-cell">$E_F \approx E_c - k_BT\ln(N_c/N_D)$</td><td>Moves up with more donors</td></tr>
+                                        <tr><td>9</td><td>p-n junction built-in V</td><td class="formula-cell">$V_0 = (k_BT/e)\ln(N_AN_D/n_i^2)$</td><td>~0.7 V for Si at 300 K</td></tr>
+                                        <tr><td>10</td><td>Diffusion current</td><td class="formula-cell">$J = -eD_e\frac{dn}{dx} + eD_h\frac{dp}{dx}$</td><td>Opposes drift at equilibrium</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivation — Intrinsic Carrier Concentration
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $n_i(T)$ from Fermi-Dirac Statistics</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p><strong>Electron concentration in CB:</strong> Multiply density of states $g(E)$ by Fermi-Dirac occupation $f(E)$ and integrate over conduction band. For $E - E_F \gg k_BT$ (non-degenerate: Fermi level well below CB), $f(E) \approx e^{-(E-E_F)/k_BT}$ (Boltzmann approximation):</p>
+                                        <div class="equation">$$n = \int_{E_c}^{\infty}g_c(E)e^{-(E-E_F)/k_BT}dE = N_c\,e^{-(E_c-E_F)/k_BT}$$</div>
+                                        <p>where $N_c = 2(2\pi m_e^* k_BT/h^2)^{3/2}$ is the effective density of states at the conduction band edge.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p><strong>Hole concentration in VB:</strong> Similarly, $p = N_v\,e^{-(E_F-E_v)/k_BT}$</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p><strong>Intrinsic condition $n = p$:</strong></p>
+                                        <div class="equation">$$N_c\,e^{-(E_c-E_F)/k_BT} = N_v\,e^{-(E_F-E_v)/k_BT}$$</div>
+                                        <p>Solving for $E_F$: $E_F = \frac{E_c+E_v}{2} + \frac{k_BT}{2}\ln\frac{N_v}{N_c}$ (midgap if $N_c = N_v$)</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p><strong>$n_i = \sqrt{np}$:</strong></p>
+                                        <div class="equation">$$\boxed{n_i = \sqrt{N_cN_v}\,\exp\!\left(-\frac{E_g}{2k_BT}\right)}, \quad E_g = E_c - E_v$$</div>
+                                        <p>The exponential factor dominates the temperature dependence. A plot of $\ln n_i$ vs. $1/T$ is linear with slope $-E_g/2k_B$ — used to experimentally measure the band gap.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Silicon is doped with $N_D = 10^{16}$ phosphorus atoms/cm³. Find the hole concentration at 300 K. ($n_i = 1.5\times10^{10}$ cm⁻³)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>From mass action law: $p = n_i^2/n \approx n_i^2/N_D$</p>
+                                    <div class="equation">$$p = \frac{(1.5\times10^{10})^2}{10^{16}} = \frac{2.25\times10^{20}}{10^{16}} = 2.25\times10^4\text{ cm}^{-3}$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> This is $6\times10^5$ times smaller than $n_i$ and negligible compared to $n \approx 10^{16}$ cm⁻³. The semiconductor is overwhelmingly n-type.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A semiconductor bar carries a current $I = 5$ mA. A magnetic field $B = 0.1$ T is applied perpendicular to both the current and the bar width $t = 2$ mm. The Hall voltage is $V_H = -30$ mV. Find the carrier type, carrier concentration, and Hall coefficient.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Negative $V_H$ indicates <strong>n-type</strong> (electrons as majority carriers, Hall coefficient is negative).</p>
+                                    <p>Hall coefficient: $R_H = V_H t/(IB) = (-0.030\times0.002)/(0.005\times0.1) = -0.12$ m³/C</p>
+                                    <p>Carrier concentration: $n = -1/(eR_H) = 1/(1.6\times10^{-19}\times0.12) = 5.2\times10^{19}$ m⁻³ $= 5.2\times10^{13}$ cm⁻³</p>
+                                    <p class="example-answer"><strong>Answer:</strong> n-type, $n \approx 5.2\times10^{13}$ cm⁻³, $R_H = -0.12$ m³/C.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The band gap of a semiconductor is 1.0 eV. At what temperature will $n_i = 10^{14}$ cm⁻³, given that at 300 K, $n_i = 10^{10}$ cm⁻³? (Assume $N_cN_v \propto T^3$.)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>$n_i \propto T^{3/2}e^{-E_g/2k_BT}$. Taking the ratio at temperatures $T_1 = 300$ K and $T_2$:</p>
+                                    <div class="equation">$$\frac{n_i(T_2)}{n_i(T_1)} = \left(\frac{T_2}{T_1}\right)^{3/2}\exp\!\left[-\frac{E_g}{2k_B}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)\right]$$</div>
+                                    <p>$\frac{10^{14}}{10^{10}} = 10^4$. Taking ln: $4\ln10 = \frac{3}{2}\ln(T_2/300) + \frac{1.0\times1.6\times10^{-19}}{2\times1.38\times10^{-23}}\left(\frac{1}{300}-\frac{1}{T_2}\right)$</p>
+                                    <p>$9.21 \approx 1.5\ln(T_2/300) + 5797(1/300 - 1/T_2)$</p>
+                                    <p class="example-answer"><strong>Answer:</strong> Solving iteratively: $T_2 \approx 400$ K. The $n_i$ doubles roughly every 9°C for Si-like semiconductors with $E_g \approx 1$ eV.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔗</div>
+                                    <h4>p-n Junction Diodes</h4>
+                                    <p>At a p-n junction, diffusion creates a depletion region with a built-in potential $V_0 = (k_BT/e)\ln(N_AN_D/n_i^2)$. Under forward bias, the barrier is reduced and exponential current flows (Shockley equation: $I = I_0(e^{eV/k_BT}-1)$). Under reverse bias, only tiny saturation current $I_0$ flows — enabling rectification.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">☀️</div>
+                                    <h4>Solar Cells</h4>
+                                    <p>Photons with $h\nu > E_g$ excite electron-hole pairs in a p-n junction. The built-in field sweeps electrons to n-side and holes to p-side, generating photovoltage. Si solar cells achieve ~24% efficiency; multijunction GaAs cells reach ~40%.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💡</div>
+                                    <h4>LEDs and Lasers</h4>
+                                    <p>In direct-bandgap semiconductors (GaAs, GaN, InP), electron-hole recombination emits photons with $h\nu \approx E_g$. LEDs (GaN: blue/white light) and diode lasers (used in Blu-ray, fiber optics, barcode scanners) all exploit this principle.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧲</div>
+                                    <h4>Hall Sensors</h4>
+                                    <p>Semiconductor Hall effect sensors (InSb, GaAs) measure magnetic fields with high sensitivity. Used in brushless DC motors, position sensors, non-contact current measurements, and automotive ABS systems.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Intrinsic SC:</strong> $n=p=n_i \propto T^{3/2}e^{-E_g/2k_BT}$; $E_F$ near midgap; conductivity increases with temperature.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>n-type (Donors):</strong> $n\approx N_D \gg p$; $E_F$ near $E_c$; Hall coefficient negative; majority: electrons.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>p-type (Acceptors):</strong> $p\approx N_A \gg n$; $E_F$ near $E_v$; Hall coefficient positive; majority: holes.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Mass Action Law:</strong> $np = n_i^2$ always holds at equilibrium; doping one type suppresses the other.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Conductivity:</strong> $\sigma = ne\mu_e + pe\mu_h$; dominated by majority carriers; $\mu_e > \mu_h$ in most materials.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Hall Effect:</strong> $R_H = \pm 1/ne$; sign gives carrier type; magnitude gives carrier concentration.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Donor = "n" = negative:</strong> Pentavalent phosphorus (5 electrons) gives one extra negative electron → n-type. <strong>Acceptor = "p" = positive:</strong> Trivalent boron (3 electrons) leaves a positive hole → p-type. Remember "P for Pentavalent gives extra Positive? No — P gives extra Negative (electron)."
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does semiconductor conductivity increase with temperature (opposite to metals)?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In metals, carrier concentration is fixed (one conduction electron per atom) and conductivity decreases with temperature because increased phonon scattering reduces mobility: $\sigma = ne\mu \propto 1/T$. In semiconductors, $n$ increases exponentially with temperature ($\propto e^{-E_g/2k_BT}$), which far outweighs the decrease in mobility. Net result: semiconductor resistivity decreases with increasing temperature.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is "compensation" in doping?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>If both donors ($N_D$) and acceptors ($N_A$) are present simultaneously, they partially cancel. The net free carrier density depends on $|N_D - N_A|$. If $N_D > N_A$: n-type with $n \approx N_D - N_A$. If $N_A > N_D$: p-type with $p \approx N_A - N_D$. If $N_D = N_A$: the semiconductor is compensated to near-intrinsic behavior.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "At very high temperatures, an n-type semiconductor becomes..."</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>At very high temperatures, $n_i$ increases exponentially and eventually exceeds $N_D$. The semiconductor then behaves like an <strong>intrinsic</strong> semiconductor ($n \approx p \approx n_i \gg N_D$). This is the high-temperature failure of transistors — at $\sim 150°C$ for Si devices, doping becomes irrelevant. Exams often ask: "what happens to the Hall coefficient" — it approaches zero (ambipolar conduction).</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is direct vs. indirect bandgap and why does it matter?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In a direct-bandgap SC (GaAs, GaN, InP), the conduction band minimum and valence band maximum occur at the same crystal momentum ($k$-vector). Electron-hole recombination can emit a photon directly. In indirect-bandgap SC (Si, Ge), the extrema are at different $k$ — recombination requires both a photon and a phonon, making it very slow and inefficient. This is why Si LEDs are impractical but GaAs/GaN LEDs are highly efficient.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Semiconductors. Covers doping, carrier concentration, Fermi level, and Hall effect.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-7" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Germanium has $E_g = 0.67$ eV. At what temperature does $n_i$ double compared to 300 K? (Approximate: ignore the $T^{3/2}$ factor.)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\ln 2 = (E_g/2k_B)(1/T_1 - 1/T_2)$; $0.693 = (3878)(1/300 - 1/T_2)$; $1/T_2 = 1/300 - 1.79\times10^{-4}$; $T_2 \approx 310$ K. Ge $n_i$ doubles every ~10°C.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A sample of InSb has $n = 2\times10^{22}$ m⁻³ and $\mu_e = 7.8$ m²/V·s, $\mu_h = 0.075$ m²/V·s. Assuming intrinsic ($n=p$), find the conductivity.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\sigma = n_ie(\mu_e+\mu_h) = 2\times10^{22}\times1.6\times10^{-19}\times7.875 = 2.52\times10^4$ S/m</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] In a p-type semiconductor, the majority carriers are: (a) Electrons (b) Holes (c) Protons (d) Positrons</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(b) Holes</strong>. Acceptors (trivalent) create vacancies in the valence band which act as positive charge carriers (holes). The Fermi level is close to the valence band.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Show that the built-in voltage of a Si p-n junction with $N_A = N_D = 10^{16}$ cm⁻³ is approximately 0.72 V at 300 K. ($n_i = 1.5\times10^{10}$ cm⁻³, $k_BT/e = 0.026$ V)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$V_0 = (k_BT/e)\ln(N_AN_D/n_i^2) = 0.026\ln[(10^{16})^2/(1.5\times10^{10})^2] = 0.026\ln(4.44\times10^{11}) = 0.026\times27.8 = 0.723$ V ✓</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] The Hall coefficient of a semiconductor is positive. This means: (a) It is n-type (b) It is p-type (c) It is intrinsic (d) Electrons are majority carriers</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(b) p-type</strong>. $R_H = +1/(pe) > 0$ for hole majority carriers. For n-type: $R_H = -1/(ne) < 0$. For intrinsic at the transition: $R_H \approx 0$.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Intrinsic: ni = sqrt(Nc Nv) exp(-Eg/(2kBT))</li>
+                                        <li>n-type: donor impurities (extra electrons). p-type: acceptor impurities (holes)</li>
+                                        <li>Fermi level in n-type is near conduction band, in p-type near valence band</li>
+                                        <li>Conductivity: sigma = n e mu_e + p e mu_h</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Intrinsic carrier concentration</li>
+                                        <li>TRB 2020: n-type vs p-type semiconductors</li>
+                                        <li>TRB 2018: Fermi level position</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>n-type = electrons, p-type = holes</h4>
+                                    <p>n-type has extra electrons (negative carriers), p-type has extra holes (positive carriers)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Fermi level tells the story</h4>
+                                    <p>Fermi level near conduction band -> n-type. Near valence band -> p-type. At center -> intrinsic</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$n_i = \sqrt{N_c N_v}\,e^{-E_g/(2k_BT)}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\sigma = ne\mu_e + pe\mu_h$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VII</h3>
+                        <div class="related-topics-grid">
+                            <a href="energy-band-theory.html" class="related-topic-card">
+                                <span class="related-icon">📊</span>
+                                <span class="related-title">Energy Band Theory</span>
+                            </a>
+                            <a href="kronig-penney-model.html" class="related-topic-card">
+                                <span class="related-icon">〜</span>
+                                <span class="related-title">Kronig-Penney Model</span>
+                            </a>
+                            <a href="crystal-lattices.html" class="related-topic-card">
+                                <span class="related-icon">🔷</span>
+                                <span class="related-title">Crystal Lattices</span>
+                            </a>
+                            <a href="magnetism.html" class="related-topic-card">
+                                <span class="related-icon">🧲</span>
+                                <span class="related-title">Magnetism</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="crystal-lattices.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔷</span>
+                                    <span class="sidebar-topic-name">Crystal Lattices</span>
+                                </a>
+                                <a href="bravais-lattices.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📐</span>
+                                    <span class="sidebar-topic-name">Bravais Lattices</span>
+                                </a>
+                                <a href="energy-band-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Energy Band Theory</span>
+                                </a>
+                                <a href="semiconductors.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Semiconductors</span>
+                                </a>
+                                <a href="kronig-penney-model.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜</span>
+                                    <span class="sidebar-topic-name">Kronig-Penney Model</span>
+                                </a>
+                                <a href="dielectrics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔌</span>
+                                    <span class="sidebar-topic-name">Dielectrics in Solids</span>
+                                </a>
+                                <a href="magnetism.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧲</span>
+                                    <span class="sidebar-topic-name">Magnetism</span>
+                                </a>
+                                <a href="superconductivity.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">❄️</span>
+                                    <span class="sidebar-topic-name">Superconductivity</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

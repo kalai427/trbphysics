@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Particle in a Box for PG TRB Physics — infinite and finite potential well, energy eigenvalues, wave functions, zero-point energy, quantum numbers, with derivations and solved examples.">
+    <meta name="keywords" content="Particle in a Box, infinite potential well, finite well, energy levels, TRB Physics, quantum mechanics, zero-point energy">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Particle in a Box - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/particle-in-box.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Particle in a Box</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-particle-in-box.svg" alt="Particle in a Box — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Particle in a Box</h1>
+                        <p class="topic-intro">
+                            The particle in a box (infinite potential well) is the simplest exactly-solvable quantum mechanical problem,
+                            yet it reveals all the essential features of quantum mechanics: discrete energy levels, wave functions, zero-point energy,
+                            and the emergence of quantum numbers. It is the foundation for understanding quantum wells, quantum dots,
+                            and the electronic structure of molecules.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Infinite Potential Well (1D)</a></li>
+                                    <li><a href="#concept-2">2.2 Energy Eigenvalues and Wave Functions</a></li>
+                                    <li><a href="#concept-3">2.3 Zero-Point Energy and 3D Box</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation — Energy Levels and Wave Functions</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Definition &amp; Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>particle in a box</strong> (infinite square well) is a particle confined to a region $0 \leq x \leq L$ by infinitely high potential walls:
+                                    $V(x) = 0$ for $0 \leq x \leq L$, and $V(x) = \infty$ outside. The particle cannot escape — its wave function must vanish at the walls.
+                                </p>
+                            </div>
+                            <p>
+                                This is the prototypical model for any quantum confinement: electrons in a metal (free electron model), carriers in semiconductor quantum wells, and nucleons in a nucleus all share the same mathematical structure.
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Classical vs Quantum:</strong> Classically, a particle bounces back and forth with equal probability of being found anywhere. Quantum mechanically, the particle has a wave function with nodes — certain positions have zero probability of detection. Only specific (quantised) energies are allowed.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Infinite Potential Well Setup</h3>
+                                <p>The potential:
+                                    $$V(x) = \begin{cases} 0 & 0 \leq x \leq L \\ \infty & \text{otherwise} \end{cases}$$
+                                </p>
+                                <p>
+                                    Inside the well ($V = 0$), the TISE is: $-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2} = E\psi$
+                                </p>
+                                <p>
+                                    Rewriting: $\dfrac{d^2\psi}{dx^2} = -k^2\psi$ where $k^2 = 2mE/\hbar^2$
+                                </p>
+                                <p>
+                                    General solution: $\psi(x) = A\sin(kx) + B\cos(kx)$
+                                </p>
+                                <p>
+                                    <strong>Boundary conditions:</strong> $\psi(0) = 0$ → $B = 0$; $\psi(L) = 0$ → $A\sin(kL) = 0$ → $kL = n\pi$ ($n = 1, 2, 3, \ldots$)
+                                </p>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Note:</strong> $n = 0$ is excluded because $\psi = 0$ everywhere (no particle). Negative $n$ give the same physical states as positive $n$. So $n = 1, 2, 3, \ldots$
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Energy Eigenvalues and Normalised Wave Functions</h3>
+                                <p>
+                                    From $kL = n\pi$: $k_n = n\pi/L$, and substituting into $E = \hbar^2k^2/2m$:
+                                    $$\boxed{E_n = \frac{n^2\pi^2\hbar^2}{2mL^2} = \frac{n^2h^2}{8mL^2}}, \quad n = 1, 2, 3, \ldots$$
+                                </p>
+                                <p>
+                                    <strong>Normalised wave functions:</strong>
+                                    $$\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right), \quad 0 \leq x \leq L$$
+                                </p>
+                                <p><strong>Key features:</strong></p>
+                                <ul class="styled-list">
+                                    <li>Energy $\propto n^2$ — quadratic spacing (unlike hydrogen where $E \propto -1/n^2$)</li>
+                                    <li>Ground state ($n=1$): $E_1 = h^2/8mL^2$ — the <strong>zero-point energy</strong></li>
+                                    <li>$n$-th state has $n-1$ nodes inside the well (excluding walls)</li>
+                                    <li>$\psi_n$ are orthogonal: $\int_0^L\psi_m^*\psi_n\,dx = \delta_{mn}$</li>
+                                    <li>Wave functions alternate: even and odd about the centre of the box</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Zero-Point Energy and 3D Box</h3>
+                                <p>
+                                    <strong>Zero-point energy (ZPE):</strong> Even in the lowest state ($n=1$), the particle has energy $E_1 > 0$. The particle can never be at rest — this is a direct consequence of the uncertainty principle:
+                                    $$\Delta x \sim L \implies \Delta p \geq \frac{\hbar}{2L} \implies E_{min} \sim \frac{(\Delta p)^2}{2m} \sim \frac{\hbar^2}{8mL^2}$$
+                                </p>
+                                <p>
+                                    <strong>3D Cubic Box</strong> (side $L$ in all directions):
+                                    $$E_{n_x n_y n_z} = \frac{\pi^2\hbar^2}{2mL^2}(n_x^2 + n_y^2 + n_z^2), \quad n_x, n_y, n_z = 1, 2, 3, \ldots$$
+                                    Ground state: $(n_x, n_y, n_z) = (1,1,1)$, $E_{111} = 3\pi^2\hbar^2/2mL^2$
+                                </p>
+                                <p>
+                                    <strong>Degeneracy:</strong> States with the same $(n_x^2+n_y^2+n_z^2)$ but different $(n_x,n_y,n_z)$ have the same energy — they are degenerate. For example, states $(2,1,1)$, $(1,2,1)$, $(1,1,2)$ are triply degenerate.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Energy levels (1D)</td>
+                                            <td class="formula-cell"><span class="formula">$E_n = n^2h^2/8mL^2$</span></td>
+                                            <td>$n = 1, 2, 3,\ldots$; $E_n = n^2 E_1$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Alternative form</td>
+                                            <td class="formula-cell"><span class="formula">$E_n = n^2\pi^2\hbar^2/2mL^2$</span></td>
+                                            <td>Using $\hbar = h/2\pi$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Wave function (1D)</td>
+                                            <td class="formula-cell"><span class="formula">$\psi_n = \sqrt{2/L}\sin(n\pi x/L)$</span></td>
+                                            <td>Normalised; valid for $0 \leq x \leq L$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Zero-point energy</td>
+                                            <td class="formula-cell"><span class="formula">$E_1 = h^2/8mL^2$</span></td>
+                                            <td>Minimum possible energy ($n=1$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Energy spacing</td>
+                                            <td class="formula-cell"><span class="formula">$E_n - E_{n-1} = (2n-1)E_1$</span></td>
+                                            <td>Increases with $n$ (non-uniform)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>3D box energies</td>
+                                            <td class="formula-cell"><span class="formula">$E = (\pi^2\hbar^2/2mL^2)(n_x^2+n_y^2+n_z^2)$</span></td>
+                                            <td>Cubic box of side $L$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Expectation of $x$</td>
+                                            <td class="formula-cell"><span class="formula">$\langle x\rangle = L/2$</span></td>
+                                            <td>For all $n$ — by symmetry</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Expectation of $x^2$</td>
+                                            <td class="formula-cell"><span class="formula">$\langle x^2\rangle = L^2\left(\frac{1}{3}-\frac{1}{2n^2\pi^2}\right)$</span></td>
+                                            <td>Approaches $L^2/3$ for large $n$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Energy ratio to remember:</strong> $E_1 : E_2 : E_3 : E_4 = 1 : 4 : 9 : 16$ (ratio of squares of quantum numbers). Energy of $n$-th state = $n^2 \times$ ground state energy.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Derivation — Energy Levels and Wave Functions</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $E_n = n^2h^2/8mL^2$ and $\psi_n = \sqrt{2/L}\sin(n\pi x/L)$</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — TISE inside well:</span>
+                                        <p>For $0 \leq x \leq L$, $V = 0$. The TISE becomes:</p>
+                                        <div class="equation">$$\frac{d^2\psi}{dx^2} = -k^2\psi, \quad k^2 = \frac{2mE}{\hbar^2}$$</div>
+                                        <p>General solution: $\psi(x) = A\sin(kx) + B\cos(kx)$</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Apply boundary conditions:</span>
+                                        <p>$\psi(0) = 0$: $A\sin(0) + B\cos(0) = B = 0$ → so $\psi = A\sin(kx)$</p>
+                                        <p>$\psi(L) = 0$: $A\sin(kL) = 0$. Since $A \neq 0$ (non-trivial solution):</p>
+                                        <div class="equation">$$kL = n\pi \implies k_n = \frac{n\pi}{L}, \quad n = 1, 2, 3, \ldots$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Energy eigenvalues:</span>
+                                        <div class="equation">$$E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{\hbar^2}{2m}\cdot\frac{n^2\pi^2}{L^2} = \frac{n^2\pi^2\hbar^2}{2mL^2} = \frac{n^2h^2}{8mL^2}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4 — Normalization:</span>
+                                        <p>$\int_0^L A^2\sin^2(n\pi x/L)\,dx = A^2\cdot\dfrac{L}{2} = 1 \implies A = \sqrt{\dfrac{2}{L}}$</p>
+                                        <div class="equation">$$\boxed{\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)}$$</div>
+                                    </div>
+                                    <p><strong>Hence derived.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An electron is confined in a 1D box of length $L = 1$ Å. Find the ground state energy in eV.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $L = 1\text{ Å} = 10^{-10}$ m, $m_e = 9.11\times10^{-31}$ kg, $h = 6.626\times10^{-34}$ J·s</p>
+                                    <div class="calculation-steps">
+                                        <p>$E_1 = \dfrac{h^2}{8m_eL^2} = \dfrac{(6.626\times10^{-34})^2}{8\times9.11\times10^{-31}\times(10^{-10})^2}$</p>
+                                        <p>$= \dfrac{4.39\times10^{-67}}{7.29\times10^{-50}} = 6.02\times10^{-18}$ J</p>
+                                        <p>$= \dfrac{6.02\times10^{-18}}{1.6\times10^{-19}} = \mathbf{37.6}$ eV</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $E_1 = 37.6$ eV. Note: atomic-scale confinement gives eV-scale energies — consistent with atomic energy levels.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An electron is in a box of length $L = 2$ Å. Find (a) the energy of the first three levels, (b) the wavelength of photon emitted in the $n=3 \to n=1$ transition.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Ground state energy:</strong> $E_1 = h^2/8m_eL^2$</p>
+                                    <div class="calculation-steps">
+                                        <p>$E_1 = \dfrac{(6.626\times10^{-34})^2}{8\times9.11\times10^{-31}\times(2\times10^{-10})^2} = \dfrac{4.39\times10^{-67}}{2.916\times10^{-49}} = 1.506\times10^{-18}$ J $= 9.41$ eV</p>
+                                        <p>$E_1 = 9.41$ eV; $E_2 = 4\times9.41 = 37.64$ eV; $E_3 = 9\times9.41 = 84.69$ eV</p>
+                                    </div>
+                                    <p><strong>Photon wavelength for $n=3\to1$:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>$\Delta E = E_3 - E_1 = (9-1)\times9.41 = 8\times9.41 = 75.28$ eV $= 1.206\times10^{-17}$ J</p>
+                                        <p>$\lambda = hc/\Delta E = (6.626\times10^{-34}\times3\times10^8)/(1.206\times10^{-17}) = 1.647\times10^{-8}$ m $= 16.5$ nm (UV)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $E_1=9.41$ eV, $E_2=37.6$ eV, $E_3=84.7$ eV; Photon wavelength $\lambda = 16.5$ nm (UV region).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the probability of finding a particle in the ground state of a box ($n=1$) in the middle third of the box ($L/3 \leq x \leq 2L/3$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>$P = \int_{L/3}^{2L/3}|\psi_1|^2\,dx = \dfrac{2}{L}\int_{L/3}^{2L/3}\sin^2\!\left(\dfrac{\pi x}{L}\right)dx$</p>
+                                        <p>Using $\sin^2\theta = (1-\cos2\theta)/2$:</p>
+                                        <p>$P = \dfrac{2}{L}\int_{L/3}^{2L/3}\dfrac{1 - \cos(2\pi x/L)}{2}\,dx = \dfrac{1}{L}\left[x - \dfrac{L}{2\pi}\sin\!\left(\dfrac{2\pi x}{L}\right)\right]_{L/3}^{2L/3}$</p>
+                                        <p>$= \dfrac{1}{L}\left[\dfrac{L}{3} - \dfrac{L}{2\pi}\left(\sin\dfrac{4\pi}{3} - \sin\dfrac{2\pi}{3}\right)\right]$</p>
+                                        <p>$\sin(4\pi/3) = -\sqrt{3}/2$; $\sin(2\pi/3) = +\sqrt{3}/2$</p>
+                                        <p>$P = \dfrac{1}{3} - \dfrac{1}{2\pi}(-\sqrt{3}/2 - \sqrt{3}/2) = \dfrac{1}{3} + \dfrac{\sqrt{3}}{2\pi} = 0.333 + 0.276 = \mathbf{0.609}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $P = 1/3 + \sqrt{3}/2\pi \approx 60.9\%$ — greater than the classical $33.3\%$, because $\psi_1$ has its maximum in the middle of the box.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Quantum Wells (Semiconductor)</h4>
+                                    <p>GaAs/AlGaAs heterostructures confine electrons in nm-scale wells. Energy levels exactly follow the particle-in-box formula — tunable by changing well width. Used in laser diodes and HEMTs.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Quantum Dots</h4>
+                                    <p>Semiconductor nanoparticles (2–10 nm) confine electrons in 3D. Their optical emission colour is determined by the 3D box energy levels — tunable by size. Used in displays and bioimaging.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚗️</div>
+                                    <h4>Free Electron Model of Metals</h4>
+                                    <p>Valence electrons in metals are modelled as particles in a 3D box. This gives the Fermi energy, density of states, and explains electrical and thermal conductivity.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🎵</div>
+                                    <h4>Vibrations in Molecules</h4>
+                                    <p>$\pi$-electrons in conjugated molecules (like $\beta$-carotene) are approximated as particles in a box. This correctly predicts the wavelength of absorbed light (colour of organic dyes).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>$E_n = n^2h^2/8mL^2$ — energy levels proportional to $n^2$; only specific energies allowed</span></li>
+                                    <li><span class="check-icon">✓</span><span>$\psi_n = \sqrt{2/L}\sin(n\pi x/L)$ — state $n$ has $n-1$ nodes inside the box</span></li>
+                                    <li><span class="check-icon">✓</span><span>Zero-point energy $E_1 = h^2/8mL^2 \neq 0$ — particle can never be completely at rest (uncertainty principle)</span></li>
+                                    <li><span class="check-icon">✓</span><span>$E_1 : E_2 : E_3 : E_4 = 1:4:9:16$ — memorise this ratio for TRB</span></li>
+                                    <li><span class="check-icon">✓</span><span>3D cubic box: $E = (\pi^2\hbar^2/2mL^2)(n_x^2+n_y^2+n_z^2)$; degeneracy when different $(n_x,n_y,n_z)$ give same sum of squares</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>Formula:</strong> "$E_n = n^2 \times E_1$; $E_1 = h^2/8mL^2$." Think: box gets smaller $L$ → energy gets bigger (inversely as $L^2$).</p>
+                                <p><strong>Wave function nodes:</strong> "Ground state $n=1$: 0 nodes inside. $n=2$: 1 node. $n=3$: 2 nodes. Always $n-1$ nodes."</p>
+                                <p><strong>Units check:</strong> $h^2/8mL^2$ — $[\text{J}^2\text{s}^2/(\text{kg}\cdot\text{m}^2)] = \text{J}$ ✓</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is zero-point energy non-zero?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>If the particle were at rest ($E = 0$), it would have zero momentum ($p = 0$, exactly known) and could be anywhere in the box ($\Delta x = L$). But then $\Delta x\cdot\Delta p = 0 &lt; \hbar/2$, violating the uncertainty principle. The uncertainty principle therefore demands $E_{min} > 0$. Quantitatively: $\Delta p \geq \hbar/2L$ → $KE_{min} \geq \hbar^2/8mL^2 = E_1/\pi^2 \approx E_1$.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What happens to energy levels as box size increases?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>As $L \to \infty$, $E_n = n^2h^2/8mL^2 \to 0$ and the energy spacing $E_{n+1} - E_n \to 0$. The discrete levels become continuous — the quantum result merges with the classical result. This is the <em>correspondence principle</em>: for very large systems (macroscopic), quantum mechanics reduces to classical mechanics. This is why quantisation is not observed for everyday objects.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">How does the particle-in-box differ from the hydrogen atom energy levels?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In the particle in a box: $E_n \propto +n^2$ (positive, increasing). In hydrogen: $E_n = -13.6/n^2$ eV (negative, approaching zero from below). The box has equally-spaced $n^2$ ratios; hydrogen has $1/n^2$ spacing. Both are quantised, but for different reasons: the box due to geometric confinement (walls), hydrogen due to the attractive Coulomb potential binding the electron.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is degeneracy in the 3D box, and how many degenerate states does the first excited level have?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Degeneracy occurs when different quantum number combinations $(n_x, n_y, n_z)$ give the same energy (same $n_x^2+n_y^2+n_z^2$). Ground state $(1,1,1)$: non-degenerate ($n_x^2+n_y^2+n_z^2 = 3$). First excited level: $(2,1,1)$, $(1,2,1)$, $(1,1,2)$ — three combinations giving $n_x^2+n_y^2+n_z^2 = 6$. So the first excited state is triply degenerate with energy $E = 6\pi^2\hbar^2/2mL^2$.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Particle in a Box.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A proton is confined in a 1D box of length $L = 10^{-14}$ m (nuclear size). Find the ground state energy in MeV. Is this consistent with nuclear energy scales?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$E_1 = h^2/8m_pL^2$; $m_p = 1.67\times10^{-27}$ kg. Convert J to MeV (1 MeV = $1.6\times10^{-13}$ J). Nuclear energies are ~MeV.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For the $n=2$ state of a particle in a box (length $L$), find the positions where the probability density is maximum and the positions where it is zero.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\psi_2 = \sqrt{2/L}\sin(2\pi x/L)$. Maxima where $\sin^2(2\pi x/L) = 1$ → $x = L/4, 3L/4$. Zeros (nodes) where $\sin = 0$ → $x = 0, L/2, L$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Find the ratio of the energy of the 4th excited state to the 2nd excited state for a particle in a 1D box.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>4th excited state = $n=5$; 2nd excited state = $n=3$. Ratio = $5^2/3^2 = 25/9$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For the 3D cubic box, list all quantum states and their degeneracies for $n_x^2 + n_y^2 + n_z^2 = 3, 6, 9, 11$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>For 3: only $(1,1,1)$ — 1-fold. For 6: $(2,1,1)$ permutations — 3-fold. For 9: $(1,2,2)$ permutations — 3-fold, plus $(3,0,0)$... but $n=0$ excluded! Only $(1,2,2)$ type: 3-fold. For 11: $(3,1,1)$ — 3-fold.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A particle in a 1D box ($L = 5$ Å) absorbs a photon and jumps from $n=1$ to $n=4$. Find the wavelength of the absorbed photon for (a) an electron, (b) a proton.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\Delta E = (n_2^2 - n_1^2)h^2/8mL^2 = (16-1)E_1 = 15E_1$. Calculate $E_1$ for each mass, then $\lambda = hc/\Delta E$.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Infinite well: En = n^2 pi^2 hbar^2 / (2mL^2) (energy scales as n^2)</li>
+                                        <li>Wave function: psi_n = sqrt(2/L) sin(n pi x / L)</li>
+                                        <li>Zero-point energy: E1 = pi^2 hbar^2 / (2mL^2) != 0 (particle can never be at rest)</li>
+                                        <li>Probability of finding particle at center: maximum for n=1, zero for n=2</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Energy levels and wave functions of particle in box</li>
+                                        <li>TRB 2020: Probability distribution for ground and first excited states</li>
+                                        <li>TRB 2018: Transition energy between levels</li>
+                                        <li>NET June 2021: 3D box - energy levels and degeneracy</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>E scales as n squared</h4>
+                                    <p>Energy goes as n^2: E1, 4E1, 9E1, 16E1,...</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Zero-point energy</h4>
+                                    <p>The particle cannot have zero energy - Heisenberg uncertainty principle prevents it</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Probability nodes</h4>
+                                    <p>Wave function psi_n has (n-1) nodes (zeros) inside the box</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\psi_n = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="schrodinger-equation.html" class="related-topic-card">
+                                <span class="related-icon">ψ</span>
+                                <span class="related-title">Schrödinger Equation</span>
+                            </a>
+                            <a href="harmonic-oscillator.html" class="related-topic-card">
+                                <span class="related-icon">🔄</span>
+                                <span class="related-title">Quantum Harmonic Oscillator</span>
+                            </a>
+                            <a href="hydrogen-atom.html" class="related-topic-card">
+                                <span class="related-icon">⚛️</span>
+                                <span class="related-title">Hydrogen Atom</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

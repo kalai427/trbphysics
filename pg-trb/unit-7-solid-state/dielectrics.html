@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Learn Dielectrics in Solids for TRB Physics exam preparation. Comprehensive notes on polarization types, Lorentz local field, Clausius-Mossotti equation, and ferroelectricity.">
+    <meta name="keywords" content="Dielectrics in Solids, Polarization, Lorentz Field, Clausius-Mossotti, Ferroelectricity, TRB Physics, Physics notes, exam preparation">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Dielectrics in Solids - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Dielectrics in Solids including Lorentz Local Field, Clausius-Mossotti equation, and Ferroelectricity.">
+    <meta property="og:type" content="article">
+
+    <title>Dielectrics in Solids - Solid State Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-7-solid-state/dielectrics.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit VII: Solid State Physics</a></li>
+                <li class="current" aria-current="page">Dielectrics in Solids</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-dielectrics.svg" alt="Dielectrics in Solids — Unit VII: Solid State Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VII: Solid State Physics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Dielectrics in Solids</h1>
+                        <p class="topic-intro">
+                            A dielectric is an electrical insulator that can be polarized by an applied electric field. In this section, we cover the microscopic mechanisms of polarization, the Lorentz local field, the Clausius-Mossotti relation, dielectric losses, and collective phenomena like piezoelectricity and ferroelectricity.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#dielectric-parameters">2.1 Fundamental Dielectric Parameters</a></li>
+                                    <li><a href="#polarization-mechanisms">2.2 Mechanisms of Polarization</a></li>
+                                    <li><a href="#lorentz-local-field">2.3 Lorentz Local (Internal) Field Derivation</a></li>
+                                    <li><a href="#clausius-mossotti">2.4 Clausius-Mossotti Equation</a></li>
+                                    <li><a href="#dielectric-loss">2.5 Dielectric Loss &amp; Breakdown</a></li>
+                                    <li><a href="#ferroelectricity">2.6 Ferroelectricity, Piezoelectricity &amp; Pyroelectricity</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations (Local Field &amp; CM)</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Definition &amp; Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>dielectric</strong> is a material that has poor electrical conductivity but is highly capable of supporting an electrostatic field. Unlike conductors which allow charge flow, dielectrics store electrical energy by shifting their internal charges in response to an external electric field—a process known as <strong>polarization</strong>.
+                                </p>
+                            </div>
+                            <p>
+                                At the macroscopic scale, when a dielectric material is placed inside an electric field, positive charges move slightly in the direction of the field, and negative charges shift in the opposite direction. This creates internal electric dipoles that produce an opposing electric field, reducing the net field inside the dielectric material. This characteristic makes dielectrics key elements in capacitors and electrical insulators.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span> Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="dielectric-parameters">
+                                <h3 class="concept-title">2.1 Fundamental Dielectric Parameters</h3>
+                                <p>
+                                    To understand the electrical behavior of dielectrics in solids, we define three key vectors:
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Electric Field Vector (\(\vec{E}\)):</strong> The primary external force acting on charges.</li>
+                                    <li><strong>Polarization Vector (\(\vec{P}\)):</strong> Defined as the net dipole moment per unit volume of the dielectric material:
+                                        \[ \vec{P} = \frac{\vec{p}_{total}}{V} = N \vec{p} \]
+                                        where \(N\) is the number of atoms/molecules per unit volume and \(\vec{p}\) is the individual atomic dipole moment.</li>
+                                    <li><strong>Electric Displacement Vector (\(\vec{D}\)):</strong> A vector representing the total charge displacement (due to free charges and bound polarization charges):
+                                        \[ \vec{D} = \varepsilon_0 \vec{E} + \vec{P} \]
+                                    </li>
+                                </ul>
+                                <p>
+                                    In linear, isotropic dielectrics, the polarization is directly proportional to the applied field:
+                                    \[ \vec{P} = \varepsilon_0 \chi_e \vec{E} \]
+                                    where \(\chi_e\) is the dimensionless **electric susceptibility**. Since \(\vec{D} = \varepsilon \vec{E} = \varepsilon_0 \varepsilon_r \vec{E}\), we get:
+                                    \[ \vec{D} = \varepsilon_0 \vec{E} + \varepsilon_0 \chi_e \vec{E} = \varepsilon_0 (1 + \chi_e) \vec{E} \]
+                                    This yields the fundamental relationship between the dielectric constant (\(\varepsilon_r\)) and susceptibility (\(\chi_e\)):
+                                    \[ \varepsilon_r = 1 + \chi_e \]
+                                </p>
+                            </div>
+
+                            <div class="concept-block" id="polarization-mechanisms">
+                                <h3 class="concept-title">2.2 Mechanisms of Polarization</h3>
+                                <p>
+                                    When a dielectric solid is subjected to an electric field, four distinct microscopic polarization processes can take place. The total induced polarizability (\(\alpha\)) is the sum of these four contributions:
+                                </p>
+                                
+                                <div class="grid-2col" style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                    <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                        <h4 style="color:#2563eb; margin-top:0;">1. Electronic Polarization (\(\alpha_e\))</h4>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            Occurs in all atoms when the positive nucleus is displaced relative to the surrounding negative electron cloud.
+                                        </p>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            *   **Range:** Extremely fast, remains active up to optical frequencies (\(10^{15} \text{ Hz}\)).
+                                            *   **Temperature:** Independent of temperature.
+                                            *   **Formula (Radius \(R\)):** \(\alpha_e = 4\pi\varepsilon_0 R^3\).
+                                        </p>
+                                    </div>
+                                    <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                        <h4 style="color:#2563eb; margin-top:0;">2. Ionic Polarization (\(\alpha_i\))</h4>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            Occurs in ionic crystals (e.g., NaCl) where the positive and negative ion sublattices shift in opposite directions.
+                                        </p>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            *   **Range:** Active up to infrared frequencies (\(10^{13} \text{ Hz}\)).
+                                            *   **Temperature:** Independent of temperature.
+                                            *   **Formula:** \(\alpha_i = \frac{e^2}{\omega_0^2} \left(\frac{1}{m} + \frac{1}{M}\right)\).
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="grid-2col" style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                    <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                        <h4 style="color:#2563eb; margin-top:0;">3. Orientational Polarization (\(\alpha_o\))</h4>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            Occurs in materials with permanent dipoles (e.g., water, HCl). The field aligns these randomly oriented dipoles.
+                                        </p>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            *   **Range:** Active up to microwave frequencies (\(10^{10} \text{ Hz}\)).
+                                            *   **Temperature:** Strongly temperature-dependent.
+                                            *   **Langevin Formula:** \(\alpha_o = \frac{\mu^2}{3k_B T}\).
+                                        </p>
+                                    </div>
+                                    <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                        <h4 style="color:#2563eb; margin-top:0;">4. Space Charge Polarization (\(\alpha_s\))</h4>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            Occurs when mobile charge carriers (like vacancies or free ions) diffuse and accumulate at grain boundaries or interfaces.
+                                        </p>
+                                        <p style="font-size:0.95em; line-height:1.5;">
+                                            *   **Range:** Very slow, active only at low frequencies (\(10^2 \text{ Hz}\)).
+                                            *   **Temperature:** Strongly activated by thermal diffusion.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- SVG: Polarization Mechanisms Comparison -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 600 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <!-- Electronic Polarization -->
+                                    <g transform="translate(10, 10)">
+                                        <rect x="10" y="30" width="170" height="150" rx="6" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="95" y="50" text-anchor="middle" font-family="Inter" font-size="11" font-weight="bold" fill="#334155">Electronic Polarization</text>
+                                        
+                                        <!-- No Field -->
+                                        <circle cx="55" cy="110" r="22" fill="rgba(99, 102, 241, 0.15)" stroke="#6366f1" stroke-width="1" stroke-dasharray="3,3"/>
+                                        <circle cx="55" cy="110" r="5" fill="#ef4444"/>
+                                        <text x="55" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">E = 0</text>
+                                        
+                                        <!-- With Field -->
+                                        <circle cx="135" cy="110" r="22" fill="rgba(99, 102, 241, 0.15)" stroke="#6366f1" stroke-width="1"/>
+                                        <circle cx="143" cy="110" r="5" fill="#ef4444"/> <!-- Nucleus shifted right -->
+                                        <path d="M 115 110 L 155 110" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                        <text x="135" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#3b82f6" font-weight="bold">E →</text>
+                                    </g>
+
+                                    <!-- Ionic Polarization -->
+                                    <g transform="translate(200, 10)">
+                                        <rect x="10" y="30" width="170" height="150" rx="6" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="95" y="50" text-anchor="middle" font-family="Inter" font-size="11" font-weight="bold" fill="#334155">Ionic Polarization</text>
+                                        
+                                        <!-- Normal lattice -->
+                                        <circle cx="40" cy="110" r="10" fill="#cbd5e1" stroke="#475569"/><text x="40" y="113" text-anchor="middle" font-family="Inter" font-size="8" fill="#475569">-</text>
+                                        <circle cx="75" cy="110" r="10" fill="#fca5a5" stroke="#ef4444"/><text x="75" y="113" text-anchor="middle" font-family="Inter" font-size="8" fill="#b91c1c">+</text>
+                                        <text x="57" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">E = 0</text>
+                                        
+                                        <!-- Shifted lattice -->
+                                        <circle cx="120" cy="110" r="10" fill="#cbd5e1" stroke="#475569"/><text x="120" y="113" text-anchor="middle" font-family="Inter" font-size="8" fill="#475569">-</text>
+                                        <circle cx="160" cy="110" r="10" fill="#fca5a5" stroke="#ef4444"/><text x="160" y="113" text-anchor="middle" font-family="Inter" font-size="8" fill="#b91c1c">+</text>
+                                        <text x="140" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#3b82f6" font-weight="bold">E →</text>
+                                    </g>
+
+                                    <!-- Orientational Polarization -->
+                                    <g transform="translate(390, 10)">
+                                        <rect x="10" y="30" width="180" height="150" rx="6" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="100" y="50" text-anchor="middle" font-family="Inter" font-size="11" font-weight="bold" fill="#334155">Orientational Polarization</text>
+                                        
+                                        <!-- Random Dipoles -->
+                                        <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+                                            <path d="M 35 105 L 55 95" marker-end="url(#arrow)"/>
+                                            <path d="M 65 100 L 50 120" marker-end="url(#arrow)"/>
+                                            <path d="M 40 125 L 60 125" marker-end="url(#arrow)"/>
+                                        </g>
+                                        <text x="50" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">Random (E=0)</text>
+                                        
+                                        <!-- Aligned Dipoles -->
+                                        <g stroke="#10b981" stroke-width="1.5" fill="none">
+                                            <path d="M 125 102 L 145 105" marker-end="url(#arrow)"/>
+                                            <path d="M 120 122 L 140 125" marker-end="url(#arrow)"/>
+                                            <path d="M 130 110 L 150 113" marker-end="url(#arrow)"/>
+                                        </g>
+                                        <text x="135" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#10b981" font-weight="bold">Aligned (E →)</text>
+                                    </g>
+                                    
+                                    <!-- Title -->
+                                    <text x="300" y="20" text-anchor="middle" font-family="Inter" font-size="13" font-weight="bold" fill="#1e293b">Polarization Mechanisms in Solids</text>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 1: Left: Electron cloud displacement. Center: Sublattice displacement in ionic solid. Right: Alignment of permanent molecular dipoles under field.</em></p>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="lorentz-local-field">
+                                <h3 class="concept-title">2.3 Lorentz Local (Internal) Field Derivation</h3>
+                                <p>
+                                    The electric field that acts directly on an individual atom inside a dielectric is not simply the macroscopic external field \(\vec{E}\). Instead, it is the **Local Field (\(\vec{E}_{local}\))**, which includes the field due to the polarization of surrounding atoms.
+                                </p>
+                                <p>
+                                    To calculate this, Lorentz proposed creating a hypothetical **spherical cavity** of radius \(r\) around the reference atom. The local field is written as the sum of four components:
+                                    \[ E_{local} = E_1 + E_2 + E_3 + E_4 \]
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>\(E_1\) (External field):</strong> Field generated by free charges on the capacitor plates: \(E_1 = D / \varepsilon_0\).</li>
+                                    <li><strong>\(E_2\) (Depolarizing field):</strong> Field created by induced polarization charges on the external boundary surfaces of the dielectric block: \(E_2 = -P / \varepsilon_0\). Note that the sum \(E = E_1 + E_2\) is the macroscopic electric field inside the material.</li>
+                                    <li><strong>\(E_3\) (Lorentz cavity field):</strong> Field due to polarization charges induced on the inner surface of our spherical cavity. The derivation shows:
+                                        \[ E_3 = \frac{P}{3\varepsilon_0} \]
+                                    </li>
+                                    <li><strong>\(E_4\) (Intra-cavity field):</strong> Field from individual atomic dipoles located inside the spherical cavity. For cubic lattices (like SC, BCC, FCC) and completely isotropic solids, these dipole fields cancel out, so:
+                                        \[ E_4 = 0 \]
+                                    </li>
+                                </ul>
+                                <p>
+                                    Summing these yields the famous **Lorentz Local Field Relation**:
+                                    \[ E_{local} = E + \frac{P}{3\varepsilon_0} \]
+                                </p>
+
+                                <!-- SVG: Lorentz Spherical Cavity -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 500 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <!-- Dielectric block boundary -->
+                                    <rect x="60" y="40" width="380" height="160" rx="4" fill="rgba(241, 245, 249, 0.5)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                    
+                                    <!-- Spherical Cavity -->
+                                    <circle cx="250" cy="120" r="50" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+                                    
+                                    <!-- Reference Atom at origin -->
+                                    <circle cx="250" cy="120" r="6" fill="#ef4444"/>
+                                    <text x="250" y="108" text-anchor="middle" font-family="Inter" font-size="10" font-weight="bold" fill="#ef4444">Reference Atom</text>
+                                    
+                                    <!-- Induced Charges on Cavity Boundary -->
+                                    <!-- Positive on left/top-inner, Negative on right/bottom-inner -->
+                                    <g font-family="Inter" font-size="11" font-weight="bold" fill="#2563eb">
+                                        <text x="206" y="110">+</text><text x="208" y="130">+</text><text x="215" y="98">+</text><text x="222" y="85">+</text>
+                                    </g>
+                                    <g font-family="Inter" font-size="11" font-weight="bold" fill="#dc2626">
+                                        <text x="286" y="110">-</text><text x="284" y="130">-</text><text x="278" y="148">-</text><text x="270" y="160">-</text>
+                                    </g>
+                                    
+                                    <!-- Macro Polarization Vector -->
+                                    <path d="M 120 70 L 170 70" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+                                    <text x="145" y="62" text-anchor="middle" font-family="Inter" font-size="10" fill="#f59e0b" font-weight="bold">Polarization P</text>
+                                    
+                                    <!-- Radial Cavity line -->
+                                    <line x1="250" y1="120" x2="285" y2="85" stroke="#475569" stroke-width="1.5" stroke-dasharray="2,2"/>
+                                    <text x="272" y="98" font-family="Inter" font-size="10" fill="#475569" font-style="italic">r</text>
+                                    
+                                    <!-- External fields info -->
+                                    <text x="80" y="180" font-family="Inter" font-size="10" fill="#475569">Dielectric Solid</text>
+                                    <text x="250" y="200" text-anchor="middle" font-family="Inter" font-size="11" font-weight="bold" fill="#3b82f6">Lorentz Cavity Boundary</text>
+                                    
+                                    <!-- Math indicators -->
+                                    <text x="350" y="100" font-family="Inter" font-size="11" fill="#1e3a8a">E_local = E + P/3ε₀</text>
+                                    <text x="350" y="125" font-family="Inter" font-size="10" fill="#64748b">E_3 = P/3ε₀</text>
+                                    <text x="350" y="145" font-family="Inter" font-size="10" fill="#64748b">E_4 = 0 (cubic)</text>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 2: Lorentz Model cavity construction to calculate the local field. Polarized charges induced on the cavity walls generate a net reinforcing field \(E_3 = P/3\varepsilon_0\) at the origin.</em></p>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="clausius-mossotti">
+                                <h3 class="concept-title">2.4 Clausius-Mossotti Equation</h3>
+                                <p>
+                                    The **Clausius-Mossotti relation** bridges the gap between macroscopic measurable properties (the dielectric constant \(\varepsilon_r\)) and microscopic characteristics (the atomic polarizability \(\alpha\)).
+                                </p>
+                                <p>
+                                    Since \(\vec{P} = N \vec{p} = N \alpha \vec{E}_{local}\), we can substitute the Lorentz local field:
+                                    \[ \vec{P} = N \alpha \left( \vec{E} + \frac{\vec{P}}{3\varepsilon_0} \right) \]
+                                    Solving this equation for \(\vec{P}\):
+                                    \[ \vec{P} \left( 1 - \frac{N\alpha}{3\varepsilon_0} \right) = N \alpha \vec{E} \implies \vec{P} = \frac{N\alpha}{1 - \frac{N\alpha}{3\varepsilon_0}} \vec{E} \]
+                                    By using \(\vec{P} = \varepsilon_0 (\varepsilon_r - 1) \vec{E}\), we equate the coefficients of \(\vec{E}\):
+                                    \[ \varepsilon_0 (\varepsilon_r - 1) = \frac{N\alpha}{1 - \frac{N\alpha}{3\varepsilon_0}} \]
+                                    Rearranging terms yields the famous **Clausius-Mossotti relation**:
+                                    \[ \frac{\varepsilon_r - 1}{\varepsilon_r + 2} = \frac{N\alpha}{3\varepsilon_0} \]
+                                </p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Scope of Clausius-Mossotti:</strong> This relation is highly accurate for elemental solids (like diamond, silicon), cubic crystals, and isotropic liquids/gases. It fails in highly polar materials or non-cubic structures where asymmetric dipole arrays exist.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="dielectric-loss">
+                                <h3 class="concept-title">2.5 Dielectric Loss &amp; Breakdown</h3>
+                                <h4>1. Dielectric Loss</h4>
+                                <p>
+                                    When an alternating electric field is applied, the polarization of the dielectric solid cannot align instantaneously. This lag causes **energy dissipation** in the form of heat, referred to as **dielectric loss**.
+                                </p>
+                                <p>
+                                    To mathematically represent this phase lag, we define a **complex dielectric constant**:
+                                    \[ \varepsilon^* = \varepsilon' - i \varepsilon'' \]
+                                    where \(\varepsilon'\) is the real part (representing electric energy storage capacity) and \(\varepsilon''\) is the imaginary part (representing energy loss/absorption). The **dielectric loss tangent** (\(\tan \delta\)) is:
+                                    \[ \tan \delta = \frac{\varepsilon''}{\varepsilon'} \]
+                                    where \(\delta\) is the loss angle. The power loss per unit volume is \(P_{loss} = \omega V^2 \varepsilon_0 \varepsilon''\).
+                                </p>
+                                
+                                <h4>2. Dielectric Breakdown</h4>
+                                <p>
+                                    If the applied electric field exceeds a threshold value known as the **dielectric strength**, the insulator suddenly becomes a conductor. This catastrophic event is **dielectric breakdown**. The main types are:
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Intrinsic (Avalanche) Breakdown:</strong> Free electrons are accelerated by the high field, colliding with lattice atoms and ionizing them, creating an avalanche of carriers in microseconds.</li>
+                                    <li><strong>Thermal Breakdown:</strong> High field causes dielectric losses that generate heat. If heat generation exceeds dissipation, temperature rises, escalating conductivity until the material melts or burns.</li>
+                                    <li><strong>Electrochemical Breakdown:</strong> Long-term ionic migration under high fields leads to chemical changes, increasing leakage currents until breakdown occurs.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="ferroelectricity">
+                                <h3 class="concept-title">2.6 Ferroelectricity, Piezoelectricity &amp; Pyroelectricity</h3>
+                                
+                                <h4>1. Piezoelectricity</h4>
+                                <p>
+                                    Piezoelectric materials lack a center of inversion symmetry. When mechanical stress is applied, positive and negative charge centers shift asymmetry, producing an **electric polarization** across the surfaces (direct effect). Conversely, applying an electric field induces mechanical strain (converse effect).
+                                    *   **Examples:** Quartz (\(SiO_2\)), Lead Zirconate Titanate (PZT), Barium Titanate (\(BaTiO_3\)).
+                                </p>
+                                
+                                <h4>2. Pyroelectricity</h4>
+                                <p>
+                                    Pyroelectric materials possess a **spontaneous polarization** that changes magnitude when the temperature varies. Thus, heating or cooling these materials generates transient electrical voltages across their faces. All pyroelectric materials are piezoelectric.
+                                </p>
+                                
+                                <h4>3. Ferroelectricity</h4>
+                                <p>
+                                    Ferroelectrics are a subclass of pyroelectric materials that possess **spontaneous polarization** which can be **reversed in direction** by applying an external electric field.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Curie Temperature (\(T_C\)):</strong> Below \(T_C\), the material is ferroelectric. Above \(T_C\), the spontaneous polarization disappears and it becomes paraelectric. The susceptibility follows the Curie-Weiss law:
+                                        \[ \chi_e = \frac{C}{T - T_C} \quad \text{for} \quad T \gt T_C \]
+                                        where \(C\) is the Curie constant.
+                                    </li>
+                                    <li><strong>Examples:</strong> Barium Titanate (\(BaTiO_3\)), Rochelle Salt (\(NaKC_4H_4O_6 \cdot 4H_2O\)), Potassium Dihydrogen Phosphate (KDP).</li>
+                                </ul>
+
+                                <!-- SVG: Ferroelectric Hysteresis Loop -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 500 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <!-- Coordinate Grid -->
+                                    <line x1="50" y1="140" x2="450" y2="140" stroke="#94a3b8" stroke-width="1" marker-end="url(#arrow)"/>
+                                    <line x1="250" y1="20" x2="250" y2="260" stroke="#94a3b8" stroke-width="1" marker-end="url(#arrow)"/>
+                                    
+                                    <text x="440" y="155" font-family="Inter" font-size="11" fill="#475569" font-weight="bold">Electric Field E</text>
+                                    <text x="260" y="30" font-family="Inter" font-size="11" fill="#475569" font-weight="bold">Polarization P</text>
+                                    
+                                    <!-- Hysteresis Loop Path -->
+                                    <path d="M 250 140 Q 280 135 320 85 Q 360 50 400 50 M 400 50 Q 320 50 250 80 Q 180 110 160 200 M 160 200 Q 80 230 100 230 M 100 230 Q 180 230 250 200 Q 320 170 340 80 L 400 50" fill="none" stroke="#ec4899" stroke-width="3"/>
+                                    
+                                    <!-- Critical Points Markers -->
+                                    <!-- Saturation Ps -->
+                                    <line x1="400" y1="50" x2="250" y2="50" stroke="#64748b" stroke-width="0.75" stroke-dasharray="3,3"/>
+                                    <circle cx="400" cy="50" r="4" fill="#334155"/>
+                                    <text x="238" y="54" font-family="Inter" font-size="10" fill="#334155" font-weight="bold" text-anchor="end">P_s (Saturation)</text>
+                                    
+                                    <!-- Remanence Pr -->
+                                    <circle cx="250" cy="80" r="4" fill="#ef4444"/>
+                                    <text x="242" y="84" font-family="Inter" font-size="10" fill="#ef4444" font-weight="bold" text-anchor="end">P_r (Remanent)</text>
+                                    
+                                    <!-- Coercivity Ec -->
+                                    <circle cx="183" cy="140" r="4" fill="#3b82f6"/>
+                                    <text x="183" y="130" font-family="Inter" font-size="10" fill="#3b82f6" font-weight="bold" text-anchor="middle">-E_c (Coercive)</text>
+                                    
+                                    <!-- Directions indicators -->
+                                    <path d="M 300 110 L 315 95" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+                                    <path d="M 200 170 L 185 185" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+                                    <text x="250" y="270" text-anchor="middle" font-family="Inter" font-size="12" font-weight="bold" fill="#334155">Ferroelectric Hysteresis Loop (P-E Loop)</text>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 3: Ferroelectric Hysteresis loop showing polarization retention (\(P_r\)) at zero applied field and coercive field (\(E_c\)) required to demagnetize the solid.</em></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Property / Equation</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Electric Vector Relation</td>
+                                            <td class="formula-cell"><span class="formula">$\vec{D} = \varepsilon_0 \vec{E} + \vec{P}$</span></td>
+                                            <td>Relates displacement, field, and polarization.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Dielectric Constant &amp; Susceptibility</td>
+                                            <td class="formula-cell"><span class="formula">$\varepsilon_r = 1 + \chi_e$</span></td>
+                                            <td>Relationship between relative permittivity and susceptibility.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Electronic Polarizability</td>
+                                            <td class="formula-cell"><span class="formula">$\alpha_e = 4\pi\varepsilon_0 R^3$</span></td>
+                                            <td>Polarizability of an atom of radius \(R\).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Orientational Polarizability</td>
+                                            <td class="formula-cell"><span class="formula">$\alpha_o = \frac{\mu^2}{3k_B T}$</span></td>
+                                            <td>Langevin orientational polarizability formula.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Lorentz Local Field</td>
+                                            <td class="formula-cell"><span class="formula">$E_{local} = E + \frac{P}{3\varepsilon_0}$</span></td>
+                                            <td>Effective field acting at a cubic atomic site.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Clausius-Mossotti Equation</td>
+                                            <td class="formula-cell"><span class="formula">$\frac{\varepsilon_r - 1}{\varepsilon_r + 2} = \frac{N\alpha}{3\varepsilon_0}$</span></td>
+                                            <td>Bridges microscopic \(\alpha\) and macroscopic \(\varepsilon_r\).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Dielectric Loss Tangent</td>
+                                            <td class="formula-cell"><span class="formula">$\tan\delta = \frac{\varepsilon''}{\varepsilon'}$</span></td>
+                                            <td>Energy dissipation tangent of complex permittivity \(\varepsilon^* = \varepsilon' - i\varepsilon''\).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Curie-Weiss Law</td>
+                                            <td class="formula-cell"><span class="formula">$\chi_e = \frac{C}{T - T_C}$</span></td>
+                                            <td>Ferroelectric susceptibility above transition temp \(T_C\).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span> Derivations Summary</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Clausius-Mossotti Relation Derivation</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Defining Polarization</span>
+                                        <p>The polarization \(P\) is defined as the induced dipole moment per unit volume. For \(N\) atoms per unit volume, with local field \(E_{local}\):</p>
+                                        <div class="equation">$$ P = N p = N \alpha E_{local} $$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Substituting Lorentz local field</span>
+                                        <p>Substitute \(E_{local} = E + \frac{P}{3\varepsilon_0}\) into polarization equation:</p>
+                                        <div class="equation">$$ P = N \alpha \left( E + \frac{P}{3\varepsilon_0} \right) \implies P \left(1 - \frac{N\alpha}{3\varepsilon_0}\right) = N \alpha E $$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Linking to permittivity</span>
+                                        <p>Use macroscopic polarization relationship \(P = \varepsilon_0 (\varepsilon_r - 1) E\). Substitute this into the formula:</p>
+                                        <div class="equation">$$ \varepsilon_0 (\varepsilon_r - 1) E = \frac{N \alpha E}{1 - \frac{N\alpha}{3\varepsilon_0}} \implies \varepsilon_r - 1 = \frac{N\alpha / \varepsilon_0}{1 - \frac{N\alpha}{3\varepsilon_0}} $$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Final Algebraic Rearrangement</span>
+                                        <p>Add 3 to the denominator by taking reciprocal and rearranging, which simplifies to the Clausius-Mossotti equation:</p>
+                                        <div class="equation">$$ \frac{\varepsilon_r - 1}{\varepsilon_r + 2} = \frac{N\alpha}{3\varepsilon_0} $$</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span> Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the electronic polarizability of Helium gas atoms, given that the radius of He atom is approximately \(0.05 \text{ nm}\). (\(\varepsilon_0 = 8.85 \times 10^{-12} \text{ F/m}\))</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> \(R = 0.05 \text{ nm} = 0.05 \times 10^{-9} \text{ m}\)</p>
+                                    <p><strong>Formula Used:</strong> \(\alpha_e = 4\pi\varepsilon_0 R^3\)</p>
+                                    <div class="calculation-steps">
+                                        <p>\(\alpha_e = 4 \times 3.1415 \times (8.85 \times 10^{-12} \text{ F/m}) \times (0.05 \times 10^{-9} \text{ m})^3\)</p>
+                                        <p>\(\alpha_e = 111.21 \times 10^{-12} \times 0.000125 \times 10^{-27}\)</p>
+                                        <p>\(\alpha_e = 1.39 \times 10^{-44} \text{ F}\cdot\text{m}^2\)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The electronic polarizability is \(1.39 \times 10^{-44} \text{ F}\cdot\text{m}^2\).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An elemental solid of cubic structure has \(3 \times 10^{28} \text{ atoms/m}^3\). If the electronic polarizability of its atoms is \(2 \times 10^{-40} \text{ F}\cdot\text{m}^2\), calculate the dielectric constant of the solid using Clausius-Mossotti equation.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> \(N = 3 \times 10^{28} \text{ m}^{-3}\), \(\alpha = 2 \times 10^{-40} \text{ F}\cdot\text{m}^2\), \(\varepsilon_0 = 8.85 \times 10^{-12} \text{ F/m}\)</p>
+                                    <p><strong>Formula Used:</strong> \(\frac{\varepsilon_r - 1}{\varepsilon_r + 2} = \frac{N\alpha}{3\varepsilon_0}\)</p>
+                                    <div class="calculation-steps">
+                                        <p>Let \(X = \frac{N\alpha}{3\varepsilon_0}\):</p>
+                                        <p>\(X = \frac{3 \times 10^{28} \times 2 \times 10^{-40}}{3 \times 8.85 \times 10^{-12}}\)</p>
+                                        <p>\(X = \frac{6 \times 10^{-12}}{26.55 \times 10^{-12}} = \frac{6}{26.55} \approx 0.226\)</p>
+                                        <p>Now, solve for \(\varepsilon_r\):</p>
+                                        <p>\(\frac{\varepsilon_r - 1}{\varepsilon_r + 2} = 0.226 \implies \varepsilon_r - 1 = 0.226 \varepsilon_r + 0.452\)</p>
+                                        <p>\(\varepsilon_r (1 - 0.226) = 1.452 \implies 0.774 \varepsilon_r = 1.452\)</p>
+                                        <p>\(\varepsilon_r = \frac{1.452}{0.774} \approx 1.88\)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The dielectric constant of the solid is approximately 1.88.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A dielectric material is subjected to a macroscopic electric field of \(10^5 \text{ V/m}\). The polarization of the material is \(2 \times 10^{-6} \text{ C/m}^2\). Calculate (a) the displacement vector \(D\), and (b) the Lorentz internal field \(E_{local}\) inside the dielectric. (\(\varepsilon_0 = 8.85 \times 10^{-12} \text{ F/m}\))</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> \(E = 10^5 \text{ V/m}\), \(P = 2 \times 10^{-6} \text{ C/m}^2\)</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>(a) Calculate displacement vector \(D\):</strong></p>
+                                        <p>\(D = \varepsilon_0 E + P\)</p>
+                                        <p>\(D = (8.85 \times 10^{-12} \text{ F/m}) \times (10^5 \text{ V/m}) + 2 \times 10^{-6} \text{ C/m}^2\)</p>
+                                        <p>\(D = 0.885 \times 10^{-6} + 2 \times 10^{-6} = 2.885 \times 10^{-6} \text{ C/m}^2\)</p>
+                                        <br>
+                                        <p><strong>(b) Calculate Lorentz internal field \(E_{local}\):</strong></p>
+                                        <p>\(E_{local} = E + \frac{P}{3\varepsilon_0}\)</p>
+                                        <p>\(E_{local} = 10^5 + \frac{2 \times 10^{-6}}{3 \times 8.85 \times 10^{-12}}\)</p>
+                                        <p>\(E_{local} = 10^5 + \frac{2 \times 10^{-6}}{26.55 \times 10^{-12}} = 10^5 + 0.0753 \times 10^6\)</p>
+                                        <p>\(E_{local} = 100,000 + 75,329 = 175,329 \text{ V/m} \approx 1.75 \times 10^5 \text{ V/m}\)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> (a) Displacement \(D = 2.885 \times 10^{-6} \text{ C/m}^2\). (b) Local field \(E_{local} = 1.75 \times 10^5 \text{ V/m}\).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span> Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔋</div>
+                                    <h4>Capacitors</h4>
+                                    <p>Inserting a dielectric slab increases capacitance by reducing the internal field, enabling highly compact energy storage devices (like ceramic and electrolytic capacitors).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🛜</div>
+                                    <h4>Microwave Communication</h4>
+                                    <p>Low-loss dielectrics are used in high-frequency substrate boards (PTFE) to prevent signal loss and dispersion in gigahertz networks (5G and satellite communication).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🎙️</div>
+                                    <h4>Piezo Devices</h4>
+                                    <p>Piezoelectric crystals are used as transducers in ultrasonic imaging, microphones, sonar, and highly precise micro-positioning stages.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💾</div>
+                                    <h4>FeRAM Memory</h4>
+                                    <p>Ferroelectric RAM uses the bistable states of spontaneous polarization in a hysteresis loop to create non-volatile, high-speed, and ultra-low-power memory.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Fundamental Relation:</strong> \(\vec{D} = \varepsilon_0 \vec{E} + \vec{P}\), and \(\varepsilon_r = 1 + \chi_e\).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Four Polarizations:</strong> Electronic (very fast), Ionic (fast), Orientational (temperature-dependent), and Space Charge (slow).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Internal Field:</strong> For cubic structures, \(E_{local} = E + \frac{P}{3\varepsilon_0}\).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Clausius-Mossotti:</strong> Relates micro \(\alpha\) and macro \(\varepsilon_r\) via \(\frac{\varepsilon_r - 1}{\varepsilon_r + 2} = \frac{N\alpha}{3\varepsilon_0}\).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Loss &amp; Ferroelectricity:</strong> Complex permittivity has an imaginary loss factor (\(\varepsilon''\)). Ferroelectrics exhibit spontaneous, reversible polarization below \(T_C\) showing hysteresis.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the physical meaning of the Lorentz field?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                            It is the reinforcing electric field contribution felt by an atom due to polarization charges induced on the surface of a spherical cavity cut out of the surrounding dielectric material. Mathematically, it equals \(E_3 = P/3\varepsilon_0\).
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is electronic polarization temperature-independent?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                            Because electronic polarization involves the relative displacement of nucleii and their surrounding electron clouds. The binding forces between electrons and nuclei are extremely strong and elastic, remaining completely unaffected by thermal atomic vibrations at room temperature.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between piezo, pyro, and ferroelectricity?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                            *   **Piezoelectricity:** Polarizes under mechanical stress.
+                                            *   **Pyroelectricity:** Spontaneously polarizes, highly temperature-dependent. (All pyroelectrics are piezo).
+                                            *   **Ferroelectricity:** Spontaneously polarizes, and this polarization is reversible under external field. (All ferroelectrics are pyro and piezo).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span> Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Dielectrics. Covers polarisation, polarisability, dielectric constants, and field mechanisms.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-7" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4 style="color:#1e3a8a; border-bottom: 2px solid #3b82f6; padding-bottom: 8px; margin-bottom: 20px;">🎯 PG TRB Physics Practice MCQs</h4>
+                                
+                                <div class="mcq-container" style="display: flex; flex-direction: column; gap: 25px;">
+                                    
+                                    <!-- Q1 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q1</span>
+                                            In a dielectric solid, the relationship between the electric displacement vector (\(\vec{D}\)), electric field (\(\vec{E}\)), and polarization (\(\vec{P}\)) is:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) \(\vec{D} = \vec{E} + \vec{P}\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">B) \(\vec{D} = \varepsilon_0 \vec{E} + \vec{P}\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) \(\vec{D} = \varepsilon_0 \vec{E} - \vec{P}\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) \(\vec{D} = \vec{E} / \varepsilon_0 + \vec{P}\)</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: B (\(\vec{D} = \varepsilon_0 \vec{E} + \vec{P}\))</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    This is the standard vector formulation. The displacement vector \(\vec{D}\) represents the net displacement of charges, combining the effect of the external macroscopic electric field (mediated by permittivity of vacuum \(\varepsilon_0\)) and the bound polarization charge vector \(\vec{P}\).
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q2 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q2</span>
+                                            Which of the following polarization mechanisms is strongly temperature-dependent?
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) Electronic Polarization</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">B) Ionic Polarization</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">C) Orientational Polarization</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) Intrinsic Polarization</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: C (Orientational Polarization)</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    Orientational polarization relies on the rotation of permanent dipoles to align with the applied electric field. Thermal energy acts to randomize these orientations. According to Langevin's theory, the orientational polarizability is inversely proportional to temperature: \(\alpha_o = \frac{\mu^2}{3k_B T}\). Electronic and ionic polarizations are temperature-independent.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q3 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q3</span>
+                                            For cubic crystals and isotropic solids, the Lorentz local internal electric field \(E_{local}\) is given by:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) \(E_{local} = E\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">B) \(E_{local} = E - P/3\varepsilon_0\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">C) \(E_{local} = E + P/3\varepsilon_0\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) \(E_{local} = E + P/\varepsilon_0\)</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: C (\(E_{local} = E + P/3\varepsilon_0\))</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    This is the **Lorentz internal field relation** derived by constructing a spherical cavity. The local field equals the macroscopic field \(E\) plus the cavity boundary polarization field contribution \(E_3 = P/3\varepsilon_0\). The dipole field contribution \(E_4\) from the center cancels to zero for highly symmetric structures like cubic lattices.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q4 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q4</span>
+                                            The Clausius-Mossotti relation is valid only for solids that are:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) Highly polar with asymmetric structures</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">B) Isotropic or possess cubic crystal symmetry</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) Strictly anisotropic and non-cubic</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) Conducting metals at low temperatures</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: B (Isotropic or possess cubic crystal symmetry)</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    The Clausius-Mossotti equation relies on the Lorentz local field relation, which strictly assumes that the atomic dipole field sum inside the spherical cavity (\(E_4\)) is exactly zero. This condition is only satisfied for isotropic materials and solids with cubic symmetry (SC, BCC, FCC).
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q5 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q5</span>
+                                            Which polarization mechanism is dominant at the highest frequencies (e.g., in the optical range of \(10^{15} \text{ Hz}\))?
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">A) Electronic Polarization</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">B) Ionic Polarization</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) Orientational Polarization</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) Space Charge Polarization</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: A (Electronic Polarization)</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    Because electrons are extremely light and bound by strong elastic forces, they can adapt and oscillate in phase with highly dynamic electric fields up to the optical frequency band (\(10^{15} \text{ Hz}\)). Ionic cores are heavier and lag above \(10^{13} \text{ Hz}\), orientational dipoles fail above \(10^{10} \text{ Hz}\), and space charges fail above \(10^2 \text{ Hz}\).
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q6 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q6</span>
+                                            In a ferroelectric material, above the Curie temperature \(T_C\), the spontaneous polarization disappears, and the dielectric susceptibility \(\chi_e\) follows:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) \(\chi_e = C(T - T_C)\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">B) \(\chi_e = \frac{C}{T - T_C}\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) \(\chi_e = \frac{C}{T + T_C}\)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) \(\chi_e = C T_C\)</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: B (\(\chi_e = \frac{C}{T - T_C}\))</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    This is the **Curie-Weiss Law** for ferroelectrics above their transition temperature. As \(T \to T_C\) from above, the susceptibility diverges to infinity, representing the phase transition. Above \(T_C\), the material becomes paraelectric.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q7 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q7</span>
+                                            Which of the following is a classic example of a ferroelectric crystal?
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) Quartz (\(SiO_2\))</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">B) Barium Titanate (\(BaTiO_3\))</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) Sodium Chloride (NaCl)</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) Silicon (Si)</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: B (Barium Titanate, \(BaTiO_3\))</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    Barium Titanate has a perovskite crystal structure. Below \(120^\circ\text{C}\) (\(T_C\)), the \(Ti^{4+}\) ion shifts slightly off-center within the oxygen octahedron, creating a spontaneous permanent electric dipole moment, making it a classic ferroelectric material. Quartz is piezoelectric but not ferroelectric.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q8 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q8</span>
+                                            In a complex representation of the dielectric constant \(\varepsilon^* = \varepsilon' - i \varepsilon''\), the imaginary part \(\varepsilon''\) describes:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">A) The capacitive charge storage capacity</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">B) The electric energy dissipation (loss) as heat</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) The total mechanical strain induced</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) The frequency of molecular rotations</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: B (The electric energy dissipation (loss) as heat)</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    The real part \(\varepsilon'\) describes electric field energy storage capacity (the actual dielectric constant). The imaginary part \(\varepsilon''\) represents dielectric loss—the dissipation of electrical energy into thermal energy due to the phase lag between applied field and polarization.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q9 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q9</span>
+                                            A piezoelectric material must structurally lack:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">A) A center of inversion symmetry</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">B) Free conduction electrons</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) High mechanical elastic constants</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) High relative dielectric constant</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: A (A center of inversion symmetry)</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    Piezoelectricity is fundamentally a consequence of asymmetric crystal structures. Materials that possess a center of inversion symmetry cannot be piezoelectric because any stress-induced charge shifts would symmetrically cancel out, preventing any net external dipole moment.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                    <!-- Q10 -->
+                                    <div class="mcq-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                        <p class="mcq-question" style="font-weight: 600; font-size: 1.05em; color: #1e293b; margin-top: 0;">
+                                            <span style="background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 8px;">Q10</span>
+                                            Dielectric breakdown that occurs when local electronic energy reaches a level high enough to ionize lattice atoms in an avalanche is called:
+                                        </p>
+                                        <div class="mcq-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-weight: 500; color: #2563eb;">A) Intrinsic (Avalanche) Breakdown</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">B) Thermal Breakdown</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">C) Electrochemical Breakdown</div>
+                                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 15px; border-radius: 6px;">D) Chemical Degradation Breakdown</div>
+                                        </div>
+                                        <details style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 15px;">
+                                            <summary style="font-weight: 600; color: #1e40af; cursor: pointer; outline: none;">View Correct Answer & Explanation</summary>
+                                            <div style="margin-top: 10px; font-size: 0.95em; color: #1e3a8a; line-height: 1.5;">
+                                                <strong>Correct Answer: A (Intrinsic (Avalanche) Breakdown)</strong>
+                                                <p style="margin: 5px 0 0 0;">
+                                                    Intrinsic breakdown is driven by electric field acceleration of free conduction electrons. When these electrons acquire kinetic energy greater than the ionization potential of lattice atoms, they collide and free more electrons, resulting in a self-multiplying carrier avalanche within microseconds.
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Dielectric constant K = eps/eps0 > 1 (always greater than 1)</li>
+                                        <li>Electric field in dielectric: E = E0/K (reduced by factor K)</li>
+                                        <li>Capacitance with dielectric: C = K C0 (increased by factor K)</li>
+                                        <li>Polarization P = chi_e eps0 E where chi_e = K - 1</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Capacitance with multiple dielectric slabs</li>
+                                        <li>TRB 2019: Polarization and bound charges</li>
+                                        <li>TRB 2017: Dielectric breakdown</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>K always > 1</h4>
+                                    <p>Dielectric constant is always greater than 1 for real materials (vacuum = 1)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>E decreases, C increases</h4>
+                                    <p>Putting dielectric in capacitor: field decreases but capacitance increases</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$K = \frac{\epsilon}{\epsilon_0}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$C = KC_0$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$\chi_e = K - 1$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VII</h3>
+                        <div class="related-topics-grid">
+                            <a href="crystal-lattices.html" class="related-topic-card">
+                                <span class="related-icon">🔷</span>
+                                <span class="related-title">Crystal Lattices</span>
+                            </a>
+                            <a href="energy-band-theory.html" class="related-topic-card">
+                                <span class="related-icon">📊</span>
+                                <span class="related-title">Energy Band Theory</span>
+                            </a>
+                            <a href="magnetism.html" class="related-topic-card">
+                                <span class="related-icon">🧲</span>
+                                <span class="related-title">Magnetism</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="crystal-lattices.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔷</span>
+                                    <span class="sidebar-topic-name">Crystal Lattices</span>
+                                </a>
+                                <a href="bravais-lattices.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📐</span>
+                                    <span class="sidebar-topic-name">Bravais Lattices</span>
+                                </a>
+                                <a href="energy-band-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Energy Band Theory</span>
+                                </a>
+                                <a href="semiconductors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Semiconductors</span>
+                                </a>
+                                <a href="kronig-penney-model.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜</span>
+                                    <span class="sidebar-topic-name">Kronig-Penney Model</span>
+                                </a>
+                                <a href="dielectrics.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🔌</span>
+                                    <span class="sidebar-topic-name">Dielectrics in Solids</span>
+                                </a>
+                                <a href="magnetism.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧲</span>
+                                    <span class="sidebar-topic-name">Magnetism</span>
+                                </a>
+                                <a href="superconductivity.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">❄️</span>
+                                    <span class="sidebar-topic-name">Superconductivity</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

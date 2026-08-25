@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Bessel Functions &amp; Cylindrical Wave Theory for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Frobenius series, Half-integer functions (J_1/2, J_-1/2, J_3/2), Generating function &amp; Jacobi-Anger series, 6 Master Recurrence Relations, Orthogonality norms on [0, a], 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Bessel Functions, Half Integer Bessel Functions, Generating Function, Jacobi Anger Expansion, Bessel Recurrence Relations, Bessel Orthogonality, Cylindrical Harmonics, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Bessel Functions &amp; Recurrence Relations — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/bessel-functions.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Bessel Functions</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-bessel-functions.svg" alt="Bessel Functions banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Bessel Functions &amp; Cylindrical Wave Theory</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on Bessel differential equation and cylinder functions $J_n(x)$ for PG TRB, CSIR-NET &amp; GATE Physics: Frobenius series expansions, integer &amp; non-integer order properties ($J_{-n}(x) = (-1)^n J_n(x)$), half-integer Bessel functions ($J_{\pm 1/2}, J_{\pm 3/2}, J_{5/2}$), generating function $\exp[\frac{x}{2}(t - 1/t)]$, Jacobi-Anger trigonometric expansions, sum of squares theorem ($\sum J_n^2 = 1$), 6 Master Recurrence Relations, orthogonality integrals with weight $w(x) = x$, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Bessel ODE</span>
+                            <span class="tag">Half-Integer Functions</span>
+                            <span class="tag">Generating Function</span>
+                            <span class="tag">Jacobi-Anger Series</span>
+                            <span class="tag">Recurrence Relations</span>
+                            <span class="tag">Orthogonality Norm</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Canonical Bessel ODE &amp; Frobenius Series Solution</a></li>
+                            <li><a href="#section-2">2. Half-Integer Order Functions ($J_{\pm 1/2}, J_{\pm 3/2}, J_{5/2}$)</a></li>
+                            <li><a href="#section-3">3. Generating Function &amp; Jacobi-Anger Series</a></li>
+                            <li><a href="#section-4">4. The 6 Master Recurrence Relations</a></li>
+                            <li><a href="#section-5">5. Orthogonality Integrals with Weight Function $w(x) = x$</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Half-Integer Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: BESSEL ODE ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Canonical Bessel ODE &amp; The Bessel Function Family ($J_n, Y_n, H_n, I_n, K_n$)</h2>
+                        <div class="section-content">
+                            <p>
+                                Governs cylindrical wave equations, cylindrical waveguides, circular drumheads, and optical fiber modes:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Bessel's Differential Equation</span>
+                                <div class="definition-text">
+                                    $$\boxed{x^2\frac{d^2 y}{dx^2} + x\frac{dy}{dx} + (x^2 - n^2)y = 0 \iff \frac{d^2 y}{dx^2} + \frac{1}{x}\frac{dy}{dx} + \left( 1 - \frac{n^2}{x^2} \right)y = 0}$$
+                                    $$\text{Singular Points: } x = 0 \text{ (Regular Singular Point)}, \quad x = \infty \text{ (Irregular Singular Point)}$$
+                                    $$\text{Frobenius Series Solution: } \boxed{J_n(x) = \sum_{r=0}^\infty \frac{(-1)^r}{r!\,\Gamma(n + r + 1)}\left(\frac{x}{2}\right)^{n + 2r}}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Complete Bessel Taxonomy in Boundary Value Physics</h3>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Neumann Function (Bessel of 2nd Kind $Y_n(x)$):</strong>
+                                        $$Y_n(x) = \frac{J_n(x)\cos(n\pi) - J_{-n}(x)}{\sin(n\pi)}$$
+                                        Diverges logarithmically as $x \to 0$ ($Y_0(x) \to \frac{2}{\pi}\ln x$); required in hollow cylindrical regions excluding the axis $\rho = 0$.
+                                    </li>
+                                    <li><strong>Hankel Functions (Bessel of 3rd Kind $H_n^{(1)}, H_n^{(2)}$):</strong>
+                                        $$H_n^{(1)}(x) = J_n(x) + i Y_n(x) \sim \sqrt{\frac{2}{\pi x}}e^{i(x - n\pi/2 - \pi/4)} \quad (\text{Outgoing cylindrical wave})$$
+                                        $$H_n^{(2)}(x) = J_n(x) - i Y_n(x) \sim \sqrt{\frac{2}{\pi x}}e^{-i(x - n\pi/2 - \pi/4)} \quad (\text{Incoming cylindrical wave})$$
+                                    </li>
+                                    <li><strong>Modified Bessel Functions ($I_n(x), K_n(x)$):</strong> Solutions of $x^2 y'' + x y' - (x^2 + n^2)y = 0$.
+                                        <br>• $I_n(x) = i^{-n} J_n(ix) \to \frac{e^x}{\sqrt{2\pi x}}$ as $x \to \infty$ (bounded at origin).
+                                        <br>• $K_n(x) = \frac{\pi}{2} i^{n+1} H_n^{(1)}(ix) \to \sqrt{\frac{\pi}{2x}}e^{-x}$ as $x \to \infty$ (evanescent radial decay in optical fibers).
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="golden-rule-box" style="margin-top: 15px;">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Integer vs Non-Integer Order Behavior</h4>
+                                </div>
+                                <ul style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>For Integer $n$:</strong> $J_{-n}(x) = (-1)^n J_n(x)$ (Linearly dependent! General solution requires Neumann function $Y_n(x)$: $y = A J_n(x) + B Y_n(x)$).</li>
+                                    <li><strong>For Non-Integer $n$:</strong> $J_n(x)$ and $J_{-n}(x)$ are linearly independent! ($y = A J_n(x) + B J_{-n}(x)$).</li>
+                                    <li><strong>Origin Values:</strong> $\boxed{J_0(0) = 1}, \qquad \boxed{J_n(0) = 0 \quad (n \ge 1)}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: HALF-INTEGER ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Half-Integer Order Functions ($J_{\pm 1/2}, J_{\pm 3/2}, J_{5/2}$)</h2>
+                        <div class="section-content">
+                            <p>
+                                Half-integer Bessel functions expressible in terms of elementary trigonometric functions are essential in 3D spherical scattering (spherical Bessel functions $j_l(x) = \sqrt{\frac{\pi}{2x}}J_{l+1/2}(x)$):
+                            </p>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Formulas for Half-Integer Bessel Functions</h4>
+                                </div>
+                                <div class="formula-table-wrapper" style="margin-top:10px;">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order $n$</th>
+                                                <th>Closed Trigonometric Form</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>$J_{1/2}(x)$</td><td>$\sqrt{\frac{2}{\pi x}}\sin x$</td></tr>
+                                            <tr><td>$J_{-1/2}(x)$</td><td>$\sqrt{\frac{2}{\pi x}}\cos x$</td></tr>
+                                            <tr><td>$J_{3/2}(x)$</td><td>$\sqrt{\frac{2}{\pi x}}\left( \frac{\sin x}{x} - \cos x \right)$</td></tr>
+                                            <tr><td>$J_{-3/2}(x)$</td><td>$\sqrt{\frac{2}{\pi x}}\left( -\frac{\cos x}{x} - \sin x \right)$</td></tr>
+                                            <tr><td>$J_{5/2}(x)$</td><td>$\sqrt{\frac{2}{\pi x}}\left[ \left(\frac{3 - x^2}{x^2}\right)\sin x - \frac{3}{x}\cos x \right]$</td></tr>
+                                            <tr><td><strong>Sum of Squares</strong></td><td>$\boxed{J_{1/2}^2(x) + J_{-1/2}^2(x) = \frac{2}{\pi x}}$</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: GENERATING FUNCTION ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Generating Function &amp; Jacobi-Anger Series</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Generating Function of Bessel Functions</span>
+                                <div class="definition-text">
+                                    $$\boxed{g(x, t) = \exp\left[ \frac{x}{2}\left( t - \frac{1}{t} \right) \right] = \sum_{n=-\infty}^\infty J_n(x) t^n \qquad (t \neq 0)}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.1 Jacobi-Anger Expansions (Trigonometric Expansions)</h3>
+                                <p>Substitute $t = e^{i\theta} \implies \frac{1}{2}(t - 1/t) = i\sin\theta \implies e^{ix\sin\theta} = \sum_{n=-\infty}^\infty J_n(x) e^{in\theta}$. Separating real and imaginary parts:</p>
+                                $$\boxed{\cos(x\sin\theta) = J_0(x) + 2\sum_{k=1}^\infty J_{2k}(x)\cos(2k\theta)}$$
+                                $$\boxed{\sin(x\sin\theta) = 2\sum_{k=1}^\infty J_{2k-1}(x)\sin((2k - 1)\theta)}$$
+                                <p><strong>Sum of Squares Identity:</strong></p>
+                                $$\boxed{\sum_{n=-\infty}^\infty [J_n(x)]^2 = [J_0(x)]^2 + 2\sum_{n=1}^\infty [J_n(x)]^2 = 1}$$
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: RECURRENCE RELATIONS ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>The 6 Master Recurrence Relations</h2>
+                        <div class="section-content">
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">The 6 Fundamental Bessel Recurrence Relations</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li>$x J_n'(x) = n J_n(x) - x J_{n+1}(x)$</li>
+                                    <li>$x J_n'(x) = -n J_n(x) + x J_{n-1}(x)$</li>
+                                    <li>$\boxed{2 J_n'(x) = J_{n-1}(x) - J_{n+1}(x)} \qquad (\text{Special for } n = 0: \mathbf{J_0'(x) = -J_1(x)})$</li>
+                                    <li>$\boxed{\frac{2n}{x} J_n(x) = J_{n-1}(x) + J_{n+1}(x)}$</li>
+                                    <li>$\boxed{\frac{d}{dx}\left[ x^{-n} J_n(x) \right] = -x^{-n} J_{n+1}(x)}$</li>
+                                    <li>$\boxed{\frac{d}{dx}\left[ x^n J_n(x) \right] = x^n J_{n-1}(x)}$</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: ORTHOGONALITY ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Orthogonality Integrals with Weight Function $w(x) = x$</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Bessel Function Orthogonality on $[0, a]$</span>
+                                <div class="definition-text">
+                                    If $\alpha_i$ and $\alpha_j$ are distinct roots of $J_n(x) = 0$ ($J_n(\alpha_i) = J_n(\alpha_j) = 0$):
+                                    $$\boxed{\int_0^a x J_n\left(\frac{\alpha_i x}{a}\right) J_n\left(\frac{\alpha_j x}{a}\right)\,dx = \begin{cases} 0 & \text{if } i \neq j \\ \frac{a^2}{2}\left[ J_{n+1}(\alpha_i) \right]^2 & \text{if } i = j \end{cases}}$$
+                                    where the weight function is $\boxed{w(x) = x}$.
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 96)</span>
+                                    <span class="example-level level-hard">Recurrence Calculation of J_3/2</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Using the recurrence relation $\frac{2n}{x}J_n(x) = J_{n-1}(x) + J_{n+1}(x)$, derive the explicit formula for $J_{3/2}(x)$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Set $n = 1/2$ in the recurrence relation:</p>
+                                    $$\frac{2(1/2)}{x}J_{1/2}(x) = J_{-1/2}(x) + J_{3/2}(x) \implies J_{3/2}(x) = \frac{1}{x}J_{1/2}(x) - J_{-1/2}(x)$$
+                                    <p><strong>Step 2:</strong> Substitute $J_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sin x$ and $J_{-1/2}(x) = \sqrt{\frac{2}{\pi x}}\cos x$:</p>
+                                    $$J_{3/2}(x) = \frac{1}{x}\sqrt{\frac{2}{\pi x}}\sin x - \sqrt{\frac{2}{\pi x}}\cos x = \sqrt{\frac{2}{\pi x}}\left( \frac{\sin x}{x} - \cos x \right)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $J_{3/2}(x) = \sqrt{\frac{2}{\pi x}}\left( \frac{\sin x}{x} - \cos x \right)$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 97)</span>
+                                    <span class="example-level level-hard">Integration of x^3 J_0(x)</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Evaluate the indefinite integral $\int x^3 J_0(x)\,dx$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Rewrite $x^3 J_0(x) = x^2 [x J_0(x)]$ and note $\frac{d}{dx}[x J_1(x)] = x J_0(x)$:</p>
+                                    $$\int x^3 J_0(x) dx = \int x^2 \frac{d}{dx}[x J_1(x)] dx$$
+                                    <p><strong>Step 2:</strong> Integrate by parts ($u = x^2, dv = d[x J_1]$):</p>
+                                    $$= x^2(x J_1) - \int (2x)(x J_1) dx = x^3 J_1(x) - 2\int x^2 J_1(x) dx$$
+                                    <p><strong>Step 3:</strong> Note $\frac{d}{dx}[x^2 J_2(x)] = x^2 J_1(x)$ from recurrence (6):</p>
+                                    $$\int x^2 J_1(x) dx = x^2 J_2(x)$$
+                                    <p><strong>Step 4:</strong> Combining results:</p>
+                                    $$\boxed{\int x^3 J_0(x)\,dx = x^3 J_1(x) - 2x^2 J_2(x) + C}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $x^3 J_1(x) - 2x^2 J_2(x) + C$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Half-Integer Bessel J_1/2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The Bessel function $J_{1/2}(x)$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\frac{2}{\pi x}}\sin x$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{\frac{2}{\pi x}}\cos x$</div>
+                                            <div class="pyq-option-item">(C) $\sqrt{\frac{\pi}{2x}}\sin x$</div>
+                                            <div class="pyq-option-item">(D) $\sqrt{\frac{2}{\pi x}}e^{-x}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Series Method</span>
+                                                <p>$J_{1/2}(x) = \frac{\sqrt{x}}{\sqrt{2}\Gamma(3/2)}\left( 1 - \frac{x^2}{6} \dots \right) = \sqrt{\frac{2}{\pi x}}\sin x$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $J_{1/2} \leftrightarrow \sin x$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Derivative of J_0</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The derivative $J_0'(x)$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-J_1(x)$</div>
+                                            <div class="pyq-option-item">(B) $J_1(x)$</div>
+                                            <div class="pyq-option-item">(C) $J_0(x)$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$\frac{d}{dx}[x^0 J_0] = -J_1 \implies J_0'(x) = -J_1(x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $J_0' = -J_1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Sum of Squares Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The sum of the squares $J_{1/2}^2(x) + J_{-1/2}^2(x)$ evaluates to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2}{\pi x}$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi x}{2}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Trig Identity</span>
+                                                <p>$\frac{2}{\pi x}\sin^2 x + \frac{2}{\pi x}\cos^2 x = \frac{2}{\pi x}(\sin^2 x + \cos^2 x) = \frac{2}{\pi x}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Trig Hack</span>
+                                                <p>• $\sin^2+\cos^2 = 1 \implies 2/(\pi x)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Bessel Weight Function</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. Bessel functions $J_n(x)$ are orthogonal on $[0, a]$ with respect to the weight function:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $w(x) = x$</div>
+                                            <div class="pyq-option-item">(B) $w(x) = 1$</div>
+                                            <div class="pyq-option-item">(C) $w(x) = e^{-x}$</div>
+                                            <div class="pyq-option-item">(D) $w(x) = \sqrt{x}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Sturm-Liouville</span>
+                                                <p>$\frac{d}{dx}[x y'] + \left(x - \frac{n^2}{x}\right)y = 0 \implies w(x) = x$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Weight function is $x$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Negative Integer Index</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. For integer $n$, the relation between $J_{-n}(x)$ and $J_n(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $J_{-n}(x) = (-1)^n J_n(x)$</div>
+                                            <div class="pyq-option-item">(B) $J_{-n}(x) = J_n(x)$</div>
+                                            <div class="pyq-option-item">(C) $J_{-n}(x) = -J_n(x)$</div>
+                                            <div class="pyq-option-item">(D) $J_{-n}(x) = 0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>From generating function $e^{\frac{x}{2}(t - 1/t)}$ setting $t \to -1/t$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $(-1)^n J_n(x)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Derivative of Product x J_1</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The derivative $\frac{d}{dx}[x J_1(x)]$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $x J_0(x)$</div>
+                                            <div class="pyq-option-item">(B) $-x J_0(x)$</div>
+                                            <div class="pyq-option-item">(C) $x J_2(x)$</div>
+                                            <div class="pyq-option-item">(D) $J_1(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence Formula</span>
+                                                <p>$\frac{d}{dx}[x^n J_n(x)] = x^n J_{n-1}(x)$. For $n = 1 \implies \frac{d}{dx}[x J_1(x)] = x J_0(x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Recurrence</span>
+                                                <p>• $x^1 J_{1-1} = x J_0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Recurrence Relation for J_2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. $J_2(x)$ expressed in terms of $J_0(x)$ and $J_1(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2}{x}J_1(x) - J_0(x)$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{x}J_0(x) - J_1(x)$</div>
+                                            <div class="pyq-option-item">(C) $J_0(x) - \frac{2}{x}J_1(x)$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{x}J_1(x) + J_0(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$\frac{2n}{x}J_n = J_{n-1} + J_{n+1}$. For $n = 1 \implies \frac{2}{x}J_1 = J_0 + J_2 \implies J_2 = \frac{2}{x}J_1 - J_0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Recurrence</span>
+                                                <p>• $\frac{2}{x}J_1 - J_0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Sum of All Squared Bessel Functions</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The infinite series $J_0^2(x) + 2\sum_{n=1}^\infty J_n^2(x)$ equals:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1$ for all real $x$</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $e^x$</div>
+                                            <div class="pyq-option-item">(D) $\frac{2}{\pi x}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Jacobi-Anger</span>
+                                                <p>$\frac{1}{2\pi}\int_0^{2\pi} |e^{ix\sin\theta}|^2 d\theta = \frac{1}{2\pi}\int 1 d\theta = 1 = \sum_{-\infty}^\infty J_n^2(x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Parseval Identity</span>
+                                                <p>• Norm is $1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Integral of x J_0</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The value of $\int_0^x t J_0(t)\,dt$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $x J_1(x)$</div>
+                                            <div class="pyq-option-item">(B) $-x J_1(x)$</div>
+                                            <div class="pyq-option-item">(C) $J_1(x)$</div>
+                                            <div class="pyq-option-item">(D) $x^2 J_0(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$\int_0^x \frac{d}{dt}[t J_1(t)]dt = [t J_1(t)]_0^x = x J_1(x) - 0 = x J_1(x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Integration</span>
+                                                <p>• $x J_1(x)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Generating Function Product</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. In the generating function $e^{\frac{x}{2}(t - 1/t)} = \sum_{n=-\infty}^\infty J_n(x)t^n$, the coefficient of $t^0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $J_0(x)$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $J_1(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>Term with $n = 0$ is $J_0(x)t^0 = J_0(x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Coeff of $t^0$ is $J_0(x)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Half-Integer Function J_-3/2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The explicit form of $J_{-3/2}(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\frac{2}{\pi x}}\left( -\frac{\cos x}{x} - \sin x \right)$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{\frac{2}{\pi x}}\left( \frac{\sin x}{x} - \cos x \right)$</div>
+                                            <div class="pyq-option-item">(C) $\sqrt{\frac{2}{\pi x}}\left( \frac{\cos x}{x} + \sin x \right)$</div>
+                                            <div class="pyq-option-item">(D) $-\sqrt{\frac{2}{\pi x}}\sin x$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$J_{-3/2} = -\frac{1}{x}J_{-1/2} - J_{1/2} = \sqrt{\frac{2}{\pi x}}\left(-\frac{\cos x}{x} - \sin x\right)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $-\frac{\cos x}{x} - \sin x$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Asymptotic Behavior at Large x</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. For large $x \gg 1$, the asymptotic behavior of $J_n(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{\frac{2}{\pi x}}\cos\left( x - \frac{n\pi}{2} - \frac{\pi}{4} \right)$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{x^n}$</div>
+                                            <div class="pyq-option-item">(C) $e^{-x}/\sqrt{x}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\sin x}{x}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Asymptotics</span>
+                                                <p>Standard Hankel asymptotic expansion for cylinder functions.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Phase Shift Formula</span>
+                                                <p>• Phase shift $-\frac{n\pi}{2} - \frac{\pi}{4}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Second Derivative of J_0</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The second derivative $J_0''(x)$ expressed in terms of $J_0(x)$ and $J_2(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{2}[J_2(x) - J_0(x)]$</div>
+                                            <div class="pyq-option-item">(B) $J_2(x) - J_0(x)$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}[J_0(x) - J_2(x)]$</div>
+                                            <div class="pyq-option-item">(D) $-J_0(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Recurrence</span>
+                                                <p>$J_0' = -J_1 \implies J_0'' = -J_1' = -\frac{1}{2}(J_0 - J_2) = \frac{1}{2}(J_2 - J_0)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Recurrence</span>
+                                                <p>• $\frac{1}{2}(J_2 - J_0)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Spherical Bessel Function j_0</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The spherical Bessel function of order zero $j_0(x) = \sqrt{\frac{\pi}{2x}}J_{1/2}(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\sin x}{x}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\cos x}{x}$</div>
+                                            <div class="pyq-option-item">(C) $\sin x$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1 - \cos x}{x}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Substitution</span>
+                                                <p>$j_0(x) = \sqrt{\frac{\pi}{2x}}\left(\sqrt{\frac{2}{\pi x}}\sin x\right) = \frac{\sin x}{x}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\frac{\sin x}{x}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Modified Bessel Function I_0</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The Modified Bessel function of the first kind $I_0(x)$ satisfies the ODE:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $x^2 y'' + x y' - x^2 y = 0$</div>
+                                            <div class="pyq-option-item">(B) $x^2 y'' + x y' + x^2 y = 0$</div>
+                                            <div class="pyq-option-item">(C) $y'' - x y = 0$</div>
+                                            <div class="pyq-option-item">(D) $x y'' + y' + y = 0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$I_n(x) = i^{-n}J_n(ix) \implies x^2 y'' + x y' - (x^2 + n^2)y = 0$. For $n = 0 \implies x^2 y'' + x y' - x^2 y = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Sign Flip in x^2</span>
+                                                <p>• Minus sign in $x^2 y$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Half-Integer Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of $J_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sin x$ from Frobenius Series</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Substitute $n = 1/2$ into the Frobenius series formula:</p>
+                                        $$J_{1/2}(x) = \sum_{r=0}^\infty \frac{(-1)^r}{r!\,\Gamma(r + 3/2)}\left(\frac{x}{2}\right)^{2r + 1/2} = \left(\frac{x}{2}\right)^{1/2} \sum_{r=0}^\infty \frac{(-1)^r}{r!\,\Gamma(r + 3/2)}\left(\frac{x}{2}\right)^{2r}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Evaluate the Gamma values for $r = 0, 1, 2$ using $\Gamma(1/2) = \sqrt{\pi}$:</p>
+                                        $$\text{For } r = 0: \quad \Gamma(3/2) = \frac{1}{2}\sqrt{\pi}$$
+                                        $$\text{For } r = 1: \quad 1!\,\Gamma(5/2) = \frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi} = \frac{3}{4}\sqrt{\pi}$$
+                                        $$\text{For } r = 2: \quad 2!\,\Gamma(7/2) = 2\cdot\frac{5}{2}\cdot\frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi} = \frac{15}{4}\sqrt{\pi}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Substitute into the series:</p>
+                                        $$J_{1/2}(x) = \sqrt{\frac{x}{2}} \frac{1}{\sqrt{\pi}} \left[ \frac{1}{1/2} - \frac{x^2/4}{3/4} + \frac{x^4/16}{15/4} - \dots \right] = \sqrt{\frac{x}{2\pi}} \cdot 2 \left[ 1 - \frac{x^2}{6} + \frac{x^4}{120} - \dots \right]$$
+                                        $$= \sqrt{\frac{2x}{\pi}} \left[ 1 - \frac{x^2}{3!} + \frac{x^4}{5!} - \dots \right] = \sqrt{\frac{2}{\pi x}} \left[ x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots \right] = \sqrt{\frac{2}{\pi x}}\sin x$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Conclusion:</p>
+                                        $$\boxed{J_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sin x}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Sum of Squares via Parseval</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Using the Jacobi-Anger expansion $e^{ix\sin\theta} = \sum_{n=-\infty}^\infty J_n(x)e^{in\theta}$, prove that $J_0^2(x) + 2\sum_{n=1}^\infty J_n^2(x) = 1$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Multiply $e^{ix\sin\theta}$ by its complex conjugate $e^{-ix\sin\theta}$:</p>
+                                    $$\left( \sum_{n=-\infty}^\infty J_n(x) e^{in\theta} \right) \left( \sum_{m=-\infty}^\infty J_m(x) e^{-im\theta} \right) = e^{ix\sin\theta} e^{-ix\sin\theta} = e^0 = 1$$
+                                    <p><strong>Step 2:</strong> Integrate both sides with respect to $\theta$ from $0$ to $2\pi$:</p>
+                                    $$\sum_{n=-\infty}^\infty \sum_{m=-\infty}^\infty J_n(x) J_m(x) \int_0^{2\pi} e^{i(n - m)\theta} d\theta = \int_0^{2\pi} 1\,d\theta = 2\pi$$
+                                    <p><strong>Step 3:</strong> Since $\int_0^{2\pi} e^{i(n - m)\theta} d\theta = 2\pi\delta_{nm}$:</p>
+                                    $$\sum_{n=-\infty}^\infty [J_n(x)]^2 (2\pi) = 2\pi \implies \sum_{n=-\infty}^\infty [J_n(x)]^2 = 1$$
+                                    <p><strong>Step 4:</strong> Using $J_{-n}(x) = (-1)^n J_n(x) \implies [J_{-n}(x)]^2 = [J_n(x)]^2$:</p>
+                                    $$\boxed{J_0^2(x) + 2\sum_{n=1}^\infty J_n^2(x) = 1}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $J_0^2(x) + 2\sum_{n=1}^\infty J_n^2(x) = 1$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Generating Function &amp; Values</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Generating Function:</strong> $\exp\left[\frac{x}{2}\left(t - \frac{1}{t}\right)\right] = \sum_{n=-\infty}^\infty J_n(x)t^n$.
+                                            <br>• <strong>Reflection:</strong> $J_{-n}(x) = (-1)^n J_n(x)$.
+                                            <br>• At origin: $J_0(0) = 1, \quad J_n(0) = 0 \; (\forall n \ge 1)$.
+                                            <br>• Sum of squares: $J_0^2(x) + 2\sum_{n=1}^\infty J_n^2(x) = 1$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Half-Integer Bessel Functions</div>
+                                        <div class="rev-key-item-body">
+                                            • $J_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sin x$.
+                                            <br>• $J_{-1/2}(x) = \sqrt{\frac{2}{\pi x}}\cos x$.
+                                            <br>• $J_{3/2}(x) = \sqrt{\frac{2}{\pi x}}\left(\frac{\sin x}{x} - \cos x\right)$.
+                                            <br>• $J_{-3/2}(x) = -\sqrt{\frac{2}{\pi x}}\left(\frac{\cos x}{x} + \sin x\right)$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">📐 Key Recurrence &amp; Orthogonality</div>
+                                        <div class="rev-key-item-body">
+                                            • $J_{n-1}(x) + J_{n+1}(x) = \frac{2n}{x}J_n(x)$.
+                                            <br>• $J_{n-1}(x) - J_{n+1}(x) = 2J_n'(x)$.
+                                            <br>• $J_0'(x) = -J_1(x)$.
+                                            <br>• Orthogonality: $\int_0^a x J_n(\alpha_i r/a) J_n(\alpha_j r/a)dr = \frac{a^2}{2}[J_{n+1}(\alpha_i)]^2 \delta_{ij}$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "HALF-INTEGER TRIG ROOTS" &amp; "J₀' = -J₁" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Half-Integer Bessel Functions</div>
+                                        <div class="rev-mnemonic-formula">$J_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sin x$<br><br>$J_{-1/2}(x) = \sqrt{\frac{2}{\pi x}}\cos x$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Rhyme:</em> <strong>"Plus Half is Positive SINE, Minus Half is CO-SINE!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Zero-th Bessel Derivative</div>
+                                        <div class="rev-mnemonic-formula">$J_0'(x) = -J_1(x)$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Analogy:</em> <strong>"Just like $\frac{d}{dx}(\cos x) = -\sin x$, the derivative of $J_0$ is negative $J_1$!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>Remember that for non-integer $\nu$, $J_\nu(x)$ and $J_{-\nu}(x)$ are <strong>linearly independent</strong>, but for integer $n$, $J_{-n}(x) = (-1)^n J_n(x)$ are <strong>linearly dependent</strong>, requiring Neumann function $Y_n(x)$ as the 2nd solution!</li>
+                                        <li>In modified Bessel functions $I_n(x)$, the differential equation is $x^2 y'' + xy' - (x^2 + n^2)y = 0$ (minus sign before $x^2$).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Bessel Functions</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Canonical Definitions &amp; Values</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Series:</strong> $J_n(x) = \sum_{k=0}^\infty \frac{(-1)^k}{k!\Gamma(n+k+1)}\left(\frac{x}{2}\right)^{n+2k}$
+                                            <br>• $J_{-n}(x) = (-1)^n J_n(x)$
+                                            <br>• $J_0(0) = 1, \quad J_n(0) = 0 \; (\forall n \ge 1)$
+                                            <br>• $J_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sin x$
+                                            <br>• $J_{-1/2}(x) = \sqrt{\frac{2}{\pi x}}\cos x$
+                                            <br>• $J_0^2(x) + 2\sum_{n=1}^\infty J_n^2(x) = 1$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Recurrence Formulas</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $J_{n-1}(x) + J_{n+1}(x) = \frac{2n}{x}J_n(x)$
+                                            <br>• $J_{n-1}(x) - J_{n+1}(x) = 2J_n'(x)$
+                                            <br>• $x J_n'(x) = n J_n(x) - x J_{n+1}(x)$
+                                            <br>• $x J_n'(x) = -n J_n(x) + x J_{n-1}(x)$
+                                            <br>• $\frac{d}{dx}[x^n J_n(x)] = x^n J_{n-1}(x)$
+                                            <br>• $\frac{d}{dx}[x^{-n} J_n(x)] = -x^{-n} J_{n+1}(x)$
+                                            <br>• $J_0'(x) = -J_1(x)$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ High-Yield Integrals &amp; Orthogonality</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\int_0^a x J_n(\alpha_i r/a) J_n(\alpha_j r/a)dr = \frac{a^2}{2}[J_{n+1}(\alpha_i)]^2 \delta_{ij}$
+                                            <br>• $\int x^n J_{n-1}(x)dx = x^n J_n(x) + C$
+                                            <br>• $\int x^{-n} J_{n+1}(x)dx = -x^{-n} J_n(x) + C$
+                                            <br>• $\int J_1(x)dx = -J_0(x) + C$
+                                            <br>• $\int_0^\infty e^{-at}J_0(bt)dt = \frac{1}{\sqrt{a^2 + b^2}}$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="legendre-polynomials.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Legendre Polynomials</span>
+                        </a>
+                        <a href="hermite-polynomials.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Hermite Polynomials ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

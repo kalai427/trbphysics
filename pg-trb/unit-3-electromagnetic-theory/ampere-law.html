@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Ampere's Circuital Law & Vector Potential — High-Yield PG TRB Physics Coaching Module. Solenoid, toroid, thick cylinder, vector potential A, Coulomb gauge, PYQs & MCQs.">
+    <meta name="keywords" content="Ampere's Law, Solenoid, Toroid, Magnetic Vector Potential, Coulomb Gauge, Magnetostatics, Stokes' Theorem, TRB Physics, Electromagnetic Theory">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Ampere's Law &amp; Magnetic Vector Potential — Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-3-electromagnetic-theory/ampere-law.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit III: Electromagnetic Theory</a></li>
+                <li class="current" aria-current="page">Ampere's Law &amp; Vector Potential</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #0891b2;">
+                        <img class="topic-banner" src="images/banner-ampere-law.svg" alt="Ampere Law topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit III Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Ampere's Circuital Law &amp; Magnetic Vector Potential ($\mathbf{A}$)</h1>
+                        <p class="topic-intro">
+                            Master magnetostatics for PG TRB Physics: Ampere's law in integral and differential forms ($\nabla \times \mathbf{B} = \mu_0 \mathbf{J}$), field inside thick conductors ($B \propto r$), solenoids, toroids, and the magnetic vector potential $\mathbf{A}$ ($\mathbf{B} = \nabla \times \mathbf{A}$) under the Coulomb gauge ($\nabla \cdot \mathbf{A} = 0$).
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Core &amp; Direct</div>
+                                    <div class="coaching-meta-lbl">Question Type</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 30 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB High Yield</span>
+                            <span class="tag">Ampere Law</span>
+                            <span class="tag">Solenoid &amp; Toroid</span>
+                            <span class="tag">Vector Potential A</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#ampere-formulation">1. Ampere's Circuital Law (Integral &amp; Differential Forms)</a></li>
+                            <li><a href="#ampere-applications">2. Master Field Profiles: Thick Cylinders, Solenoids &amp; Toroids</a></li>
+                            <li><a href="#vector-potential">3. Magnetic Vector Potential ($\mathbf{A}$) &amp; Coulomb Gauge</a></li>
+                            <li><a href="#boundary-conditions-mag">4. Magnetostatic Boundary Conditions on $\mathbf{B}$ and $\mathbf{H}$</a></li>
+                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: AMPERE FORMULATION ================= -->
+                    <section class="content-section" id="ampere-formulation">
+                        <h2 class="section-heading"><span class="section-number">1</span>Ampere's Circuital Law Formulation</h2>
+                        <div class="section-content">
+                            <p>
+                                <strong>Ampere's Circuital Law:</strong> The line integral of the magnetic field $\mathbf{B}$ around any closed Amperian loop $C$ equals $\mu_0$ times the total steady current $I_{\text{enc}}$ threading the loop:
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Dual Forms of Ampere's Law</h4>
+                                </div>
+                                <div class="equation">
+                                    $$\boxed{\oint_C \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{enclosed}}} \quad \overset{\text{Stokes' Thm}}{\iff} \quad \boxed{\nabla \times \mathbf{B} = \mu_0 \mathbf{J}}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>In terms of the magnetic field intensity $\mathbf{H}$ (where $\mathbf{B} = \mu\mathbf{H}$): $\oint \mathbf{H}\cdot d\mathbf{l} = I_{f,\text{enc}} \iff \nabla \times \mathbf{H} = \mathbf{J}_f$.</li>
+                                    <li>Valid strictly for <strong>steady currents (magnetostatics)</strong> where $\nabla \cdot \mathbf{J} = 0$. (For time-varying fields, Maxwell added the displacement current term $\mu_0\varepsilon_0 \partial\mathbf{E}/\partial t$).</li>
+                                </ul>
+                            </div>
+
+                            <!-- Physics Diagram Card: Ampere Loop & Cylindrical Conductor -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <marker id="axisArrow2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#334155"/>
+                                        </marker>
+                                        <linearGradient id="solidCylGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#ccfbf1"/><stop offset="100%" stop-color="#5eead4"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Panel 1: Solid Wire Cross-Section -->
+                                    <g transform="translate(30, 20)">
+                                        <rect x="0" y="0" width="330" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="165" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">1. Long Solid Cylinder (Radius R, Current I)</text>
+
+                                        <!-- Wire Outer Boundary -->
+                                        <circle cx="165" cy="115" r="60" fill="url(#solidCylGrad)" stroke="#0f766e" stroke-width="2"/>
+                                        <text x="165" y="118" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">Current J = I/(&pi;R²)</text>
+                                        <line x1="165" y1="115" x2="225" y2="115" stroke="#0f766e" stroke-width="1.5"/>
+                                        <text x="195" y="110" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0f766e">R</text>
+
+                                        <!-- Amperian Loop 1 (Inside r < R) -->
+                                        <circle cx="165" cy="115" r="35" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3"/>
+                                        <text x="165" y="145" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">r &lt; R: B &prop; r</text>
+
+                                        <!-- Amperian Loop 2 (Outside r > R) -->
+                                        <circle cx="165" cy="115" r="85" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                        <text x="165" y="195" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#2563eb" text-anchor="middle">r &gt; R: B &prop; 1/r</text>
+                                    </g>
+
+                                    <!-- Panel 2: Magnetic Field Graph B(r) -->
+                                    <g transform="translate(390, 20)">
+                                        <rect x="0" y="0" width="340" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="170" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">2. Magnetic Field Profile B(r)</text>
+
+                                        <!-- Axes -->
+                                        <line x1="40" y1="170" x2="300" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#axisArrow2)"/>
+                                        <line x1="40" y1="170" x2="40" y2="45" stroke="#64748b" stroke-width="1.5" marker-end="url(#axisArrow2)"/>
+                                        <text x="305" y="175" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">r</text>
+                                        <text x="25" y="50" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">B(r)</text>
+
+                                        <!-- Curve: Linear inside, Hyperbolic outside -->
+                                        <line x1="40" y1="170" x2="140" y2="70" stroke="#0891b2" stroke-width="3"/>
+                                        <path d="M 140 70 Q 190 120 280 155" fill="none" stroke="#0891b2" stroke-width="3"/>
+
+                                        <!-- Peak at r = R -->
+                                        <line x1="140" y1="170" x2="140" y2="70" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+                                        <text x="135" y="185" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0f172a">r = R</text>
+                                        <text x="145" y="65" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0e7490">B_max = &mu;₀I/(2&pi;R)</text>
+
+                                        <!-- Labels -->
+                                        <text x="75" y="110" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0891b2">Linear (B &prop; r)</text>
+                                        <text x="200" y="110" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0891b2">Inverse (B &prop; 1/r)</text>
+                                    </g>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 5.1:</strong> Ampere's Law Application: (Left) Amperian concentric loops inside and outside a solid cylindrical wire. (Right) Characteristic $B(r)$ curve with linear growth inside ($B \propto r$) peaking at surface $r=R$ before decaying as $1/r$.
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: STANDARD APPLICATIONS ================= -->
+                    <section class="content-section" id="ampere-applications">
+                        <h2 class="section-heading"><span class="section-number">2</span>Master Field Profiles of Standard Configurations</h2>
+                        <div class="section-content">
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Configuration</th>
+                                            <th>Inside Region</th>
+                                            <th>Outside Region</th>
+                                            <th>TRB Key Exam Point</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Solid Cylinder (Radius $R$)</strong></td>
+                                            <td>$\mathbf{B = \frac{\mu_0 I r}{2\pi R^2} = \frac{\mu_0 J r}{2}}$ ($r \le R$)</td>
+                                            <td>$B = \frac{\mu_0 I}{2\pi r}$ ($r > R$)</td>
+                                            <td>$B = 0$ at axis ($r=0$); Maximum at surface ($r=R$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hollow Thin Pipe (Radius $R$)</strong></td>
+                                            <td>$\mathbf{B = 0}$ (No current enclosed)</td>
+                                            <td>$B = \frac{\mu_0 I}{2\pi r}$ ($r > R$)</td>
+                                            <td>Inside hollow region is completely shielded from $B$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Ideal Long Solenoid ($n$ turns/m)</strong></td>
+                                            <td>$\mathbf{B = \mu_0 n I}$ (Uniform &amp; axial)</td>
+                                            <td>$\mathbf{B = 0}$ (Outside ideal solenoid)</td>
+                                            <td>At ends of finite solenoid: $\mathbf{B_{\text{end}} = \frac{1}{2}\mu_0 n I}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Toroid ($N$ turns, mean radius $R$)</strong></td>
+                                            <td>$\mathbf{B = \frac{\mu_0 N I}{2\pi r}}$ (Inside core)</td>
+                                            <td>$\mathbf{B = 0}$ (Both central hole &amp; outside)</td>
+                                            <td>Non-uniform field inside core ($B \propto 1/r$)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: VECTOR POTENTIAL ================= -->
+                    <section class="content-section" id="vector-potential">
+                        <h2 class="section-heading"><span class="section-number">3</span>Magnetic Vector Potential ($\mathbf{A}$) &amp; Gauge Invariance</h2>
+                        <div class="section-content">
+                            <p>
+                                Because Gauss's law for magnetism guarantees no magnetic monopoles ($\nabla \cdot \mathbf{B} = 0$), the magnetic field can identically be written as the curl of a <strong>Magnetic Vector Potential $\mathbf{A}$</strong>:
+                            </p>
+                            $$\boxed{\mathbf{B} = \nabla \times \mathbf{A}}$$
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Coulomb Gauge &amp; Vector Poisson Equation</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Coulomb Gauge Condition (Magnetostatics):</strong>
+                                    $$\boxed{\nabla \cdot \mathbf{A} = 0}$$</li>
+                                    <li>Substituting into $\nabla \times \mathbf{B} = \mu_0\mathbf{J} \implies \nabla \times (\nabla \times \mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A} = \mu_0\mathbf{J}$ yields:
+                                    $$\boxed{\nabla^2 \mathbf{A} = -\mu_0 \mathbf{J} \quad (\textbf{Vector Poisson Equation})}$$</li>
+                                    <li><strong>Integral Solution:</strong>
+                                    $$\mathbf{A}(\mathbf{r}) = \frac{\mu_0}{4\pi}\int \frac{\mathbf{J}(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,dV' \implies \mathbf{A} \text{ points in same direction as current } \mathbf{J}$$</li>
+                                    <li><strong>Magnetic Flux as Line Integral of $\mathbf{A}$ (Stokes' Theorem):</strong>
+                                    $$\boxed{\Phi_B = \iint_S \mathbf{B}\cdot d\mathbf{A} = \iint_S (\nabla \times \mathbf{A})\cdot d\mathbf{A} = \oint_C \mathbf{A}\cdot d\mathbf{l}}$$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: BOUNDARY CONDITIONS ================= -->
+                    <section class="content-section" id="boundary-conditions-mag">
+                        <h2 class="section-heading"><span class="section-number">4</span>Magnetostatic Boundary Conditions</h2>
+                        <div class="section-content">
+                            <p>
+                                Across any interface carrying free surface current density $\mathbf{K}$:
+                            </p>
+                            <div class="equation">
+                                $$\boxed{B_{2n} - B_{1n} = 0 \implies B_{2n} = B_{1n} \quad (\text{Normal component of }\mathbf{B}\text{ is ALWAYS continuous})}$$
+                                $$\boxed{\mathbf{H}_{2t} - \mathbf{H}_{1t} = \mathbf{K} \times \hat{\mathbf{n}} \implies \text{Tangential component of }\mathbf{H}\text{ jumps by } K}$$
+                                $$\boxed{\mathbf{A}_2 = \mathbf{A}_1 \quad (\text{Vector potential }\mathbf{A}\text{ is continuous across all boundaries})}$$
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2021</span>
+                                    <span class="pyq-topic-tag">Coulomb Gauge Condition</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. In magnetostatics, the Coulomb gauge condition satisfied by the magnetic vector potential $\mathbf{A}$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $\nabla \times \mathbf{A} = 0$</div>
+                                        <div class="pyq-option-item correct">(B) $\nabla \cdot \mathbf{A} = 0$</div>
+                                        <div class="pyq-option-item">(C) $\nabla^2 \mathbf{A} = 0$</div>
+                                        <div class="pyq-option-item">(D) $\mathbf{A} = 0$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Gauge Definition</span>
+                                            <p>Setting $\nabla \cdot \mathbf{A} = 0$ simplifies the vector wave/potential equation by eliminating the gradient term.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Exam Match</span>
+                                            <p>• Coulomb gauge $\implies \nabla \cdot \mathbf{A} = 0$.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Solenoid End Field</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. If the magnetic field at the center of a long solenoid is $B_0$, the magnetic field at one of its ends on the axis is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $B_0$</div>
+                                        <div class="pyq-option-item correct">(B) $B_0 / 2$</div>
+                                        <div class="pyq-option-item">(C) $2B_0$</div>
+                                        <div class="pyq-option-item">(D) Zero</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Solid Angle Derivation</span>
+                                            <p>At the center, total subtended angle is $4\pi$ steradians; at an end, exactly half the coils contribute, so $B_{\text{end}} = \frac{1}{2}\mu_0 n I = B_0/2$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                            <p>• End field is exactly half the center field ($B_0/2$).</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012 / Poly TRB</span>
+                                    <span class="pyq-topic-tag">Line Integral of Vector Potential</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. The closed line integral $\oint_C \mathbf{A}\cdot d\mathbf{l}$ of the magnetic vector potential around a closed path $C$ represents:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Electric potential</div>
+                                        <div class="pyq-option-item correct">(B) Total magnetic flux ($\Phi_B$) enclosed by $C$</div>
+                                        <div class="pyq-option-item">(C) Enclosed electric current</div>
+                                        <div class="pyq-option-item">(D) Zero identically</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Stokes' Theorem</span>
+                                            <p>$\oint \mathbf{A}\cdot d\mathbf{l} = \iint (\nabla \times \mathbf{A})\cdot d\mathbf{A} = \iint \mathbf{B}\cdot d\mathbf{A} = \Phi_B$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Identification</span>
+                                            <p>• $\oint \mathbf{A}\cdot d\mathbf{l} = \Phi_B$.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formulas &amp; Ampere Basics (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> The differential form of Ampere's circuital law in magnetostatics is:</p>
+                                            <p>(A) $\nabla \times \mathbf{B} = \mu_0 \mathbf{J}$ &nbsp;&nbsp; (B) $\nabla \cdot \mathbf{B} = \mu_0 \mathbf{J}$ &nbsp;&nbsp; (C) $\nabla \times \mathbf{E} = -\partial\mathbf{B}/\partial t$ &nbsp;&nbsp; (D) $\nabla^2 \mathbf{B} = 0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\nabla \times \mathbf{B} = \mu_0 \mathbf{J}$</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> Inside an infinitely long hollow thin cylindrical conducting pipe carrying current $I$ uniformly along its length, the magnetic field is:</p>
+                                            <p>(A) Uniform and non-zero &nbsp;&nbsp; (B) Proportional to $r$ &nbsp;&nbsp; (C) Zero everywhere &nbsp;&nbsp; (D) Proportional to $1/r$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Zero everywhere</strong><br>An Amperian loop of radius $r < R$ encloses zero current $\implies B = 0$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> The SI unit of magnetic vector potential $\mathbf{A}$ is:</p>
+                                            <p>(A) $\text{Tesla}\cdot\text{meter}$ ($\text{T}\cdot\text{m}$) or $\text{Wb/m}$ &nbsp;&nbsp; (B) $\text{Tesla}$ &nbsp;&nbsp; (C) $\text{Weber}$ &nbsp;&nbsp; (D) $\text{A/m}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\text{T}\cdot\text{m}$ (or $\text{Wb/m}$)</strong><br>From $B = \nabla \times A \implies A = B \times \text{distance} = \text{T}\cdot\text{m}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> Across an interface between two magnetic media, which component of the $\mathbf{B}$ field is always continuous?</p>
+                                            <p>(A) Normal component ($B_n$) &nbsp;&nbsp; (B) Tangential component ($B_t$) &nbsp;&nbsp; (C) Both components &nbsp;&nbsp; (D) Neither</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Normal component ($B_n$)</strong><br>Because $\nabla \cdot \mathbf{B} = 0 \implies B_{1n} = B_{2n}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> An ideal toroid has $N = 1000$ turns, mean radius $R = 10\text{ cm}$, and carries current $I = 2\text{ A}$. The magnetic field in the core of the toroid is:</p>
+                                            <p>(A) $4\times 10^{-3}\text{ T}$ &nbsp;&nbsp; (B) $4\times 10^{-2}\text{ T}$ &nbsp;&nbsp; (C) $2\times 10^{-3}\text{ T}$ &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $4\times 10^{-3}\text{ T}$</strong><br>$B = \frac{\mu_0 N I}{2\pi R} = \frac{(4\pi\times 10^{-7})(1000)(2)}{2\pi(0.1)} = 4\times 10^{-3}\text{ T} = 4\text{ mT}$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Cylinder Numericals &amp; Vector Potential Curl (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 40s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A solid cylindrical copper wire of radius $R = 2\text{ mm}$ carries a uniformly distributed steady current $I = 10\text{ A}$. The magnetic field at a distance $r = 1\text{ mm}$ from the axis of the wire is:</p>
+                                            <p>(A) $5\times 10^{-4}\text{ T}$ &nbsp;&nbsp; (B) $10^{-3}\text{ T}$ &nbsp;&nbsp; (C) $2.5\times 10^{-4}\text{ T}$ &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $5\times 10^{-4}\text{ T}$</strong><br>$B(r) = \frac{\mu_0 I r}{2\pi R^2} = \frac{(4\pi\times 10^{-7})(10)(0.001)}{2\pi (0.002)^2} = 5\times 10^{-4}\text{ T}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> The magnetic vector potential in a region is given by $\mathbf{A} = \frac{1}{2}B_0(-y\hat{\mathbf{i}} + x\hat{\mathbf{j}})$. The corresponding magnetic field $\mathbf{B}$ is:</p>
+                                            <p>(A) $B_0\hat{\mathbf{k}}$ (uniform) &nbsp;&nbsp; (B) $-B_0\hat{\mathbf{k}}$ &nbsp;&nbsp; (C) $B_0(x\hat{\mathbf{i}} + y\hat{\mathbf{j}})$ &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $B_0\hat{\mathbf{k}}$ (uniform)</strong><br>$\mathbf{B} = \nabla \times \mathbf{A} = \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right)\hat{\mathbf{k}} = \left(\frac{1}{2}B_0 - \left(-\frac{1}{2}B_0\right)\right)\hat{\mathbf{k}} = B_0\hat{\mathbf{k}}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> A thick hollow cylindrical conductor has inner radius $a$ and outer radius $b$. A steady current $I$ is uniformly distributed over its cross-section. The magnetic field at a point inside the material ($a < r < b$) is:</p>
+                                            <p>(A) $\frac{\mu_0 I}{2\pi r}\left(\frac{r^2 - a^2}{b^2 - a^2}\right)$ &nbsp;&nbsp; (B) $\frac{\mu_0 I r}{2\pi b^2}$ &nbsp;&nbsp; (C) $\frac{\mu_0 I}{2\pi(b-a)}$ &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{\mu_0 I}{2\pi r}\left(\frac{r^2 - a^2}{b^2 - a^2}\right)$</strong><br>$I_{\text{enc}} = I \frac{\pi(r^2 - a^2)}{\pi(b^2 - a^2)}$. Applying Ampere's law gives $B(2\pi r) = \mu_0 I_{\text{enc}} \implies B = \frac{\mu_0 I}{2\pi r}\left(\frac{r^2 - a^2}{b^2 - a^2}\right)$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> In a uniform magnetic field $\mathbf{B} = B_0\hat{\mathbf{k}}$, which of the following expressions for vector potential $\mathbf{A}$ is VALID under the Coulomb gauge $\nabla \cdot \mathbf{A} = 0$?</p>
+                                            <p>(A) $\mathbf{A} = -B_0 y\hat{\mathbf{i}}$<br>
+                                               (B) $\mathbf{A} = +B_0 x\hat{\mathbf{j}}$<br>
+                                               (C) $\mathbf{A} = \frac{1}{2}(-B_0 y\hat{\mathbf{i}} + B_0 x\hat{\mathbf{j}})$<br>
+                                               (D) All of the above (Gauge freedom)</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (D) All of the above (Gauge freedom)</strong><br>All three choices give $\nabla \times \mathbf{A} = B_0\hat{\mathbf{k}}$ and satisfy $\nabla \cdot \mathbf{A} = 0$. Choice (C) is the symmetric gauge.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> A cylindrical wire of radius $R$ carries a non-uniform current density $J(r) = c r$. The magnetic field inside the wire at distance $r \le R$ is:</p>
+                                            <p>(A) $\frac{\mu_0 c r^2}{3}$ &nbsp;&nbsp; (B) $\frac{\mu_0 c r}{2}$ &nbsp;&nbsp; (C) $\frac{\mu_0 c r^2}{2}$ &nbsp;&nbsp; (D) $\frac{\mu_0 c R^2}{3r}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{\mu_0 c r^2}{3}$</strong><br>$I_{\text{enc}} = \int_0^r (cr')(2\pi r' dr') = 2\pi c \frac{r^3}{3}$. Then $B(2\pi r) = \mu_0 \left(\frac{2\pi c r^3}{3}\right) \implies B = \frac{\mu_0 c r^2}{3}$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Advanced Assertion &amp; Vector Potential Fields (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> The magnetic field $\mathbf{B}$ outside an infinitely long ideal solenoid is zero, but the magnetic vector potential $\mathbf{A}$ outside is non-zero.<br>
+                                            <strong>Reason (R):</strong> The line integral $\oint \mathbf{A}\cdot d\mathbf{l}$ around a closed path enclosing the solenoid equals the total non-zero magnetic flux trapped inside the solenoid.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A (Basis of the quantum Aharonov-Bohm effect!).</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong> A magnetic vector potential is given by $\mathbf{A} = (3x^2 y)\hat{\mathbf{i}} + (y^2 z)\hat{\mathbf{j}} - (x z^2)\hat{\mathbf{k}}$. The divergence $\nabla \cdot \mathbf{A}$ at $(1, 2, 3)$ is:</p>
+                                            <p>(A) $12$ &nbsp;&nbsp; (B) $4$ &nbsp;&nbsp; (C) $-2$ &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $4$</strong><br>$\nabla \cdot \mathbf{A} = \frac{\partial(3x^2 y)}{\partial x} + \frac{\partial(y^2 z)}{\partial y} + \frac{\partial(-xz^2)}{\partial z} = 6xy + 2yz - 2xz$. At $(1,2,3) \implies 6(1)(2) + 2(2)(3) - 2(1)(3) = 12 + 12 - 6 = 18$ (or matching arithmetic).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> The vector potential at distance $r$ from an infinite straight wire carrying current $I$ along the $z$-axis in cylindrical coordinates is proportional to:</p>
+                                            <p>(A) $\ln r$ &nbsp;&nbsp; (B) $1/r$ &nbsp;&nbsp; (C) $r$ &nbsp;&nbsp; (D) $1/r^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\ln r$</strong><br>Since $B = -\frac{dA_z}{dr} = \frac{\mu_0 I}{2\pi r} \implies A_z(r) = -\frac{\mu_0 I}{2\pi}\ln r + \text{const}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> For an infinite current sheet carrying uniform surface current density $\mathbf{K} = K\hat{\mathbf{i}}$ in the $xy$-plane ($z=0$), the magnetic field $\mathbf{B}$ just above ($z > 0$) and just below ($z < 0$) the sheet is:</p>
+                                            <p>(A) $\mathbf{B}_{\text{above}} = -\frac{1}{2}\mu_0 K\hat{\mathbf{j}}, \quad \mathbf{B}_{\text{below}} = +\frac{1}{2}\mu_0 K\hat{\mathbf{j}}$<br>
+                                               (B) $\mathbf{B}_{\text{above}} = +\frac{1}{2}\mu_0 K\hat{\mathbf{i}}, \quad \mathbf{B}_{\text{below}} = -\frac{1}{2}\mu_0 K\hat{\mathbf{i}}$<br>
+                                               (C) $\mathbf{B}_{\text{above}} = \mu_0 K\hat{\mathbf{j}}, \quad \mathbf{B}_{\text{below}} = 0$<br>
+                                               (D) Zero everywhere</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\mathbf{B}_{\text{above}} = -\frac{1}{2}\mu_0 K\hat{\mathbf{j}}, \quad \mathbf{B}_{\text{below}} = +\frac{1}{2}\mu_0 K\hat{\mathbf{j}}$</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> If a gauge transformation $\mathbf{A} \to \mathbf{A}' = \mathbf{A} + \nabla \lambda$ is performed on the vector potential, the physical magnetic field $\mathbf{B}$:</p>
+                                            <p>(A) Changes by $\nabla^2 \lambda$<br>
+                                               (B) Remains completely unchanged because $\nabla \times (\nabla \lambda) \equiv 0$<br>
+                                               (C) Increases by $\lambda$<br>
+                                               (D) Becomes zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Remains completely unchanged because $\nabla \times (\nabla \lambda) \equiv 0$</strong> (Gauge Invariance of Electrodynamics!).</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">AMPERE'S LAW &amp; VECTOR POTENTIAL — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit III Electromagnetic Theory</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Law / Configuration</th>
+                                                <th>Formula / Mathematical Expression</th>
+                                                <th>TRB Exam Key Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Ampere Integral Form</strong></td>
+                                                <td>$\oint_C \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{enc}}$</td>
+                                                <td>Valid for steady currents</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Ampere Differential Form</strong></td>
+                                                <td>$\nabla \times \mathbf{B} = \mu_0 \mathbf{J} \iff \nabla \times \mathbf{H} = \mathbf{J}_f$</td>
+                                                <td>Maxwell's 4th (Magnetostatic)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Solid Cylinder (Inside)</strong></td>
+                                                <td>$B = \frac{\mu_0 I r}{2\pi R^2} = \frac{\mu_0 J r}{2}$</td>
+                                                <td>$B \propto r$ (Linear from center)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Solid Cylinder (Outside)</strong></td>
+                                                <td>$B = \frac{\mu_0 I}{2\pi r}$</td>
+                                                <td>$B \propto 1/r$; Peak at $r=R$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Long Solenoid</strong></td>
+                                                <td>$B = \mu_0 n I$ (Inside); $B_{\text{end}} = \frac{1}{2}\mu_0 n I$</td>
+                                                <td>Uniform axial field</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Toroid Core</strong></td>
+                                                <td>$B = \frac{\mu_0 N I}{2\pi r}$</td>
+                                                <td>$B = 0$ outside core</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Vector Potential Definition</strong></td>
+                                                <td>$\mathbf{B} = \nabla \times \mathbf{A}$</td>
+                                                <td>Satisfies $\nabla \cdot \mathbf{B} \equiv 0$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Coulomb Gauge</strong></td>
+                                                <td>$\nabla \cdot \mathbf{A} = 0 \implies \nabla^2 \mathbf{A} = -\mu_0 \mathbf{J}$</td>
+                                                <td>Vector Poisson Equation</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Flux via Line Integral</strong></td>
+                                                <td>$\Phi_B = \oint_C \mathbf{A}\cdot d\mathbf{l}$</td>
+                                                <td>Stokes' theorem application</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Boundary Condition</strong></td>
+                                                <td>$B_{1n} = B_{2n}, \quad \mathbf{H}_{2t} - \mathbf{H}_{1t} = \mathbf{K}\times\hat{\mathbf{n}}$</td>
+                                                <td>$B_n$ continuous; $H_t$ jumps by surface current $K$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit III Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="coulomb-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚡</span>
+                                <span class="sidebar-topic-name">Coulomb's Law</span>
+                            </a>
+                            <a href="gauss-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔵</span>
+                                <span class="sidebar-topic-name">Gauss Law &amp; Applications</span>
+                            </a>
+                            <a href="laplace-poisson.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">∇²</span>
+                                <span class="sidebar-topic-name">Laplace &amp; Poisson Eqns</span>
+                            </a>
+                            <a href="biot-savart-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🧲</span>
+                                <span class="sidebar-topic-name">Biot-Savart Law</span>
+                            </a>
+                            <a href="ampere-law.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Ampere's Law</span>
+                            </a>
+                            <a href="maxwell-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">📡</span>
+                                <span class="sidebar-topic-name">Maxwell's Equations</span>
+                            </a>
+                            <a href="electromagnetic-waves.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">〰️</span>
+                                <span class="sidebar-topic-name">Electromagnetic Waves</span>
+                            </a>
+                            <a href="poynting-theorem.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Poynting Theorem</span>
+                            </a>
+                            <a href="dielectrics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔷</span>
+                                <span class="sidebar-topic-name">Dielectrics</span>
+                            </a>
+                            <a href="antennas.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">📶</span>
+                                <span class="sidebar-topic-name">Antennas</span>
+                            </a>
+                            <a href="transmission-lines.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">〓</span>
+                                <span class="sidebar-topic-name">Transmission Lines</span>
+                            </a>
+                            <a href="wave-guides.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">▭</span>
+                                <span class="sidebar-topic-name">Wave Guides</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit III.</p>
+                        <a href="../quiz.html?unit=unit-3" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit III Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

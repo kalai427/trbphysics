@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Antennas & Radiation — High-Yield PG TRB Physics Coaching Module. Hertzian dipole, half-wave dipole (73 ohms), quarter-wave monopole (36.5 ohms), radiation patterns, Friis formula, PYQs & MCQs.">
+    <meta name="keywords" content="Antennas, Hertzian Dipole, Half-Wave Dipole, Quarter-Wave Monopole, Radiation Resistance, Directivity, Antenna Gain, Friis Transmission Formula, TRB Physics, Electromagnetic Theory">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Antennas &amp; Radiation Resistance — Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-3-electromagnetic-theory/antennas.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit III: Electromagnetic Theory</a></li>
+                <li class="current" aria-current="page">Antennas &amp; Radiation</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #0284c7;">
+                        <img class="topic-banner" src="images/banner-antennas.svg" alt="Antennas topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit III Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Antenna Theory, Radiation Resistance &amp; Directivity</h1>
+                        <p class="topic-intro">
+                            Master antenna fundamentals for PG TRB Physics: Hertzian dipole radiation pattern ($\sin^2\theta$), half-wave dipole ($R_{\text{rad}} \approx 73.13\ \Omega$), quarter-wave monopole ($R_{\text{rad}} \approx 36.5\ \Omega$), directivity, effective aperture ($A_e = \lambda^2 D / 4\pi$), and the Friis transmission formula.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Core &amp; Direct</div>
+                                    <div class="coaching-meta-lbl">Question Type</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 30 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB High Yield</span>
+                            <span class="tag">Half-Wave Dipole 73 &Omega;</span>
+                            <span class="tag">Hertzian Dipole</span>
+                            <span class="tag">Friis Formula</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#hertzian-dipole">1. Hertzian Dipole Antenna &amp; Toroidal Radiation Pattern</a></li>
+                            <li><a href="#halfwave-monopole">2. Half-Wave Dipole ($73\ \Omega$) &amp; Quarter-Wave Monopole ($36.5\ \Omega$)</a></li>
+                            <li><a href="#directivity-aperture">3. Directivity ($D$), Gain ($G$) &amp; Effective Aperture ($A_e$)</a></li>
+                            <li><a href="#friis-formula">4. The Friis Transmission Equation for Power Transfer</a></li>
+                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: HERTZIAN DIPOLE ================= -->
+                    <section class="content-section" id="hertzian-dipole">
+                        <h2 class="section-heading"><span class="section-number">1</span>Hertzian Dipole Antenna ($l \ll \lambda$)</h2>
+                        <div class="section-content">
+                            <p>
+                                A <strong>Hertzian Dipole</strong> is an infinitesimal current element of length $l \ll \lambda$ carrying uniform alternating current $I(t) = I_0 \sin(\omega t)$.
+                            </p>
+
+                            <!-- Physics Diagram Card: Antenna Patterns -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <radialGradient id="lobeGrad" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#38bdf8"/>
+                                        </radialGradient>
+                                    </defs>
+
+                                    <!-- Panel 1: Dipole Geometry -->
+                                    <g transform="translate(30, 20)">
+                                        <rect x="0" y="0" width="330" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="165" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">1. Hertzian Dipole Geometry</text>
+
+                                        <!-- Antenna Wire Along z-axis -->
+                                        <line x1="165" y1="45" x2="165" y2="165" stroke="#0284c7" stroke-width="4"/>
+                                        <circle cx="165" cy="45" r="5" fill="#0369a1"/>
+                                        <circle cx="165" cy="165" r="5" fill="#0369a1"/>
+                                        <circle cx="165" cy="105" r="4" fill="#ef4444"/>
+                                        <text x="180" y="110" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#ef4444">Feed (I₀)</text>
+                                        <text x="145" y="110" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0284c7">Length l</text>
+
+                                        <!-- Radiation Null along Axis -->
+                                        <text x="165" y="40" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">&theta;=0&deg; (Null: S=0)</text>
+                                        <text x="165" y="180" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">&theta;=180&deg; (Null: S=0)</text>
+
+                                        <rect x="30" y="170" width="270" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+                                        <text x="165" y="187" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">R_rad = 80&pi;&sup2; (l/&lambda;)&sup2; &Omega;</text>
+                                    </g>
+
+                                    <!-- Panel 2: Toroidal Radiation Pattern -->
+                                    <g transform="translate(390, 20)">
+                                        <rect x="0" y="0" width="340" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="170" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">2. Radiation Pattern (Doughnut Lobe: sin&sup2;&theta;)</text>
+
+                                        <!-- Coordinate Axes -->
+                                        <line x1="170" y1="35" x2="170" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <line x1="40" y1="105" x2="300" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+
+                                        <!-- Figure-8 Lobes (Left & Right) -->
+                                        <circle cx="115" cy="105" r="50" fill="url(#lobeGrad)" opacity="0.75" stroke="#0284c7" stroke-width="2"/>
+                                        <circle cx="225" cy="105" r="50" fill="url(#lobeGrad)" opacity="0.75" stroke="#0284c7" stroke-width="2"/>
+
+                                        <!-- Peak Markers -->
+                                        <text x="50" y="100" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="#0369a1">Max S (&theta;=90&deg;)</text>
+                                        <text x="240" y="100" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="#0369a1">Max S (&theta;=90&deg;)</text>
+
+                                        <!-- Formula Box -->
+                                        <rect x="30" y="170" width="280" height="26" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+                                        <text x="170" y="187" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="#15803d" text-anchor="middle">Pattern: &lang;S&rang; &prop; sin&sup2;&theta; / r&sup2;</text>
+                                    </g>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 10.1:</strong> Hertzian &amp; Half-Wave Dipole Radiation: (Left) Infinitesimal wire orientation with axial nulls. (Right) Characteristic figure-8 / toroidal power pattern showing maximum power radiated perpendicular to the wire ($\theta = 90^\circ$).
+                                </div>
+                            </div>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Hertzian Dipole Far-Field &amp; Radiation Resistance</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Far-Field Radiation Fields ($r \gg \lambda$):</strong>
+                                    $$E_\theta = \frac{\eta_0 I_0 l \sin\theta}{2\lambda r}\sin(\omega t - kr), \qquad H_\phi = \frac{E_\theta}{\eta_0}, \qquad E_r = 0, \quad H_r = 0$$</li>
+                                    <li><strong>Time-Averaged Radiation Intensity:</strong>
+                                    $$\langle S \rangle = \frac{\eta_0 I_0^2 l^2 \sin^2\theta}{8\lambda^2 r^2} \propto \frac{\sin^2\theta}{r^2}$$</li>
+                                    <li><strong>Total Radiated Power ($P_{\text{rad}}$):</strong>
+                                    $$P_{\text{rad}} = \iint \langle S \rangle dA = \frac{1}{2}I_0^2 R_{\text{rad}} = 40\pi^2 I_0^2 \left(\frac{l}{\lambda}\right)^2$$</li>
+                                    <li><strong>Radiation Resistance of Short Dipole:</strong>
+                                    $$\boxed{R_{\text{rad}} = 80\pi^2\left(\frac{l}{\lambda}\right)^2 \approx \mathbf{790\left(\frac{l}{\lambda}\right)^2\ \Omega}}$$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: HALFWAVE & MONOPOLE ================= -->
+                    <section class="content-section" id="halfwave-monopole">
+                        <h2 class="section-heading"><span class="section-number">2</span>Half-Wave Dipole &amp; Quarter-Wave Monopole</h2>
+                        <div class="section-content">
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Antenna Configuration</th>
+                                            <th>Physical Length</th>
+                                            <th>Radiation Resistance ($R_{\text{rad}}$)</th>
+                                            <th>Directivity ($D$) / Gain</th>
+                                            <th>TRB Key Exam Point</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Half-Wave Dipole</strong></td>
+                                            <td>$l = \lambda / 2$</td>
+                                            <td>$\mathbf{R_{\text{rad}} \approx 73.13\ \Omega \approx 73\ \Omega}$</td>
+                                            <td>$D \approx 1.64$ ($2.15\text{ dBi}$)</td>
+                                            <td>Input $Z_{\text{in}} \approx 73 + j42.5\ \Omega$ (Resonant at slightly shorter length $\approx 0.48\lambda$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Quarter-Wave Monopole</strong> (over ground)</td>
+                                            <td>$l = \lambda / 4$</td>
+                                            <td>$\mathbf{R_{\text{rad}} = \frac{73.13}{2} \approx 36.5\ \Omega}$</td>
+                                            <td>$D \approx 3.28$ ($5.16\text{ dBi}$)</td>
+                                            <td>Exact half resistance of dipole due to ground-plane image!</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Small Circular Loop</strong> (Radius $a$)</td>
+                                            <td>Circumference $\ll \lambda$</td>
+                                            <td>$\mathbf{R_{\text{rad}} = 320\pi^4\left(\frac{A}{\lambda^2}\right)^2}$</td>
+                                            <td>$D = 1.5$ ($1.76\text{ dBi}$)</td>
+                                            <td>Equivalent to magnetic dipole</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: DIRECTIVITY & APERTURE ================= -->
+                    <section class="content-section" id="directivity-aperture">
+                        <h2 class="section-heading"><span class="section-number">3</span>Directivity, Gain &amp; Effective Aperture</h2>
+                        <div class="section-content">
+                            <p>
+                                <strong>Directivity ($D$):</strong> Measure of directional concentration of radiated power compared to an isotropic radiator:
+                                $$\boxed{D = \frac{4\pi U_{\max}}{P_{\text{rad}}} = \frac{4\pi}{\Omega_A}}$$
+                            </p>
+                            <p>
+                                <strong>Effective Aperture ($A_e$):</strong> The effective area over which an antenna captures power from an incident plane wave:
+                                $$\boxed{A_e = \frac{\lambda^2}{4\pi} D \quad (\textbf{Universal Antenna Relation})}$$
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: FRIIS TRANSMISSION FORMULA ================= -->
+                    <section class="content-section" id="friis-formula">
+                        <h2 class="section-heading"><span class="section-number">4</span>The Friis Transmission Formula</h2>
+                        <div class="section-content">
+                            <p>
+                                For a transmitter of power $P_t$ and gain $G_t$ transmitting over distance $R$ in free space to a receiver of gain $G_r$:
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">The Friis Transmission Formula</h4>
+                                </div>
+                                <div class="equation">
+                                    $$\boxed{\frac{P_r}{P_t} = G_t G_r \left(\frac{\lambda}{4\pi R}\right)^2 = \frac{A_{et} A_{er}}{\lambda^2 R^2}}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>Received power $P_r \propto \frac{1}{R^2}$ (Inverse-square law in free space).</li>
+                                    <li>$P_r \propto \lambda^2 \propto \frac{1}{f^2}$ (Higher frequencies suffer greater free-space path loss for fixed-gain antennas).</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2021</span>
+                                    <span class="pyq-topic-tag">Half-Wave Dipole Resistance</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. The radiation resistance of a center-fed thin half-wave ($\lambda/2$) dipole antenna in free space is approximately:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $36.5\ \Omega$</div>
+                                        <div class="pyq-option-item correct">(B) $73\ \Omega$ ($73.13\ \Omega$)</div>
+                                        <div class="pyq-option-item">(C) $377\ \Omega$</div>
+                                        <div class="pyq-option-item">(D) $120\pi\ \Omega$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Integration of Poynting Vector</span>
+                                            <p>$P_{\text{rad}} = \frac{\eta_0 I_0^2}{4\pi}\int_0^\pi \frac{\cos^2((\pi/2)\cos\theta)}{\sin\theta}d\theta \approx 36.56 I_0^2 \implies R_{\text{rad}} = 2(36.56) \approx 73.13\ \Omega$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Value</span>
+                                            <p>• Half-wave dipole $R_{\text{rad}} = 73\ \Omega$.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Quarter-Wave Monopole</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. A quarter-wave ($\lambda/4$) vertical monopole antenna mounted on a perfectly conducting ground plane has radiation resistance:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) $36.5\ \Omega$</div>
+                                        <div class="pyq-option-item">(B) $73\ \Omega$</div>
+                                        <div class="pyq-option-item">(C) $146\ \Omega$</div>
+                                        <div class="pyq-option-item">(D) $50\ \Omega$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Ground Plane Image</span>
+                                            <p>Monopole radiates only into upper hemisphere ($2\pi$ sr), so power is half that of a half-wave dipole $\implies R_{\text{rad}} = 73.13 / 2 = 36.5\ \Omega$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                            <p>• Monopole has half dipole resistance $\implies 36.5\ \Omega$.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012 / Poly TRB</span>
+                                    <span class="pyq-topic-tag">Effective Aperture Relation</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. The effective aperture $A_e$ of an antenna is related to its directivity $D$ and operating wavelength $\lambda$ by:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) $A_e = \frac{\lambda^2}{4\pi} D$</div>
+                                        <div class="pyq-option-item">(B) $A_e = \frac{4\pi}{\lambda^2} D$</div>
+                                        <div class="pyq-option-item">(C) $A_e = \frac{\lambda}{2\pi} D$</div>
+                                        <div class="pyq-option-item">(D) $A_e = \lambda^2 D$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Thermodynamic Derivation</span>
+                                            <p>From blackbody antenna equilibrium in cavity: $A_e = \frac{\lambda^2}{4\pi} D$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Form</span>
+                                            <p>• $A_e = \frac{\lambda^2}{4\pi}D$.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formulas &amp; Radiation Patterns (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> The direction in which a linear dipole antenna radiates maximum power is:</p>
+                                            <p>(A) Along the axis of the antenna ($\theta = 0^\circ$) &nbsp;&nbsp; (B) Perpendicular to the axis of the antenna ($\theta = 90^\circ$) &nbsp;&nbsp; (C) At $45^\circ$ to the axis &nbsp;&nbsp; (D) Uniform in all directions</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Perpendicular to the axis ($\theta = 90^\circ$)</strong> (Broadside radiation).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> A short dipole antenna has length $l = \lambda/20$. Its radiation resistance $R_{\text{rad}}$ is approximately:</p>
+                                            <p>(A) $1.97\ \Omega$ &nbsp;&nbsp; (B) $39.5\ \Omega$ &nbsp;&nbsp; (C) $73\ \Omega$ &nbsp;&nbsp; (D) $0.2\ \Omega$ </p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $1.97\ \Omega$</strong><br>$R_{\text{rad}} = 80\pi^2(l/\lambda)^2 = 80\pi^2(1/20)^2 = 80\pi^2 / 400 = \pi^2 / 5 \approx 9.87 / 5 \approx 1.97\ \Omega$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> The directivity of an ideal isotropic antenna is:</p>
+                                            <p>(A) $0\text{ dB}$ ($D=1$) &nbsp;&nbsp; (B) $1.5$ &nbsp;&nbsp; (C) $1.64$ &nbsp;&nbsp; (D) Infinite</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $D = 1$ ($0\text{ dBi}$)</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> The directivity of a half-wave ($\lambda/2$) dipole antenna is:</p>
+                                            <p>(A) $1.50$ ($1.76\text{ dBi}$) &nbsp;&nbsp; (B) $1.64$ ($2.15\text{ dBi}$) &nbsp;&nbsp; (C) $3.28$ ($5.16\text{ dBi}$) &nbsp;&nbsp; (D) $1.00$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $1.64$ ($2.15\text{ dBi}$)</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> Radiation resistance of an antenna is:</p>
+                                            <p>(A) A physical ohmic resistance that heats up &nbsp;&nbsp; (B) A fictitious equivalent resistance that dissipates power in the form of radiated EM waves &nbsp;&nbsp; (C) The resistance of the coaxial feed cable &nbsp;&nbsp; (D) Free space impedance ($377\ \Omega$)</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Fictitious equivalent resistance representing radiated power</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Friis Formula &amp; Power Numericals (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 40s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A transmitter transmits $P_t = 100\text{ W}$ at frequency $f = 300\text{ MHz}$ ($\lambda = 1\text{ m}$). Using isotropic antennas ($G_t = G_r = 1$), the power received at a distance of $R = 10\text{ km}$ is:</p>
+                                            <p>(A) $6.33\times 10^{-10}\text{ W}$ &nbsp;&nbsp; (B) $1.26\times 10^{-8}\text{ W}$ &nbsp;&nbsp; (C) $6.33\times 10^{-8}\text{ W}$ &nbsp;&nbsp; (D) $10^{-6}\text{ W}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $6.33\times 10^{-10}\text{ W}$</strong><br>$P_r = P_t \left(\frac{\lambda}{4\pi R}\right)^2 = 100 \left(\frac{1}{4\pi \times 10^4}\right)^2 = 100 \times \frac{1}{1.58\times 10^{11}} \approx 6.33\times 10^{-10}\text{ W}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> If the frequency of an antenna link is doubled while antenna gains and distance remain constant, the received power $P_r$:</p>
+                                            <p>(A) Decreases by a factor of 4 &nbsp;&nbsp; (B) Doubles &nbsp;&nbsp; (C) Halves &nbsp;&nbsp; (D) Quadruples</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Decreases by a factor of 4</strong><br>$P_r \propto \lambda^2 \propto 1/f^2 \implies (1/2)^2 = 1/4$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> An antenna has radiation resistance $R_{\text{rad}} = 72\ \Omega$ and loss resistance $R_{\text{loss}} = 8\ \Omega$. Its radiation efficiency $\eta_{\text{eff}}$ is:</p>
+                                            <p>(A) $90\%$ &nbsp;&nbsp; (B) $80\%$ &nbsp;&nbsp; (C) $72\%$ &nbsp;&nbsp; (D) $100\%$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $90\%$</strong><br>$\eta_{\text{eff}} = \frac{R_{\text{rad}}}{R_{\text{rad}} + R_{\text{loss}}} = \frac{72}{72 + 8} = \frac{72}{80} = 0.90 = 90\%$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> A half-wave dipole antenna operating at $150\text{ MHz}$ has physical resonant length approximately equal to:</p>
+                                            <p>(A) $1.0\text{ m}$ &nbsp;&nbsp; (B) $0.95\text{ m}$ &nbsp;&nbsp; (C) $2.0\text{ m}$ &nbsp;&nbsp; (D) $0.5\text{ m}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $0.95\text{ m}$</strong><br>$\lambda = c/f = 3\times 10^8 / (150\times 10^6) = 2\text{ m}$. Ideal length $\lambda/2 = 1.0\text{ m}$; with practical end-effect shortening ($\approx 0.475\lambda \implies 0.95\text{ m}$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> An antenna array consisting of two isotropic radiators separated by distance $d = \lambda/2$ fed with currents of equal magnitude and opposite phase ($\beta = \pi$) produces:</p>
+                                            <p>(A) End-fire array &nbsp;&nbsp; (B) Broadside array &nbsp;&nbsp; (C) Circularly polarized array &nbsp;&nbsp; (D) Isotropic pattern</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) End-fire array (Maximum radiation along array line)</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Advanced Assertion &amp; Radar Range Equation (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> A quarter-wave monopole antenna over an infinite ground plane has double the directivity ($D \approx 3.28$) of a half-wave dipole ($D \approx 1.64$).<br>
+                                            <strong>Reason (R):</strong> The ground plane reflects all power into the upper hemisphere ($2\pi$ steradians), doubling the power density in the active radiation region.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong> In the <strong>Radar Range Equation</strong>, the received echo power $P_r$ returned from a target of radar cross-section $\sigma$ at distance $R$ is proportional to:</p>
+                                            <p>(A) $1 / R^2$ &nbsp;&nbsp; (B) $1 / R^4$ &nbsp;&nbsp; (C) $1 / R^3$ &nbsp;&nbsp; (D) $1 / R$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $1 / R^4$</strong><br>$P_r = \frac{P_t G^2 \lambda^2 \sigma}{(4\pi)^3 R^4} \implies P_r \propto 1/R^4$ (Two-way spreading loss!).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> The induction field of a Hertzian dipole drops off with distance as $1/r^2$, while the radiation field drops off as:</p>
+                                            <p>(A) $1/r$ &nbsp;&nbsp; (B) $1/r^2$ &nbsp;&nbsp; (C) $1/r^3$ &nbsp;&nbsp; (D) $1/\sqrt{r}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $1/r$</strong> (Allowing energy flux $S \propto 1/r^2$ so total integrated power $\oint S dA = \text{constant}$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> Babinet's Principle in electromagnetic antenna theory relates the input impedance of a planar antenna $Z_{\text{metal}}$ to that of its complementary slot antenna $Z_{\text{slot}}$ by:</p>
+                                            <p>(A) $Z_{\text{metal}} Z_{\text{slot}} = \frac{\eta_0^2}{4} = \frac{(377)^2}{4} \approx 35530\ \Omega^2$<br>
+                                               (B) $Z_{\text{metal}} + Z_{\text{slot}} = \eta_0$<br>
+                                               (C) $Z_{\text{metal}} / Z_{\text{slot}} = 1$<br>
+                                               (D) $Z_{\text{metal}} Z_{\text{slot}} = \eta_0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $Z_{\text{metal}} Z_{\text{slot}} = \frac{\eta_0^2}{4}$</strong> (Booker's extension of Babinet's principle).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> A Yagi-Uda antenna achieves high forward directivity through parasitic elements where:</p>
+                                            <p>(A) Reflector is slightly longer than the driven element ($\approx 5\%$ longer) and Director is slightly shorter ($\approx 5\%$ shorter)<br>
+                                               (B) Both Reflector and Director are longer than the driven element<br>
+                                               (C) Both Reflector and Director are shorter than the driven element<br>
+                                               (D) All elements are of identical length</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Reflector is longer ($\sim +5\%$), Director is shorter ($\sim -5\%$)</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">ANTENNAS &amp; RADIATION — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit III Electromagnetic Theory</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Antenna / Concept</th>
+                                                <th>Formula / Parameter</th>
+                                                <th>TRB Exam Key Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Hertzian Dipole ($l\ll\lambda$)</strong></td>
+                                                <td>$R_{\text{rad}} = 80\pi^2(l/\lambda)^2$</td>
+                                                <td>Pattern: $\langle S \rangle \propto \sin^2\theta / r^2$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Half-Wave Dipole ($\lambda/2$)</strong></td>
+                                                <td>$R_{\text{rad}} \approx 73.13\ \Omega \approx 73\ \Omega$</td>
+                                                <td>$D = 1.64$ ($2.15\text{ dBi}$), $Z_{\text{in}} \approx 73+j42.5\ \Omega$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Quarter-Wave Monopole ($\lambda/4$)</strong></td>
+                                                <td>$R_{\text{rad}} \approx 36.5\ \Omega$</td>
+                                                <td>$D = 3.28$ ($5.16\text{ dBi}$), Half of dipole</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Effective Aperture</strong></td>
+                                                <td>$A_e = \frac{\lambda^2}{4\pi} D$</td>
+                                                <td>Capturing area for receiving antenna</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Friis Formula</strong></td>
+                                                <td>$\frac{P_r}{P_t} = G_t G_r \left(\frac{\lambda}{4\pi R}\right)^2$</td>
+                                                <td>Free-space power transmission ($P_r \propto 1/R^2$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Radar Range Eqn</strong></td>
+                                                <td>$P_r \propto 1 / R^4$</td>
+                                                <td>Two-way path spreading loss</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Radiation Pattern Null</strong></td>
+                                                <td>Null along $\theta = 0^\circ, 180^\circ$</td>
+                                                <td>Zero radiation along the wire axis</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Yagi-Uda Antenna</strong></td>
+                                                <td>Reflector ($+5\%$), Director ($-5\%$)</td>
+                                                <td>End-fire directional beam</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit III Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="coulomb-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚡</span>
+                                <span class="sidebar-topic-name">Coulomb's Law</span>
+                            </a>
+                            <a href="gauss-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔵</span>
+                                <span class="sidebar-topic-name">Gauss Law &amp; Applications</span>
+                            </a>
+                            <a href="laplace-poisson.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">∇²</span>
+                                <span class="sidebar-topic-name">Laplace &amp; Poisson Eqns</span>
+                            </a>
+                            <a href="biot-savart-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🧲</span>
+                                <span class="sidebar-topic-name">Biot-Savart Law</span>
+                            </a>
+                            <a href="ampere-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Ampere's Law</span>
+                            </a>
+                            <a href="maxwell-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">📡</span>
+                                <span class="sidebar-topic-name">Maxwell's Equations</span>
+                            </a>
+                            <a href="electromagnetic-waves.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">〰️</span>
+                                <span class="sidebar-topic-name">Electromagnetic Waves</span>
+                            </a>
+                            <a href="poynting-theorem.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Poynting Theorem</span>
+                            </a>
+                            <a href="dielectrics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔷</span>
+                                <span class="sidebar-topic-name">Dielectrics</span>
+                            </a>
+                            <a href="antennas.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">📶</span>
+                                <span class="sidebar-topic-name">Antennas</span>
+                            </a>
+                            <a href="transmission-lines.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">〓</span>
+                                <span class="sidebar-topic-name">Transmission Lines</span>
+                            </a>
+                            <a href="wave-guides.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">▭</span>
+                                <span class="sidebar-topic-name">Wave Guides</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit III.</p>
+                        <a href="../quiz.html?unit=unit-3" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit III Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

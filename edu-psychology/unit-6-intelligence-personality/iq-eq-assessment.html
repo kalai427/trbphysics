@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="IQ and EQ Assessment — IQ calculation, tests (Binet, WAIS, RPM), emotional intelligence (Goleman, Bar-On), and educational applications. PG TRB Paper II Unit VI.">
+    <meta name="keywords" content="IQ Assessment, EQ Emotional Intelligence, Intelligence Tests, Goleman, Binet, WAIS, PG TRB Paper II, Unit VI">
+    <title>IQ and EQ Assessment — Unit VI | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-6-intelligence-personality/iq-eq-assessment.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .sub-heading{font-size:1.05rem;font-weight:700;color:#065f46;margin:1.4rem 0 0.5rem;border-left:4px solid #059669;padding-left:.7rem;}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .formula-box{background:#064e3b;color:#d1fae5;border-radius:12px;padding:1rem 1.3rem;margin:1rem 0;font-family:monospace;font-size:.95rem;line-height:1.8;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        /* IQ range bands */
+        .iq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin:1rem 0;}
+        .iq-card{border-radius:10px;padding:.75rem .9rem;border:2px solid;text-align:center;}
+        .iq-card.genius{background:#fef3c7;border-color:#f59e0b;}
+        .iq-card.vsup{background:#dbeafe;border-color:#3b82f6;}
+        .iq-card.sup{background:#ede9fe;border-color:#8b5cf6;}
+        .iq-card.avg{background:#d1fae5;border-color:#059669;}
+        .iq-card.slow{background:#fef9c3;border-color:#ca8a04;}
+        .iq-card.id{background:#fee2e2;border-color:#ef4444;}
+        .iq-range{font-size:1.1rem;font-weight:800;margin-bottom:.2rem;}
+        .iq-card.genius .iq-range{color:#b45309;}
+        .iq-card.vsup .iq-range{color:#1d4ed8;}
+        .iq-card.sup .iq-range{color:#6d28d9;}
+        .iq-card.avg .iq-range{color:#065f46;}
+        .iq-card.slow .iq-range{color:#a16207;}
+        .iq-card.id .iq-range{color:#b91c1c;}
+        .iq-label{font-size:.83rem;font-weight:600;color:#1e3a2f;}
+        .iq-pct{font-size:.75rem;color:#6b7280;margin-top:.2rem;}
+        /* EQ components */
+        .eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0;}
+        .eq-card{background:#fff;border-radius:12px;border:1.5px solid #6ee7b7;border-top:4px solid #059669;padding:.9rem 1rem;}
+        .eq-num{font-size:1.2rem;font-weight:800;color:#059669;margin-bottom:.2rem;}
+        .eq-name{font-weight:700;color:#065f46;font-size:.9rem;margin-bottom:.3rem;}
+        .eq-body{font-size:.81rem;color:#374151;line-height:1.55;}
+        /* MCQ */
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit VI: Intelligence &amp; Personality</a></li>
+                <li class="current" aria-current="page">IQ and EQ Assessment</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VI: Intelligence and Personality</span>
+                            <span class="topic-reading-time">📖 16 min read</span>
+                        </div>
+                        <h1 class="topic-title">📊 IQ and EQ Assessment</h1>
+                        <p class="topic-intro">Intelligence Quotient (IQ) and Emotional Quotient (EQ) are the two most widely used measures of individual cognitive and social-emotional capacity. This page covers IQ history and formula, major intelligence tests, IQ classification bands, emotional intelligence models (Goleman, Salovey-Mayer, Bar-On), and how both are used in educational settings. High-priority for PG TRB Paper II Unit VI.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">Unit VI</span>
+                            <span class="tag">High Weightage</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#iq-history">1. IQ — History and Formula</a></li>
+                            <li><a href="#iq-classification">2. IQ Classification Bands</a></li>
+                            <li><a href="#iq-tests">3. Major Intelligence Tests</a></li>
+                            <li><a href="#group-ind">4. Group vs Individual Tests</a></li>
+                            <li><a href="#eq">5. Emotional Intelligence (EQ/EI)</a></li>
+                            <li><a href="#eq-models">6. EQ Models — Goleman, Salovey-Mayer, Bar-On</a></li>
+                            <li><a href="#iq-vs-eq">7. IQ vs EQ: Which Predicts Success?</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="iq-history">
+                        <h2 class="section-heading"><span class="section-number">1</span>IQ — History and Formula</h2>
+                        <div class="section-content">
+                            <p><strong>Intelligence Quotient (IQ)</strong> is a numerical score derived from intelligence tests, designed to represent a person's cognitive ability relative to their age group.</p>
+                            <p class="sub-heading">Historical Development</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Year</th><th>Contributor</th><th>Key Development</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1905</td><td>Alfred Binet &amp; Théodore Simon (France)</td><td>First practical intelligence test — Binet-Simon Scale. Developed to identify children needing special education. Introduced the concept of <strong>Mental Age (MA)</strong></td></tr>
+                                    <tr><td>1908</td><td>Binet &amp; Simon</td><td>Revised scale with age norms. MA = the age level at which a child performs</td></tr>
+                                    <tr><td>1912</td><td>William Stern (Germany)</td><td>Proposed the <strong>Intelligence Quotient (IQ) = MA/CA</strong>. Expressed as a ratio, not a percentage</td></tr>
+                                    <tr><td>1916</td><td>Lewis Terman (Stanford)</td><td>Adapted Binet-Simon into the <strong>Stanford-Binet Intelligence Scale</strong>. Added IQ × 100 to eliminate decimals: IQ = (MA/CA) × 100</td></tr>
+                                    <tr><td>1939</td><td>David Wechsler</td><td>Introduced <strong>Deviation IQ</strong> — IQ as a standard score (M=100, SD=15) instead of MA/CA ratio. More valid for adults (CA increases but MA plateaus)</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="sub-heading">IQ Formulas</p>
+                            <div class="formula-box">
+                                Ratio IQ (Terman/Stern):    IQ = (MA / CA) × 100<br><br>
+                                Where: MA = Mental Age; CA = Chronological Age<br><br>
+                                Example: MA = 12 years, CA = 10 years → IQ = (12/10) × 100 = 120<br><br>
+                                Deviation IQ (Wechsler):   IQ = 100 + 15 × [(X − M) / SD]<br><br>
+                                Where: X = raw score; M = mean of age group; SD = standard deviation<br>
+                                Mean = 100, SD = 15 in Wechsler scales<br><br>
+                                Limitation of Ratio IQ: MA stops growing around 15-16 years; adults with CA of 25 or 40 would get artificially low IQs. Deviation IQ solves this.
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="iq-classification">
+                        <h2 class="section-heading"><span class="section-number">2</span>IQ Classification Bands</h2>
+                        <div class="section-content">
+                            <div class="iq-grid">
+                                <div class="iq-card genius">
+                                    <div class="iq-range">130+</div>
+                                    <div class="iq-label">Very Superior / Gifted</div>
+                                    <div class="iq-pct">~2.3% of population</div>
+                                </div>
+                                <div class="iq-card vsup">
+                                    <div class="iq-range">120–129</div>
+                                    <div class="iq-label">Superior</div>
+                                    <div class="iq-pct">~6.9%</div>
+                                </div>
+                                <div class="iq-card sup">
+                                    <div class="iq-range">110–119</div>
+                                    <div class="iq-label">High Average</div>
+                                    <div class="iq-pct">~16.1%</div>
+                                </div>
+                                <div class="iq-card avg">
+                                    <div class="iq-range">90–109</div>
+                                    <div class="iq-label">Average</div>
+                                    <div class="iq-pct">~50%</div>
+                                </div>
+                                <div class="iq-card slow">
+                                    <div class="iq-range">70–89</div>
+                                    <div class="iq-label">Low Average / Borderline</div>
+                                    <div class="iq-pct">~22.8%</div>
+                                </div>
+                                <div class="iq-card id">
+                                    <div class="iq-range">Below 70</div>
+                                    <div class="iq-label">Intellectual Disability</div>
+                                    <div class="iq-pct">~2.3%</div>
+                                </div>
+                            </div>
+                            <p class="sub-heading">Intellectual Disability Sub-classification (DSM-5 / AAIDD)</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Category</th><th>IQ Range</th><th>Approximate % of ID population</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Mild ID</td><td>55–70</td><td>~85%</td></tr>
+                                    <tr><td>Moderate ID</td><td>40–55</td><td>~10%</td></tr>
+                                    <tr><td>Severe ID</td><td>25–40</td><td>~3–4%</td></tr>
+                                    <tr><td>Profound ID</td><td>Below 25</td><td>~1–2%</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Note on Giftedness:</strong> Most definitions of intellectual giftedness use IQ ≥ 130 (top 2.3%) as the cognitive criterion, but giftedness also includes creativity, task commitment, and leadership (Renzulli's Three-Ring Model, 1978). In India, the <strong>Vidyanjali Programme</strong> and state-level talent search examinations (NTSE) identify gifted learners.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="iq-tests">
+                        <h2 class="section-heading"><span class="section-number">3</span>Major Intelligence Tests</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Test</th><th>Developed by</th><th>Year</th><th>Features</th><th>Age Range</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Stanford-Binet Intelligence Scale (SB-5)</th><td>Binet &amp; Simon; revised by Terman</td><td>1905 / 1916</td><td>5 cognitive factors (Fluid Reasoning, Knowledge, Quantitative, Visual-Spatial, Working Memory); verbal and nonverbal scales</td><td>2–85+ years</td></tr>
+                                    <tr><td><strong>WAIS-IV</strong> (Wechsler Adult Intelligence Scale)</td><td>David Wechsler</td><td>1939 / 2008</td><td>4 index scores (Verbal Comprehension, Perceptual Reasoning, Working Memory, Processing Speed); Full-Scale IQ</td><td>16–90 years</td></tr>
+                                    <tr><td><strong>WISC-V</strong> (Wechsler Intelligence Scale for Children)</td><td>David Wechsler</td><td>1949 / 2014</td><td>Child version of WAIS; 5 primary indexes; widely used in schools for learning disability assessment</td><td>6–16 years</td></tr>
+                                    <tr><td><strong>WPPSI-IV</strong> (Wechsler Preschool and Primary Scale)</td><td>Wechsler</td><td>1967 / 2012</td><td>Preschool version; used for early identification of developmental delays and giftedness</td><td>2.5–7 years</td></tr>
+                                    <tr><td><strong>Raven's Progressive Matrices (RPM)</strong></td><td>John C. Raven</td><td>1936</td><td>Nonverbal; abstract visual patterns; measures fluid intelligence (Gf) independent of language and culture. Standard (SPM), Coloured (CPM for children), Advanced (APM)</td><td>All ages (version-specific)</td></tr>
+                                    <tr><td><strong>Bhatia's Battery of Performance Tests</strong></td><td>C.M. Bhatia (India)</td><td>1955</td><td>Adapted for Indian context; nonverbal; includes Koh's Block Design, Alexander Passalong, Pattern Drawing; used for children and illiterates</td><td>Children and adults</td></tr>
+                                    <tr><td><strong>KABC-II</strong> (Kaufman Assessment Battery for Children)</td><td>A.S. &amp; N.L. Kaufman</td><td>1983 / 2004</td><td>Based on CHC theory; cognitive and neuropsychological approach; culture-fair design</td><td>3–18 years</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="group-ind">
+                        <h2 class="section-heading"><span class="section-number">4</span>Group vs. Individual Intelligence Tests</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Feature</th><th>Individual Tests</th><th>Group Tests</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Administration</td><td>One examiner to one examinee (1:1)</td><td>One examiner to many examinees simultaneously</td></tr>
+                                    <tr><td>Examples</td><td>Stanford-Binet, WAIS, WISC, Bhatia's Battery</td><td>Army Alpha/Beta (WWI); Otis-Lennon OLSAT; NTSE, Navodaya entrance</td></tr>
+                                    <tr><td>Examiner's role</td><td>Active — builds rapport, adapts, probes; can assess non-cognitive factors</td><td>Passive — gives standardised instructions; follows script</td></tr>
+                                    <tr><td>Rapport &amp; observation</td><td>High — examiner observes process, anxiety, attention</td><td>Low — cannot observe individual responses</td></tr>
+                                    <tr><td>Accuracy</td><td>Higher — can clarify, retest items, probe further</td><td>Lower — no clarification possible; test anxiety affects results</td></tr>
+                                    <tr><td>Cost/time</td><td>Expensive and time-consuming</td><td>Economical and efficient for large-scale screening</td></tr>
+                                    <tr><td>Best used for</td><td>Diagnostic assessment; learning disability evaluation; gifted identification</td><td>Large-scale screening; educational/occupational selection; research</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="eq">
+                        <h2 class="section-heading"><span class="section-number">5</span>Emotional Intelligence (EQ / EI)</h2>
+                        <div class="section-content">
+                            <p><strong>Emotional Intelligence (EI/EQ)</strong> is the ability to perceive, understand, manage, and use emotions — both one's own and those of others — effectively in personal and social contexts. The term was coined by <strong>Peter Salovey and John Mayer (1990)</strong> and popularised by <strong>Daniel Goleman (1995)</strong>.</p>
+                            <div class="insight-box">
+                                <p><strong>Why EQ matters in education:</strong> Students with high EQ manage frustration better, build stronger peer relationships, recover faster from failure, and motivate themselves more effectively. Research shows EQ predicts academic achievement and workplace success beyond what IQ alone can explain — Goleman (1995) famously claimed EQ accounts for up to 80% of life success, while IQ accounts for only 20%.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="eq-models">
+                        <h2 class="section-heading"><span class="section-number">6</span>EQ Models</h2>
+                        <div class="section-content">
+                            <p class="sub-heading">Goleman's 5-Component Model (1995) — Most Tested</p>
+                            <div class="eq-grid">
+                                <div class="eq-card">
+                                    <div class="eq-num">1</div>
+                                    <div class="eq-name">Self-Awareness</div>
+                                    <div class="eq-body">Recognising one's own emotions and how they affect thoughts and behaviour. Accurate self-assessment; emotional self-knowledge.</div>
+                                </div>
+                                <div class="eq-card">
+                                    <div class="eq-num">2</div>
+                                    <div class="eq-name">Self-Regulation</div>
+                                    <div class="eq-body">Controlling or redirecting disruptive impulses and moods. Suspending judgement; thinking before acting; resilience under pressure.</div>
+                                </div>
+                                <div class="eq-card">
+                                    <div class="eq-num">3</div>
+                                    <div class="eq-name">Motivation</div>
+                                    <div class="eq-body">Intrinsic drive to achieve goals for internal reasons. Passion for work; persistence despite setbacks; optimism; initiative.</div>
+                                </div>
+                                <div class="eq-card">
+                                    <div class="eq-num">4</div>
+                                    <div class="eq-name">Empathy</div>
+                                    <div class="eq-body">Understanding the emotional makeup of others. Treating people according to their emotional reactions. Foundation for social skill.</div>
+                                </div>
+                                <div class="eq-card">
+                                    <div class="eq-num">5</div>
+                                    <div class="eq-name">Social Skills</div>
+                                    <div class="eq-body">Managing relationships and building networks. Finding common ground; building rapport; communicating effectively; managing conflict.</div>
+                                </div>
+                            </div>
+                            <p class="sub-heading">Salovey–Mayer 4-Branch Model (1990, revised 1997)</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Branch (Hierarchical)</th><th>Description</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Branch 1: Perceiving Emotions</strong> (lowest)</td><td>Accurately reading emotions in faces, voices, images, art. Foundation of emotional processing</td></tr>
+                                    <tr><td><strong>Branch 2: Using Emotions</strong></td><td>Harnessing emotions to facilitate thinking — using mood to prioritise tasks, generate creativity</td></tr>
+                                    <tr><td><strong>Branch 3: Understanding Emotions</strong></td><td>Understanding emotional vocabulary; how emotions transition and blend (e.g., fear → anger)</td></tr>
+                                    <tr><td><strong>Branch 4: Managing Emotions</strong> (highest)</td><td>Regulating one's own and others' emotions to achieve goals; staying open to both positive and negative emotions</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="sub-heading">Bar-On's Model (EQ-i Scale, 1997)</p>
+                            <ul class="key-points-list">
+                                <li>Reuven Bar-On coined the term "Emotional Quotient (EQ)" in his doctoral thesis (1988)</li>
+                                <li>Developed the <strong>EQ-i (Emotional Quotient Inventory)</strong> — first validated measure of EQ</li>
+                                <li>5 composite scales: Intrapersonal, Interpersonal, Stress Management, Adaptability, General Mood</li>
+                                <li>EQ-i is a <strong>self-report</strong> measure; measures trait EQ (stable personality-like characteristics) rather than ability EQ</li>
+                            </ul>
+                            <p class="sub-heading">EQ Measurement Approaches</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Approach</th><th>Example Instrument</th><th>Method</th><th>Limitation</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Ability-based</td><td>MSCEIT (Mayer-Salovey-Caruso EI Test)</td><td>Performance tasks — actual ability to identify, use, understand, manage emotions</td><td>Correct answers defined by expert consensus; culturally biased scoring</td></tr>
+                                    <tr><td>Self-report trait</td><td>EQ-i (Bar-On); EIS (Schutte)</td><td>Likert-scale questionnaire — how one typically feels and behaves</td><td>Social desirability bias; self-perception ≠ actual ability</td></tr>
+                                    <tr><td>360-degree / observer</td><td>ECI (Goleman); ESCI</td><td>Ratings from self + peers + supervisors</td><td>Expensive; rater biases</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="iq-vs-eq">
+                        <h2 class="section-heading"><span class="section-number">7</span>IQ vs. EQ: Which Predicts Success?</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Dimension</th><th>IQ (Intelligence Quotient)</th><th>EQ (Emotional Quotient)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>What it measures</td><td>Cognitive abilities — verbal, numerical, logical, spatial reasoning</td><td>Emotional abilities — perception, use, understanding, management of emotions</td></tr>
+                                    <tr><td>Stability</td><td>Relatively stable after adolescence</td><td>Can be developed and improved with training and practice</td></tr>
+                                    <tr><td>Measurement</td><td>Standardised performance tests (Binet, WAIS, RPM)</td><td>Ability tests (MSCEIT), self-report (EQ-i), 360° feedback (ECI)</td></tr>
+                                    <tr><td>Predicts</td><td>Academic achievement, technical job performance, school grades</td><td>Leadership success, interpersonal relationships, resilience, job satisfaction</td></tr>
+                                    <tr><td>Heritable?</td><td>~50% heritable (twin studies)</td><td>Less heritable; more shaped by parenting, social environment, experience</td></tr>
+                                    <tr><td>Classroom role</td><td>Determines pace and depth of academic learning; basis for differentiated instruction</td><td>Determines classroom behaviour, peer relations, self-regulation during exams, teacher-student rapport</td></tr>
+                                    <tr><td>Educational interventions</td><td>Gifted programmes, remedial support, cognitive enrichment</td><td>Social-Emotional Learning (SEL) programmes — CASEL framework; mindfulness; conflict resolution</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Research consensus:</strong> IQ is the strongest predictor of academic achievement; EQ is a strong predictor of social and occupational success, especially in roles requiring leadership and teamwork. High IQ + high EQ = optimal outcome. Neither alone is sufficient. For students with learning difficulties (low IQ in specific areas), strong EQ can compensate through persistence, help-seeking, and peer collaboration.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q1. A child has a Mental Age of 14 and a Chronological Age of 10. Using Terman's formula, what is the child's IQ?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) 104</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) 140</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) 124</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) 114</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Terman's formula: IQ = (MA / CA) × 100 = (14 / 10) × 100 = 1.4 × 100 = <strong>140</strong>. IQ of 140 falls in the Very Superior / Gifted range (130+). This child is performing cognitively at the level of a 14-year-old despite being only 10 chronological years old.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q2. Who coined the term "Emotional Quotient (EQ)"?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) Daniel Goleman</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) Peter Salovey and John Mayer</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) Reuven Bar-On</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) Howard Gardner</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Reuven Bar-On</strong> coined the term "Emotional Quotient (EQ)" in his 1988 doctoral dissertation and later developed the EQ-i scale (1997), the first validated measure of EQ. Peter Salovey &amp; John Mayer (1990) coined "Emotional Intelligence" as a scientific construct. Goleman (1995) popularised it through his bestselling book. Gardner proposed interpersonal and intrapersonal as two of his MI — precursors to EQ.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q3. Raven's Progressive Matrices (RPM) primarily measures which type of intelligence?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Fluid Intelligence (Gf)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Crystallised Intelligence (Gc)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Emotional Intelligence (EQ)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Practical Intelligence</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Raven's Progressive Matrices (RPM) is a nonverbal, culture-fair test requiring the identification of abstract visual patterns. It measures <strong>Fluid Intelligence (Gf)</strong> — the ability to reason with novel information independent of prior knowledge or language. It is widely used cross-culturally and is considered a near-pure measure of Gf. Vocabulary and general knowledge tests measure Crystallised Intelligence (Gc).</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q4. The key limitation of Ratio IQ (IQ = MA/CA × 100) that led Wechsler to develop Deviation IQ is:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) It cannot measure children under 6 years</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) It requires a psychologist to administer individually</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) It does not distinguish between verbal and non-verbal abilities</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) Mental Age stops increasing after adolescence while Chronological Age continues rising, giving artificially low IQs for adults</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Ratio IQ breaks down for adults: MA plateaus around 15–16 years but CA keeps increasing. A 35-year-old with adult intelligence would get MA≈15, CA=35, IQ = (15/35)×100 = ~43 — severely underestimating their ability. Wechsler's Deviation IQ compares a person to their age group using standard scores (M=100, SD=15), eliminating this problem. This is why Ratio IQ is only used for children.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q5. In Goleman's model of Emotional Intelligence, which component comes FIRST and is considered the foundation of all other EQ components?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) Empathy</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) Self-Awareness</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) Social Skills</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) Motivation</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Self-Awareness</strong> is the first and foundational component in Goleman's model. You cannot regulate emotions (Self-Regulation) unless you first recognise them (Self-Awareness). You cannot empathise with others if you cannot identify emotions in yourself. The sequence is: Self-Awareness → Self-Regulation → Motivation → Empathy → Social Skills. Goleman described self-awareness as "the keystone of emotional intelligence."</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit VI topics in TRB pattern.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit VI</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>30 MCQs</strong></span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit6&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span><span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VI</h3>
+                        <div class="related-topics-grid">
+                            <a href="theories-of-intelligence.html" class="related-topic-card">
+                                <span class="related-icon">🧩</span>
+                                <span class="related-title">Theories of Intelligence</span>
+                            </a>
+                            <a href="learning-disabilities.html" class="related-topic-card">
+                                <span class="related-icon">📖</span>
+                                <span class="related-title">Learning Disabilities</span>
+                            </a>
+                            <a href="psychological-attributes.html" class="related-topic-card">
+                                <span class="related-icon">🧬</span>
+                                <span class="related-title">Psychological Attributes</span>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit VI Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="psychological-attributes.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧬</span><span class="sidebar-topic-name">Psychological Attributes</span></a>
+                                <a href="maslow-hierarchy.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔺</span><span class="sidebar-topic-name">Maslow's Hierarchy</span></a>
+                                <a href="theories-of-intelligence.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧩</span><span class="sidebar-topic-name">Theories of Intelligence</span></a>
+                                <a href="iq-eq-assessment.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">📊</span><span class="sidebar-topic-name">IQ and EQ Assessment</span></a>
+                                <a href="learning-disabilities.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📖</span><span class="sidebar-topic-name">Learning Disabilities</span></a>
+                                <a href="personality-theories.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌀</span><span class="sidebar-topic-name">Personality Theories</span></a>
+                                <a href="mental-health-hygiene.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧘</span><span class="sidebar-topic-name">Mental Health &amp; Hygiene</span></a>
+                                <a href="guidance-counselling.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🤝</span><span class="sidebar-topic-name">Guidance &amp; Counselling</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

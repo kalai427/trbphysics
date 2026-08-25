@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Learn Entropy for TRB Physics exam preparation. Comprehensive notes, formulas, examples, and practice questions.">
+    <meta name="keywords" content="Entropy, TRB Physics, Physics notes, exam preparation, Entropy formulas">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Entropy - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Entropy with detailed explanations, formulas, and practice questions.">
+    <meta property="og:type" content="article">
+
+    <title>Entropy - Thermodynamics & Statistical Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-5-thermodynamics/entropy.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit V: Thermodynamics & Statistical Mechanics</a></li>
+                <li class="current" aria-current="page">Entropy</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-entropy.svg" alt="Entropy — Unit V: Thermodynamics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Thermodynamics & Statistical Mechanics</span>
+                            <span class="topic-reading-time">📖 19 min read</span>
+                        </div>
+                        <h1 class="topic-title">Entropy</h1>
+                        <p class="topic-intro">
+                            Entropy is the thermodynamic state function that quantifies disorder and irreversibility. This topic covers the Clausius definition $dS = dQ_{rev}/T$, entropy changes in various processes, the statistical interpretation $S = k_B\ln\Omega$, the entropy statement of the Second Law, and the T-S diagram — all high-priority for TRB Physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Entropy: Definition & Properties</a></li>
+                                    <li><a href="#concept-2">2.2 Entropy Changes in Processes</a></li>
+                                    <li><a href="#concept-3">2.3 Statistical Entropy & T-S Diagram</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition & Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Entropy</strong> ($S$) is a thermodynamic state function that measures the degree of disorder or randomness in a system. Thermodynamically (Clausius), the infinitesimal change in entropy for a reversible heat exchange at temperature $T$ is:
+                                    $$dS = \frac{dQ_{rev}}{T}$$
+                                    For an irreversible process: $dS > dQ/T$ (Clausius inequality).
+                                </p>
+                            </div>
+                            <p>
+                                Entropy is a <strong>state function</strong> — its change depends only on initial and final states, not on the path. The <strong>Second Law of Thermodynamics</strong> in entropy form states: the total entropy of an isolated system never decreases — $\Delta S_{universe} \geq 0$. Equality holds for reversible processes; strictly greater than zero for irreversible (real) processes.
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Units:</strong> Entropy is measured in J/K (joules per kelvin). Specific entropy is J/(kg·K). Molar entropy is J/(mol·K).
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Entropy: Definition, Properties and Clausius Inequality</h3>
+                                <p>Key properties of entropy:</p>
+                                <ul class="styled-list">
+                                    <li><strong>State function:</strong> $\Delta S = S_f - S_i$ depends only on states, not path. $\oint dS = 0$ for any cycle (like $P$–$V$ for reversible processes).</li>
+                                    <li><strong>Clausius inequality:</strong> For any cyclic process $\oint dQ/T \leq 0$; equality for reversible, strictly less for irreversible. Equivalently, for any process: $dS \geq dQ/T$.</li>
+                                    <li><strong>Entropy of universe:</strong> $\Delta S_{univ} = \Delta S_{system} + \Delta S_{surroundings} \geq 0$. For reversible processes $\Delta S_{univ} = 0$; for irreversible (spontaneous) $\Delta S_{univ} > 0$.</li>
+                                    <li><strong>Third Law connection:</strong> Absolute entropy at 0 K is zero for a perfect crystal: $S \to 0$ as $T \to 0$ K. This provides the reference point for absolute entropy values.</li>
+                                    <li><strong>Extensive property:</strong> Entropy doubles when system size doubles at same $T$ and $P$.</li>
+                                </ul>
+                                <p><strong>Carnot cycle entropy:</strong> In a Carnot cycle, heat $Q_1$ is absorbed at $T_1$ and $Q_2$ rejected at $T_2$: $\Delta S_{hot} = -Q_1/T_1$; $\Delta S_{cold} = +Q_2/T_2$. Since $Q_1/T_1 = Q_2/T_2$ for Carnot: $\Delta S_{universe} = 0$ (reversible). For any real heat engine: $\Delta S_{universe} > 0$.</p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Key distinction:</strong> $dS = dQ_{rev}/T$ only when the process is reversible. For the same heat exchange along an irreversible path: $dS > dQ_{irrev}/T$. The entropy change $\Delta S$ is the same (state function), but the heat $dQ$ differs.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Entropy Changes in Standard Processes</h3>
+                                <p><strong>Isothermal process ($T$ = const):</strong> For an ideal gas expanding reversibly: $dQ_{rev} = nRT\,dV/V$.</p>
+                                <div class="equation">$$\Delta S = \frac{Q_{rev}}{T} = nR\ln\frac{V_2}{V_1} = -nR\ln\frac{P_2}{P_1}$$</div>
+                                <p><strong>Isobaric process ($P$ = const):</strong> $dQ = nC_P\,dT$.</p>
+                                <div class="equation">$$\Delta S = nC_P\ln\frac{T_2}{T_1}$$</div>
+                                <p><strong>Isochoric process ($V$ = const):</strong> $dQ = nC_V\,dT$.</p>
+                                <div class="equation">$$\Delta S = nC_V\ln\frac{T_2}{T_1}$$</div>
+                                <p><strong>Adiabatic reversible process:</strong> $dQ = 0$ → $\Delta S = 0$ (isentropic). $PV^\gamma = $ const.</p>
+                                <p><strong>General ideal gas:</strong></p>
+                                <div class="equation">$$\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$$</div>
+                                <p><strong>Phase change (melting/boiling at const $T$, $P$):</strong></p>
+                                <div class="equation">$$\Delta S = \frac{Q}{T} = \frac{mL}{T}$$</div>
+                                <p>where $L$ is specific latent heat and $T$ is the phase-transition temperature in Kelvin.</p>
+                                <p><strong>Irreversible mixing:</strong> When two gases A and B at same $T$ and $P$ are mixed, the entropy increases (mixing entropy): $\Delta S_{mix} = -nR(x_A\ln x_A + x_B\ln x_B)$ where $x$ are mole fractions.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Statistical Entropy & T-S Diagram</h3>
+                                <p><strong>Boltzmann's statistical definition:</strong></p>
+                                <div class="equation">$$S = k_B\ln\Omega$$</div>
+                                <p>where $k_B = 1.38\times10^{-23}$ J/K is Boltzmann's constant and $\Omega$ is the number of microstates (thermodynamic probability) corresponding to the macrostate. This bridges thermodynamics and statistical mechanics: higher $\Omega$ = more disordered = higher $S$.</p>
+                                <p><strong>Examples:</strong> A gas expanding into vacuum doubles $\Omega$ approximately (more spatial positions available for each molecule). For $N$ molecules: $\Delta S = Nk_B\ln 2 = nR\ln 2$. This matches the thermodynamic result for isothermal free expansion.</p>
+                                <p><strong>T-S Diagram (Temperature-Entropy diagram):</strong></p>
+                                <ul class="styled-list">
+                                    <li>On a T-S diagram, the area under any curve = $\int T\,dS = Q_{rev}$ (reversible heat). This is analogous to work = area under P-V curve.</li>
+                                    <li><strong>Isothermal process:</strong> Horizontal line (constant $T$).</li>
+                                    <li><strong>Adiabatic reversible:</strong> Vertical line (constant $S$ = isentropic).</li>
+                                    <li><strong>Carnot cycle on T-S diagram:</strong> A rectangle — two isothermals (horizontal) and two adiabatics (vertical). Area = net work done = $(T_1 - T_2)(S_2 - S_1)$.</li>
+                                    <li><strong>Efficiency from T-S:</strong> $\eta = W/Q_1 = (T_1 - T_2)(S_2 - S_1)/[T_1(S_2 - S_1)] = 1 - T_2/T_1$. Confirms Carnot efficiency.</li>
+                                </ul>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Exam Alert:</strong> The entropy change for <em>irreversible</em> free expansion of an ideal gas into vacuum is $\Delta S = nR\ln(V_2/V_1) > 0$ — same as isothermal reversible expansion (state function!). But $Q = 0$ for free expansion — so you cannot use $dQ/T$ directly. Use the reversible path formula instead.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Conditions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Entropy definition</td>
+                                            <td class="formula-cell">$dS = dQ_{rev}/T$</td>
+                                            <td>Reversible process only</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Clausius inequality</td>
+                                            <td class="formula-cell">$\oint dQ/T \leq 0$</td>
+                                            <td>= for reversible, &lt; for irreversible</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Isothermal (ideal gas)</td>
+                                            <td class="formula-cell">$\Delta S = nR\ln(V_2/V_1)$</td>
+                                            <td>Also for irreversible free expansion!</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Isobaric process</td>
+                                            <td class="formula-cell">$\Delta S = nC_P\ln(T_2/T_1)$</td>
+                                            <td>Constant pressure heating/cooling</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Isochoric process</td>
+                                            <td class="formula-cell">$\Delta S = nC_V\ln(T_2/T_1)$</td>
+                                            <td>Constant volume heating/cooling</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>General ideal gas</td>
+                                            <td class="formula-cell">$\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)$</td>
+                                            <td>Any process for ideal gas</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Phase change</td>
+                                            <td class="formula-cell">$\Delta S = mL/T$</td>
+                                            <td>$L$ = latent heat; $T$ in Kelvin</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Boltzmann entropy</td>
+                                            <td class="formula-cell">$S = k_B\ln\Omega$</td>
+                                            <td>Statistical mechanics; $\Omega$ = microstates</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>T-S area (heat)</td>
+                                            <td class="formula-cell">$Q_{rev} = \int T\,dS$</td>
+                                            <td>Area under T-S curve = heat exchanged</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Universe entropy</td>
+                                            <td class="formula-cell">$\Delta S_{univ} \geq 0$</td>
+                                            <td>Second Law; = 0 for reversible</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Common Error:</strong> Entropy change for <em>irreversible</em> processes is calculated using a reversible path between the same endpoints — since entropy is a state function. Never use $dQ_{irrev}/T$ to find $\Delta S$; always find a reversible path first.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Entropy Change for an Ideal Gas in a General Process</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Given:</strong> $n$ moles of an ideal gas undergoing any process from $(T_1, V_1)$ to $(T_2, V_2)$.</p>
+                                    <p><strong>To Find:</strong> $\Delta S = S_2 - S_1$.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Since entropy is a state function, choose a convenient reversible path: (a) isochoric from $T_1, V_1$ to $T_2, V_1$, then (b) isothermal from $T_2, V_1$ to $T_2, V_2$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Entropy change for step (a) — isochoric ($V$ const): $dQ = nC_V dT$</p>
+                                        <div class="equation">$$\Delta S_a = \int_{T_1}^{T_2}\frac{nC_V\,dT}{T} = nC_V\ln\frac{T_2}{T_1}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Entropy change for step (b) — isothermal ($T = T_2$ const). For ideal gas: $dU = 0$, so $dQ_{rev} = dW = P\,dV = nRT_2\,dV/V$.</p>
+                                        <div class="equation">$$\Delta S_b = \int_{V_1}^{V_2}\frac{nRT_2\,dV}{T_2 V} = nR\ln\frac{V_2}{V_1}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Total entropy change:</p>
+                                        <div class="equation">$$\boxed{\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}}$$</div>
+                                    </div>
+                                    <p><strong>Special cases:</strong> Isothermal ($T_1 = T_2$): $\Delta S = nR\ln(V_2/V_1)$. Isochoric ($V_1 = V_2$): $\Delta S = nC_V\ln(T_2/T_1)$. Adiabatic reversible: $\Delta S = 0$ (check: $T_2/T_1 = (V_1/V_2)^{\gamma-1}$ → both terms cancel for $C_V$ and $R$ with $\gamma = 1 + R/C_V$).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Calculate the entropy change when 2 kg of ice melts completely at 0°C. Latent heat of fusion of ice $L = 3.36 \times 10^5$ J/kg.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> mass $m = 2$ kg, $L = 3.36 \times 10^5$ J/kg, $T = 273$ K (0°C in kelvin)</p>
+                                    <p><strong>To Find:</strong> Entropy change $\Delta S$</p>
+                                    <p><strong>Formula:</strong> For a phase change at constant temperature: $\Delta S = \dfrac{mL}{T}$</p>
+                                    <div class="calculation-steps">
+                                        <p>Heat absorbed during melting: $Q = mL = 2 \times 3.36 \times 10^5 = 6.72 \times 10^5$ J</p>
+                                        <p>Entropy change: $\Delta S = \dfrac{Q}{T} = \dfrac{6.72 \times 10^5}{273}$</p>
+                                        <div class="equation">$$\Delta S = 2461 \text{ J/K} \approx 2.46 \text{ kJ/K}$$</div>
+                                        <p>The entropy of the system increases because the ordered ice crystal structure becomes disordered liquid water.</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\Delta S = 2461$ J/K ≈ 2.46 kJ/K</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>One mole of an ideal gas expands isothermally and reversibly at $T = 300$ K from volume $V_1 = 10$ L to $V_2 = 20$ L. Find: (a) entropy change of the gas, (b) entropy change of the surroundings, (c) entropy change of the universe.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $n = 1$ mol, $T = 300$ K, $V_1 = 10$ L, $V_2 = 20$ L, $R = 8.314$ J/(mol·K)</p>
+                                    <p><strong>Formula:</strong> For isothermal process: $\Delta S_{gas} = nR\ln\dfrac{V_2}{V_1}$</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>(a)</strong> Entropy change of the gas:</p>
+                                        <div class="equation">$$\Delta S_{gas} = nR\ln\frac{V_2}{V_1} = 1 \times 8.314 \times \ln\frac{20}{10} = 8.314\ln 2$$</div>
+                                        <div class="equation">$$\Delta S_{gas} = 8.314 \times 0.693 = +5.76 \text{ J/K}$$</div>
+                                        <p><strong>(b)</strong> For reversible isothermal expansion: heat absorbed by gas $Q = nRT\ln(V_2/V_1) = 1 \times 8.314 \times 300 \times 0.693 = 1728$ J. The surroundings lose this heat reversibly at $T = 300$ K:</p>
+                                        <div class="equation">$$\Delta S_{surr} = -\frac{Q}{T} = -\frac{1728}{300} = -5.76 \text{ J/K}$$</div>
+                                        <p><strong>(c)</strong> Total entropy change of universe:</p>
+                                        <div class="equation">$$\Delta S_{univ} = \Delta S_{gas} + \Delta S_{surr} = 5.76 - 5.76 = 0$$</div>
+                                        <p>This confirms the process is <em>reversible</em> — universe entropy is unchanged.</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\Delta S_{gas} = +5.76$ J/K; $\Delta S_{surr} = -5.76$ J/K; $\Delta S_{univ} = 0$</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Two moles of a monatomic ideal gas ($C_V = \frac{3}{2}R$) undergo a process from state $(T_1 = 300\text{ K},\, V_1 = 1\text{ L})$ to state $(T_2 = 600\text{ K},\, V_2 = 4\text{ L})$. Calculate the total entropy change. ($R = 8.314$ J/mol·K)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Approach:</strong> Since entropy is a state function, use the general formula regardless of the actual path taken.</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>Formula:</strong> $\Delta S = nC_V\ln\dfrac{T_2}{T_1} + nR\ln\dfrac{V_2}{V_1}$</p>
+                                        <p><strong>Term 1</strong> (temperature contribution):</p>
+                                        <div class="equation">$$nC_V\ln\frac{T_2}{T_1} = 2 \times \frac{3}{2}(8.314)\ln\frac{600}{300} = 3 \times 8.314 \times \ln 2$$</div>
+                                        <div class="equation">$$= 24.942 \times 0.6931 = 17.29 \text{ J/K}$$</div>
+                                        <p><strong>Term 2</strong> (volume contribution):</p>
+                                        <div class="equation">$$nR\ln\frac{V_2}{V_1} = 2 \times 8.314 \times \ln\frac{4}{1} = 16.628 \times \ln 4$$</div>
+                                        <div class="equation">$$= 16.628 \times 1.3863 = 23.05 \text{ J/K}$$</div>
+                                        <p><strong>Total:</strong></p>
+                                        <div class="equation">$$\Delta S = 17.29 + 23.05 = +40.34 \text{ J/K}$$</div>
+                                        <p>The positive value confirms entropy increases — consistent with the Second Law for any real process moving to a higher-energy, larger-volume state.</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\Delta S = +40.34$ J/K</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Entropy is a foundational concept that governs the direction of all natural processes and underpins engineering, information theory, and cosmology:
+                            </p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔥</div>
+                                    <h4>Heat Engines & Refrigerators</h4>
+                                    <p>The Second Law sets the maximum efficiency of any heat engine: $\eta_{max} = 1 - T_C/T_H$ (Carnot). No engine can convert heat to work without increasing the entropy of the universe. Refrigerators and heat pumps are constrained by the same law — their COP is bounded by $T_C/(T_H-T_C)$.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Information Theory</h4>
+                                    <p>Shannon's information entropy $H = -\sum p_i \log_2 p_i$ is mathematically identical to Boltzmann's thermodynamic entropy. This connection (Landauer's principle) shows that erasing one bit of information dissipates at least $k_BT\ln 2$ of energy as heat — a fundamental limit for computation.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌌</div>
+                                    <h4>Arrow of Time & Cosmology</h4>
+                                    <p>The continuous increase of entropy in the universe defines the "arrow of time" — why time moves forward. The Big Bang started with extremely low entropy, and the universe evolves toward the "heat death" (maximum entropy) state. Black hole entropy $S = k_BA/4l_P^2$ (Bekenstein-Hawking) is an active research frontier.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚗️</div>
+                                    <h4>Chemical Reactions & Spontaneity</h4>
+                                    <p>Gibbs free energy $G = H - TS$ determines whether a chemical reaction is spontaneous ($\Delta G < 0$). Entropy drives reactions that increase disorder (e.g., dissolving salts even when endothermic). The Third Law provides absolute entropy values via $S = \int_0^T C_P\,dT/T$, essential for thermochemical tables.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Definition:</strong> $dS = dQ_{rev}/T$. Entropy is a state function — its change depends only on initial and final states, not the path taken.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Second Law:</strong> $\Delta S_{universe} \geq 0$ always. Equality holds for reversible processes; strict inequality for irreversible (real) processes.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Key formula:</strong> General entropy change for ideal gas: $\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)$. Special cases: isothermal $\Delta S = nR\ln(V_2/V_1)$; adiabatic reversible $\Delta S = 0$.</span>
+                                    </li>
+                                                                        <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Statistical entropy:</strong> $S = k_B\ln\Omega$ (Boltzmann). More microstates = higher entropy. Free expansion: $\Delta S = nR\ln 2$ per mole when volume doubles.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>T–S diagram:</strong> Area enclosed = net heat exchanged per cycle. The Carnot cycle is a rectangle on a T–S diagram; efficiency = $(T_H-T_C)/T_H$.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Mnemonic for signs:</strong> "HEAT IN → entropy UP": when a system absorbs heat ($dQ > 0$), its entropy increases ($dS > 0$). Entropy always flows with heat from hot to cold.
+                                </p>
+                                <p>
+                                    <strong>Quick process check:</strong> Isothermal? Use $nR\ln(V_2/V_1)$. Isochoric? Use $nC_V\ln(T_2/T_1)$. Isobaric? Use $nC_P\ln(T_2/T_1)$. Adiabatic reversible? $\Delta S = 0$.
+                                </p>
+                                <p>
+                                    <strong>Clausius vs Boltzmann:</strong> Clausius gives macroscopic $\Delta S = Q/T$; Boltzmann gives microscopic $S = k_B\ln\Omega$. Both describe the same quantity — disorder/probability.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is entropy called a "state function" if it depends on $dQ_{rev}$, which is path-dependent?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The key word is <em>reversible</em>. For any two states, all reversible paths give the same value of $\int dQ_{rev}/T$ — this is Clausius's theorem. The irreversible path gives less $\int dQ/T$, which is why $\Delta S \geq \int dQ/T$ (Clausius inequality). So entropy change between two states is unique and path-independent, making it a state function.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Can the entropy of a system decrease? Does this violate the Second Law?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Yes — the entropy of a <em>system</em> can decrease, but only if the entropy of the surroundings increases by at least as much. The Second Law applies to the <strong>universe</strong>: $\Delta S_{univ} \geq 0$. A refrigerator removes entropy from the food compartment but expels more entropy to the room. Biological organisms maintain low internal entropy by exporting entropy to the environment.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the physical meaning of $\Omega$ in Boltzmann's entropy $S = k_B\ln\Omega$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$\Omega$ is the number of <strong>microstates</strong> (microscopic configurations) that correspond to a given macrostate ($T$, $V$, $N$). A gas in one half of a box has far fewer microstates than the same gas filling the entire box. When the partition is removed, the gas expands because $\Omega_{full} \gg \Omega_{half}$, so $S_{full} > S_{half}$. The logarithm makes entropy additive: $\ln(\Omega_A \cdot \Omega_B) = \ln\Omega_A + \ln\Omega_B$.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is entropy change zero for a reversible adiabatic process?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In a reversible adiabatic process, $dQ = 0$ and the process is reversible, so $dS = dQ_{rev}/T = 0$. Such a process is <strong>isentropic</strong>. In the formula $\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)$, both terms cancel exactly using $TV^{\gamma-1} = $ const. Common exam trap: an <em>irreversible</em> adiabatic process has $dQ = 0$ but $\Delta S > 0$.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Entropy. Check your understanding and identify areas for improvement.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-5" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">100 g of steam condenses at 100°C (373 K). Latent heat of vaporisation $L = 2.26 \times 10^6$ J/kg. Find the entropy change of (a) the steam and (b) the universe if the surroundings are also at 100°C.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use $\Delta S = mL/T$. Steam loses heat so $\Delta S_{steam} < 0$. At 100°C the process is reversible, so $\Delta S_{univ} = 0$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">One mole of ideal gas ($\gamma = 5/3$) undergoes reversible adiabatic compression from $V_1 = 8$ L to $V_2 = 1$ L at $T_1 = 300$ K. Verify $\Delta S = 0$ using the general formula.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Find $T_2$ from $T_1V_1^{\gamma-1} = T_2V_2^{\gamma-1}$, then apply $\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)$. The terms cancel.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">500 g of water at 80°C is mixed with 300 g of water at 20°C in an insulated container. Find the final temperature and entropy change of the universe. ($c_w = 4200$ J/kg·K)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use calorimetry to find $T_f$. Then $\Delta S = m_1c_w\ln(T_f/T_1) + m_2c_w\ln(T_f/T_2)$ in kelvin. Expect $\Delta S_{univ} > 0$ (irreversible mixing).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A Carnot engine operates between $T_H = 500$ K and $T_C = 300$ K absorbing 1000 J from the hot reservoir per cycle. Find (a) work done, (b) heat rejected, (c) $\Delta S_{hot}$, $\Delta S_{cold}$, and $\Delta S_{univ}$ per cycle.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Carnot efficiency $\eta = 1 - T_C/T_H$. Verify $Q_H/T_H = Q_C/T_C$ so that $\Delta S_{univ} = 0$ (reversible cycle).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">2 moles of ideal gas undergo free (irreversible) expansion into vacuum, doubling their volume. Temperature remains constant. Find $\Delta S$ and explain using Boltzmann's formula why the process is irreversible.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\Delta S = nR\ln(V_2/V_1) = 2R\ln 2$. Number of microstates doubles for each molecule when volume doubles, so $\Omega_2 = 2^N \Omega_1$, giving $\Delta S = Nk_B\ln 2 = nR\ln 2$ (consistent).</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Statistical: S = kB ln Omega (Boltzmann formula, Omega = microstates)</li>
+                                        <li>Clausius: dS = delta Q_rev / T</li>
+                                        <li>Entropy is state function - change depends only on initial and final states</li>
+                                        <li>Irreversible process: Delta S > delta Q/T</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Calculate entropy change for various processes</li>
+                                        <li>TRB 2020: Boltzmann's entropy formula and microstates</li>
+                                        <li>TRB 2018: Entropy change in mixing of gases</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Entropy = disorder</h4>
+                                    <p>Higher entropy = more disorder = more possible microstates</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>kB ln Omega</h4>
+                                    <p>Boltzmann formula connects microscopic (Omega) to macroscopic (S) - the bridge between stat mech and thermo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$S = k_B \ln \Omega$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$dS = \frac{\delta Q_{rev}}{T}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            <a href="laws-of-thermodynamics.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Laws of Thermodynamics</span>
+                            </a>
+                            <a href="thermodynamic-potentials.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Thermodynamic Potentials</span>
+                            </a>
+                            <a href="carnot-cycle.html" class="related-topic-card">
+                                <span class="related-icon">📙</span>
+                                <span class="related-title">Carnot Cycle</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="laws-of-thermodynamics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌡️</span>
+                                    <span class="sidebar-topic-name">Laws of Thermodynamics</span>
+                                </a>
+                                <a href="thermodynamic-potentials.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Thermodynamic Potentials</span>
+                                </a>
+                                <a href="carnot-cycle.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Carnot Cycle</span>
+                                </a>
+                                <a href="entropy.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">S</span>
+                                    <span class="sidebar-topic-name">Entropy</span>
+                                </a>
+                                <a href="maxwell-distribution.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📈</span>
+                                    <span class="sidebar-topic-name">Maxwell Distribution</span>
+                                </a>
+                                <a href="bose-einstein-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔵</span>
+                                    <span class="sidebar-topic-name">Bose-Einstein Statistics</span>
+                                </a>
+                                <a href="fermi-dirac-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔴</span>
+                                    <span class="sidebar-topic-name">Fermi-Dirac Statistics</span>
+                                </a>
+                                <a href="kinetic-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💨</span>
+                                    <span class="sidebar-topic-name">Kinetic Theory of Gases</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

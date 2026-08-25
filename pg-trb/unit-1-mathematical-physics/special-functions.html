@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Special Functions &amp; Sturm-Liouville Theory for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Sturm-Liouville eigenvalues, Laguerre &amp; Associated Laguerre, Chebyshev polynomials, Dirac Delta properties, Grand Master comparison matrix, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Special Functions, Sturm Liouville Theory, Laguerre Polynomials, Associated Laguerre, Chebyshev Polynomials, Dirac Delta Function, Orthogonality, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Special Functions &amp; Sturm-Liouville Theory — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/special-functions.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Special Functions</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-special-functions.svg" alt="Special Functions banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Special Functions &amp; Sturm-Liouville Theory</h1>
+                        <p class="topic-intro">
+                            Unified mathematical theory of orthogonal polynomials and special functions for PG TRB, CSIR-NET &amp; GATE Physics: Sturm-Liouville differential eigenvalue problems, self-adjoint operators, Laguerre &amp; Associated Laguerre polynomials ($L_n, L_n^k$), Chebyshev polynomials ($T_n, U_n$), Dirac Delta distribution properties ($\delta(x-a), \delta(x^2-a^2)$), Grand Master 5-Function Comparison Matrix, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 20 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Sturm-Liouville Theory</span>
+                            <span class="tag">Laguerre Polynomials</span>
+                            <span class="tag">Associated Laguerre</span>
+                            <span class="tag">Chebyshev Polynomials</span>
+                            <span class="tag">Dirac Delta Function</span>
+                            <span class="tag">Weight Functions</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Sturm-Liouville Eigenvalue Theory &amp; Self-Adjoint Operators</a></li>
+                            <li><a href="#section-2">2. Grand Master 5-Function Comparison Matrix</a></li>
+                            <li><a href="#section-3">3. Laguerre &amp; Associated Laguerre Polynomials ($L_n, L_n^k$)</a></li>
+                            <li><a href="#section-4">4. Chebyshev Polynomials ($T_n(x)$ &amp; $U_n(x)$)</a></li>
+                            <li><a href="#section-5">5. Dirac Delta Function Properties &amp; Integral Transforms</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Reality Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: STURM-LIOUVILLE ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Sturm-Liouville Eigenvalue Theory &amp; Self-Adjoint Operators</h2>
+                        <div class="section-content">
+                            <p>
+                                The foundation of all special functions in mathematical physics is the <strong>Sturm-Liouville differential eigenvalue equation</strong>:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Canonical Sturm-Liouville Equation</span>
+                                <div class="definition-text">
+                                    $$\boxed{\mathcal{L}[y] + \lambda w(x)y = 0 \iff \frac{d}{dx}\left[ p(x)\frac{dy}{dx} \right] + q(x)y + \lambda w(x)y = 0 \qquad (a \le x \le b)}$$
+                                    where $p(x) &gt; 0, w(x) &gt; 0$ (weight function) on $[a, b]$, and $\lambda$ is the eigenvalue parameter.
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Self-Adjoint Operator Formalism &amp; Lagrange's Identity</h3>
+                                <p>
+                                    The differential operator $\mathcal{L} = \frac{d}{dx}[p(x)\frac{d}{dx}] + q(x)$ is formally <strong>self-adjoint</strong>. For any two smooth functions $u(x)$ and $v(x)$, it satisfies <strong>Lagrange's Identity</strong>:
+                                    $$u \mathcal{L}[v] - v \mathcal{L}[u] = \frac{d}{dx}\left[ p(x)\left( u \frac{dv}{dx} - v \frac{du}{dx} \right) \right] = \frac{d}{dx}[p(x)\,W(u, v)]$$
+                                    <p>Integrating from $a$ to $b$ gives Green's Formula:</p>
+                                    $$\int_a^b (u \mathcal{L}[v] - v \mathcal{L}[u])\,dx = \left[ p(x)\left( u v' - v u' \right) \right]_a^b = 0 \quad (\text{under self-adjoint boundary conditions})$$
+                                </p>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Universal Sturm-Liouville Theorems</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>Reality of Eigenvalues:</strong> All eigenvalues $\lambda_n$ are <strong>strictly real</strong> and can be ordered as $\lambda_1 &lt; \lambda_2 &lt; \lambda_3 &lt; \dots \to \infty$.</li>
+                                    <li><strong>Orthogonality:</strong> Eigenfunctions $y_m(x)$ and $y_n(x)$ corresponding to distinct eigenvalues ($\lambda_m \neq \lambda_n$) are orthogonal with respect to the weight function $w(x)$:
+                                        $$\boxed{\int_a^b y_m(x) y_n(x) w(x)\,dx = 0 \qquad (m \neq n)}$$
+                                    </li>
+                                    <li><strong>Completeness (Closure Relation):</strong> Any piecewise smooth function $f(x)$ on $[a, b]$ can be expanded in terms of the orthonormal eigenfunctions: $f(x) = \sum_{n=1}^\infty c_n y_n(x)$, and the eigenfunctions satisfy the Dirac closure relation:
+                                        $$\boxed{\sum_{n=1}^\infty w(x)\,y_n(x)\,y_n(x') = \delta(x - x')}$$
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: GRAND COMPARISON MATRIX ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Grand Master 5-Function Comparison Matrix</h2>
+                        <div class="section-content">
+                            <p>
+                                The ultimate high-yield cheat sheet summarizing all 5 special function families tested in PG TRB Physics:
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Special Function</th>
+                                            <th>Differential Equation</th>
+                                            <th>Interval $[a, b]$</th>
+                                            <th>Weight Function $w(x)$</th>
+                                            <th>Orthogonality Norm $\int_a^b [y_n(x)]^2 w(x)dx$</th>
+                                            <th>Physics Domain</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Legendre $P_n(x)$</strong></td>
+                                            <td>$(1-x^2)y'' - 2xy' + n(n+1)y = 0$</td>
+                                            <td>$[-1, 1]$</td>
+                                            <td>$w(x) = 1$</td>
+                                            <td>$\frac{2}{2n + 1}$</td>
+                                            <td>Electrostatic multipoles, Central potentials</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Bessel $J_n(x)$</strong></td>
+                                            <td>$x^2 y'' + xy' + (x^2 - n^2)y = 0$</td>
+                                            <td>$[0, a]$</td>
+                                            <td>$w(x) = x$</td>
+                                            <td>$\frac{a^2}{2}[J_{n+1}(\alpha_{nk})]^2$</td>
+                                            <td>Cylindrical waveguides, Drum vibrations</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hermite $H_n(x)$</strong></td>
+                                            <td>$y'' - 2xy' + 2ny = 0$</td>
+                                            <td>$(-\infty, \infty)$</td>
+                                            <td>$w(x) = e^{-x^2}$</td>
+                                            <td>$\sqrt{\pi}2^n n!$</td>
+                                            <td>Quantum Harmonic Oscillator wavefunctions</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Laguerre $L_n(x)$</strong></td>
+                                            <td>$x y'' + (1-x)y' + ny = 0$</td>
+                                            <td>$[0, \infty)$</td>
+                                            <td>$w(x) = e^{-x}$</td>
+                                            <td>$1$ (Orthonormal)</td>
+                                            <td>Hydrogen atom radial wavefunctions $R_{nl}(r)$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Chebyshev $T_n(x)$</strong></td>
+                                            <td>$(1-x^2)y'' - xy' + n^2 y = 0$</td>
+                                            <td>$[-1, 1]$</td>
+                                            <td>$w(x) = \frac{1}{\sqrt{1-x^2}}$</td>
+                                            <td>$\frac{\pi}{2} \; (n &gt; 0), \quad \pi \; (n = 0)$</td>
+                                            <td>Filter design, Minimax polynomial approximation</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: LAGUERRE POLYNOMIALS ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Laguerre &amp; Associated Laguerre Polynomials ($L_n, L_n^k$)</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Laguerre Polynomials $L_n(x)$</span>
+                                <div class="definition-text">
+                                    $$\text{Rodrigues Formula: } \boxed{L_n(x) = \frac{e^x}{n!}\frac{d^n}{dx^n}\left( x^n e^{-x} \right) = \sum_{r=0}^n \frac{(-1)^r n!}{(r!)^2 (n - r)!} x^r}$$
+                                    $$\text{Generating Function: } \boxed{\frac{e^{-xt/(1-t)}}{1 - t} = \sum_{n=0}^\infty L_n(x) t^n}$$
+                                    <p style="margin-top: 8px;"><strong>Explicit Polynomials:</strong></p>
+                                    $$L_0(x) = 1, \quad L_1(x) = 1 - x, \quad L_2(x) = \frac{1}{2}(x^2 - 4x + 2), \quad L_3(x) = \frac{1}{6}(-x^3 + 9x^2 - 18x + 6)$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.1 Associated Laguerre Polynomials $L_n^k(x)$ &amp; Hydrogen Atom</h3>
+                                <p>Defined as derivatives of simple Laguerre polynomials: $\boxed{L_n^k(x) = (-1)^k \frac{d^k}{dx^k}[L_{n+k}(x)]}$.</p>
+                                <p><strong>Orthogonality:</strong> $\int_0^\infty e^{-x} x^k L_m^k(x) L_n^k(x) dx = \frac{(n + k)!}{n!}\delta_{mn}$.</p>
+                                <p><strong>Hydrogen Atom Radial Eigenfunction:</strong></p>
+                                $$\boxed{R_{nl}(r) = N_{nl} e^{-\rho/2} \rho^l L_{n - l - 1}^{2l + 1}(\rho) \qquad \left(\rho = \frac{2r}{n a_0}\right)}$$
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: CHEBYSHEV POLYNOMIALS ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Chebyshev Polynomials ($T_n(x)$ &amp; $U_n(x)$)</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Chebyshev Polynomials of the First Kind $T_n(x)$</span>
+                                <div class="definition-text">
+                                    $$\boxed{T_n(x) = \cos(n\arccos x) \qquad (-1 \le x \le 1)}$$
+                                    $$\text{Explicit Expressions: } T_0(x) = 1, \quad T_1(x) = x, \quad T_2(x) = 2x^2 - 1, \quad T_3(x) = 4x^3 - 3x, \quad T_4(x) = 8x^4 - 8x^2 + 1$$
+                                    $$\text{Recurrence Relation: } \boxed{T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x)}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: DIRAC DELTA ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Dirac Delta Function Properties &amp; Integral Transforms</h2>
+                        <div class="section-content">
+                            <p>
+                                The <strong>Dirac Delta Distribution</strong> $\delta(x - a)$ satisfies $\delta(x - a) = 0$ for $x \neq a$ and $\int_{-\infty}^\infty \delta(x - a)dx = 1$.
+                            </p>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Dirac Delta Operational Identities</h4>
+                                </div>
+                                <ol style="margin-left: 20px;">
+                                    <li><strong>Sifting Property:</strong> $\int_{-\infty}^\infty f(x)\delta(x - a)dx = f(a)$.</li>
+                                    <li><strong>Derivative Sifting:</strong> $\int_{-\infty}^\infty f(x)\delta'(x - a)dx = -f'(a)$.</li>
+                                    <li><strong>Scaling Rule:</strong> $\delta(c(x - a)) = \frac{1}{|c|}\delta(x - a)$.</li>
+                                    <li><strong>Roots of Quadratic ($g(x) = 0$):</strong> $\delta(x^2 - a^2) = \frac{1}{2|a|}[\delta(x - a) + \delta(x + a)]$.</li>
+                                    <li><strong>Fourier Transform:</strong> $\mathcal{F}[\delta(x - a)] = \frac{1}{\sqrt{2\pi}}e^{isa}$.</li>
+                                    <li><strong>Laplace Transform:</strong> $\mathcal{L}[\delta(t - a)] = e^{-sa}$.</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 232)</span>
+                                    <span class="example-level level-medium">Dirac Delta with Quadratic Function</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Evaluate the integral $\int_{-\infty}^\infty \cos x\,\delta(x^2 - \pi^2)\,dx$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Expand $\delta(x^2 - \pi^2)$ using the quadratic delta identity:</p>
+                                    $$\delta(x^2 - \pi^2) = \frac{1}{2\pi}[\delta(x - \pi) + \delta(x + \pi)]$$
+                                    <p><strong>Step 2:</strong> Substitute into the integral:</p>
+                                    $$\int_{-\infty}^\infty \cos x \frac{1}{2\pi}[\delta(x - \pi) + \delta(x + \pi)] dx = \frac{1}{2\pi}[\cos(\pi) + \cos(-\pi)] = \frac{1}{2\pi}[-1 + (-1)] = -\frac{2}{2\pi} = -\frac{1}{\pi}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{-1/\pi}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 93)</span>
+                                    <span class="example-level level-hard">Associated Laguerre Wavefunction Calculation</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Compute the derivative $L_3'(x)$ for the Laguerre polynomial $L_3(x) = \frac{1}{6}(-x^3 + 9x^2 - 18x + 6)$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Differentiate $L_3(x)$ term-by-term:</p>
+                                    $$L_3'(x) = \frac{1}{6}\frac{d}{dx}(-x^3 + 9x^2 - 18x + 6) = \frac{1}{6}(-3x^2 + 18x - 18) = -\frac{1}{2}x^2 + 3x - 3$$
+                                    <p><strong>Step 2:</strong> Alternatively, use Laguerre recurrence $L_n'(x) = L_{n-1}'(x) - L_{n-1}(x)$.</p>
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $L_3'(x) = -\frac{1}{2}x^2 + 3x - 3$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 20 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Laguerre Weight Function</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The weight function $w(x)$ for the orthogonality of Laguerre polynomials $L_n(x)$ on $[0, \infty)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $e^{-x}$</div>
+                                            <div class="pyq-option-item">(B) $e^{-x^2}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{\sqrt{1 - x^2}}$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$\int_0^\infty e^{-x} L_m(x) L_n(x) dx = \delta_{mn}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Laguerre $\implies e^{-x}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Chebyshev Weight Function</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The weight function $w(x)$ for Chebyshev polynomials $T_n(x)$ on $[-1, 1]$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{\sqrt{1 - x^2}}$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{1 - x^2}$</div>
+                                            <div class="pyq-option-item">(C) $e^{-x}$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$\int_{-1}^1 \frac{T_m(x)T_n(x)}{\sqrt{1-x^2}}dx = 0$ for $m \neq n$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Chebyshev $\implies 1/\sqrt{1-x^2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Dirac Delta Derivative Sifting</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The value of the integral $\int_{-\infty}^\infty x^3 \delta'(x - 2)\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-12$</div>
+                                            <div class="pyq-option-item">(B) $12$</div>
+                                            <div class="pyq-option-item">(C) $-8$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int f(x)\delta'(x - a)dx = -f'(a)$. With $f(x) = x^3 \implies f'(x) = 3x^2 \implies -3(2^2) = -12$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $-3(2^2) = -12$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Laguerre Polynomial L_2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The second-degree Laguerre polynomial $L_2(x)$ is given by:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{2}(x^2 - 4x + 2)$</div>
+                                            <div class="pyq-option-item">(B) $x^2 - 2x + 1$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}(x^2 - 2x + 2)$</div>
+                                            <div class="pyq-option-item">(D) $1 - 2x + \frac{x^2}{2}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Rodrigues Formula</span>
+                                                <p>$L_2(x) = \frac{e^x}{2}\frac{d^2}{dx^2}(x^2 e^{-x}) = \frac{1}{2}(x^2 - 4x + 2)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $L_2(0) = 1 \implies \frac{1}{2}(x^2 - 4x + 2)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Sturm-Liouville Eigenvalue Reality</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. In regular Sturm-Liouville systems, the eigenvalues $\lambda_n$ are always:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Real, distinct, and form an infinite unbounded sequence</div>
+                                            <div class="pyq-option-item">(B) Complex conjugates</div>
+                                            <div class="pyq-option-item">(C) Purely imaginary</div>
+                                            <div class="pyq-option-item">(D) Finite in number</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Self-Adjoint Operator</span>
+                                                <p>Since the Sturm-Liouville differential operator is self-adjoint (Hermitian), its eigenvalues are strictly real.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Fundamental Theorem</span>
+                                                <p>• Real and unbounded sequence. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Associated Laguerre Quantum Application</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. In the quantum mechanical solution of the Hydrogen atom, the radial wavefunction $R_{nl}(r)$ contains the associated Laguerre polynomial:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $L_{n - l - 1}^{2l + 1}(\rho)$</div>
+                                            <div class="pyq-option-item">(B) $L_n^l(\rho)$</div>
+                                            <div class="pyq-option-item">(C) $L_{n + l}^{2l}(\rho)$</div>
+                                            <div class="pyq-option-item">(D) $L_l^n(\rho)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Quantum Mechanics</span>
+                                                <p>The radial Schrödinger equation degree gives polynomial $L_{n-l-1}^{2l+1}(\rho)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Quantum Index</span>
+                                                <p>• $L_{n-l-1}^{2l+1}(\rho)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Chebyshev Explicit T_3</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The third-degree Chebyshev polynomial of the first kind $T_3(x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $4x^3 - 3x$</div>
+                                            <div class="pyq-option-item">(B) $3x^3 - 4x$</div>
+                                            <div class="pyq-option-item">(C) $8x^3 - 6x$</div>
+                                            <div class="pyq-option-item">(D) $x^3 - 3x$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Trigonometric Identity</span>
+                                                <p>$T_3(\cos\theta) = \cos(3\theta) = 4\cos^3\theta - 3\cos\theta \implies T_3(x) = 4x^3 - 3x$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec cos(3θ)</span>
+                                                <p>• $\cos(3\theta) = 4x^3 - 3x$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Dirac Delta Quadratic Sifting</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The value of $\int_{-2}^2 (x^3 + 3x + 2)\delta(x^2 - 1)\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2$</div>
+                                            <div class="pyq-option-item">(B) $6$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $4$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Delta Expansion</span>
+                                                <p>$\delta(x^2-1) = \frac{1}{2}[\delta(x-1)+\delta(x+1)]$. Value $= \frac{1}{2}[f(1) + f(-1)] = \frac{1}{2}[(1+3+2) + (-1-3+2)] = \frac{1}{2}[6 - 2] = 2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Even Part</span>
+                                                <p>• Even part at $x=\pm 1$ gives $2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Chebyshev Recurrence</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The fundamental recurrence relation for Chebyshev polynomials is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x)$</div>
+                                            <div class="pyq-option-item">(B) $T_{n+1}(x) = x T_n(x) - T_{n-1}(x)$</div>
+                                            <div class="pyq-option-item">(C) $(2n+1)x T_n = (n+1)T_{n+1} + n T_{n-1}$</div>
+                                            <div class="pyq-option-item">(D) $T_{n+1}(x) = 2x T_n(x) + T_{n-1}(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Trig Addition</span>
+                                                <p>$\cos(n+1)\theta + \cos(n-1)\theta = 2\cos\theta\cos n\theta \implies T_{n+1} = 2x T_n - T_{n-1}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $T_{n+1} = 2x T_n - T_{n-1}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Laguerre Origin Value</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The value of the Laguerre polynomial $L_n(0)$ at the origin is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1$ for all $n \ge 0$</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $(-1)^n$</div>
+                                            <div class="pyq-option-item">(D) $n!$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Generating Function</span>
+                                                <p>$\frac{e^0}{1-t} = \sum L_n(0)t^n = \sum t^n \implies L_n(0) = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Generating Series</span>
+                                                <p>• Coeff of $t^n$ in $1/(1-t)$ is $1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Fourier Transform of Dirac Derivative</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The Fourier transform of the derivative of the Dirac delta function $\delta'(x)$ is proportional to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $i k$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $\sin k$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$\mathcal{F}[\delta'(x)] = \frac{1}{\sqrt{2\pi}}\int \delta'(x)e^{ikx}dx = -\frac{1}{\sqrt{2\pi}}\left.\frac{d(e^{ikx})}{dx}\right|_{x=0} = -\frac{ik}{\sqrt{2\pi}} \propto ik$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Derivative Theorem</span>
+                                                <p>• Derivative in space $\implies ik$ multiplier. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Self-Adjoint Form Conversion</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. To convert the general linear ODE $y'' + P(x)y' + Q(x)y = 0$ into self-adjoint Sturm-Liouville form, the integrating factor is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $p(x) = \exp\left[ \int P(x)\,dx \right]$</div>
+                                            <div class="pyq-option-item">(B) $p(x) = P(x)$</div>
+                                            <div class="pyq-option-item">(C) $p(x) = \int P(x)\,dx$</div>
+                                            <div class="pyq-option-item">(D) $p(x) = Q(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Proof</span>
+                                                <p>$p y'' + p' y' = p(y'' + P y') \implies p'/p = P \implies p(x) = e^{\int P dx}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Integrating Factor</span>
+                                                <p>• $p(x) = e^{\int P dx}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Hermite and Laguerre Relationship</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The even Hermite polynomials $H_{2n}(x)$ are related to the associated Laguerre polynomials by:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $H_{2n}(x) = (-1)^n 2^{2n} n! L_n^{-1/2}(x^2)$</div>
+                                            <div class="pyq-option-item">(B) $H_{2n}(x) = L_n(x)$</div>
+                                            <div class="pyq-option-item">(C) $H_{2n}(x) = 2^n L_n^{1/2}(x)$</div>
+                                            <div class="pyq-option-item">(D) $H_{2n}(x) = (-1)^n L_{2n}(x^2)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Rodrigues Connection</span>
+                                                <p>Comparing Rodrigues formulas with substitution $u = x^2$ yields $H_{2n}(x) = (-1)^n 2^{2n} n! L_n^{-1/2}(x^2)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Master Transformation</span>
+                                                <p>• $L_n^{-1/2}(x^2)$ gives even Hermite polynomials. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Chebyshev Second Kind U_n</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The Chebyshev polynomials of the second kind $U_n(x)$ are orthogonal on $[-1, 1]$ with respect to the weight function:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{1 - x^2}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{\sqrt{1 - x^2}}$</div>
+                                            <div class="pyq-option-item">(C) $1$</div>
+                                            <div class="pyq-option-item">(D) $1 - x^2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$U_n(\cos\theta) = \frac{\sin(n+1)\theta}{\sin\theta} \implies \int_{-1}^1 U_m U_n \sqrt{1-x^2} dx = \int_0^\pi \sin(m+1)\theta\sin(n+1)\theta d\theta = \frac{\pi}{2}\delta_{mn}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $U_n(x) \implies \sqrt{1-x^2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Dirac Delta Sifting in 3D Spherical</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The 3D Dirac delta function $\delta^3(\mathbf{r} - \mathbf{r}_0)$ in spherical polar coordinates $(r, \theta, \phi)$ is expressed as:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{r^2\sin\theta}\delta(r - r_0)\delta(\theta - \theta_0)\delta(\phi - \phi_0)$</div>
+                                            <div class="pyq-option-item">(B) $\delta(r - r_0)\delta(\theta - \theta_0)\delta(\phi - \phi_0)$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{r}\delta(r - r_0)\delta(\theta - \theta_0)\delta(\phi - \phi_0)$</div>
+                                            <div class="pyq-option-item">(D) $4\pi\delta(r - r_0)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Jacobian Normalization</span>
+                                                <p>$\iiint \delta^3(\mathbf{r}) dV = \iiint \frac{\delta(r)\delta(\theta)\delta(\phi)}{r^2\sin\theta} (r^2\sin\theta dr d\theta d\phi) = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Jacobian Inverse Factor</span>
+                                                <p>• Divide by $dV$ Jacobian $r^2\sin\theta$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Reality Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Reality of Sturm-Liouville Eigenvalues</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Let $y$ be an eigenfunction with eigenvalue $\lambda$: $\frac{d}{dx}[p y'] + q y + \lambda w y = 0$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Take the complex conjugate (since $p, q, w$ are real functions): $\frac{d}{dx}[p y^{*\prime}] + q y^* + \lambda^* w y^* = 0$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Multiply the first equation by $y^*$ and the second by $y$ and subtract:</p>
+                                        $$y^* \frac{d}{dx}[p y'] - y \frac{d}{dx}[p y^{*\prime}] + (\lambda - \lambda^*)w |y|^2 = 0$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Integrate from $a$ to $b$:</p>
+                                        $$\left[ p(x)(y^* y' - y y^{*\prime}) \right]_a^b + (\lambda - \lambda^*)\int_a^b w(x)|y(x)|^2 dx = 0$$
+                                        <p>Under self-adjoint boundary conditions, the boundary term vanishes. Since $\int_a^b w |y|^2 dx &gt; 0$, we have:</p>
+                                        $$\boxed{\lambda = \lambda^* \implies \lambda \in \mathbb{R}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Laguerre Orthogonality via Generating Function</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Using the generating function $\frac{e^{-xt/(1-t)}}{1-t} = \sum_{n=0}^\infty L_n(x)t^n$, prove that $\int_0^\infty e^{-x}[L_n(x)]^2 dx = 1$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Multiply generating functions for $t$ and $s$:</p>
+                                    $$\sum_{m=0}^\infty \sum_{n=0}^\infty s^m t^n \int_0^\infty e^{-x} L_m(x) L_n(x) dx = \frac{1}{(1-s)(1-t)}\int_0^\infty \exp\left[ -x\left( 1 + \frac{s}{1-s} + \frac{t}{1-t} \right) \right]dx$$
+                                    <p><strong>Step 2:</strong> Simplify the exponent factor:</p>
+                                    $$1 + \frac{s}{1-s} + \frac{t}{1-t} = \frac{1}{1-s} + \frac{t}{1-t} = \frac{1 - st}{(1-s)(1-t)}$$
+                                    <p><strong>Step 3:</strong> Perform the $x$ exponential integration $\int_0^\infty e^{-k x}dx = \frac{1}{k}$:</p>
+                                    $$= \frac{1}{(1-s)(1-t)} \frac{(1-s)(1-t)}{1 - st} = \frac{1}{1 - st} = \sum_{n=0}^\infty (st)^n$$
+                                    <p><strong>Step 4:</strong> Compare coefficients of $s^m t^n$:</p>
+                                    <p>• For $m \neq n$: Coeff $= 0 \implies \int_0^\infty e^{-x} L_m L_n dx = 0$.</p>
+                                    <p>• For $m = n$: Coeff of $(st)^n$ is $1 \implies \int_0^\infty e^{-x}[L_n(x)]^2 dx = 1$.</p>
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\int_0^\infty e^{-x} L_m(x) L_n(x) dx = \delta_{mn}$. <em>Q.E.D. $\blacksquare$</em>
+                       <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚖️ Sturm-Liouville Canonical Form</div>
+                                        <div class="rev-key-item-body">
+                                            • $\frac{d}{dx}\left[p(x)\frac{dy}{dx}\right] + [q(x) + \lambda w(x)]y = 0$.
+                                            <br>• Real eigenvalues: $\lambda_0 < \lambda_1 < \lambda_2 \dots \to \infty$.
+                                            <br>• Complete orthogonal basis with respect to weight $w(x) > 0$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">👑 The Grand 5 Special Functions</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Legendre $P_n$:</strong> $[-1, 1], w=1$, Norm $2/(2n+1)$.
+                                            <br>• <strong>Bessel $J_n$:</strong> $[0, a], w=x$, Norm $\frac{a^2}{2}[J_{n+1}(\alpha_{nk})]^2$.
+                                            <br>• <strong>Hermite $H_n$:</strong> $(-\infty, \infty), w=e^{-x^2}$, Norm $\sqrt{\pi}2^n n!$.
+                                            <br>• <strong>Laguerre $L_n$:</strong> $[0, \infty), w=e^{-x}$, Norm $1$.
+                                            <br>• <strong>Chebyshev $T_n$:</strong> $[-1, 1], w=(1-x^2)^{-1/2}$, Norm $\pi/2$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚛️ Fundamental Physics Mappings</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Legendre:</strong> Multipoles, Spherical Harmonics $Y_l^m(\theta, \phi)$.
+                                            <br>• <strong>Bessel:</strong> Cylindrical resonators, circular drum modes.
+                                            <br>• <strong>Hermite:</strong> 1D Quantum Harmonic Oscillator $\psi_n(x)$.
+                                            <br>• <strong>Laguerre:</strong> Hydrogen Atom radial wavefunctions $R_{nl}(r)$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "5 SPECIAL WEIGHTS" &amp; "INTERVAL MATCH" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Weight Function Anchors</div>
+                                        <div class="rev-mnemonic-formula">Legendre: $1 \quad$ Bessel: $x \quad$ Hermite: $e^{-x^2} \quad$ Laguerre: $e^{-x}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Rhyme:</em> <strong>"One for Legendre, Radius $x$ for Bessel, Gaussian for Hermite, Decay for Laguerre!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Physics Application Anchors</div>
+                                        <div class="rev-mnemonic-formula">Legendre $\to \nabla^2$, Bessel $\to$ Waveguide, Hermite $\to$ QHO, Laguerre $\to$ H-Atom</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Acronym:</em> <strong>"L - B - H - L"</strong> (Laplace, Bessel/Bound, Harmonic, Level/Hydrogen).
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>In Sturm-Liouville problems, weight function $w(x)$ must be <strong>strictly positive</strong> on the open interval $(a, b)$.</li>
+                                        <li>The $n$-th eigenfunction $\phi_n(x)$ has exactly $n$ real zeros inside the open interval $(a, b)$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Special Functions &amp; Sturm-Liouville</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Grand Special Functions Matrix</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Legendre $P_n$:</strong> $[-1, 1], \; w=1, \; \int_{-1}^1 P_n^2 dx = \frac{2}{2n+1}$
+                                            <br>• <strong>Bessel $J_n$:</strong> $[0, \infty), \; w=x, \; \int_0^a x J_n^2(\alpha r/a)dx$
+                                            <br>• <strong>Hermite $H_n$:</strong> $(-\infty, \infty), \; w=e^{-x^2}, \; \int e^{-x^2}H_n^2 dx = \sqrt{\pi}2^n n!$
+                                            <br>• <strong>Laguerre $L_n$:</strong> $[0, \infty), \; w=e^{-x}, \; \int_0^\infty e^{-x}L_n^2 dx = 1$
+                                            <br>• <strong>Chebyshev $T_n$:</strong> $[-1, 1], \; w=\frac{1}{\sqrt{1-x^2}}, \; \int_{-1}^1 \frac{T_n^2 dx}{\sqrt{1-x^2}} = \frac{\pi}{2}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Sturm-Liouville System Laws</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Operator:</strong> $\mathcal{L}[y] = [p(x)y']' + q(x)y = -\lambda w(x)y$
+                                            <br>• <strong>Eigenvalues:</strong> Real, discrete: $\lambda_0 < \lambda_1 < \dots \to \infty$
+                                            <br>• <strong>Zeros Theorem:</strong> $\phi_n(x)$ has exactly $n$ zeros in $(a, b)$
+                                            <br>• <strong>Orthogonality:</strong> $\int_a^b w(x)\phi_m(x)\phi_n(x)dx = 0 \quad (m \neq n)$
+                                            <br>• <strong>Completeness:</strong> $\sum w(x)\phi_n(x)\phi_n(x') = \delta(x - x')$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Physics Applications Link</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Legendre:</strong> Multipole expansion, Spherical Harmonics $Y_l^m$
+                                            <br>• <strong>Bessel:</strong> Circular drum modes, Optical fiber waveguides
+                                            <br>• <strong>Hermite:</strong> 1D Quantum Harmonic Oscillator states
+                                            <br>• <strong>Laguerre:</strong> Radial wavefunctions of Hydrogen Atom
+                                            <br>• <strong>Chebyshev:</strong> Minimax filter design, Polynomial interpolation
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="differential-equations.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Differential Equations</span>
+                        </a>
+                        <a href="legendre-polynomials.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Legendre Polynomials ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

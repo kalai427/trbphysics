@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Learn Communication Systems for TRB Physics exam preparation. Comprehensive notes, formulas, examples, and practice questions.">
+    <meta name="keywords" content="Communication Systems, TRB Physics, Physics notes, exam preparation, Communication Systems formulas">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Communication Systems - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Communication Systems with detailed explanations, formulas, and practice questions.">
+    <meta property="og:type" content="article">
+
+    <title>Communication Systems - Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/communication-systems.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Communication Systems</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-communication-systems.svg" alt="Communication Systems — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 19 min read</span>
+                        </div>
+                        <h1 class="topic-title">Communication Systems</h1>
+                        <p class="topic-intro">
+                            Communication systems transmit information using modulation — impressing a message signal onto a carrier. This topic covers AM and FM modulation, bandwidth, efficiency, the Nyquist sampling theorem, PCM, Shannon's capacity, and the superheterodyne receiver — all high-priority for TRB Physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Amplitude Modulation (AM)</a></li>
+                                    <li><a href="#concept-2">2.2 Frequency Modulation (FM)</a></li>
+                                    <li><a href="#concept-3">2.3 Sampling Theorem & Digital</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition & Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>communication system</strong> is a collection of devices that transmit information from a source to a destination over a channel. <strong>Modulation</strong> is the process of impressing a low-frequency message (baseband) signal onto a high-frequency carrier wave to enable efficient long-distance transmission.
+                                </p>
+                            </div>
+                            <p>
+                                The basic block diagram of a communication system: <strong>Source → Transmitter (Modulator) → Channel → Receiver (Demodulator) → Destination.</strong> The channel introduces noise, fading, and bandwidth limitations. Modulation serves three purposes: (1) antenna size reduction — antenna length $\sim \lambda/4 = c/(4f)$; (2) multiplexing multiple signals; (3) improved SNR for some modulation types.
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>TRB Tip:</strong> Questions compare AM and FM bandwidth — AM bandwidth = $2f_m$; FM bandwidth (Carson's rule) = $2(\beta + 1)f_m$. FM is always wider bandwidth but better SNR.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Amplitude Modulation (AM)</h3>
+                                <p>In AM, the <strong>amplitude</strong> of the carrier varies proportionally to the message signal while frequency remains constant:</p>
+                                <div class="equation">$$s(t) = A_c[1 + m\cos(2\pi f_m t)]\cos(2\pi f_c t)$$</div>
+                                <p>where $m = A_m/A_c$ is the <strong>modulation index</strong> (0 ≤ m ≤ 1 for no overmodulation). Expanding:</p>
+                                <div class="equation">$$s(t) = A_c\cos(2\pi f_c t) + \frac{mA_c}{2}\cos[2\pi(f_c+f_m)t] + \frac{mA_c}{2}\cos[2\pi(f_c-f_m)t]$$</div>
+                                <p>This gives a <strong>carrier</strong> at $f_c$, an <strong>upper sideband</strong> at $f_c + f_m$, and a <strong>lower sideband</strong> at $f_c - f_m$.</p>
+                                <ul class="styled-list">
+                                    <li><strong>Bandwidth:</strong> BW = $2f_m$ (twice the message frequency)</li>
+                                    <li><strong>Total power:</strong> $P_T = P_c(1 + m^2/2)$ where $P_c = A_c^2/2$ (carrier power)</li>
+                                    <li><strong>Sideband power:</strong> Each sideband carries $P_c m^2/4$; total sideband power = $P_c m^2/2$</li>
+                                    <li><strong>Efficiency:</strong> $\eta = m^2/(2 + m^2)$ — for $m = 1$: $\eta = 1/3$ (33.3%). Most power is wasted in the carrier!</li>
+                                    <li><strong>DSB-SC (Double Sideband Suppressed Carrier):</strong> Carrier removed; efficiency = 100% but needs coherent detection.</li>
+                                    <li><strong>SSB (Single Sideband):</strong> One sideband removed; bandwidth = $f_m$; most spectrally efficient.</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Key Point:</strong> For $m = 1$ (100% modulation), total power = $1.5 P_c$, useful sideband power = $0.5 P_c$. Efficiency = 33.3%. Higher $m$ → more useful power but risk of overmodulation (distortion).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Frequency Modulation (FM)</h3>
+                                <p>In FM, the <strong>instantaneous frequency</strong> varies with the message; amplitude stays constant:</p>
+                                <div class="equation">$$s(t) = A_c\cos\left[2\pi f_c t + \beta\sin(2\pi f_m t)\right]$$</div>
+                                <p>where $\beta = \Delta f / f_m$ is the FM <strong>modulation index</strong> ($\Delta f$ = maximum frequency deviation).</p>
+                                <ul class="styled-list">
+                                    <li><strong>Bandwidth (Carson's Rule):</strong> BW $\approx 2(\beta + 1)f_m = 2(\Delta f + f_m)$</li>
+                                    <li><strong>Narrowband FM:</strong> $\beta \ll 1$ (BW $\approx 2f_m$, similar to AM)</li>
+                                    <li><strong>Wideband FM:</strong> $\beta \gg 1$ (BW $\approx 2\Delta f$); commercial FM radio uses $\Delta f = 75$ kHz, $f_m = 15$ kHz → BW = 180 kHz</li>
+                                    <li><strong>SNR advantage:</strong> FM SNR = $3\beta^2(\beta+1) \times$ AM SNR — FM significantly outperforms AM in noise immunity</li>
+                                    <li><strong>Capture effect:</strong> FM captures the stronger signal, rejecting weaker co-channel interference</li>
+                                    <li><strong>Constant envelope:</strong> FM has constant amplitude → power efficient, immunity to amplitude noise</li>
+                                </ul>
+                                <p><strong>Phase Modulation (PM):</strong> $s(t) = A_c\cos[2\pi f_c t + k_p m(t)]$ — phase varies with message. PM and FM are both angle modulation; FM is integral PM.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Sampling Theorem & Digital Modulation</h3>
+                                <p>The <strong>Nyquist-Shannon Sampling Theorem</strong> states: A band-limited signal with maximum frequency $f_{max}$ can be perfectly reconstructed from samples taken at sampling rate $f_s \geq 2f_{max}$ (Nyquist rate).</p>
+                                <div class="equation">$$f_s \geq 2f_{max} \quad \text{(Nyquist criterion)}$$</div>
+                                <p>If $f_s < 2f_{max}$, <strong>aliasing</strong> occurs — high-frequency components fold back as spurious low-frequency components.</p>
+                                <p><strong>Pulse Modulation types:</strong></p>
+                                <ul class="styled-list">
+                                    <li><strong>PAM (Pulse Amplitude Modulation):</strong> Pulse amplitude varies with message. Simplest; susceptible to noise.</li>
+                                    <li><strong>PWM (Pulse Width Modulation):</strong> Pulse width varies. Noise-resistant; used in motor control.</li>
+                                    <li><strong>PPM (Pulse Position Modulation):</strong> Pulse position varies; most noise-resistant of analog pulse modulations.</li>
+                                    <li><strong>PCM (Pulse Code Modulation):</strong> Signal is sampled, quantized, and encoded as binary code. Foundation of digital communications. Bandwidth = $n \times f_s$ where $n$ = bits per sample.</li>
+                                </ul>
+                                <p><strong>Digital modulation:</strong> ASK (amplitude shift keying), FSK (frequency shift keying), PSK (phase shift keying), QAM (quadrature amplitude modulation). QAM achieves highest spectral efficiency by modulating both amplitude and phase.</p>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Common Exam Error:</strong> The Nyquist rate is $2f_{max}$, NOT $f_{max}$. For voice telephony: $f_{max} = 4$ kHz → $f_s = 8$ kHz (8000 samples/sec) → standard telephone sampling rate.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>AM modulation index</td>
+                                            <td class="formula-cell">$m = A_m/A_c$</td>
+                                            <td>0 ≤ m ≤ 1 for no distortion</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>AM total power</td>
+                                            <td class="formula-cell">$P_T = P_c(1 + m^2/2)$</td>
+                                            <td>$P_c = A_c^2/2$ (carrier power)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>AM efficiency</td>
+                                            <td class="formula-cell">$\eta = m^2/(2 + m^2)$</td>
+                                            <td>Max 33.3% at $m=1$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>AM bandwidth</td>
+                                            <td class="formula-cell">BW $= 2f_m$</td>
+                                            <td>Twice message bandwidth</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>FM modulation index</td>
+                                            <td class="formula-cell">$\beta = \Delta f / f_m$</td>
+                                            <td>$\Delta f$ = max frequency deviation</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>FM bandwidth (Carson)</td>
+                                            <td class="formula-cell">BW $= 2(\beta + 1)f_m$</td>
+                                            <td>Or $= 2(\Delta f + f_m)$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Nyquist sampling rate</td>
+                                            <td class="formula-cell">$f_s \geq 2f_{max}$</td>
+                                            <td>Minimum rate to avoid aliasing</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>PCM bit rate</td>
+                                            <td class="formula-cell">$R = n \cdot f_s$</td>
+                                            <td>$n$ bits/sample, $f_s$ = sampling rate</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Channel capacity (Shannon)</td>
+                                            <td class="formula-cell">$C = B\log_2(1 + S/N)$</td>
+                                            <td>$B$ = bandwidth, $S/N$ = SNR (linear)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Superheterodyne IF</td>
+                                            <td class="formula-cell">$f_{IF} = f_c - f_{LO}$ or $f_{LO} - f_c$</td>
+                                            <td>Standard: $f_{IF} = 455$ kHz (AM), 10.7 MHz (FM)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Shannon's Limit:</strong> This is the theoretical maximum — no practical coding scheme can exceed it. Higher bandwidth OR higher SNR increases capacity, but SNR benefit saturates logarithmically.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: AM Power Distribution and Efficiency</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Given:</strong> AM signal $s(t) = A_c[1 + m\cos(\omega_m t)]\cos(\omega_c t)$</p>
+                                    <p><strong>To Find:</strong> Total power and efficiency.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Expand $s(t)$ using $\cos A \cos B = \frac{1}{2}[\cos(A+B) + \cos(A-B)]$:</p>
+                                        <div class="equation">$$s(t) = A_c\cos\omega_c t + \frac{mA_c}{2}\cos(\omega_c+\omega_m)t + \frac{mA_c}{2}\cos(\omega_c-\omega_m)t$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Power in each component (for a sinusoid $A\cos\omega t$ into 1 Ω resistance, power = $A^2/2$):</p>
+                                        <div class="equation">$$P_c = \frac{A_c^2}{2}, \quad P_{USB} = P_{LSB} = \frac{(mA_c/2)^2}{2} = \frac{m^2 A_c^2}{8} = \frac{m^2 P_c}{4}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Total power:</p>
+                                        <div class="equation">$$P_T = P_c + P_{USB} + P_{LSB} = P_c + \frac{m^2 P_c}{4} + \frac{m^2 P_c}{4} = P_c\left(1 + \frac{m^2}{2}\right)$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Useful power is in the sidebands (carrier carries no information):</p>
+                                        <div class="equation">$$\eta = \frac{P_{sideband}}{P_T} = \frac{m^2/2}{1 + m^2/2} = \frac{m^2}{2 + m^2}$$</div>
+                                    </div>
+                                    <p><strong>At $m = 1$:</strong> $P_T = 1.5P_c$, useful sideband power = $0.5P_c$, $\eta = 1/3 = 33.3\%$. The other 66.7% is wasted in the carrier — the fundamental inefficiency of conventional AM.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An AM transmitter has carrier power 10 kW and modulation index $m = 0.8$. Find the total transmitted power and efficiency.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $P_c = 10$ kW, $m = 0.8$</p>
+                                    <p><strong>Total power:</strong> $P_T = P_c(1 + m^2/2) = 10(1 + 0.64/2) = 10 \times 1.32 = 13.2$ kW</p>
+                                    <p><strong>Efficiency:</strong> $\eta = m^2/(2 + m^2) = 0.64/(2 + 0.64) = 0.64/2.64 = 24.2\%$</p>
+                                    <p class="example-answer"><strong>Answer:</strong> $P_T = 13.2$ kW; Efficiency = 24.2%</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An FM station broadcasts at 100 MHz with maximum frequency deviation $\Delta f = 75$ kHz. The highest audio frequency is 15 kHz. Find: (a) modulation index, (b) bandwidth by Carson's rule.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $f_c = 100$ MHz, $\Delta f = 75$ kHz, $f_m = 15$ kHz</p>
+                                    <p><strong>(a) Modulation index:</strong> $\beta = \Delta f / f_m = 75/15 = 5$</p>
+                                    <p><strong>(b) Carson's rule:</strong> BW $= 2(\beta + 1)f_m = 2 \times 6 \times 15 = 180$ kHz</p>
+                                    <p><strong>Alternative:</strong> BW $= 2(\Delta f + f_m) = 2(75 + 15) = 180$ kHz ✓</p>
+                                    <p class="example-answer"><strong>Answer:</strong> $\beta = 5$; Bandwidth = 180 kHz (this is why FM stations are spaced 200 kHz apart)</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A voice signal with bandwidth 4 kHz is to be digitized using PCM with 8-bit quantization. Find: (a) minimum sampling rate, (b) bit rate, (c) channel bandwidth needed (assuming ideal Nyquist channel).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $f_{max} = 4$ kHz, $n = 8$ bits/sample</p>
+                                    <p><strong>(a) Nyquist sampling rate:</strong> $f_s \geq 2 f_{max} = 2 \times 4 = 8$ kHz (8000 samples/sec)</p>
+                                    <p><strong>(b) Bit rate:</strong> $R = n \times f_s = 8 \times 8000 = 64,000$ bits/sec = 64 kbps</p>
+                                    <p><strong>(c) Nyquist channel capacity:</strong> $C = 2B\log_2 M$ → for binary ($M=2$): $B = C/(2\log_2 2) = 64000/2 = 32$ kHz</p>
+                                    <p><em>This is why ISDN uses 64 kbps for one voice channel and standard PCM telephony operates exactly at these parameters.</em></p>
+                                    <p class="example-answer"><strong>Answer:</strong> $f_s = 8$ kHz; Bit rate = 64 kbps; Minimum bandwidth = 32 kHz</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">📻</div>
+                                    <h4>AM/FM Radio Broadcasting</h4>
+                                    <p>AM (540–1600 kHz) for long-range coverage; FM (88–108 MHz) for high-fidelity audio. FM captures effect suppresses co-channel interference.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📱</div>
+                                    <h4>Mobile Communications</h4>
+                                    <p>4G LTE uses OFDM with 64-QAM; 5G NR uses massive MIMO and millimeter-wave bands. PCM is foundational to all digital voice calls.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🛰️</div>
+                                    <h4>Satellite TV & Internet</h4>
+                                    <p>Direct Broadcast Satellite uses QPSK/8PSK modulation at Ku-band (12–18 GHz). Shannon's theorem sets the ultimate data rate limit.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🏥</div>
+                                    <h4>Medical Telemetry</h4>
+                                    <p>ECG, EEG transmitted wirelessly from patients using FM telemetry. Digital PCM ensures high fidelity for diagnosis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>AM: $m = A_m/A_c$; BW $= 2f_m$; efficiency max 33.3% at $m=1$.</span></li>
+                                    <li><span class="check-icon">✓</span><span>FM: $\beta = \Delta f/f_m$; BW (Carson) $= 2(\beta+1)f_m$; better SNR than AM.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Nyquist: $f_s \geq 2f_{max}$. Below this → aliasing. Standard voice: 8 kHz sampling.</span></li>
+                                    <li><span class="check-icon">✓</span><span>PCM bit rate $= n \times f_s$. At 8 bits/sample and 8 kHz → 64 kbps.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Shannon capacity: $C = B\log_2(1 + S/N)$ — absolute theoretical maximum.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Superheterodyne receiver: converts all stations to fixed IF (455 kHz AM, 10.7 MHz FM) for stable amplification.</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p><strong>Mnemonic "AM is Amplitude, FM is Frequency":</strong> AM changes height (amplitude) of carrier; FM changes speed (frequency). "FM is Faithful to Music" — better audio quality.</p>
+                                <p><strong>Quick Trick for AM efficiency:</strong> At $m = 1$ (100% mod), remember $\eta = 1/3$. At $m = 0.5$: $\eta = 0.25/2.25 \approx 11\%$. The carrier wastes most power!</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is FM better than AM for music broadcasting?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>FM has several advantages: (1) Constant amplitude means amplitude-type noise (lightning, electrical interference) doesn't affect the signal. (2) FM SNR scales as $3\beta^2(\beta+1)$ — wideband FM (large $\beta$) trades bandwidth for much better SNR. (3) Capture effect: FM "locks on" to the stronger signal, rejecting weaker interference. (4) FM bandwidth of 200 kHz allows audio up to 15 kHz vs. AM's typical 5 kHz. Trade-off: FM requires ~10× more bandwidth than AM.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the superheterodyne principle and why is it used?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>A superheterodyne receiver uses a local oscillator (LO) to mix the incoming RF signal down to a fixed intermediate frequency (IF): $f_{IF} = f_c - f_{LO}$ (or $f_{LO} - f_c$). Standard IF: 455 kHz for AM, 10.7 MHz for FM. Benefits: (1) Fixed-frequency IF amplifiers can be optimized for maximum gain and selectivity. (2) Tuning is done by varying only the LO frequency. (3) Much better selectivity and sensitivity than tuned RF receivers. The problem of "image frequency" ($f_c + 2f_{IF}$) is handled by an RF preselector filter before mixing.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between narrowband and wideband FM?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Narrowband FM (NBFM): $\beta \leq 0.3$, bandwidth $\approx 2f_m$ (similar to AM). Used for two-way radio (walkie-talkies), aircraft communication where spectrum is limited. Wideband FM (WBFM): $\beta \gg 1$, bandwidth $\approx 2\Delta f$. Commercial FM radio uses $\beta = 5$ (at 15 kHz audio), bandwidth = 180 kHz. WBFM trades bandwidth for significantly better SNR — this trade-off is the fundamental principle of FM improvement over AM.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is aliasing and how is it prevented?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Aliasing occurs when a signal is sampled below the Nyquist rate ($f_s < 2f_{max}$). The high-frequency components "fold back" and appear as false low-frequency components, distorting the reconstructed signal irreversibly. Prevention: (1) Apply an <strong>anti-aliasing filter</strong> (low-pass filter with cutoff at $f_s/2$) before the sampler to band-limit the signal. (2) Use a sufficiently high sampling rate. In CD audio: $f_{max} = 20$ kHz, $f_s = 44.1$ kHz (slightly above Nyquist). In telephone: $f_{max} = 4$ kHz, $f_s = 8$ kHz.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs on modulation, sampling, and digital communications.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">An AM signal has carrier amplitude 20 V and message amplitude 12 V. Find modulation index, maximum and minimum envelope amplitudes, and AM efficiency.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$m = A_m/A_c = 12/20$. Max envelope = $A_c(1+m)$; Min = $A_c(1-m)$. $\eta = m^2/(2+m^2)$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">An FM transmitter deviates $\pm 50$ kHz for a 10 kHz modulating signal. Find $\beta$ and bandwidth. If the signal frequency changes to 5 kHz (same deviation), how does $\beta$ change?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\beta = \Delta f/f_m$. BW = $2(\beta+1)f_m$. Deviation is fixed; $\beta$ doubles when $f_m$ halves.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A channel has bandwidth 4 MHz and SNR 255. Find the Shannon channel capacity.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$C = B\log_2(1 + S/N) = 4 \times 10^6 \times \log_2(256)$. Note $\log_2 256 = 8$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A PAM signal samples audio at 10 kHz. If 8 bits per sample, find bit rate. What is the minimum channel bandwidth needed?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Bit rate = $n \times f_s$. Nyquist minimum bandwidth = bit rate / 2 for binary signaling.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">In a superheterodyne AM receiver, the IF is 455 kHz. A station at 1000 kHz is received. Find the LO frequency and the image frequency.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$f_{LO} = f_c + f_{IF}$ (high-side injection). Image $= f_c + 2f_{IF}$.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Modulation: AM, FM, PM</li>
+                                        <li>AM: carrier amplitude varies with message signal</li>
+                                        <li>FM: carrier frequency varies with message signal</li>
+                                        <li>Bandwidth: AM = 2fm, FM = 2(fm + delta_f)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Compare AM and FM</li>
+                                        <li>TRB 2020: Modulation index and bandwidth</li>
+                                        <li>TRB 2018: Signal-to-noise ratio</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>AM = amplitude, FM = frequency</h4>
+                                    <p>AM changes how strong the signal is. FM changes how fast it oscillates</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>FM is better</h4>
+                                    <p>FM has better noise immunity because noise affects amplitude, not frequency</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$BW_{AM} = 2f_m$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$BW_{FM} = 2(f_m + \Delta f)$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            
+                            <a href="diodes.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Diodes</span>
+                            </a>
+                            <a href="rectifiers.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Rectifiers</span>
+                            </a>
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">📙</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                
+            <a href="diodes.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">▶|</span>
+                <span class="sidebar-topic-name">Diodes</span>
+            </a>
+        
+            <a href="rectifiers.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">〜→</span>
+                <span class="sidebar-topic-name">Rectifiers</span>
+            </a>
+        
+            <a href="transistors.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔀</span>
+                <span class="sidebar-topic-name">Transistors</span>
+            </a>
+        
+            <a href="fet.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">⊣</span>
+                <span class="sidebar-topic-name">Field Effect Transistors</span>
+            </a>
+        
+            <a href="amplifiers.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">📢</span>
+                <span class="sidebar-topic-name">Amplifiers</span>
+            </a>
+        
+            <a href="oscillators.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">∿</span>
+                <span class="sidebar-topic-name">Oscillators</span>
+            </a>
+        
+            <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">▷</span>
+                <span class="sidebar-topic-name">Operational Amplifiers</span>
+            </a>
+        
+            <a href="logic-gates.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">⊕</span>
+                <span class="sidebar-topic-name">Logic Gates</span>
+            </a>
+        
+            <a href="digital-circuits.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔢</span>
+                <span class="sidebar-topic-name">Digital Circuits</span>
+            </a>
+        
+            <a href="communication-systems.html" class="sidebar-topic-card active">
+                <span class="sidebar-topic-icon">📡</span>
+                <span class="sidebar-topic-name">Communication Systems</span>
+            </a>
+        
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

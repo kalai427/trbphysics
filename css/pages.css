@@ -1,0 +1,615 @@
+/* ===============================================
+   Pages Stylesheet - About, Contact, Resources
+   =============================================== */
+
+/* ===============================================
+   Page Header (Shared)
+   =============================================== */
+.page-header {
+    padding: calc(120px + var(--space-12)) 0 var(--space-12);
+    background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-900);
+}
+
+.page-header p {
+    font-size: 1.125rem;
+    color: var(--neutral-600);
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    font-size: 0.875rem;
+}
+
+.breadcrumb a {
+    color: var(--primary-600);
+}
+
+.breadcrumb span {
+    color: var(--neutral-400);
+}
+
+/* ===============================================
+   About Page
+   =============================================== */
+.about-section {
+    padding: var(--space-20) 0;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-6);
+    color: var(--neutral-900);
+}
+
+.about-text p {
+    font-size: 1rem;
+    color: var(--neutral-600);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+}
+
+.about-image {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+}
+
+.mission-vision {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+}
+
+.mission-card,
+.vision-card {
+    background: #fff;
+    padding: var(--space-8);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--neutral-200);
+}
+
+.mission-card h3,
+.vision-card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 1.25rem;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-900);
+}
+
+.mission-card p,
+.vision-card p {
+    color: var(--neutral-600);
+    line-height: 1.7;
+}
+
+.team-section {
+    padding: var(--space-20) 0;
+    background: var(--neutral-50);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-8);
+}
+
+.team-card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    text-align: center;
+    border: 1px solid var(--neutral-100);
+}
+
+.team-avatar {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-100);
+    color: var(--primary-700);
+    border-radius: var(--radius-full);
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 auto var(--space-5);
+}
+
+.team-card h4 {
+    font-size: 1.125rem;
+    margin-bottom: var(--space-1);
+    color: var(--neutral-900);
+}
+
+.team-card .role {
+    color: var(--primary-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+}
+
+.team-card p {
+    font-size: 0.9375rem;
+    color: var(--neutral-500);
+    line-height: 1.6;
+}
+
+/* ===============================================
+   Contact Page
+   =============================================== */
+.contact-section {
+    padding: var(--space-20) 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-12);
+}
+
+.contact-info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.contact-card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    border: 1px solid var(--neutral-200);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.contact-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-50);
+    border-radius: var(--radius-lg);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.contact-card h4 {
+    font-size: 1rem;
+    margin-bottom: var(--space-2);
+    color: var(--neutral-900);
+}
+
+.contact-card p,
+.contact-card a {
+    font-size: 0.9375rem;
+    color: var(--neutral-600);
+}
+
+.contact-card a:hover {
+    color: var(--primary-600);
+}
+
+.contact-form-wrapper {
+    background: #fff;
+    border-radius: var(--radius-2xl);
+    padding: var(--space-10);
+    border: 1px solid var(--neutral-200);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-form-wrapper h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-6);
+    color: var(--neutral-900);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--neutral-700);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: var(--space-4);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-lg);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    transition: all var(--transition-fast);
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-submit {
+    margin-top: var(--space-6);
+}
+
+.form-submit .btn {
+    width: 100%;
+}
+
+/* ===============================================
+   Resources Page
+   =============================================== */
+.resources-section {
+    padding: var(--space-20) 0;
+}
+
+.resources-filter {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-10);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: var(--space-3) var(--space-5);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--neutral-600);
+    background: var(--neutral-100);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+    background: var(--neutral-200);
+}
+
+.filter-btn.active {
+    background: var(--primary-600);
+    color: #fff;
+}
+
+.resource-card.fade-in {
+    animation: resourceFade .3s ease;
+}
+
+@keyframes resourceFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+}
+
+.resource-card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+    transition: all var(--transition-slow);
+}
+
+.resource-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+}
+
+.resource-card-header {
+    padding: var(--space-5);
+    background: var(--primary-50);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.resource-type-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.resource-type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--primary-600);
+}
+
+.resource-category {
+    font-size: 0.8125rem;
+    color: var(--neutral-500);
+}
+
+.resource-card-body {
+    padding: var(--space-5);
+}
+
+.resource-card-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+    color: var(--neutral-900);
+}
+
+.resource-card-body p {
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+}
+
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--neutral-100);
+}
+
+.resource-size {
+    font-size: 0.8125rem;
+    color: var(--neutral-400);
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--primary-600);
+    color: #fff;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.btn-download:hover {
+    background: var(--primary-700);
+}
+
+/* ===============================================
+   Legal Pages (Privacy Policy, Terms of Service)
+   =============================================== */
+.legal-content {
+    padding: var(--space-16) 0;
+}
+
+.legal-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: var(--space-10);
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--neutral-200);
+    box-shadow: var(--shadow-md);
+}
+
+.legal-section {
+    margin-bottom: var(--space-10);
+}
+
+.legal-section:last-child {
+    margin-bottom: 0;
+}
+
+.legal-section h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--primary-100);
+}
+
+.legal-section h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--neutral-800);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+}
+
+.legal-section p {
+    font-size: 1rem;
+    color: var(--neutral-600);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+}
+
+.legal-section ul {
+    margin: var(--space-4) 0;
+    padding-left: var(--space-6);
+}
+
+.legal-section ul li {
+    font-size: 1rem;
+    color: var(--neutral-600);
+    line-height: 1.8;
+    margin-bottom: var(--space-2);
+    position: relative;
+}
+
+.legal-section ul li::marker {
+    color: var(--primary-500);
+}
+
+.legal-section a {
+    color: var(--primary-600);
+    text-decoration: underline;
+}
+
+.legal-section a:hover {
+    color: var(--primary-700);
+}
+
+/* ===============================================
+   Sitemap Page
+   =============================================== */
+.sitemap-content {
+    padding: var(--space-16) 0;
+}
+
+.sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-8);
+}
+
+.sitemap-section {
+    background: #fff;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--neutral-200);
+}
+
+.sitemap-section h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--neutral-200);
+}
+
+.sitemap-list {
+    list-style: none;
+    padding: 0;
+}
+
+.sitemap-list li {
+    margin-bottom: var(--space-2);
+}
+
+.sitemap-list a {
+    display: block;
+    padding: var(--space-2) 0;
+    color: var(--neutral-600);
+    font-size: 0.9375rem;
+    transition: color var(--transition-fast);
+}
+
+.sitemap-list a:hover {
+    color: var(--primary-600);
+}
+
+.sitemap-list strong {
+    display: block;
+    color: var(--neutral-700);
+    font-weight: 600;
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+}
+
+.sitemap-list ul {
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.sitemap-list ul li {
+    margin-bottom: var(--space-1);
+}
+
+.sitemap-list ul a {
+    font-size: 0.875rem;
+    padding: var(--space-1) 0;
+}
+
+/* Responsive for pages */
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        order: -1;
+    }
+
+    .mission-vision {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: 1;
+    }
+
+    .legal-wrapper {
+        padding: var(--space-6);
+    }
+
+    .sitemap-grid {
+        grid-template-columns: 1fr;
+    }
+}

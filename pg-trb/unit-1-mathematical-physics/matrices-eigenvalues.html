@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Matrices, Eigenvalues &amp; Pauli Spin Algebra for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Matrix classification, Trace-Determinant shortcuts, Cayley-Hamilton theorem, Diagonalization, Pauli spin matrices, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Matrices and Eigenvalues, Cayley-Hamilton Theorem, Hermitian Matrix, Unitary Matrix, Pauli Spin Matrices, Matrix Exponential, Diagonalization, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Matrices, Eigenvalues &amp; Pauli Algebra — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/matrices-eigenvalues.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Matrices &amp; Eigenvalues</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-matrices-eigenvalues.svg" alt="Matrices banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Matrix Theory, Eigenvalues &amp; Pauli Spin Algebra</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous treatment of linear algebra for PG TRB, CSIR-NET &amp; GATE Physics: matrix taxonomy (Hermitian, Unitary, Orthogonal, Idempotent, Nilpotent, Involutory), Trace-Determinant shortcuts, Cayley-Hamilton theorem, matrix power and exponential series ($e^A$), similarity transformations &amp; diagonalization, Pauli spin matrices algebra ($\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k$), 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Hermitian Matrices</span>
+                            <span class="tag">Unitary Matrices</span>
+                            <span class="tag">Cayley-Hamilton Theorem</span>
+                            <span class="tag">Pauli Spin Matrices</span>
+                            <span class="tag">Matrix Exponential</span>
+                            <span class="tag">Diagonalization</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Classification of Matrices &amp; Symmetry Properties</a></li>
+                            <li><a href="#section-2">2. Trace, Determinants &amp; Adjoint Matrix Algebra</a></li>
+                            <li><a href="#section-3">3. Eigenvalues &amp; Eigenvectors (Universal Theorems)</a></li>
+                            <li><a href="#section-4">4. Cayley-Hamilton Theorem, Inverse &amp; Matrix Exponential $e^A$</a></li>
+                            <li><a href="#section-5">5. Similarity Transformations &amp; Diagonalization</a></li>
+                            <li><a href="#section-6">6. Pauli Spin Matrices &amp; Quantum Spin-1/2 Algebra</a></li>
+                            <li><a href="#section-7">7. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-8">8. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-9">9. Full Analytical Derivations &amp; Descriptive Proof Problems</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: CLASSIFICATION ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Classification of Matrices &amp; Spectral Operator Theory</h2>
+                        <div class="section-content">
+                            <p>
+                                In quantum mechanics and theoretical physics, physical observables correspond to linear Hermitian operators acting on a complex Hilbert space $\mathcal{H}$:
+                            </p>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.0 Dirac Bra-Ket Formalism &amp; Spectral Decomposition Theorem</h3>
+                                <p>
+                                    Let $\{|u_k\rangle\}_{k=1}^n$ be the orthonormal basis of eigenvectors of a Hermitian matrix $A$ ($A|u_k\rangle = \lambda_k |u_k\rangle$).
+                                </p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Orthonormality Relation:</strong> $\langle u_j|u_k\rangle = \delta_{jk}$.</li>
+                                    <li><strong>Completeness Relation (Resolution of Identity):</strong>
+                                        $$\boxed{\sum_{k=1}^n |u_k\rangle\langle u_k| = I}$$
+                                    </li>
+                                    <li><strong>Spectral Decomposition Theorem:</strong> Every Hermitian (or Unitary) operator $A$ decomposes into a weighted sum of orthogonal projection operators $P_k = |u_k\rangle\langle u_k|$:
+                                        $$\boxed{A = \sum_{k=1}^n \lambda_k |u_k\rangle\langle u_k| \implies f(A) = \sum_{k=1}^n f(\lambda_k) |u_k\rangle\langle u_k|}$$
+                                        <p>Example: $e^A = \sum_{k=1}^n e^{\lambda_k} |u_k\rangle\langle u_k|$, $\ln(A) = \sum_{k=1}^n \ln(\lambda_k)|u_k\rangle\langle u_k|$.</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Matrix Class</th>
+                                            <th>Defining Mathematical Condition</th>
+                                            <th>Eigenvalue Property</th>
+                                            <th>Independent Real Parameters</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Symmetric Matrix</strong></td>
+                                            <td>$A^T = A \iff a_{ij} = a_{ji}$</td>
+                                            <td>Real (if $A$ is real)</td>
+                                            <td>$\frac{n(n+1)}{2}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Skew-Symmetric</strong></td>
+                                            <td>$A^T = -A \iff a_{ij} = -a_{ji}$ (diagonal $= 0$)</td>
+                                            <td>Pure imaginary or zero</td>
+                                            <td>$\frac{n(n-1)}{2}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hermitian Matrix</strong></td>
+                                            <td>$A^\dagger = (A^*)^T = A \iff a_{ij} = a_{ji}^*$</td>
+                                            <td><strong>Strictly Real</strong> (Quantum Observables)</td>
+                                            <td>$n^2$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Skew-Hermitian</strong></td>
+                                            <td>$A^\dagger = -A \iff a_{ij} = -a_{ji}^*$ (diag: pure imag/0)</td>
+                                            <td>Pure imaginary or zero</td>
+                                            <td>$n^2$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Orthogonal Matrix</strong></td>
+                                            <td>$A^T A = A A^T = I \implies A^{-1} = A^T$</td>
+                                            <td>Unit modulus ($|\lambda| = 1$), $\det A = \pm 1$</td>
+                                            <td>$\frac{n(n-1)}{2}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Unitary Matrix</strong></td>
+                                            <td>$U^\dagger U = U U^\dagger = I \implies U^{-1} = U^\dagger$</td>
+                                            <td>Unit modulus ($|\lambda| = 1$), $|\det U| = 1$</td>
+                                            <td>$n^2$ (Quantum Time Evolution)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Idempotent Matrix</strong></td>
+                                            <td>$A^2 = A$ (Projection Operator)</td>
+                                            <td>$\lambda \in \{0, 1\}$</td>
+                                            <td>$\text{Tr}(A) = \text{Rank}(A)$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Involutory Matrix</strong></td>
+                                            <td>$A^2 = I \implies A^{-1} = A$ (Self-inverse)</td>
+                                            <td>$\lambda \in \{-1, +1\}$</td>
+                                            <td>$\det A = \pm 1$ (Parity Operator)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nilpotent Matrix</strong></td>
+                                            <td>$A^p = 0$ for integer index $p$</td>
+                                            <td>$\lambda = 0$ (all eigenvalues are 0)</td>
+                                            <td>$\text{Tr}(A) = 0, \det A = 0$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: TRACE & ADJOINT ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Trace, Determinants &amp; Adjoint Matrix Algebra</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Trace &amp; Cyclic Invariance</span>
+                                <div class="definition-text">
+                                    The <strong>Trace</strong> of an $n \times n$ matrix $A$ is the sum of its main diagonal elements:
+                                    $$\text{Tr}(A) = \sum_{i=1}^n a_{ii} = \sum_{i=1}^n \lambda_i$$
+                                    <p><strong>Cyclic Invariance Property:</strong></p>
+                                    $$\boxed{\text{Tr}(AB) = \text{Tr}(BA), \qquad \text{Tr}(ABC) = \text{Tr}(BCA) = \text{Tr}(CAB)}$$
+                                    <p>Note: $\text{Tr}([A, B]) = \text{Tr}(AB - BA) = 0$ identically for any two finite matrices!</p>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Adjoint Determinant Formulas</h4>
+                                </div>
+                                <p>
+                                    For an $n \times n$ matrix $A$ with determinant $\det A = m$:
+                                    $$\boxed{|\text{adj}(A)| = (\det A)^{n-1} = m^{n-1}}$$
+                                    $$\boxed{|\text{adj}(\text{adj}(A))| = (\det A)^{(n-1)^2} = m^{(n-1)^2}}$$
+                                    $$\boxed{\text{adj}(\text{adj}(A)) = (\det A)^{n-2} A}$$
+                                    $$\boxed{\text{adj}(k A) = k^{n-1} \text{adj}(A)}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: EIGENVALUES ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Eigenvalues &amp; Eigenvectors (Universal Theorems)</h2>
+                        <div class="section-content">
+                            <p>
+                                For the linear transformation $A X = \lambda X$ ($X \neq 0$), the characteristic equation is:
+                                $$\det(A - \lambda I) = 0$$
+                            </p>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Fundamental Eigenvalue Theorems</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>Sum of Eigenvalues:</strong> $\sum \lambda_i = \text{Tr}(A)$.</li>
+                                    <li><strong>Product of Eigenvalues:</strong> $\prod \lambda_i = \det A$.</li>
+                                    <li>If $\lambda_i$ are eigenvalues of $A$, then eigenvalues of:
+                                        <br>• $k A$ are $k \lambda_i$.
+                                        <br>• $A^m$ are $\lambda_i^m$.
+                                        <br>• $A^{-1}$ are $1/\lambda_i$ (for non-singular $A$).
+                                        <br>• $f(A)$ are $f(\lambda_i)$ (Spectral Mapping Theorem).
+                                    </li>
+                                    <li><strong>Triangular / Diagonal Matrices:</strong> Eigenvalues are exactly the main diagonal elements!</li>
+                                    <li><strong>Rank-1 All-Ones Matrix $J_n$:</strong> Eigenvalues are $n, 0, 0, \dots, 0$.</li>
+                                    <li><strong>Rank-1 Proportional Rows/Columns:</strong> Eigenvalues are $\text{Tr}(A), 0, 0, \dots, 0$.</li>
+                                    <li><strong>Orthogonality:</strong> Eigenvectors corresponding to distinct eigenvalues of Hermitian (or Unitary) matrices are strictly <strong>mutually orthogonal</strong> ($X_1^\dagger X_2 = 0$).</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: CAYLEY-HAMILTON ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Cayley-Hamilton Theorem, Inverse &amp; Matrix Exponential $e^A$</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cayley-Hamilton Theorem</span>
+                                <div class="definition-text">
+                                    Every square matrix $A$ satisfies its own characteristic polynomial equation:
+                                    $$P(\lambda) = \det(A - \lambda I) = (-1)^n \lambda^n + c_{n-1}\lambda^{n-1} + \dots + c_0 = 0 \implies P(A) = 0$$
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Cayley-Hamilton Shortcuts for $2 \times 2$ and $3 \times 3$</h4>
+                                </div>
+                                <p>
+                                    1. <strong>$2 \times 2$ Matrix Inverse:</strong>
+                                    $$A^2 - \text{Tr}(A)A + (\det A)I = 0 \implies \boxed{A^{-1} = \frac{1}{\det A}\left[ \text{Tr}(A)I - A \right]}$$
+                                    <br>2. <strong>Jacobi's Formula for Matrix Exponential:</strong>
+                                    $$\boxed{\det(e^A) = e^{\text{Tr}(A)}}$$
+                                    <br>• If $A$ is traceless ($\text{Tr}(A) = 0$), then $\det(e^A) = e^0 = \mathbf{1}$ (Special Unitary group $SU(n)$).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: DIAGONALIZATION ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Similarity Transformations &amp; Diagonalization</h2>
+                        <div class="section-content">
+                            <p>
+                                If an $n \times n$ matrix $A$ has $n$ linearly independent eigenvectors $X_1, X_2, \dots, X_n$ with eigenvalues $\lambda_1, \lambda_2, \dots, \lambda_n$, the modal matrix $P = [X_1 \; X_2 \; \dots \; X_n]$ diagonalizes $A$:
+                                $$\boxed{D = P^{-1} A P = \begin{pmatrix} \lambda_1 & 0 & \dots & 0 \\ 0 & \lambda_2 & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & \lambda_n \end{pmatrix}}$$
+                                $$\boxed{A^k = P D^k P^{-1}, \qquad e^A = P e^D P^{-1} = P \begin{pmatrix} e^{\lambda_1} & 0 & \dots \\ 0 & e^{\lambda_2} & \dots \\ \dots & \dots & e^{\lambda_n} \end{pmatrix} P^{-1}}$$
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: PAULI MATRICES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>Pauli Spin Matrices &amp; Quantum Spin-1/2 Algebra</h2>
+                        <div class="section-content">
+                            <p>
+                                The standard $2 \times 2$ Hermitian, Unitary, Traceless Pauli spin matrices represent electron spin operators:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Pauli Spin Operators</span>
+                                <div class="definition-text">
+                                    $$\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
+                                    <p><strong>Universal Algebraic Properties:</strong></p>
+                                    <ol style="margin-top: 8px; margin-left: 20px;">
+                                        <li><strong>Involutory Squares:</strong> $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I$.</li>
+                                        <li><strong>Determinants &amp; Traces:</strong> $\det\sigma_i = -1, \quad \text{Tr}(\sigma_i) = 0, \quad \text{Eigenvalues} = \pm 1$.</li>
+                                        <li><strong>Commutation Relations:</strong> $[\sigma_i, \sigma_j] = 2i\epsilon_{ijk}\sigma_k$.</li>
+                                        <li><strong>Anti-commutation Relations:</strong> $\{\sigma_i, \sigma_j\} = \sigma_i\sigma_j + \sigma_j\sigma_i = 2\delta_{ij}I$.</li>
+                                        <li><strong>Pauli Product Identity:</strong> $\boxed{\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k}$.</li>
+                                        <li><strong>Master Vector Dot Product Identity:</strong>
+                                            $$\boxed{(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b}) = (\mathbf{a}\cdot\mathbf{b})I + i\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b})}$$
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 58)</span>
+                                    <span class="example-level level-hard">Exponential of Rank-1 All-Ones Matrix</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>For the $3 \times 3$ matrix $M = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$, simplify the matrix exponential $e^M$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Compute powers of $M$:</p>
+                                    $$M^2 = \begin{pmatrix} 3 & 3 & 3 \\ 3 & 3 & 3 \\ 3 & 3 & 3 \end{pmatrix} = 3M, \qquad M^3 = M(3M) = 3M^2 = 3^2 M, \quad \dots \quad M^k = 3^{k-1}M$$
+                                    <p><strong>Step 2:</strong> Expand the matrix exponential series:</p>
+                                    $$e^M = I + M + \frac{M^2}{2!} + \frac{M^3}{3!} + \dots = I + M + \frac{3M}{2!} + \frac{3^2 M}{3!} + \dots$$
+                                    $$= I + \frac{M}{3}\left( 3 + \frac{3^2}{2!} + \frac{3^3}{3!} + \dots \right) = I + \frac{M}{3}(e^3 - 1)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{e^M = I + \frac{e^3 - 1}{3}M}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 58)</span>
+                                    <span class="example-level level-hard">Eigenvalues from Trace of Powers</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A $3 \times 3$ matrix $M$ has $\text{Tr}(M) = 6$, $\text{Tr}(M^2) = 26$, and $\text{Tr}(M^3) = 90$. Determine the set of eigenvalues of $M$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Let $\lambda_1, \lambda_2, \lambda_3$ be the eigenvalues:</p>
+                                    $$\lambda_1 + \lambda_2 + \lambda_3 = 6, \qquad \lambda_1^2 + \lambda_2^2 + \lambda_3^2 = 26, \qquad \lambda_1^3 + \lambda_2^3 + \lambda_3^3 = 90$$
+                                    <p><strong>Step 2:</strong> Test integer triples whose sum is 6:</p>
+                                    <p>For $\{-1, 3, 4\}$:</p>
+                                    <p>• Sum: $(-1) + 3 + 4 = 6$ (Matches!)</p>
+                                    <p>• Sum of squares: $(-1)^2 + 3^2 + 4^2 = 1 + 9 + 16 = 26$ (Matches!)</p>
+                                    <p>• Sum of cubes: $(-1)^3 + 3^3 + 4^3 = -1 + 27 + 64 = 90$ (Matches!)</p>
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\{-1, 3, 4\}}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Trace and Determinant Sum</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The eigenvalues of the matrix $A = \begin{pmatrix} 5 & 4 \\ 1 & 2 \end{pmatrix}$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $6$ and $1$</div>
+                                            <div class="pyq-option-item">(B) $5$ and $2$</div>
+                                            <div class="pyq-option-item">(C) $4$ and $3$</div>
+                                            <div class="pyq-option-item">(D) $7$ and $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Trace-Det Method</span>
+                                                <p>$\text{Tr}(A) = 5 + 2 = 7$, $\det A = 10 - 4 = 6$. Roots of $\lambda^2 - 7\lambda + 6 = 0 \implies \lambda = 6, 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                                <p>• Sum $= 7$, Product $= 6 \implies 6, 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Hermitian Eigenvalue Reality</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The eigenvalues of a Hermitian matrix $A$ ($A^\dagger = A$) are always:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Strictly real</div>
+                                            <div class="pyq-option-item">(B) Purely imaginary</div>
+                                            <div class="pyq-option-item">(C) Complex with unit modulus</div>
+                                            <div class="pyq-option-item">(D) Non-negative only</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Proof</span>
+                                                <p>$\lambda X^\dagger X = X^\dagger A X = (X^\dagger A X)^\dagger = \lambda^* X^\dagger X \implies \lambda = \lambda^*$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Hermitian $\implies$ Real eigenvalues. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Unitary Eigenvalue Modulus</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The eigenvalues of a Unitary matrix $U$ ($U^\dagger U = I$) always have:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Unit modulus ($|\lambda| = 1$)</div>
+                                            <div class="pyq-option-item">(B) Modulus zero</div>
+                                            <div class="pyq-option-item">(C) Real values only</div>
+                                            <div class="pyq-option-item">(D) Pure imaginary values only</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Proof</span>
+                                                <p>$(U X)^\dagger (U X) = X^\dagger U^\dagger U X = X^\dagger X \implies |\lambda|^2 X^\dagger X = X^\dagger X \implies |\lambda| = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Unitary $\implies |\lambda| = 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Pauli Trace Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The trace of any Pauli spin matrix $\sigma_x, \sigma_y, \sigma_z$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $2$</div>
+                                            <div class="pyq-option-item">(D) $-1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$\text{Tr}(\sigma_z) = 1 + (-1) = 0$. $\text{Tr}(\sigma_x) = 0 + 0 = 0$. $\text{Tr}(\sigma_y) = 0 + 0 = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Traceless Property</span>
+                                                <p>• Traceless $\implies 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Independent Elements in Real Symmetric Matrix</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. The number of independent real parameters in an $n \times n$ symmetric matrix is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{n(n + 1)}{2}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{n(n - 1)}{2}$</div>
+                                            <div class="pyq-option-item">(C) $n^2$</div>
+                                            <div class="pyq-option-item">(D) $2n$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>Diagonal entries ($n$) + Upper triangle entries ($\frac{n(n-1)}{2}$) $= \frac{n(n+1)}{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Formula</span>
+                                                <p>• $\frac{n(n+1)}{2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Rank-1 Proportional Matrix Eigenvalues</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The eigenvalues of the matrix $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $14, 0, 0$</div>
+                                            <div class="pyq-option-item">(B) $1, 4, 9$</div>
+                                            <div class="pyq-option-item">(C) $0, 7, 7$</div>
+                                            <div class="pyq-option-item">(D) $0, 1, 13$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Rank-1 Method</span>
+                                                <p>Rows are scalar multiples: $R_2 = 2R_1, R_3 = 3R_1 \implies \text{Rank}(A) = 1$. Two eigenvalues are 0. Non-zero eigenvalue $= \text{Tr}(A) = 1 + 4 + 9 = 14$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Trace Hack</span>
+                                                <p>• Rank $1 \implies (\text{Tr}, 0, 0) = (14, 0, 0)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Jacobi Matrix Exponential Formula</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. If $A$ is a $3 \times 3$ matrix with $\text{Tr}(A) = 5$, then $\det(e^A)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $e^5$</div>
+                                            <div class="pyq-option-item">(B) $5e$</div>
+                                            <div class="pyq-option-item">(C) $e^{15}$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Jacobi's Theorem</span>
+                                                <p>$\det(e^A) = e^{\text{Tr}(A)} = e^5$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\det(e^A) = e^{\text{Tr}(A)} = e^5$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Double Adjoint Determinant</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. If $A$ is a $3 \times 3$ matrix with $\det A = 2$, then the determinant of $\text{adj}(\text{adj}(A))$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $16$ ($2^{(3-1)^2} = 2^4 = 16$)</div>
+                                            <div class="pyq-option-item">(B) $8$</div>
+                                            <div class="pyq-option-item">(C) $64$</div>
+                                            <div class="pyq-option-item">(D) $4$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$|\text{adj}(\text{adj}(A))| = (\det A)^{(n-1)^2} = 2^{(3-1)^2} = 2^4 = 16$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Power Hack</span>
+                                                <p>• $2^4 = 16$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cayley-Hamilton Matrix Inverse</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. If a $3 \times 3$ matrix $M$ satisfies the equation $M^3 - M - I = 0$, then $M^{-1}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $M^2 - I$</div>
+                                            <div class="pyq-option-item">(B) $M^2 + I$</div>
+                                            <div class="pyq-option-item">(C) $I - M^2$</div>
+                                            <div class="pyq-option-item">(D) $M - I$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Algebra</span>
+                                                <p>$M^3 - M = I \implies M(M^2 - I) = I \implies M^{-1} = M^2 - I$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Factoring</span>
+                                                <p>• $M(M^2 - I) = I \implies M^2 - I$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Rotation Matrix Eigenvalues</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The eigenvalues of the 3D rotation matrix $R_z(\theta)$ about the $z$-axis are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1, \; e^{i\theta}, \; e^{-i\theta}$</div>
+                                            <div class="pyq-option-item">(B) $1, 1, 1$</div>
+                                            <div class="pyq-option-item">(C) $\cos\theta, \sin\theta, 1$</div>
+                                            <div class="pyq-option-item">(D) $0, e^{i\theta}, e^{-i\theta}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Characteristic Eq</span>
+                                                <p>$\det(R_z - \lambda I) = (1 - \lambda)(\lambda^2 - 2\lambda\cos\theta + 1) = 0 \implies \lambda = 1, e^{\pm i\theta}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Unitary Invariant</span>
+                                                <p>• Axis vector has $\lambda = 1$; plane rotation gives $e^{\pm i\theta}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Pauli Vector Identity Square</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. For any 3D unit vector $\hat{\mathbf{n}}$, the operator $(\boldsymbol{\sigma}\cdot\hat{\mathbf{n}})^2$ evaluates to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $I$ ($2 \times 2$ Identity matrix)</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $\boldsymbol{\sigma}\cdot\hat{\mathbf{n}}$</div>
+                                            <div class="pyq-option-item">(D) $2I$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Pauli Product Formula</span>
+                                                <p>$(\boldsymbol{\sigma}\cdot\hat{\mathbf{n}})(\boldsymbol{\sigma}\cdot\hat{\mathbf{n}}) = (\hat{\mathbf{n}}\cdot\hat{\mathbf{n}})I + i\boldsymbol{\sigma}\cdot(\hat{\mathbf{n}}\times\hat{\mathbf{n}}) = (1)I + \mathbf{0} = I$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Fundamental Spin Identity</span>
+                                                <p>• $(\boldsymbol{\sigma}\cdot\hat{\mathbf{n}})^2 = I$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Skew-Symmetric Anti-Symmetric Determinant</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The determinant of an $n \times n$ skew-symmetric matrix where $n$ is an ODD integer ($n = 3, 5, 7, \dots$) is ALWAYS:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (Jacobi Theorem)</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $-1$</div>
+                                            <div class="pyq-option-item">(D) Pure imaginary</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Proof</span>
+                                                <p>$\det(A) = \det(A^T) = \det(-A) = (-1)^n \det(A) = -\det(A) \implies 2\det(A) = 0 \implies \det A = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Universal Parity Rule</span>
+                                                <p>• Odd order skew-symmetric $\implies \det = 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Hermitian Transformation Preservation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. If $P$ is Hermitian and $Q$ is skew-Hermitian, which of the following combinations is GUARANTEED to be Hermitian?
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $P + i Q$</div>
+                                            <div class="pyq-option-item">(B) $P Q$</div>
+                                            <div class="pyq-option-item">(C) $P + Q$</div>
+                                            <div class="pyq-option-item">(D) $i P Q$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Adjoint Test</span>
+                                                <p>$(P + i Q)^\dagger = P^\dagger + (-i)Q^\dagger = P + (-i)(-Q) = P + i Q$ (Hermitian!).</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Adjoint</span>
+                                                <p>• $(i Q)^\dagger = -i(-Q) = iQ \implies P + iQ$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Matrix Polynomial Power Evaluation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. If $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, the $n$-th power $A^n$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix}$</div>
+                                            <div class="pyq-option-item">(B) $\begin{pmatrix} 1 & 2^n \\ 0 & 1 \end{pmatrix}$</div>
+                                            <div class="pyq-option-item">(C) $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$</div>
+                                            <div class="pyq-option-item">(D) $\begin{pmatrix} n & 2n \\ 0 & n \end{pmatrix}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Induction</span>
+                                                <p>$A = I + N$ where $N = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$ with $N^2 = 0$. $A^n = (I + N)^n = I + n N = \begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Binomial Nilpotent Expansion</span>
+                                                <p>• $I + n N = \begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Commutator of Commutators Trace</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The trace of the matrix commutator $[A, B] = A B - B A$ for ANY two finite $n \times n$ matrices $A$ and $B$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ identically (Proves position &amp; momentum operators cannot both be finite-dimensional)</div>
+                                            <div class="pyq-option-item">(B) $\text{Tr}(A)\text{Tr}(B)$</div>
+                                            <div class="pyq-option-item">(C) $i\hbar$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Trace Invariance</span>
+                                                <p>$\text{Tr}(AB - BA) = \text{Tr}(AB) - \text{Tr}(BA) = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Quantum Foundation</span>
+                                                <p>• $\text{Tr}([A, B]) = 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: FULL DERIVATIONS & PROOFS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Full Analytical Derivations &amp; Descriptive Proof Problems</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Reality of Eigenvalues of Hermitian Matrix</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Let $A$ be a Hermitian matrix ($A^\dagger = A$), and let $X \neq 0$ be an eigenvector with eigenvalue $\lambda$: $A X = \lambda X$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Multiply on the left by $X^\dagger$: $X^\dagger A X = \lambda X^\dagger X$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Take the conjugate transpose of both sides (scalar quantity):</p>
+                                        $$(X^\dagger A X)^\dagger = (\lambda X^\dagger X)^\dagger \implies X^\dagger A^\dagger X = \lambda^* X^\dagger X$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Substitute $A^\dagger = A$:</p>
+                                        $$X^\dagger A X = \lambda^* X^\dagger X$$
+                                        <p>Subtracting from Step 2: $(\lambda - \lambda^*)X^\dagger X = 0$. Since $X \neq 0 \implies X^\dagger X = |X|^2 &gt; 0$, we must have:</p>
+                                        $$\boxed{\lambda = \lambda^* \implies \lambda \in \mathbb{R}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box" style="margin-top: 30px;">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Pauli Vector Product Identity</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Prove that for any two 3D vectors $\mathbf{a}$ and $\mathbf{b}$, $(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b}) = (\mathbf{a}\cdot\mathbf{b})I + i\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b})$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> In index summation notation, $(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b}) = (a_j \sigma_j)(b_k \sigma_k) = a_j b_k (\sigma_j \sigma_k)$.</p>
+                                    <p><strong>Step 2:</strong> Substitute Pauli identity $\sigma_j \sigma_k = \delta_{jk}I + i\epsilon_{jkm}\sigma_m$:</p>
+                                    $$= a_j b_k (\delta_{jk}I + i\epsilon_{jkm}\sigma_m) = (a_j b_j)I + i\sigma_m (\epsilon_{jkm} a_j b_k)$$
+                                    <p><strong>Step 3:</strong> Note that $a_j b_j = \mathbf{a}\cdot\mathbf{b}$ and $\epsilon_{jkm} a_j b_k = (\mathbf{a}\times\mathbf{b})_m$:</p>
+                                    $$= (\mathbf{a}\cdot\mathbf{b})I + i\sigma_m (\mathbf{a}\times\mathbf{b})_m = (\mathbf{a}\cdot\mathbf{b})I + i\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b})$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b}) = (\mathbf{a}\cdot\mathbf{b})I + i\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b})$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🔢 Trace &amp; Determinant Invariants</div>
+                                        <div class="rev-key-item-body">
+                                            • $\text{Tr}(A) = \sum_{i=1}^n \lambda_i$ and $\det(A) = \prod_{i=1}^n \lambda_i$.
+                                            <br>• Cyclic Invariance: $\text{Tr}(ABC) = \text{Tr}(BCA) = \text{Tr}(CAB)$.
+                                            <br>• Commutator Trace: $\text{Tr}([A, B]) \equiv 0$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚛️ Hermitian &amp; Unitary Matrices</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Hermitian ($A^\dagger = A$):</strong> Eigenvalues strictly REAL; orthogonal eigenvectors for distinct $\lambda$.
+                                            <br>• <strong>Unitary ($U^\dagger U = I$):</strong> Eigenvalues $|\lambda| = 1, |\det U| = 1$ (preserves probabilities).
+                                            <br>• Commuting observables $[A, B] = 0 \iff$ Simultaneous eigenbasis.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Cayley-Hamilton &amp; Jacobi Identity</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Cayley-Hamilton:</strong> Every matrix satisfies its own char equation $P(A) = 0$ ($A^{-1}, A^m$ shortcuts).
+                                            <br>• <strong>Jacobi Determinant:</strong> $\boxed{\det(e^A) = e^{\text{Tr}(A)}}$.
+                                            <br>• Spectral Projection: $f(A) = \sum f(\lambda_k)|u_k\rangle\langle u_k|$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "TRACE-SUM / DET-PROD" &amp; "JACOBI EXPONENT" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Eigenvalue Diagnostic Test</div>
+                                        <div class="rev-mnemonic-formula">$\text{Trace} = \sum \lambda_i, \qquad \text{Determinant} = \prod \lambda_i$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Trace is the Sum, Det is the Product!"</strong> (Eliminate 3 out of 4 MCQ options in 2 seconds).
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Matrix Exponential Determinant</div>
+                                        <div class="rev-mnemonic-formula">$\det(e^A) = e^{\text{Tr}(A)}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Det of Exp is Exp of Trace!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>In a skew-Hermitian matrix ($A^\dagger = -A$), diagonal elements must be <strong>pure imaginary or zero</strong>, and eigenvalues are pure imaginary or zero.</li>
+                                        <li>The product of two Hermitian matrices $AB$ is Hermitian <strong>if and only if</strong> they commute ($[A, B] = 0$).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Matrices &amp; Eigenvalues</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Matrix Classification &amp; Eigenvalues</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Hermitian ($A^\dagger = A$):</strong> Real eigenvalues
+                                            <br>• <strong>Skew-Hermitian ($A^\dagger = -A$):</strong> Pure imag / 0
+                                            <br>• <strong>Unitary ($U^\dagger U = I$):</strong> $|\lambda| = 1, |\det U| = 1$
+                                            <br>• <strong>Orthogonal ($A^T A = I$):</strong> $|\lambda| = 1, \det A = \pm 1$
+                                            <br>• <strong>Idempotent ($A^2 = A$):</strong> $\lambda \in \{0, 1\}, \text{Tr}=\text{Rank}$
+                                            <br>• <strong>Involutory ($A^2 = I$):</strong> $\lambda \in \{-1, +1\}, \det = \pm 1$
+                                            <br>• <strong>Nilpotent ($A^p = 0$):</strong> All $\lambda = 0, \text{Tr}=0, \det=0$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Pauli Spin Matrices ($SU(2)$)</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\sigma_x = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}, \; \sigma_y = \begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}, \; \sigma_z = \begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}$
+                                            <br>• $\text{Tr}(\sigma_i) = 0, \quad \det(\sigma_i) = -1$
+                                            <br>• $\sigma_i^2 = I, \quad \sigma_i \sigma_j = -\sigma_j \sigma_i = i\sigma_k$
+                                            <br>• $[\sigma_i, \sigma_j] = 2i\epsilon_{ijk}\sigma_k, \quad \{\sigma_i, \sigma_j\} = 2\delta_{ij}I$
+                                            <br>• $e^{i\theta(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})} = I\cos\theta + i(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})\sin\theta$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ 5-Sec Speed Hacks &amp; Theorems</div>
+                                        <div class="rev-cheat-col-body">
+                                            • If $A$ has eigenvalue $\lambda \implies A^k \to \lambda^k$, $A^{-1} \to 1/\lambda$, $e^A \to e^\lambda$
+                                            <br>• Similar matrices ($B = P^{-1}AP$) share identical eigenvalues, trace, and determinant!
+                                            <br>• $\det(e^A) = e^{\text{Tr}(A)}$
+                                            <br>• Commuting matrices ($[A, B]=0$) share a simultaneous basis of eigenvectors!
+                                            <br>• $\text{Tr}([A, B]) = \text{Tr}(AB - BA) = 0$ identically
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="vector-theorems.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Vector Theorems</span>
+                        </a>
+                        <a href="differential-equations.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Differential Equations ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

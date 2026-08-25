@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Learn Maxwell-Boltzmann Distribution and classical statistics for TRB Physics exam preparation. Comprehensive notes on velocity distribution, RMS, and Most Probable speeds.">
+    <meta name="keywords" content="Maxwell-Boltzmann, Maxwell Distribution, Classical Statistics, RMS Velocity, TRB Physics, PG TRB, Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Maxwell-Boltzmann Distribution - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Maxwell-Boltzmann Statistics with detailed explanations, velocity distribution diagrams, and strict formulas.">
+    <meta property="og:type" content="article">
+
+    <title>Maxwell-Boltzmann Distribution - Thermodynamics & Statistical…</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-5-thermodynamics/maxwell-distribution.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit V: Thermodynamics & Statistical Mechanics</a></li>
+                <li class="current" aria-current="page">Maxwell-Boltzmann Distribution</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-maxwell-distribution.svg" alt="Maxwell-Boltzmann Distribution — Unit V: Thermodynamics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Thermodynamics & Statistical Mechanics</span>
+                            <span class="topic-reading-time">📖 20 min read</span>
+                        </div>
+                        <h1 class="topic-title">Maxwell-Boltzmann Distribution</h1>
+                        <p class="topic-intro">
+                            The foundation of statistical thermodynamics. Maxwell-Boltzmann statistics elegantly governs classical systems of identical yet fundamentally distinguishable particles operating at high temperatures and low densities without quantum effects.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">Classical Mechanics</span>
+                            <span class="tag">Formula Heavy</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Distinguishability vs Indistinguishability</a></li>
+                                    <li><a href="#concept-2">2.2 The Velocity Curve</a></li>
+                                    <li><a href="#concept-3">2.3 Three Critical Speeds</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Definition & Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Maxwell-Boltzmann (M-B) Statistics</strong> provides the probability distribution for organizing identical but strictly <strong>distinguishable</strong> classical particles over various energy states in thermal equilibrium.
+                                </p>
+                            </div>
+                            <p>
+                                M-B statistics operates under the assumption that particles are macroscopic enough or separated widely enough (like gaseous molecules at room temperature) that their quantum mechanical wavefunctions do not overlap. Consequently, there are absolutely no restrictions regarding spin, nor does the Pauli Exclusion Principle apply. Any number of particles can share an energy state.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span> Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Distinguishability vs Indistinguishability</h3>
+                                <p>To grasp M-B statistics, you must understand distinguishability. In a class of classical gas molecules, if you were to swap Molecule A with Molecule B, it strictly counts as a <strong>new, entirely different microstate</strong>. This deeply differs from Bose-Einstein or Fermi-Dirac where swapping identical atomic components results in the identical microstate.</p>
+                                <p>Because they are distinguishable, calculating combinatorial probability incorporates permutations that quantum statistics outright ignore.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 The Velocity Probability Curve</h3>
+                                <p>When analyzing a classical ideal gas, M-B statistics yields the celebrated Maxwell-Boltzmann Velocity Distribution. It graphically depicts the fraction of particles possessing a particular speed $v$ at a specific thermal temperature $T$.</p>
+                                
+                                <div class="content-figure" style="display: flex; justify-content: center; flex-direction: column; align-items: center;">
+                                    <div style="background: #f8f9fa; border-radius: 12px; padding: 1.5rem; text-align: center; border: 1px solid #e9ecef; width: 100%; max-width: 650px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 600 350" style="width: 100%; height: auto; display: block;">
+                                            <!-- Grid -->
+                                            <line x1="20" y1="300" x2="550" y2="300" stroke="#2d3436" stroke-width="3"/>
+                                            <polygon points="560,300 550,295 550,305" fill="#2d3436"/>
+                                            <text x="540" y="325" font-weight="bold" font-size="16">Speed (v)</text>
+
+                                            <line x1="20" y1="300" x2="20" y2="20" stroke="#2d3436" stroke-width="3"/>
+                                            <polygon points="20,10 15,20 25,20" fill="#2d3436"/>
+                                            <text x="20" y="0" font-weight="bold" font-size="16" text-anchor="middle">Probability P(v)</text>
+
+                                            <!-- T1 (Cold) -->
+                                            <path d="M 20 300 C 50 300 60 50 100 50 C 140 50 150 300 300 300" fill="none" stroke="#0984e3" stroke-width="4"/>
+                                            <text x="115" y="45" font-weight="bold" font-size="14" fill="#0984e3">Low T₁</text>
+
+                                            <!-- T2 (Medium) -->
+                                            <path d="M 20 300 C 80 300 120 120 180 120 C 250 120 300 300 450 300" fill="none" stroke="#e1b12c" stroke-width="4"/>
+                                            <text x="190" y="110" font-weight="bold" font-size="14" fill="#e1b12c">Medium T₂</text>
+
+                                            <!-- T3 (Hot) -->
+                                            <path d="M 20 300 C 100 300 150 180 250 180 C 350 180 400 300 550 300" fill="none" stroke="#d63031" stroke-width="4"/>
+                                            <text x="270" y="170" font-weight="bold" font-size="14" fill="#d63031">High T₃</text>
+                                            
+                                            <!-- Vertical Lines from apex -->
+                                            <line x1="100" y1="50" x2="100" y2="300" stroke="#0984e3" stroke-width="2" stroke-dasharray="4,4"/>
+                                            <line x1="180" y1="120" x2="180" y2="300" stroke="#e1b12c" stroke-width="2" stroke-dasharray="4,4"/>
+                                            <line x1="250" y1="180" x2="250" y2="300" stroke="#d63031" stroke-width="2" stroke-dasharray="4,4"/>
+                                        </svg>
+                                    </div>
+                                    <figcaption>Notice that as Temperature increases, the peak lowers and shifts remarkably right, broadening the distribution to conserve probability area.</figcaption>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Three Critical Speeds</h3>
+                                <p>Within any M-B distribution for an ideal gas, there are strictly three distinct velocities mapped on the curve from left to right regarding magnitude:</p>
+                                <ul class="styled-list">
+                                    <li><strong>1. Most Probable Velocity ($v_{mp}$):</strong> The speed possessed by the maximum number of molecules (the highest peak of the curve).</li>
+                                    <li><strong>2. Average Velocity ($v_{avg}$):</strong> The straightforward arithmetic mean of the speeds of all particles.</li>
+                                    <li><strong>3. Root-Mean-Square Velocity ($v_{rms}$):</strong> The square root of the mean of squared velocities. Deeply linked directly to the macroscopic kinetic energy of the gas constraint.</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Constant Hierarchy:</strong> The numerical ordering is universally strict: $v_{mp} < v_{avg} < v_{rms}$. (Magnitudes proportion: $1 : 1.128 : 1.224$).
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>M-B Distribution Law</td>
+                                            <td class="formula-cell"><span class="formula">\( n_i = g_i e^{-(\epsilon_i - \mu)/k_B T} \)</span></td>
+                                            <td>The fundamental number of classical particles occupying the $i$-th energy state.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Velocity Probability Density</td>
+                                            <td class="formula-cell"><span class="formula">\( P(v)dv = 4\pi \left(\frac{m}{2\pi k_B T}\right)^{\frac{3}{2}} v^2 e^{-\frac{mv^2}{2k_B T}} dv \)</span></td>
+                                            <td>Fraction of molecules with speeds specifically between $v$ and $v+dv$.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Most Probable Velocity</td>
+                                            <td class="formula-cell"><span class="formula">\( v_{mp} = \sqrt{\frac{2 k_B T}{m}} \)</span></td>
+                                            <td>Differentiate $P(v)$ w.r.t $v$ and equate boldly to $0$ to derive it.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Average Velocity</td>
+                                            <td class="formula-cell"><span class="formula">\( v_{avg} = \sqrt{\frac{8 k_B T}{\pi m}} \)</span></td>
+                                            <td>Found efficiently via integrating $v P(v) dv$.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>RMS Velocity</td>
+                                            <td class="formula-cell"><span class="formula">\( v_{rms} = \sqrt{\frac{3 k_B T}{m}} \)</span></td>
+                                            <td>Direct link to macroscopic pressure: $P = \frac{1}{3} \rho v_{rms}^2$.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span> Derivations</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation Outline of M-B Probability</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Probability ($W$)</span>
+                                        <p>Distributing $N$ distinct particles where $n_i$ occupy cell $i$ having identical degeneracy $g_i$. Total probability combinations for distinguishability incorporates $N! / \prod n_i!$ multiplied by degenerate states arrangement $g_i^{n_i}$:</p>
+                                        <div class="equation">\[ W = N! \prod_i \frac{g_i^{n_i}}{n_i!} \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Logarithm Constraint</span>
+                                        <p>Applying Stirling's continuous logarithm approximation ($\ln n_i! \approx n_i \ln n_i - n_i$):</p>
+                                        <div class="equation">\[ \ln W = \ln N! + \sum_i (n_i \ln g_i - n_i \ln n_i + n_i) \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Finding the Maximum</span>
+                                        <p>Differentiating $\delta(\ln W) = 0$ along with strictly enforcing total particle conservation ($\sum \delta n_i = 0$) and strict thermal energy conservation ($\sum \epsilon_i \delta n_i = 0$) using Lagrange multipliers $\alpha$, $\beta$.</p>
+                                        <div class="equation">\[ \sum_i ( -\ln n_i + \ln g_i - \alpha - \beta \epsilon_i )\delta n_i = 0 \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: End Formula</span>
+                                        <p>Since the variations $\delta n_i$ dictate independent parameters:</p>
+                                        <div class="equation">\[ \ln\left(\frac{n_i}{g_i}\right) = -\alpha - \beta \epsilon_i \implies \boxed{ n_i = g_i e^{-\alpha - \beta\epsilon_i} } \]</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span> Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Without solving outright, if the Root Mean Square velocity of a gas is exactly $500 \text{ m/s}$, can the Most Probable velocity be bounded greater than $500 \text{ m/s}$?</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Applying M-B Constants Hierarchy:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>It is statistically proven that $v_{mp} < v_{avg} < v_{rms}$.</p>
+                                        <p>Thus, $v_{mp}$ absolutely must be less than $v_{rms}$.</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> No. The Most Probable velocity must rigorously be lower than $500 \text{ m/s}$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Calculated at precisely room temperature ($300\text{ K}$), find the ratio of the Most Probable Velocity to the Root Mean Square Velocity of an Oxygen Molecule.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $T = 300\text{ K}$</p>
+                                    <div class="calculation-steps">
+                                        <p>Formulas required block:</p>
+                                        <p>$v_{mp} = \sqrt{\frac{2kT}{m}}$ and $v_{rms} = \sqrt{\frac{3kT}{m}}$</p>
+                                        <p>Ratio directly limits down independently from temperature and purely physical mass $m$:</p>
+                                        <p>$\frac{v_{mp}}{v_{rms}} = \frac{\sqrt{2}}{\sqrt{3}} = \sqrt{\frac{2}{3}}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The isolated ratio is $\sqrt{2/3}$, roughly translating to $0.816$.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span> Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🌍</div>
+                                    <h4>Atmospheric Physics</h4>
+                                    <p>Explaining rigorously why extremely light particles like Hydrogen and bare Helium escape Earth's gravity natively; their Maxwell-Boltzmann $v_{rms}$ sharply exceeds Earth's massive escape velocity line at high altitudes.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Isotope Separation</h4>
+                                    <p>Used heavily in gaseous fraction diffusion systems to separate stable Uranium-235 from Uranium-238 entirely because slightly lighter mass equates distinctly to higher $v_{rms}$ on the probability charts.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span> <strong>Distinguishability:</strong> M-B solely acts on identically massive yet trackable components forming an ideal classical gas.</li>
+                                    <li><span class="check-icon">✓</span> <strong>Distribution Basis Limit:</strong> There is naturally no $\pm1$ in its denominator structure yielding an exponentially smooth $e^{-\epsilon/kT}$ curve exclusively.</li>
+                                    <li><span class="check-icon">✓</span> <strong>The Three Speeds:</strong> The $1 : 1.128 : 1.224$ proportional ratio anchors $v_{mp}$ as slowest and $v_{rms}$ highest natively.</li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box" style="margin-top: 1.5rem;">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tip</h4>
+                                </div>
+                                <p><strong>Velocity Hierarchy:</strong> Alphabetically, <strong>A</strong>verage falls exactly in the middle. M comes before R. So: <strong>$v_{mp}$ (Most Probable) < $v_{avg}$ (Average) < $v_{rms}$ (RMS)</strong>.</p>
+                                <p>Formula-wise, remember: $2, \frac{8}{\pi}, 3$. ($2 < 2.54 < 3$).</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">When does the Maxwell-Boltzmann Distribution fundamentally fail?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>At ultra-high densities (where physical proximity is tight) or deeply ultra-low temperatures (where thermal momentum approaches minimal de Broglie limits). Quantum indistinguishability enforces quantum wave overlaps, transitioning requirements to Fermi or Bose structures exclusively.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span> Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with 20 MCQs based on Unit 5 Thermodynamics topics.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-5" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">For \(N\) molecules of a gas at temperature \(T\), show that the most probable speed is \(v_p = \sqrt{2kT/m}\) by maximising the Maxwell speed distribution.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(f(v) \propto v^2 e^{-mv^2/2kT}\). Set \(\frac{d}{dv}\ln f = 0\): \(2/v - mv/kT = 0 \implies v_p = \sqrt{2kT/m}\). Compare: \(v_{rms} = \sqrt{3kT/m}\), \(\bar{v} = \sqrt{8kT/\pi m}\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] What fraction of nitrogen molecules at 300 K move with speeds between \(v_p\) and \(v_p + 0.01 v_p\)?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use the differential form \(f(v)dv\) at \(v = v_p\). At the peak, \(F(s)ds = \frac{4}{\sqrt{\pi}} e^{-s^2}s^2 ds\) with \(s = v/v_p = 1\): \(f = \frac{4}{\sqrt{\pi}} e^{-1} \times 0.01 \approx 0.0084\), i.e. \(\approx 0.84\%\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Calculate the rms speed of hydrogen molecules at 300 K. (\(M = 2 \times 10^{-3}\) kg/mol, \(R = 8.314\) J/mol·K.)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(v_{rms} = \sqrt{3RT/M} = \sqrt{3 \times 8.314 \times 300 / 2\times 10^{-3}} = \sqrt{3.74\times 10^{6}} \approx 1934\) m/s.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] How does the Maxwell speed distribution change when the temperature is raised? Sketch and explain.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>As \(T\) increases, the curve flattens and spreads to higher speeds: the most probable, mean and rms speeds all scale as \(\sqrt{T}\), while the peak height \(f(v_p) \propto 1/T^{3/2}\) decreases. The area under the curve (total probability = 1) is preserved.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Maxwell-Boltzmann: speed distribution for classical ideal gas</li>
+                                        <li>Most probable speed: vmp = sqrt(2kBT/m)</li>
+                                        <li>Mean speed: v_avg = sqrt(8kBT/(pi m))</li>
+                                        <li>RMS speed: vrms = sqrt(3kBT/m)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Calculate most probable, mean, and RMS speeds</li>
+                                        <li>TRB 2020: Draw and compare speed distributions at different temperatures</li>
+                                        <li>TRB 2018: Equipartition theorem</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Speed order</h4>
+                                    <p>Always: vmp < v_avg < vrms (by factors sqrt(2) : sqrt(8/pi) : sqrt(3))</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Equipartition</h4>
+                                    <p>Each quadratic degree of freedom contributes (1/2)kBT to average energy</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$v_{mp} = \sqrt{\frac{2k_BT}{m}}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$v_{avg} = \sqrt{\frac{8k_BT}{\pi m}}$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$v_{rms} = \sqrt{\frac{3k_BT}{m}}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            <a href="fermi-dirac-statistics.html" class="related-topic-card">
+                                <span class="related-icon">🔴</span>
+                                <span class="related-title">Fermi-Dirac Statistics</span>
+                            </a>
+                            <a href="bose-einstein-statistics.html" class="related-topic-card">
+                                <span class="related-icon">🔵</span>
+                                <span class="related-title">Bose-Einstein Stats</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="laws-of-thermodynamics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌡️</span>
+                                    <span class="sidebar-topic-name">Laws of Thermodynamics</span>
+                                </a>
+                                <a href="thermodynamic-potentials.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Thermodynamic Potentials</span>
+                                </a>
+                                <a href="carnot-cycle.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Carnot Cycle</span>
+                                </a>
+                                <a href="entropy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">S</span>
+                                    <span class="sidebar-topic-name">Entropy</span>
+                                </a>
+                                <a href="maxwell-distribution.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">📈</span>
+                                    <span class="sidebar-topic-name">Maxwell Distribution</span>
+                                </a>
+                                <a href="bose-einstein-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔵</span>
+                                    <span class="sidebar-topic-name">Bose-Einstein Statistics</span>
+                                </a>
+                                <a href="fermi-dirac-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔴</span>
+                                    <span class="sidebar-topic-name">Fermi-Dirac Statistics</span>
+                                </a>
+                                <a href="kinetic-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💨</span>
+                                    <span class="sidebar-topic-name">Kinetic Theory of Gases</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

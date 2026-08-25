@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Lagrangian Mechanics — High-Yield PG TRB Physics Coaching Module. Euler-Lagrange equations, Velocity-dependent potentials, Rayleigh dissipation, Gauge invariance, PYQs & MCQs.">
+    <meta name="keywords" content="Lagrangian Mechanics, Euler-Lagrange Equation, Generalized Momentum, Cyclic Coordinates, Rayleigh Dissipation, Gauge Invariance, TRB Physics, Classical Mechanics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Lagrangian Mechanics — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-2-classical-mechanics/lagrangian-mechanics.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit II: Classical Mechanics</a></li>
+                <li class="current" aria-current="page">Lagrangian Mechanics</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #7c3aed;">
+                        <img class="topic-banner" src="images/banner-lagrangian-mechanics.svg" alt="Lagrangian Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit II Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Lagrangian Mechanics &amp; Euler-Lagrange Dynamics</h1>
+                        <p class="topic-intro">
+                            Master the scalar energy formulation of classical mechanics for PG TRB Physics: setting up $L = T - V$, Euler-Lagrange equations of motion, velocity-dependent potentials (EM field), Rayleigh dissipation function, gauge invariance, and cyclic coordinate conservations.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 5 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 45 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Euler-Lagrange Eqn</span>
+                            <span class="tag">Rayleigh Dissipation</span>
+                            <span class="tag">Gauge Invariance</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#lagrangian-formulation">1. Lagrangian Formulation &amp; Hamilton's Principle of Least Action</a></li>
+                            <li><a href="#euler-lagrange-eqns">2. Euler-Lagrange Equations of Motion</a></li>
+                            <li><a href="#special-systems">3. Special Systems: EM Potentials, Dissipative Forces &amp; Gauge Invariance</a></li>
+                            <li><a href="#cyclic-conservations">4. Cyclic Coordinates &amp; Jacobi's Energy Integral</a></li>
+                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: LAGRANGIAN FORMULATION ================= -->
+                    <section class="content-section" id="lagrangian-formulation">
+                        <h2 class="section-heading"><span class="section-number">1</span>Lagrangian Formulation &amp; Hamilton's Principle</h2>
+                        <div class="section-content">
+                            <p>
+                                The <strong>Lagrangian</strong> $L$ of a conservative mechanical system with holonomic constraints is defined as the difference between kinetic energy ($T$) and potential energy ($V$):
+                            </p>
+                            $$\boxed{L(q_j, \dot{q}_j, t) = T(q_j, \dot{q}_j, t) - V(q_j, t)}$$
+                            
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Hamilton's Principle of Least Action</h3>
+                                <p>
+                                    The actual physical trajectory taken by a dynamical system between fixed configurations at time $t_1$ and $t_2$ makes the <strong>Action Integral $S$ stationary ($\delta S = 0$)</strong>:
+                                </p>
+                                $$\boxed{S = \int_{t_1}^{t_2} L(q_j, \dot{q}_j, t)\,dt \implies \delta S = \delta \int_{t_1}^{t_2} L\,dt = 0}$$
+                                <p>Where the variations at the endpoints vanish identically: $\delta q_j(t_1) = \delta q_j(t_2) = 0$.</p>
+
+                                <!-- Physics Diagram Card: Hamilton's Principle & Varied Paths -->
+                                <div class="physics-diagram-card">
+                                    <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                        <defs>
+                                            <marker id="arrowDark" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                                <path d="M0,0 L0,6 L6,3 z" fill="#334155"/>
+                                            </marker>
+                                            <marker id="arrowVar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                                <path d="M0,0 L0,6 L6,3 z" fill="#7c3aed"/>
+                                            </marker>
+                                        </defs>
+
+                                        <!-- Coordinate Axes -->
+                                        <line x1="80" y1="220" x2="680" y2="220" stroke="#64748b" stroke-width="2" marker-end="url(#arrowDark)"/>
+                                        <line x1="80" y1="220" x2="80" y2="30" stroke="#64748b" stroke-width="2" marker-end="url(#arrowDark)"/>
+                                        <text x="685" y="225" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#334155">Time (t)</text>
+                                        <text x="50" y="25" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#334155">q(t)</text>
+
+                                        <!-- Endpoint 1 (t1, q1) -->
+                                        <line x1="160" y1="220" x2="160" y2="170" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                        <text x="150" y="240" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569">t₁</text>
+                                        <circle cx="160" cy="170" r="6" fill="#1e1b4b"/>
+                                        <text x="110" y="165" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b">q(t₁) = q₁</text>
+
+                                        <!-- Endpoint 2 (t2, q2) -->
+                                        <line x1="580" y1="220" x2="580" y2="70" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                        <text x="570" y="240" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569">t₂</text>
+                                        <circle cx="580" cy="70" r="6" fill="#1e1b4b"/>
+                                        <text x="600" y="75" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b">q(t₂) = q₂</text>
+
+                                        <!-- Physical Path (Actual Path: delta S = 0) -->
+                                        <path d="M 160 170 C 280 190, 420 50, 580 70" fill="none" stroke="#059669" stroke-width="4"/>
+                                        <text x="340" y="160" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#047857">Physical Path q(t) [Stationary Action &delta;S = 0]</text>
+
+                                        <!-- Varied Path 1 (q(t) + delta q(t)) -->
+                                        <path d="M 160 170 C 260 90, 440 30, 580 70" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5,5"/>
+                                        <text x="280" y="60" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#7c3aed">Varied Path q(t) + &delta;q(t)</text>
+
+                                        <!-- Varied Path 2 -->
+                                        <path d="M 160 170 C 300 220, 460 110, 580 70" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3,3"/>
+
+                                        <!-- Variation Vector delta q -->
+                                        <line x1="360" y1="125" x2="360" y2="72" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowVar)"/>
+                                        <text x="370" y="102" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#dc2626">&delta;q(t)</text>
+
+                                        <!-- Fixed endpoints note -->
+                                        <rect x="25" y="60" width="130" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="32" y="78" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#059669">Fixed Endpoints:</text>
+                                        <text x="32" y="94" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0f172a">&delta;q(t₁) = &delta;q(t₂) = 0</text>
+                                    </svg>
+                                    <div class="diagram-caption">
+                                        <strong>Figure 3.1:</strong> Hamilton's Principle of Stationary Action ($\delta S = 0$). Out of all possible kinematically admissible curves connecting $(t_1, q_1)$ and $(t_2, q_2)$, the actual physical trajectory minimizes/extremizes the action integral $S = \int_{t_1}^{t_2} L\,dt$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Standard Coordinate Kinetic Energy Flash Table</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>2D Plane Polar $(r, \theta)$:</strong> $T = \frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\theta}^2\right)$</li>
+                                    <li><strong>3D Cylindrical Polar $(\rho, \phi, z)$:</strong> $T = \frac{1}{2}m\left(\dot{\rho}^2 + \rho^2\dot{\phi}^2 + \dot{z}^2\right)$</li>
+                                    <li><strong>3D Spherical Polar $(r, \theta, \phi)$:</strong> $T = \frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2\right)$</li>
+                                    <li><strong>Bead on Parabolic Wire ($z = cr^2$):</strong> $T = \frac{1}{2}m\left[(1+4c^2r^2)\dot{r}^2 + r^2\dot{\theta}^2\right]$</li>
+                                    <li><strong>Bead on Rotating Wire ($\theta = \omega t$):</strong> $T = \frac{1}{2}m(\dot{r}^2 + r^2\omega^2)$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: EULER-LAGRANGE EQUATIONS ================= -->
+                    <section class="content-section" id="euler-lagrange-eqns">
+                        <h2 class="section-heading"><span class="section-number">2</span>Euler-Lagrange Equations of Motion</h2>
+                        <div class="section-content">
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Euler-Lagrange Equations ($f$ Second-Order Equations)</h4>
+                                </div>
+                                <p>
+                                    For a holonomic conservative system with $f$ degrees of freedom, the equations of motion are:
+                                </p>
+                                $$\boxed{\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = 0 \quad (j = 1, 2, \dots, f)}$$
+                                <ul class="styled-list">
+                                    <li><strong>Generalized Momentum (Conjugate Momentum):</strong> $p_j \equiv \frac{\partial L}{\partial \dot{q}_j}$.</li>
+                                    <li><strong>Generalized Force:</strong> $\dot{p}_j = \frac{\partial L}{\partial q_j}$.</li>
+                                    <li>The Euler-Lagrange equation simply states that the rate of change of generalized momentum equals the generalized force: $\frac{d p_j}{dt} = \frac{\partial L}{\partial q_j}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: SPECIAL SYSTEMS ================= -->
+                    <section class="content-section" id="special-systems">
+                        <h2 class="section-heading"><span class="section-number">3</span>Special Systems: EM Field, Dissipative Forces &amp; Gauge Invariance</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.1 Velocity-Dependent Potentials: Electromagnetic Field</h3>
+                                <p>
+                                    For a charged particle of mass $m$ and charge $q$ moving with velocity $\mathbf{v}$ in an electromagnetic field described by scalar potential $\phi(\mathbf{r}, t)$ and vector potential $\mathbf{A}(\mathbf{r}, t)$, the generalized potential is:
+                                    $$U = q\phi - q\mathbf{A}\cdot\mathbf{v}$$
+                                    The Lagrangian is:
+                                </p>
+                                $$\boxed{L = \frac{1}{2}m v^2 - q\phi + q\mathbf{A}\cdot\mathbf{v}}$$
+                                <p><strong>Canonical Momentum:</strong></p>
+                                $$\boxed{\mathbf{p} = \frac{\partial L}{\partial \mathbf{v}} = m\mathbf{v} + q\mathbf{A}}$$
+                            </div>
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 1</span>
+                                    <h4 class="trap-title">Canonical Momentum vs Mechanical Momentum</h4>
+                                </div>
+                                <p style="margin: 0; font-weight: 600; color: #991b1b;">
+                                    In an electromagnetic field, mechanical (kinetic) momentum is $\mathbf{p}_{\text{mech}} = m\mathbf{v}$, while CANONICAL momentum is $\mathbf{p} = m\mathbf{v} + q\mathbf{A}$. The Hamiltonian must be expressed in terms of CANONICAL momentum:
+                                    $$H = \frac{(\mathbf{p} - q\mathbf{A})^2}{2m} + q\phi$$
+                                </p>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.2 Rayleigh's Dissipation Function (Frictional Systems)</h3>
+                                <p>
+                                    When frictional / dissipative forces proportional to velocity ($\mathbf{F}_{\text{fric}} = -c \mathbf{v}$) act on the system, we define <strong>Rayleigh's Dissipation Function</strong>:
+                                    $$\mathcal{F} = \frac{1}{2}\sum_{j=1}^f c_j \dot{q}_j^2 \implies Q_j^{\text{diss}} = -\frac{\partial \mathcal{F}}{\partial \dot{q}_j}$$
+                                    The modified Euler-Lagrange equations become:
+                                </p>
+                                $$\boxed{\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} + \frac{\partial \mathcal{F}}{\partial \dot{q}_j} = 0}$$
+                                <p>The rate of energy dissipation is: $\frac{dE}{dt} = -2\mathcal{F} < 0$.</p>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.3 Gauge Invariance of the Lagrangian</h3>
+                                <p>
+                                    If two Lagrangians $L$ and $L'$ differ only by the total time derivative of an arbitrary function of coordinates and time $F(q_1, \dots, q_f, t)$:
+                                </p>
+                                $$\boxed{L'(q, \dot{q}, t) = L(q, \dot{q}, t) + \frac{d}{dt}F(q, t)}$$
+                                <p>
+                                    Then $L'$ and $L$ describe the <strong>exact same equations of motion</strong> ($\delta S' = \delta S + \delta[F(t_2) - F(t_1)] = \delta S = 0$).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: CYCLIC COORDINATES ================= -->
+                    <section class="content-section" id="cyclic-conservations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Cyclic Coordinates &amp; Jacobi's Energy Integral</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.1 Cyclic (Ignorable) Coordinates</h3>
+                                <p>
+                                    A coordinate $q_k$ is called <strong>cyclic or ignorable</strong> if it does not appear explicitly in the Lagrangian $L$ ($\frac{\partial L}{\partial q_k} = 0$).
+                                </p>
+                                $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_k}\right) - \frac{\partial L}{\partial q_k} = 0 \implies \frac{d}{dt}p_k = 0 \implies \boxed{p_k = \frac{\partial L}{\partial \dot{q}_k} = \text{constant}}$$
+                                <p><strong>Key Examples:</strong></p>
+                                <ul class="styled-list">
+                                    <li>Central Force $V(r)$: $\theta$ is cyclic $\implies p_\theta = mr^2\dot{\theta} = \text{constant}$ (Angular Momentum).</li>
+                                    <li>Spherical Pendulum: $\phi$ is cyclic $\implies p_\phi = ml^2\sin^2\theta\,\dot{\phi} = \text{constant}$ ($L_z$).</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.2 Jacobi's Energy Integral ($h$)</h3>
+                                <p>
+                                    The <strong>energy function (Jacobi integral)</strong> is defined as:
+                                </p>
+                                $$\boxed{h(q, \dot{q}, t) = \sum_{j=1}^f \dot{q}_j \frac{\partial L}{\partial \dot{q}_j} - L = \sum_{j=1}^f p_j \dot{q}_j - L}$$
+                                <p>Its time rate of change is given by:</p>
+                                $$\boxed{\frac{dh}{dt} = -\frac{\partial L}{\partial t}}$$
+                                <ul class="styled-list">
+                                    <li>If $L$ does not contain explicit time ($\frac{\partial L}{\partial t} = 0$) $\implies h = \text{constant of motion}$.</li>
+                                    <li>If coordinate transformations are time-independent ($\mathbf{r}_i = \mathbf{r}_i(q)$), then $T = T_2$ (homogeneous quadratic in $\dot{q}$) $\implies \sum \dot{q}_j p_j = 2T \implies \mathbf{h = 2T - (T-V) = T + V = E}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2021</span>
+                                    <span class="pyq-topic-tag">Lagrangian Dynamics</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. The Lagrangian of a simple harmonic oscillator of mass $m$ and spring constant $k$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $\frac{1}{2}m\dot{x}^2 + \frac{1}{2}kx^2$</div>
+                                        <div class="pyq-option-item correct">(B) $\frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$</div>
+                                        <div class="pyq-option-item">(C) $m\dot{x}^2 - kx^2$</div>
+                                        <div class="pyq-option-item">(D) $\frac{p^2}{2m} + \frac{1}{2}kx^2$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Definition</span>
+                                            <p>1. $T = \frac{1}{2}m\dot{x}^2$.</p>
+                                            <p>2. $V = \frac{1}{2}kx^2$.</p>
+                                            <p>3. $L = T - V = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Memory Hack</span>
+                                            <p>• Remember: $L = T \mathbf{-} V$ (MINUS sign between $T$ and $V$).</p>
+                                            <p>• $H = T \mathbf{+} V$ (PLUS sign in Hamiltonian).</p>
+                                            <p>• Instant Option (B)!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Electromagnetic Lagrangian</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. The canonical momentum $\mathbf{p}$ of a particle with charge $q$ and mass $m$ moving in an electromagnetic vector potential $\mathbf{A}$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $m\mathbf{v}$</div>
+                                        <div class="pyq-option-item">(B) $m\mathbf{v} - q\mathbf{A}$</div>
+                                        <div class="pyq-option-item correct">(C) $m\mathbf{v} + q\mathbf{A}$</div>
+                                        <div class="pyq-option-item">(D) $q\mathbf{A}$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Method</span>
+                                            <p>1. $L = \frac{1}{2}mv^2 - q\phi + q\mathbf{A}\cdot\mathbf{v}$.</p>
+                                            <p>2. $\mathbf{p} = \frac{\partial L}{\partial \mathbf{v}} = m\mathbf{v} + q\mathbf{A}$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Result</span>
+                                            <p>• Canonical momentum $=$ Mechanical momentum $+$ Field momentum.</p>
+                                            <p>• $\mathbf{p} = m\mathbf{v} + q\mathbf{A}$. Option (C).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012</span>
+                                    <span class="pyq-topic-tag">Gauge Invariance</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. If the Lagrangian of a system is modified by adding a term $\frac{dF(q, t)}{dt}$, the resulting equations of motion will:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Change completely</div>
+                                        <div class="pyq-option-item correct">(B) Remain unchanged</div>
+                                        <div class="pyq-option-item">(C) Become first-order differential equations</div>
+                                        <div class="pyq-option-item">(D) Violate energy conservation</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Proof</span>
+                                            <p>$\delta \int_{t_1}^{t_2} \frac{dF}{dt}dt = \delta[F(t_2) - F(t_1)] = 0$ since variations $\delta q(t_1) = \delta q(t_2) = 0$ at endpoints. Thus $\delta S' = \delta S = 0$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Exam Match</span>
+                                            <p>• Adding any total time derivative $\frac{dF}{dt}$ leaves equations of motion invariant.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formula &amp; Definition Recall (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> The Lagrangian of a free particle of mass $m$ in 3D Cartesian coordinates is:</p>
+                                            <p>(A) $\frac{1}{2}m(\dot{x}^2+\dot{y}^2+\dot{z}^2)$ &nbsp;&nbsp; (B) $-\frac{1}{2}m(\dot{x}^2+\dot{y}^2+\dot{z}^2)$ &nbsp;&nbsp; (C) $\frac{p^2}{2m}$ &nbsp;&nbsp; (D) $m(\dot{x}+\dot{y}+\dot{z})$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{1}{2}m(\dot{x}^2+\dot{y}^2+\dot{z}^2)$</strong><br>For a free particle, $V = 0 \implies L = T = \frac{1}{2}m(\dot{x}^2+\dot{y}^2+\dot{z}^2)$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> If a coordinate $q_j$ does not appear explicitly in the Lagrangian, its conjugate momentum $p_j$ is:</p>
+                                            <p>(A) Zero &nbsp;&nbsp; (B) Constant in time &nbsp;&nbsp; (C) Linearly increasing &nbsp;&nbsp; (D) Infinite</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Constant in time</strong><br>$\frac{dp_j}{dt} = \frac{\partial L}{\partial q_j} = 0 \implies p_j = \text{constant}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> The action integral $S$ has the physical dimensions of:</p>
+                                            <p>(A) Energy &nbsp;&nbsp; (B) Force &nbsp;&nbsp; (C) Angular Momentum (Action: $\text{J}\cdot\text{s}$) &nbsp;&nbsp; (D) Power</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Angular Momentum (Action: $\text{J}\cdot\text{s}$)</strong><br>$[S] = [L][t] = \text{Joules} \times \text{seconds} = \text{J}\cdot\text{s}$ (same dimension as $\hbar$ and angular momentum).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> For a damped oscillator with friction coefficient $c$, the Rayleigh dissipation function is:</p>
+                                            <p>(A) $\mathcal{F} = c\dot{x}$ &nbsp;&nbsp; (B) $\mathcal{F} = \frac{1}{2}c\dot{x}^2$ &nbsp;&nbsp; (C) $\mathcal{F} = \frac{1}{2}c x^2$ &nbsp;&nbsp; (D) $\mathcal{F} = -c\dot{x}^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $\mathcal{F} = \frac{1}{2}c\dot{x}^2$</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> The equation $\frac{dh}{dt} = -\frac{\partial L}{\partial t}$ proves that the Jacobi energy integral $h$ is conserved when:</p>
+                                            <p>(A) $L$ has no velocity dependence &nbsp;&nbsp; (B) $L$ has no explicit time dependence &nbsp;&nbsp; (C) $V = 0$ &nbsp;&nbsp; (D) Friction is present</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $L$ has no explicit time dependence</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: System Lagrangians &amp; Equations of Motion (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 45s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A simple pendulum of mass $m$ and length $l$ oscillates in a vertical plane. The Euler-Lagrange equation of motion is:</p>
+                                            <p>(A) $\ddot{\theta} + \frac{g}{l}\sin\theta = 0$ &nbsp;&nbsp; (B) $\ddot{\theta} - \frac{g}{l}\sin\theta = 0$ &nbsp;&nbsp; (C) $\ddot{\theta} + \frac{l}{g}\theta = 0$ &nbsp;&nbsp; (D) $\ddot{\theta} + g l \theta = 0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\ddot{\theta} + \frac{g}{l}\sin\theta = 0$</strong><br>$L = \frac{1}{2}ml^2\dot{\theta}^2 - mgl(1-\cos\theta) \implies \frac{\partial L}{\partial \dot{\theta}} = ml^2\dot{\theta}, \frac{\partial L}{\partial \theta} = -mgl\sin\theta \implies ml^2\ddot{\theta} + mgl\sin\theta = 0 \implies \ddot{\theta} + \frac{g}{l}\sin\theta = 0$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> For the Lagrangian $L = \frac{1}{2}m\dot{q}^2 - \frac{1}{2}k q^2 + \alpha q\dot{q}$, the equation of motion is:</p>
+                                            <p>(A) $m\ddot{q} + k q = 0$ &nbsp;&nbsp; (B) $m\ddot{q} + \alpha\dot{q} + kq = 0$ &nbsp;&nbsp; (C) $m\ddot{q} + 2\alpha\dot{q} + kq = 0$ &nbsp;&nbsp; (D) $m\ddot{q} - kq = 0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $m\ddot{q} + k q = 0$</strong><br>Note that $\alpha q\dot{q} = \frac{d}{dt}\left(\frac{1}{2}\alpha q^2\right)$ is a total time derivative! By gauge invariance, adding $\frac{dF}{dt}$ does NOT change the equation of motion, so the equation remains $m\ddot{q} + kq = 0$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> An Atwood machine consists of two masses $m_1$ and $m_2$ connected by an inextensible string over a massless frictionless pulley. The acceleration of mass $m_1$ is:</p>
+                                            <p>(A) $\frac{m_1 - m_2}{m_1 + m_2}g$ &nbsp;&nbsp; (B) $\frac{m_1 + m_2}{m_1 - m_2}g$ &nbsp;&nbsp; (C) $\frac{2m_1 m_2}{m_1 + m_2}g$ &nbsp;&nbsp; (D) $g$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{m_1 - m_2}{m_1 + m_2}g$</strong><br>$L = \frac{1}{2}(m_1+m_2)\dot{x}^2 + (m_1 - m_2)gx \implies (m_1+m_2)\ddot{x} = (m_1-m_2)g \implies \ddot{x} = \frac{m_1-m_2}{m_1+m_2}g$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> A particle moves in 2D under $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - V(r)$. The radial equation of motion is:</p>
+                                            <p>(A) $m\ddot{r} = -\frac{dV}{dr}$ &nbsp;&nbsp; (B) $m\ddot{r} - m r \dot{\theta}^2 = -\frac{dV}{dr}$ &nbsp;&nbsp; (C) $m\ddot{r} + m r \dot{\theta}^2 = -\frac{dV}{dr}$ &nbsp;&nbsp; (D) $\ddot{r} = 0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $m\ddot{r} - m r \dot{\theta}^2 = -\frac{dV}{dr}$</strong><br>$\frac{\partial L}{\partial \dot{r}} = m\dot{r} \implies \frac{d}{dt}(m\dot{r}) = m\ddot{r}$; $\frac{\partial L}{\partial r} = mr\dot{\theta}^2 - \frac{dV}{dr} \implies m\ddot{r} - mr\dot{\theta}^2 = -\frac{dV}{dr}$ ($mr\dot{\theta}^2 = \frac{L^2}{mr^3}$ is the centrifugal force term).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> For a relativistic particle of rest mass $m_0$, the free Lagrangian is:</p>
+                                            <p>(A) $\frac{1}{2}m_0 v^2$ &nbsp;&nbsp; (B) $-m_0 c^2 \sqrt{1 - v^2/c^2}$ &nbsp;&nbsp; (C) $\frac{m_0 c^2}{\sqrt{1 - v^2/c^2}}$ &nbsp;&nbsp; (D) $m_0 c^2(1 + v^2/2c^2)$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $-m_0 c^2 \sqrt{1 - v^2/c^2}$</strong><br>$\mathbf{p} = \frac{\partial L}{\partial \mathbf{v}} = \frac{m_0 \mathbf{v}}{\sqrt{1-v^2/c^2}} = \gamma m_0 \mathbf{v}$ (reproduces correct relativistic momentum).</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Assertion-Reason &amp; Advanced Potentials (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> Adding a term $\alpha q \dot{q}$ to any 1D Lagrangian does not alter the physical equation of motion.<br>
+                                            <strong>Reason (R):</strong> $\alpha q \dot{q} = \frac{d}{dt}\left(\frac{1}{2}\alpha q^2\right)$, and adding a total time derivative of a function $F(q,t)$ to the Lagrangian preserves Hamilton's principle of least action.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> In the presence of a magnetic field $\mathbf{B} = \nabla\times\mathbf{A}$, canonical momentum is not equal to mechanical momentum $m\mathbf{v}$.<br>
+                                            <strong>Reason (R):</strong> The electromagnetic generalized potential $U = q\phi - q\mathbf{A}\cdot\mathbf{v}$ is velocity-dependent, making $\mathbf{p} = \frac{\partial L}{\partial \mathbf{v}} = m\mathbf{v} + q\mathbf{A}$.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> If $L = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$, which of the following modified Lagrangians yields the SAME equation of motion?</p>
+                                            <p>(A) $L_1 = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2 + c x \dot{x}$<br>
+                                               (B) $L_2 = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2 + c t$<br>
+                                               (C) $L_3 = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2 + c \dot{x}$<br>
+                                               (D) All of the above ($L_1, L_2, L_3$)</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (D) All of the above</strong><br>• $c x \dot{x} = \frac{d}{dt}\left(\frac{1}{2}cx^2\right)$<br>• $c t = \frac{d}{dt}\left(\frac{1}{2}ct^2\right)$<br>• $c \dot{x} = \frac{d}{dt}(cx)$<br>All three added terms are exact total time derivatives!</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> For a system where kinetic energy is $T = \frac{1}{2}\sum_{j,k} a_{jk}(q)\dot{q}_j\dot{q}_k + \sum_j b_j(q)\dot{q}_j + T_0(q)$, the Jacobi energy function $h$ is:</p>
+                                            <p>(A) $T + V$ &nbsp;&nbsp; (B) $T_2 - T_0 + V$ &nbsp;&nbsp; (C) $T_2 + T_1 + V$ &nbsp;&nbsp; (D) $2T + V$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $T_2 - T_0 + V$</strong><br>$\sum \dot{q}_j \frac{\partial T}{\partial \dot{q}_j} = 2T_2 + T_1$. Thus $h = (2T_2 + T_1) - (T_2 + T_1 + T_0 - V) = T_2 - T_0 + V$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> A bead of mass $m$ slides on a smooth horizontal wire rotating with constant angular velocity $\omega$. The Hamiltonian $H$ and total energy $E$ satisfy:</p>
+                                            <p>(A) $H = E$ and both are conserved<br>
+                                               (B) $H$ is conserved, but $H \neq E$<br>
+                                               (C) $E$ is conserved, but $H$ is not conserved<br>
+                                               (D) Neither $H$ nor $E$ is conserved</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $H$ is conserved, but $H \neq E$</strong><br>$L = \frac{1}{2}m(\dot{r}^2 + r^2\omega^2)$. Since $\frac{\partial L}{\partial t} = 0$, $H$ is conserved. But constraint is rheonomic ($\theta = \omega t$), so $T_0 = \frac{1}{2}mr^2\omega^2 \neq 0 \implies H = T_2 - T_0 = \frac{1}{2}m\dot{r}^2 - \frac{1}{2}mr^2\omega^2 \neq E = T_2 + T_0$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">LAGRANGIAN MECHANICS — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Concept</th>
+                                                <th>Core Formula / Relation</th>
+                                                <th>Key Exam Takeaway</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Lagrangian</strong></td>
+                                                <td>$L = T - V$</td>
+                                                <td>Scalar energy function; invariant under point transformations</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Hamilton's Principle</strong></td>
+                                                <td>$\delta \int_{t_1}^{t_2} L\,dt = 0$</td>
+                                                <td>Action $S$ is stationary ($\text{J}\cdot\text{s}$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Euler-Lagrange Eqn</strong></td>
+                                                <td>$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = 0$</td>
+                                                <td>$f$ independent 2nd-order equations of motion</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Conjugate Momentum</strong></td>
+                                                <td>$p_j = \frac{\partial L}{\partial \dot{q}_j}$</td>
+                                                <td>$\frac{\partial L}{\partial q_j} = 0 \implies p_j = \text{const}$ (Cyclic Coordinate)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>EM Field Lagrangian</strong></td>
+                                                <td>$L = \frac{1}{2}mv^2 - q\phi + q\mathbf{A}\cdot\mathbf{v}$</td>
+                                                <td>Canonical momentum: $\mathbf{p} = m\mathbf{v} + q\mathbf{A}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Rayleigh Dissipation</strong></td>
+                                                <td>$\mathcal{F} = \frac{1}{2}\sum c_j \dot{q}_j^2$</td>
+                                                <td>$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} + \frac{\partial \mathcal{F}}{\partial \dot{q}_j} = 0$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Gauge Invariance</strong></td>
+                                                <td>$L' = L + \frac{dF(q,t)}{dt}$</td>
+                                                <td>Equations of motion remain strictly identical</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Jacobi Energy Function</strong></td>
+                                                <td>$h = \sum \dot{q}_j p_j - L$; $\frac{dh}{dt} = -\frac{\partial L}{\partial t}$</td>
+                                                <td>$h = E = \text{const}$ if scleronomic and no explicit $t$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit II Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="constraints-coordinates.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔗</span>
+                                <span class="sidebar-topic-name">Constraints &amp; Coordinates</span>
+                            </a>
+                            <a href="conservation-laws.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚖️</span>
+                                <span class="sidebar-topic-name">Conservation Laws</span>
+                            </a>
+                            <a href="lagrangian-mechanics.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">ℒ</span>
+                                <span class="sidebar-topic-name">Lagrangian Mechanics</span>
+                            </a>
+                            <a href="hamiltonian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℋ</span>
+                                <span class="sidebar-topic-name">Hamiltonian Mechanics</span>
+                            </a>
+                            <a href="rigid-body-dynamics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🎯</span>
+                                <span class="sidebar-topic-name">Rigid Body Dynamics</span>
+                            </a>
+                            <a href="euler-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Euler Equations</span>
+                            </a>
+                            <a href="applications.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚙️</span>
+                                <span class="sidebar-topic-name">Applications</span>
+                            </a>
+                            <a href="special-relativity.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🚀</span>
+                                <span class="sidebar-topic-name">Special Relativity</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit II.</p>
+                        <a href="../quiz.html?unit=unit-2" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit II Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

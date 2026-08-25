@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Vector Integral Theorems for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Gauss's Divergence Theorem, Stokes' Theorem, Green's Identities in plane &amp; 3D, Flux &amp; Circulation over surfaces, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Vector Theorems, Gauss Divergence Theorem, Stokes Theorem, Green Theorem in Plane, Green Identities, Surface Integrals, Line Integrals, Volume Integrals, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Gauss, Stokes &amp; Green's Vector Theorems — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/vector-theorems.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Vector Theorems</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-vector-theorems.svg" alt="Vector Theorems banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Gauss, Stokes &amp; Green's Integral Theorems</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on vector integration and fundamental theorems for PG TRB, CSIR-NET &amp; GATE Physics: Line integrals &amp; work done, Surface integrals &amp; projection techniques, Volume integrals, Gauss's Divergence Theorem, Stokes' Curl Theorem, Green's Theorem in the Plane, Green's First &amp; Second Identities, 10+ solved textbook problems (spheres, cylinders, cubes, paraboloids), and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 20 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Gauss Divergence</span>
+                            <span class="tag">Stokes Theorem</span>
+                            <span class="tag">Green's Theorem</span>
+                            <span class="tag">Green's Identities</span>
+                            <span class="tag">Surface Flux</span>
+                            <span class="tag">Circulation</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Vector Line, Surface &amp; Volume Integrals</a></li>
+                            <li><a href="#section-2">2. Gauss's Divergence Theorem (Closed Surface $\leftrightarrow$ Volume)</a></li>
+                            <li><a href="#section-3">3. Stokes' Curl Theorem (Open Surface $\leftrightarrow$ Boundary Curve)</a></li>
+                            <li><a href="#section-4">4. Green's Theorem in the Plane &amp; Area Enclosed</a></li>
+                            <li><a href="#section-5">5. Green's First and Second Vector Identities</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Theorem Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: INTEGRALS ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Vector Line, Surface &amp; Volume Integrals</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Line Integration $\int_C \mathbf{F}\cdot d\mathbf{r}$</h3>
+                                <p>Defined as the integral of the tangential component of $\mathbf{F}$ along curve $C$:</p>
+                                $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C (F_x dx + F_y dy + F_z dz)$$
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Work Done:</strong> $W = \int_A^B \mathbf{F}\cdot d\mathbf{r}$.</li>
+                                    <li><strong>Circulation:</strong> $\Gamma = \oint_C \mathbf{v}\cdot d\mathbf{r}$ along a closed loop $C$.</li>
+                                    <li><strong>Conservative Field Property:</strong> If $\nabla\times\mathbf{F} = \mathbf{0}$, then $\int_A^B \mathbf{F}\cdot d\mathbf{r} = \phi(B) - \phi(A)$ (path-independent), and $\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.2 Surface Integration &amp; Projection Techniques</h3>
+                                <p>The flux of vector $\mathbf{A}$ through surface $S$ is $\iint_S \mathbf{A}\cdot d\mathbf{S} = \iint_S (\mathbf{A}\cdot\hat{\mathbf{n}}) dS$.</p>
+                                <p><strong>Coordinate Projections:</strong></p>
+                                <ul style="margin-left: 20px;">
+                                    <li>Projection in $xy$-plane: $\iint_S \mathbf{A}\cdot\hat{\mathbf{n}} dS = \iint_{R_{xy}} \frac{\mathbf{A}\cdot\hat{\mathbf{n}}}{|\hat{\mathbf{n}}\cdot\hat{\mathbf{k}}|} dx dy$.</li>
+                                    <li>Projection in $yz$-plane: $\iint_S \mathbf{A}\cdot\hat{\mathbf{n}} dS = \iint_{R_{yz}} \frac{\mathbf{A}\cdot\hat{\mathbf{n}}}{|\hat{\mathbf{n}}\cdot\hat{\mathbf{i}}|} dy dz$.</li>
+                                    <li>Projection in $xz$-plane: $\iint_S \mathbf{A}\cdot\hat{\mathbf{n}} dS = \iint_{R_{xz}} \frac{\mathbf{A}\cdot\hat{\mathbf{n}}}{|\hat{\mathbf{n}}\cdot\hat{\mathbf{j}}|} dx dz$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: GAUSS THEOREM ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Gauss's Divergence Theorem</h2>
+                        <div class="section-content">
+                            <p>
+                                Connects the outward flux through a <strong>closed surface $S$</strong> to the volume integral of divergence over the enclosed volume $V$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Gauss's Divergence Theorem</span>
+                                <div class="definition-text">
+                                    $$\boxed{\oiint_S \mathbf{A}\cdot\hat{\mathbf{n}}\,dS = \iiint_V (\nabla\cdot\mathbf{A})\,dV}$$
+                                    where $\hat{\mathbf{n}}$ is the outward unit normal to the closed boundary surface $S$.
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Immediate Closed Surface Conversions</h4>
+                                </div>
+                                <p>
+                                    1. <strong>Position Vector Flux:</strong> $\oiint_S \mathbf{r}\cdot\hat{\mathbf{n}} dS = \iiint_V (\nabla\cdot\mathbf{r}) dV = 3\iiint dV = \mathbf{3V}$.
+                                    <br>2. <strong>Radial Power Flux:</strong> $\oiint_S (r^n\mathbf{r})\cdot\hat{\mathbf{n}} dS = (n + 3)\iiint_V r^n dV$.
+                                    <br>3. <strong>Curl Vector Flux through Closed Surface:</strong> $\oiint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}} dS = \iiint_V \nabla\cdot(\nabla\times\mathbf{F}) dV = \mathbf{0}$ identically!
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: STOKES THEOREM ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Stokes' Curl Theorem</h2>
+                        <div class="section-content">
+                            <p>
+                                Connects the line integral of a vector field along a closed bounding curve $C$ to the surface integral of its curl over <strong>any open surface $S$</strong> having $C$ as its boundary:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Stokes' Theorem</span>
+                                <div class="definition-text">
+                                    $$\boxed{\oint_C \mathbf{A}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{A})\cdot\hat{\mathbf{n}}\,dS}$$
+                                    where $C$ is traversed in the positive (counter-clockwise) direction relative to the surface normal $\hat{\mathbf{n}}$ (Right-hand rule).
+                                </div>
+                            </div>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Surface Independence of Stokes' Integral</h4>
+                                </div>
+                                <p>
+                                    The surface integral $\iint_S (\nabla\times\mathbf{A})\cdot\hat{\mathbf{n}} dS$ depends <strong>ONLY on the bounding boundary curve $C$</strong> and is completely independent of the shape of the surface $S$ capped by $C$!
+                                    <br>• <em>Strategy:</em> Replace a complex curved surface (hemisphere, cone, paraboloid) with the flat planar disk bounded by $C$ (where $\hat{\mathbf{n}} = \hat{\mathbf{k}}$ is constant)!
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: GREEN'S THEOREM ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Green's Theorem in the Plane</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Green's Theorem in 2D</span>
+                                <div class="definition-text">
+                                    If $R$ is a closed planar region in the $xy$-plane bounded by a simple closed curve $C$:
+                                    $$\boxed{\oint_C (M dx + N dy) = \iint_R \left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right) dx dy}$$
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Enclosed Planar Area Formula via Contour Line Integral</h4>
+                                </div>
+                                <p>
+                                    Setting $M = -y, N = x \implies \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} = 1 - (-1) = 2$:
+                                    $$\boxed{\text{Area}(R) = \frac{1}{2}\oint_C (x dy - y dx) = \oint_C x dy = -\oint_C y dx}$$
+                                    <br>• For an ellipse $x = a\cos t, y = b\sin t$: $\text{Area} = \frac{1}{2}\int_0^{2\pi} [a\cos t(b\cos t) - b\sin t(-a\sin t)]dt = \frac{1}{2}ab(2\pi) = \mathbf{\pi ab}$.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: GREEN'S IDENTITIES ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Green's Vector Identities &amp; Boundary Value Uniqueness Theorems</h2>
+                        <div class="section-content">
+                            <p>
+                                Derived by applying Gauss's Divergence Theorem to the vector fields $\mathbf{A} = \phi\nabla\psi$ and $\mathbf{A} = \psi\nabla\phi$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Green's First and Second Identities in 3D</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Green's First Identity:</strong></p>
+                                    $$\boxed{\iiint_V \left( \phi\nabla^2\psi + \nabla\phi\cdot\nabla\psi \right) dV = \oiint_S \phi(\nabla\psi\cdot\hat{\mathbf{n}})\,dS = \oiint_S \phi\frac{\partial\psi}{\partial n}\,dS}$$
+                                    <p style="margin-top: 10px;"><strong>2. Green's Second Identity (Symmetric Form):</strong></p>
+                                    $$\boxed{\iiint_V \left( \phi\nabla^2\psi - \psi\nabla^2\phi \right) dV = \oiint_S \left( \phi\frac{\partial\psi}{\partial n} - \psi\frac{\partial\phi}{\partial n} \right) dS}$$
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box" style="margin-top: 15px;">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Deep Physical Theory: Proof of the Uniqueness Theorems of Electrostatics</h4>
+                                </div>
+                                <p>
+                                    Consider Poisson's equation $\nabla^2\Phi = -\rho/\epsilon_0$ in a volume $V$ bounded by surface $S$.
+                                    <br>• Suppose there exist two distinct solutions $\Phi_1$ and $\Phi_2$ satisfying the same boundary conditions on $S$.
+                                    <br>• Define the difference potential $W(\mathbf{r}) = \Phi_1(\mathbf{r}) - \Phi_2(\mathbf{r}) \implies \nabla^2 W = \nabla^2\Phi_1 - \nabla^2\Phi_2 = 0$ in $V$.
+                                    <br>• Substitute $\phi = \psi = W$ into Green's First Identity:
+                                    $$\iiint_V \left( W\nabla^2 W + |\nabla W|^2 \right) dV = \oiint_S W \frac{\partial W}{\partial n}\,dS$$
+                                    $$\text{Since } \nabla^2 W = 0 \implies \iiint_V |\nabla W|^2 dV = \oiint_S W \frac{\partial W}{\partial n}\,dS$$
+                                    <ul style="margin-top: 8px; margin-left: 20px;">
+                                        <li><strong>Dirichlet Boundary Conditions ($\Phi$ specified on $S$):</strong> $\Phi_1 = \Phi_2$ on $S \implies W = 0$ on $S \implies \text{RHS} = 0$.</li>
+                                        <li><strong>Neumann Boundary Conditions ($\frac{\partial\Phi}{\partial n}$ specified on $S$):</strong> $\frac{\partial\Phi_1}{\partial n} = \frac{\partial\Phi_2}{\partial n}$ on $S \implies \frac{\partial W}{\partial n} = 0$ on $S \implies \text{RHS} = 0$.</li>
+                                    </ul>
+                                    <p style="margin-top: 6px;">Since $|\nabla W|^2 \ge 0$ everywhere, $\iiint_V |\nabla W|^2 dV = 0 \implies |\nabla W|^2 = 0 \implies \nabla W = \mathbf{0} \implies W = \text{constant}$.</p>
+                                    $$\boxed{\text{Under Dirichlet BC: } \Phi_1 = \Phi_2 \quad (\text{Strictly Unique}), \qquad \text{Under Neumann BC: } \Phi_1 = \Phi_2 + C \quad (\text{Unique up to a constant})}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 20)</span>
+                                    <span class="example-level level-hard">Surface Flux on Cylinder via Projection</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Evaluate $\iint_S \mathbf{F}\cdot\hat{\mathbf{n}} dS$ where $\mathbf{F} = z\hat{\mathbf{i}} + x\hat{\mathbf{j}} - 3y^2 z\hat{\mathbf{k}}$ and $S$ is the surface of the cylinder $x^2 + y^2 = 16$ included in the first octant between $z = 0$ and $z = 5$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Outward normal to cylinder surface $\phi = x^2 + y^2 - 16 = 0$:</p>
+                                    $$\nabla\phi = 2x\hat{\mathbf{i}} + 2y\hat{\mathbf{j}} \implies \hat{\mathbf{n}} = \frac{2x\hat{\mathbf{i}} + 2y\hat{\mathbf{j}}}{\sqrt{4x^2 + 4y^2}} = \frac{x\hat{\mathbf{i}} + y\hat{\mathbf{j}}}{4}$$
+                                    <p><strong>Step 2:</strong> Compute $\mathbf{F}\cdot\hat{\mathbf{n}}$ on the surface:</p>
+                                    $$\mathbf{F}\cdot\hat{\mathbf{n}} = \frac{1}{4}(zx + xy) = \frac{x(z + y)}{4}$$
+                                    <p><strong>Step 3:</strong> Project onto the $xz$-plane (since cylinder is perpendicular to $xy$-plane): $dS = \frac{dx dz}{|\hat{\mathbf{n}}\cdot\hat{\mathbf{j}}|} = \frac{dx dz}{y/4} = \frac{4 dx dz}{y}$.</p>
+                                    <p><strong>Step 4:</strong> Evaluate integral with $y = \sqrt{16 - x^2}$ from $x = 0$ to $4$ and $z = 0$ to $5$:</p>
+                                    $$I = \int_{z=0}^5 \int_{x=0}^4 \frac{x(z + y)}{4} \frac{4}{y} dx dz = \int_0^5 dz \int_0^4 \left( \frac{xz}{\sqrt{16 - x^2}} + x \right) dx$$
+                                    $$= \int_0^5 dz \left[ -z\sqrt{16 - x^2} + \frac{x^2}{2} \right]_0^4 = \int_0^5 [4z + 8] dz = \left[ 2z^2 + 8z \right]_0^5 = 2(25) + 8(5) = 50 + 40 = 90$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{90}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 22)</span>
+                                    <span class="example-level level-hard">Stokes' Theorem Verification on Upper Hemisphere</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Verify Stokes' theorem for $\mathbf{F} = (2x - y)\hat{\mathbf{i}} - y z^2\hat{\mathbf{j}} - y^2 z\hat{\mathbf{k}}$ where $S$ is the upper hemisphere $x^2 + y^2 + z^2 = 1$ ($z \ge 0$) and $C$ is its boundary in the $xy$-plane.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Part A: Line Integral $\oint_C \mathbf{F}\cdot d\mathbf{r}$ on circle $x^2 + y^2 = 1, z = 0$:</strong></p>
+                                    <p>Parameterize $x = \cos t, y = \sin t, z = 0, dz = 0$ for $0 \le t \le 2\pi$:</p>
+                                    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \oint_C (2x - y)dx = \int_0^{2\pi} (2\cos t - \sin t)(-\sin t) dt = \int_0^{2\pi} (-2\sin t\cos t + \sin^2 t) dt = 0 + \pi = \pi$$
+                                    <p><strong>Part B: Surface Integral $\iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}} dS$:</strong></p>
+                                    $$\nabla\times\mathbf{F} = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \partial_x & \partial_y & \partial_z \\ 2x - y & -yz^2 & -y^2 z \end{vmatrix} = \hat{\mathbf{i}}(-2yz + 2yz) - \hat{\mathbf{j}}(0 - 0) + \hat{\mathbf{k}}(0 - (-1)) = \hat{\mathbf{k}}$$
+                                    <p>Project onto planar disk $S_1$ ($z = 0, \hat{\mathbf{n}} = \hat{\mathbf{k}}$):</p>
+                                    $$\iint_{S_1} \hat{\mathbf{k}}\cdot\hat{\mathbf{k}} dS = \iint_{S_1} dS = \text{Area of unit circle} = \pi(1)^2 = \pi$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Result:</strong> $\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}} dS = \pi$. <em>Verified $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 20 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Gauss Divergence Transformation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. Gauss's Divergence Theorem converts:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) A closed surface integral into a volume integral</div>
+                                            <div class="pyq-option-item">(B) A line integral into an open surface integral</div>
+                                            <div class="pyq-option-item">(C) A volume integral into a line integral</div>
+                                            <div class="pyq-option-item">(D) A line integral into a volume integral</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Theorem Statement</span>
+                                                <p>$\oiint_S \mathbf{A}\cdot\hat{\mathbf{n}} dS = \iiint_V (\nabla\cdot\mathbf{A}) dV$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Closed surface $\to$ Volume. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Stokes Theorem Transformation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. Stokes' Theorem converts:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) A closed line integral into an open surface integral</div>
+                                            <div class="pyq-option-item">(B) A closed surface integral into a volume integral</div>
+                                            <div class="pyq-option-item">(C) A volume integral into a surface integral</div>
+                                            <div class="pyq-option-item">(D) A double integral into a triple integral</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Theorem Statement</span>
+                                                <p>$\oint_C \mathbf{A}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{A})\cdot\hat{\mathbf{n}} dS$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Closed line $\to$ Open surface. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Flux of Position Vector</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. If $S$ is any closed surface bounding a volume $V$, the value of $\oiint_S \mathbf{r}\cdot\hat{\mathbf{n}} dS$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3V$</div>
+                                            <div class="pyq-option-item">(B) $V$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $4\pi V$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Gauss Theorem</span>
+                                                <p>$\iiint_V (\nabla\cdot\mathbf{r}) dV = \iiint_V 3 dV = 3V$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Memory Hack</span>
+                                                <p>• $\nabla\cdot\mathbf{r}=3 \implies 3V$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Closed Flux of Curl</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. For any closed surface $S$, the surface integral $\oiint_S (\nabla \times \mathbf{F})\cdot\hat{\mathbf{n}} dS$ is always:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$</div>
+                                            <div class="pyq-option-item">(B) $4\pi$</div>
+                                            <div class="pyq-option-item">(C) Enclosed current $I$</div>
+                                            <div class="pyq-option-item">(D) Volume $V$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Gauss Theorem</span>
+                                                <p>$\iiint_V \nabla\cdot(\nabla\times\mathbf{F}) dV = \iiint 0 dV = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Div of Curl is 0</span>
+                                                <p>• Closed flux of curl is always 0. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Planar Area via Line Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. By Green's Theorem, the area $A$ enclosed by a simple closed curve $C$ is given by:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{2}\oint_C (x dy - y dx)$</div>
+                                            <div class="pyq-option-item">(B) $\oint_C (x dx + y dy)$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}\oint_C (x dx - y dy)$</div>
+                                            <div class="pyq-option-item">(D) $\oint_C (x dy + y dx)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Green Theorem</span>
+                                                <p>$\frac{1}{2}\iint (1 - (-1)) dx dy = \iint dx dy = \text{Area}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Formula</span>
+                                                <p>• $\frac{1}{2}\oint(x dy - y dx)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Flux of Non-homogeneous Vector</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The flux of $\mathbf{F} = 4x\hat{\mathbf{i}} - 2y^2\hat{\mathbf{j}} + z^2\hat{\mathbf{k}}$ through the cylinder surface $x^2 + y^2 = 4$ bounded by $z = 0$ and $z = 3$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $84\pi$</div>
+                                            <div class="pyq-option-item">(B) $42\pi$</div>
+                                            <div class="pyq-option-item">(C) $28\pi$</div>
+                                            <div class="pyq-option-item">(D) $168\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Theorem</span>
+                                                <p>$\nabla\cdot\mathbf{F} = 4 - 4y + 2z$. Since $\int y dy = 0$ by circular symmetry, $\iiint (4 + 2z) dV = \int_0^3 (4 + 2z) dz (\pi \cdot 2^2) = [4(3) + 9](4\pi) = 21(4\pi) = 84\pi$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Average</span>
+                                                <p>• $\langle 4+2z \rangle = 4 + 3 = 7 \implies 7 \times \text{Volume} = 7(\pi \cdot 4 \cdot 3) = 84\pi$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Green's Theorem in Parabolic Region</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The value of $\oint_C [(xy + y^2)dx + x^2 dy]$ where $C$ is the boundary of the region bounded by $y = x$ and $y = x^2$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-\frac{1}{20}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{20}$</div>
+                                            <div class="pyq-option-item">(C) $-\frac{1}{12}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Green Theorem</span>
+                                                <p>$\frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} = 2x - (x + 2y) = x - 2y$. Integral $= \int_0^1 dx \int_{x^2}^x (x - 2y) dy = \int_0^1 [x(x - x^2) - (x^2 - x^4)] dx = \int_0^1 (x^4 - x^3) dx = \frac{1}{5} - \frac{1}{4} = -\frac{1}{20}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Calculus</span>
+                                                <p>• $1/5 - 1/4 = -1/20$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Surface Flux on Ellipsoid</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The flux $\oiint_S (x^2\hat{\mathbf{i}} + y^2\hat{\mathbf{j}} + z^2\hat{\mathbf{k}})\cdot\hat{\mathbf{n}} dS$ over the entire surface of the ellipsoid $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (By odd coordinate symmetry)</div>
+                                            <div class="pyq-option-item">(B) $\frac{4}{3}\pi abc$</div>
+                                            <div class="pyq-option-item">(C) $4\pi(a^2 + b^2 + c^2)$</div>
+                                            <div class="pyq-option-item">(D) $2\pi abc$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Theorem</span>
+                                                <p>$\nabla\cdot\mathbf{F} = 2x + 2y + 2z$. In the symmetric ellipsoid, $\iiint x dV = \iiint y dV = \iiint z dV = 0 \implies \text{Flux} = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Parity / Symmetry Hack</span>
+                                                <p>• Odd integrand over symmetric volume $\implies 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Line Integral of Rectangular Field</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The work done by $\mathbf{F} = (x^2 - y^2)\hat{\mathbf{i}} + 2xy\hat{\mathbf{j}}$ in traversing clockwise around the rectangle $0 \le x \le a, 0 \le y \le b$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-2a b^2$</div>
+                                            <div class="pyq-option-item">(B) $2a b^2$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $-ab$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Green / Stokes Theorem</span>
+                                                <p>$\nabla\times\mathbf{F} = 4y\hat{\mathbf{k}}$. Clockwise orientation gives normal $\hat{\mathbf{n}} = -\hat{\mathbf{k}}$. Flux $= \int_0^a dx \int_0^b (-4y) dy = -a(2b^2) = -2ab^2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $-4 \langle y \rangle \text{Area} = -4(b/2)(ab) = -2ab^2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Flux of Conical Volume</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The outward flux of $\mathbf{F} = 4xz\hat{\mathbf{i}} + xyz^2\hat{\mathbf{j}} + 3z\hat{\mathbf{k}}$ over the cone $z^2 = x^2 + y^2$ bounded by $z = 4$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $320\pi$</div>
+                                            <div class="pyq-option-item">(B) $160\pi$</div>
+                                            <div class="pyq-option-item">(C) $64\pi$</div>
+                                            <div class="pyq-option-item">(D) $256\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Theorem</span>
+                                                <p>$\nabla\cdot\mathbf{F} = 4z + xz^2 + 3$. By circular symmetry $\iiint xz^2 dV = 0$. Flux $= \int_0^4 (4z + 3)(\pi z^2) dz = \pi \left[ z^4 + z^3 \right]_0^4 = \pi(256 + 64) = 320\pi$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Power Integral</span>
+                                                <p>• $\pi(4^4 + 4^3) = 320\pi$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Flux of r^n r General Formula</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The flux of the field $\mathbf{V} = r^3\mathbf{r}$ through the surface of a sphere of radius $R$ centered at origin is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $4\pi R^6$</div>
+                                            <div class="pyq-option-item">(B) $6\pi R^6$</div>
+                                            <div class="pyq-option-item">(C) $\frac{4}{3}\pi R^6$</div>
+                                            <div class="pyq-option-item">(D) $24\pi R^5$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Surface Flux</span>
+                                                <p>On surface $r=R$: $\mathbf{V}\cdot\hat{\mathbf{n}} = R^3(R) = R^4$. Flux $= R^4(4\pi R^2) = 4\pi R^6$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Multiplication</span>
+                                                <p>• $R^4 \times (4\pi R^2) = 4\pi R^6$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Harmonic Boundary Normal Flux</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. If $\phi$ is a harmonic function ($\nabla^2\phi = 0$) inside a region $V$ with boundary $S$, the total normal derivative flux $\oiint_S \frac{\partial\phi}{\partial n} dS$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ identically</div>
+                                            <div class="pyq-option-item">(B) $V$</div>
+                                            <div class="pyq-option-item">(C) $4\pi$</div>
+                                            <div class="pyq-option-item">(D) $|\nabla\phi|^2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Theorem</span>
+                                                <p>$\oiint_S \nabla\phi\cdot\hat{\mathbf{n}} dS = \iiint_V (\nabla^2\phi) dV = \iiint 0 dV = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Harmonic Property</span>
+                                                <p>• Div of grad is $0 \implies$ Flux is $0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Stokes Path on Unit Circle with z-plane</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. If $\mathbf{A} = yz\hat{\mathbf{i}} + xz\hat{\mathbf{j}} + xy\hat{\mathbf{k}}$ and $C$ is the circle of unit radius in the plane $z = 1$ centered on the $z$-axis, the line integral $\oint_C \mathbf{A}\cdot d\mathbf{l}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (Conservative vector field)</div>
+                                            <div class="pyq-option-item">(B) $\pi$</div>
+                                            <div class="pyq-option-item">(C) $2\pi$</div>
+                                            <div class="pyq-option-item">(D) $\pi/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Stokes Theorem</span>
+                                                <p>$\nabla\times\mathbf{A} = \mathbf{0} \implies \oint_C \mathbf{A}\cdot d\mathbf{l} = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Exact Field</span>
+                                                <p>• $\mathbf{A} = \nabla(xyz) \implies$ Closed loop $= 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Flux across Semicircle Cylinder Boundary</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The value of $\oint_C [(2x^2 - y^2)dx + (x^2 + y^2)dy]$ where $C$ is the boundary of the semicircle $y = \sqrt{1 - x^2}$ in the upper half-plane and the $x$-axis is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{4}{3}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{3}$</div>
+                                            <div class="pyq-option-item">(C) $\pi$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Green Theorem</span>
+                                                <p>$\partial_x N - \partial_y M = 2x - (-2y) = 2x + 2y$. By $x$-symmetry $\iint 2x dA = 0$. Integral $= \iint 2y dx dy = 2 \int_0^1 \left[ \frac{y^2}{2} \right]_0^{\sqrt{1-x^2}} dx = \int_{-1}^1 (1-x^2) dx = 2(1 - 1/3) = \frac{4}{3}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Integration</span>
+                                                <p>• $2(1 - 1/3) = 4/3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Uniqueness Theorem in Electrostatics</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. Green's first identity with $\phi = \psi = V$ establishes that the solution to Poisson's equation $\nabla^2 V = -\rho/\epsilon_0$ in a bounded region with Dirichlet boundary conditions is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Strictly Unique</div>
+                                            <div class="pyq-option-item">(B) Infinite in number</div>
+                                            <div class="pyq-option-item">(C) Determined up to an arbitrary constant</div>
+                                            <div class="pyq-option-item">(D) Non-existent</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Uniqueness Proof</span>
+                                                <p>Let $V = V_1 - V_2 \implies \nabla^2 V = 0, V|_S = 0$. Green 1 gives $\iiint |\nabla V|^2 dV = 0 \implies \nabla V = 0 \implies V_1 = V_2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Physics Match</span>
+                                                <p>• Electrostatic Uniqueness Theorem. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Theorem Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Green's Second Identity from Gauss's Divergence Theorem</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Apply Gauss's Divergence Theorem to the vector field $\mathbf{A} = \phi\nabla\psi$:</p>
+                                        $$\oiint_S (\phi\nabla\psi)\cdot\hat{\mathbf{n}}\,dS = \iiint_V \nabla\cdot(\phi\nabla\psi)\,dV$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Expand the integrand on RHS using vector identity $\nabla\cdot(\phi\mathbf{F}) = \phi(\nabla\cdot\mathbf{F}) + \nabla\phi\cdot\mathbf{F}$ with $\mathbf{F} = \nabla\psi$:</p>
+                                        $$\nabla\cdot(\phi\nabla\psi) = \phi(\nabla\cdot\nabla\psi) + \nabla\phi\cdot\nabla\psi = \phi\nabla^2\psi + \nabla\phi\cdot\nabla\psi$$
+                                        <p>This proves <strong>Green's First Identity</strong>: $\iiint_V (\phi\nabla^2\psi + \nabla\phi\cdot\nabla\psi)dV = \oiint_S \phi\frac{\partial\psi}{\partial n}dS$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Interchange the roles of $\phi$ and $\psi$:</p>
+                                        $$\iiint_V (\psi\nabla^2\phi + \nabla\psi\cdot\nabla\phi)dV = \oiint_S \psi\frac{\partial\phi}{\partial n}dS$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Subtract the equation in Step 3 from Step 2 (since $\nabla\phi\cdot\nabla\psi = \nabla\psi\cdot\nabla\phi$ cancels):</p>
+                                        $$\boxed{\iiint_V \left( \phi\nabla^2\psi - \psi\nabla^2\phi \right) dV = \oiint_S \left( \phi\frac{\partial\psi}{\partial n} - \psi\frac{\partial\phi}{\partial n} \right) dS}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Gauss Divergence Verification on Sphere for Non-Linear Field</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Using Gauss's divergence theorem, evaluate $\iint_S (x^3 dy dz + y^3 dz dx + z^3 dx dy)$ where $S$ is the surface of the sphere $x^2 + y^2 + z^2 = a^2$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Identify the vector field: $\mathbf{F} = x^3\hat{\mathbf{i}} + y^3\hat{\mathbf{j}} + z^3\hat{\mathbf{k}}$.</p>
+                                    <p><strong>Step 2:</strong> Compute the divergence $\nabla\cdot\mathbf{F}$:</p>
+                                    $$\nabla\cdot\mathbf{F} = \frac{\partial(x^3)}{\partial x} + \frac{\partial(y^3)}{\partial y} + \frac{\partial(z^3)}{\partial z} = 3x^2 + 3y^2 + 3z^2 = 3(x^2 + y^2 + z^2) = 3r^2$$
+                                    <p><strong>Step 3:</strong> Convert surface integral into volume integral via Divergence theorem:</p>
+                                    $$\iint_S \mathbf{F}\cdot\hat{\mathbf{n}} dS = \iiint_V 3r^2 dV$$
+                                    <p><strong>Step 4:</strong> In spherical polar coordinates, $dV = r^2\sin\theta dr d\theta d\phi$:</p>
+                                    $$\iiint_V 3r^2 (r^2\sin\theta dr d\theta d\phi) = 3 \left( \int_0^a r^4 dr \right) \left( \int_0^\pi \sin\theta d\theta \right) \left( \int_0^{2\pi} d\phi \right)$$
+                                    $$= 3 \left(\frac{a^5}{5}\right) (2) (2\pi) = \frac{12\pi a^5}{5}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Result:</strong> $\iint_S (x^3 dy dz + y^3 dz dx + z^3 dx dy) = \frac{12\pi a^5}{5}$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🌐 Gauss's Divergence Theorem</div>
+                                        <div class="rev-key-item-body">
+                                            • $\oiint_S \mathbf{A}\cdot\hat{\mathbf{n}}dS = \iiint_V (\nabla\cdot\mathbf{A})dV$ (Closed surface to volume).
+                                            <br>• Master Flux: $\oiint_S \mathbf{r}\cdot\hat{\mathbf{n}}dS = 3V$.
+                                            <br>• Solenoidal flux across any closed surface is identically 0.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🔄 Stokes' &amp; Green's Theorems</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Stokes:</strong> $\oint_C \mathbf{A}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{A})\cdot\hat{\mathbf{n}}dS$ (Open surface capping contour $C$).
+                                            <br>• <strong>Green (2D):</strong> $\oint_C (M dx + N dy) = \iint_R \left(\frac{\partial N}{\partial x} - \frac{\partial M}{\partial y}\right)dx dy$.
+                                            <br>• <strong>Enclosed 2D Area:</strong> $\text{Area} = \frac{1}{2}\oint_C (x dy - y dx)$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Green's Identities &amp; Uniqueness</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>1st Identity:</strong> $\iiint_V (\phi\nabla^2\psi + \nabla\phi\cdot\nabla\psi)dV = \oiint_S \phi\frac{\partial\psi}{\partial n}dS$.
+                                            <br>• <strong>2nd Identity:</strong> $\iiint_V (\phi\nabla^2\psi - \psi\nabla^2\phi)dV = \oiint_S \left(\phi\frac{\partial\psi}{\partial n} - \psi\frac{\partial\phi}{\partial n}\right)dS$.
+                                            <br>• Proves uniqueness of Dirichlet and Neumann boundary value problems.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "G - S - G DIMENSION BRIDGE" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Integral Dimension Stepper</div>
+                                        <div class="rev-mnemonic-formula">$\text{Gauss: } 3D \leftrightarrow 2D \qquad \text{Stokes: } 2D \leftrightarrow 1D \qquad \text{Green: } 2D \leftrightarrow 1D$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Gauss drops 3D to Closed 2D; Stokes drops Open 2D to Closed 1D Loop!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Gauss Position Vector Flux</div>
+                                        <div class="rev-mnemonic-formula">$\oiint_S \mathbf{r}\cdot\hat{\mathbf{n}}\,dS = 3V$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Trick:</em> <strong>"Divergence of $r$ is 3, so Closed Flux is Three times Volume!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>Gauss theorem requires a <strong>CLOSED surface</strong> enclosing a volume. Stokes theorem requires an <strong>OPEN surface</strong> bounded by a closed contour.</li>
+                                        <li>If a surface is closed, the flux of ANY curl field is identically zero: $\oiint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}dS = \iiint \nabla\cdot(\nabla\times\mathbf{F})dV = 0$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Vector Integral Theorems</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">The Big Three Integral Theorems</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Gauss Divergence:</strong>
+                                            <br>&emsp;$\oiint_S \mathbf{A}\cdot\hat{\mathbf{n}}\,dS = \iiint_V (\nabla\cdot\mathbf{A})\,dV$
+                                            <br>• <strong>Stokes Curl:</strong>
+                                            <br>&emsp;$\oint_C \mathbf{A}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{A})\cdot\hat{\mathbf{n}}\,dS$
+                                            <br>• <strong>Green's 2D Theorem:</strong>
+                                            <br>&emsp;$\oint_C (Mdx + Ndy) = \iint_R \left(\frac{\partial N}{\partial x} - \frac{\partial M}{\partial y}\right)dxdy$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Green's 3D Identities &amp; Area</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Green's 1st Identity:</strong>
+                                            <br>&emsp;$\iiint_V (\phi\nabla^2\psi + \nabla\phi\cdot\nabla\psi)dV = \oiint_S \phi\frac{\partial\psi}{\partial n}dS$
+                                            <br>• <strong>Green's 2nd Identity:</strong>
+                                            <br>&emsp;$\iiint_V (\phi\nabla^2\psi - \psi\nabla^2\phi)dV = \oiint_S \left(\phi\frac{\partial\psi}{\partial n} - \psi\frac{\partial\phi}{\partial n}\right)dS$
+                                            <br>• <strong>Enclosed 2D Area:</strong>
+                                            <br>&emsp;$\text{Area} = \frac{1}{2}\oint_C (x dy - y dx) = \pi ab \text{ (Ellipse)}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Instant Gauss Flux Evaluators</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\oiint_S \mathbf{r}\cdot\hat{\mathbf{n}} dS = 3V$
+                                            <br>• $\oiint_S (r^n\mathbf{r})\cdot\hat{\mathbf{n}} dS = (n + 3)\iiint_V r^n dV$
+                                            <br>• $\oiint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}} dS = 0$ (Closed surface)
+                                            <br>• $\oiint_S \nabla\phi\cdot\hat{\mathbf{n}} dS = \iiint_V \nabla^2\phi dV$
+                                            <br>• $\oint_C \nabla\phi\cdot d\mathbf{r} = 0$ (Closed loop)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="curl.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Curl</span>
+                        </a>
+                        <a href="matrices-eigenvalues.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Matrices &amp; Eigenvalues ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Item Analysis — Difficulty Index, Discrimination Index, Distractor Analysis, Item Characteristic Curve. Full notes for PG TRB Paper II Unit VII Educational Psychology.">
+    <meta name="keywords" content="Item Analysis, Difficulty Index, Discrimination Index, Distractor Analysis, ICC, Unit VII, PG TRB Paper II">
+    <title>Item Analysis — Unit VII | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-7-evaluation/item-analysis.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .sub-heading{font-size:1.05rem;font-weight:700;color:#065f46;margin:1.4rem 0 0.5rem;border-left:4px solid #059669;padding-left:.7rem;}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        /* Formula boxes */
+        .formula-box{background:#064e3b;color:#fff;border-radius:12px;padding:1.1rem 1.4rem;margin:1rem 0;font-family:monospace;font-size:.95rem;line-height:1.8;}
+        .formula-box .f-label{font-size:.8rem;color:#6ee7b7;font-family:inherit;margin-bottom:.3rem;}
+        /* Index cards */
+        .index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin:1rem 0;}
+        .index-card{border-radius:12px;padding:1rem 1.2rem;border:1.5px solid;text-align:center;}
+        .index-card.accept{background:#d1fae5;border-color:#059669;}
+        .index-card.review{background:#fef9c3;border-color:#facc15;}
+        .index-card.reject{background:#fee2e2;border-color:#ef4444;}
+        .index-range{font-size:1.3rem;font-weight:800;margin-bottom:.3rem;}
+        .index-card.accept .index-range{color:#065f46;}
+        .index-card.review .index-range{color:#a16207;}
+        .index-card.reject .index-range{color:#991b1b;}
+        .index-label{font-size:.85rem;font-weight:600;}
+        .index-action{font-size:.8rem;margin-top:.3rem;color:#374151;}
+        /* Worked example */
+        .worked-box{background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0;}
+        .worked-title{font-weight:700;color:#065f46;font-size:.95rem;margin-bottom:.7rem;}
+        .worked-step{font-size:.88rem;color:#1e3a2f;margin-bottom:.5rem;line-height:1.6;}
+        /* MCQ */
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit VII: Evaluation</a></li>
+                <li class="current" aria-current="page">Item Analysis</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VII: Evaluation in Education</span>
+                            <span class="topic-reading-time">📖 16 min read</span>
+                        </div>
+                        <h1 class="topic-title">📊 Item Analysis</h1>
+                        <p class="topic-intro">Item analysis is the statistical evaluation of individual test questions after a trial run. It yields two key indices — Difficulty Index (p) and Discrimination Index (D) — and guides item retention, revision, or rejection in test construction. A high-weightage calculation topic for PG TRB Paper II Unit VII.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Calculations</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#meaning">1. Meaning and Purpose</a></li>
+                            <li><a href="#difficulty">2. Difficulty Index (p)</a></li>
+                            <li><a href="#discrimination">3. Discrimination Index (D)</a></li>
+                            <li><a href="#worked">4. Worked Example</a></li>
+                            <li><a href="#distractor">5. Distractor Analysis</a></li>
+                            <li><a href="#icc">6. Item Characteristic Curve (ICC)</a></li>
+                            <li><a href="#decisions">7. Item Retention Decisions</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="meaning">
+                        <h2 class="section-heading"><span class="section-number">1</span>Meaning and Purpose of Item Analysis</h2>
+                        <div class="section-content">
+                            <p><strong>Item analysis</strong> is a systematic examination of individual test items (questions) to assess their quality and usefulness. It is conducted after a pilot administration of the test and before the final version is published.</p>
+                            <ul class="key-points-list">
+                                <li><strong>Purpose 1 — Quality Control:</strong> Identify poorly performing items (too easy, too hard, non-discriminating) that should be revised or rejected</li>
+                                <li><strong>Purpose 2 — Test Improvement:</strong> Guide revision of distractors that are not functioning (never chosen)</li>
+                                <li><strong>Purpose 3 — Item Banking:</strong> Build a validated pool of good items for future use in standardised tests</li>
+                                <li><strong>Purpose 4 — Reliability Enhancement:</strong> Removing poor items improves overall test reliability</li>
+                                <li><strong>Purpose 5 — Teaching Feedback:</strong> Items answered wrong by most students signal topics needing re-teaching</li>
+                            </ul>
+                            <div class="insight-box">
+                                <p><strong>Procedure:</strong> After pilot testing, rank students by total score. Select the top 27% (Upper Group — UG) and bottom 27% (Lower Group — LG). All calculations for Difficulty Index and Discrimination Index are based on these two groups.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="difficulty">
+                        <h2 class="section-heading"><span class="section-number">2</span>Difficulty Index (p)</h2>
+                        <div class="section-content">
+                            <p>The <strong>Difficulty Index (p)</strong>, also called the <strong>Facility Value</strong>, is the proportion of students who answered the item correctly. It ranges from 0 to 1 (or 0% to 100%).</p>
+                            <div class="formula-box">
+                                <div class="f-label">FORMULA — Difficulty Index</div>
+                                p = (R_U + R_L) / (N_U + N_L)<br><br>
+                                Where:<br>
+                                R_U = number in Upper Group who got it right<br>
+                                R_L = number in Lower Group who got it right<br>
+                                N_U = total in Upper Group<br>
+                                N_L = total in Lower Group
+                            </div>
+                            <div class="insight-box">
+                                <p><strong>Note on naming:</strong> Despite being called "Difficulty" Index, a HIGH p value means the item is EASY (many got it right), and a LOW p value means it is HARD (few got it right). This is counterintuitive — remember: p = proportion CORRECT, not proportion wrong.</p>
+                            </div>
+                            <p class="sub-heading">Interpretation of p</p>
+                            <div class="index-grid">
+                                <div class="index-card reject">
+                                    <div class="index-range">p &lt; 0.20</div>
+                                    <div class="index-label">Very Difficult</div>
+                                    <div class="index-action">Reject or revise — too hard for most students</div>
+                                </div>
+                                <div class="index-card review">
+                                    <div class="index-range">0.20 – 0.39</div>
+                                    <div class="index-label">Difficult</div>
+                                    <div class="index-action">Review — may be used for HOTS-level objectives</div>
+                                </div>
+                                <div class="index-card accept">
+                                    <div class="index-range">0.40 – 0.60</div>
+                                    <div class="index-label">Moderate (Ideal)</div>
+                                    <div class="index-action">Accept — maximum discrimination possible here</div>
+                                </div>
+                                <div class="index-card review">
+                                    <div class="index-range">0.61 – 0.80</div>
+                                    <div class="index-label">Easy</div>
+                                    <div class="index-action">Review — usable but limited discrimination</div>
+                                </div>
+                                <div class="index-card reject">
+                                    <div class="index-range">p &gt; 0.80</div>
+                                    <div class="index-label">Very Easy</div>
+                                    <div class="index-action">Reject — almost everyone gets it; no differentiation</div>
+                                </div>
+                            </div>
+                            <p>For most standardised tests (NRT), the ideal p range is <strong>0.30 to 0.70</strong>, with the optimum at <strong>p = 0.50</strong> — this is where maximum variance (and hence maximum discrimination) occurs. For CRT (mastery tests), higher p values are acceptable because mastery means most students should pass.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="discrimination">
+                        <h2 class="section-heading"><span class="section-number">3</span>Discrimination Index (D)</h2>
+                        <div class="section-content">
+                            <p>The <strong>Discrimination Index (D)</strong> measures how well a test item distinguishes between high-achieving students (Upper Group) and low-achieving students (Lower Group). A good item should be answered correctly by more students in the UG than in the LG.</p>
+                            <div class="formula-box">
+                                <div class="f-label">FORMULA — Discrimination Index</div>
+                                D = (R_U / N_U) − (R_L / N_L)<br><br>
+                                D = p_U − p_L<br><br>
+                                Where:<br>
+                                p_U = proportion correct in Upper Group<br>
+                                p_L = proportion correct in Lower Group<br>
+                                D ranges from −1.00 to +1.00
+                            </div>
+                            <p class="sub-heading">Interpretation of D</p>
+                            <div class="index-grid">
+                                <div class="index-card reject">
+                                    <div class="index-range">D &lt; 0</div>
+                                    <div class="index-label">Negative Discrimination</div>
+                                    <div class="index-action">Reject immediately — weaker students outperform stronger ones; item is misleading or flawed</div>
+                                </div>
+                                <div class="index-card reject">
+                                    <div class="index-range">0.00 – 0.19</div>
+                                    <div class="index-label">Poor</div>
+                                    <div class="index-action">Reject or revise — barely distinguishes high from low achievers</div>
+                                </div>
+                                <div class="index-card review">
+                                    <div class="index-range">0.20 – 0.29</div>
+                                    <div class="index-label">Marginal</div>
+                                    <div class="index-action">Needs revision — usable with improvement</div>
+                                </div>
+                                <div class="index-card accept">
+                                    <div class="index-range">0.30 – 0.39</div>
+                                    <div class="index-label">Good</div>
+                                    <div class="index-action">Accept — reasonably good discrimination</div>
+                                </div>
+                                <div class="index-card accept">
+                                    <div class="index-range">D ≥ 0.40</div>
+                                    <div class="index-label">Excellent</div>
+                                    <div class="index-action">Definitely accept — item powerfully discriminates</div>
+                                </div>
+                            </div>
+                            <div class="insight-box">
+                                <p><strong>Relationship between p and D:</strong> Maximum D occurs when p ≈ 0.50. An item with p = 1.0 (all correct) has D = 0 (no discrimination — cannot separate groups). An item with p = 0 (all wrong) also has D = 0. Therefore, optimal item difficulty for NRT is near 0.50.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="worked">
+                        <h2 class="section-heading"><span class="section-number">4</span>Worked Example</h2>
+                        <div class="section-content">
+                            <div class="worked-box">
+                                <div class="worked-title">📝 Problem</div>
+                                <div class="worked-step">A test was given to 100 students. The top 27 (Upper Group) and bottom 27 (Lower Group) were identified. For Item 5:
+                                <br>• Upper Group correct (R_U) = 18
+                                <br>• Lower Group correct (R_L) = 6
+                                <br>• N_U = N_L = 27
+                                <br>Find the Difficulty Index (p) and Discrimination Index (D).</div>
+                                <div class="worked-title" style="margin-top:.7rem;">✅ Solution</div>
+                                <div class="worked-step"><strong>Step 1 — Difficulty Index:</strong><br>
+                                p = (R_U + R_L) / (N_U + N_L)<br>
+                                p = (18 + 6) / (27 + 27)<br>
+                                p = 24 / 54<br>
+                                p = <strong>0.44</strong> → Moderate difficulty (Ideal range 0.40–0.60) ✅</div>
+                                <div class="worked-step"><strong>Step 2 — Discrimination Index:</strong><br>
+                                p_U = 18/27 = 0.67<br>
+                                p_L = 6/27 = 0.22<br>
+                                D = p_U − p_L = 0.67 − 0.22 = <strong>0.44</strong> → Excellent discrimination ✅</div>
+                                <div class="worked-step"><strong>Decision:</strong> p = 0.44 (acceptable); D = 0.44 (excellent) → <strong>RETAIN the item</strong></div>
+                            </div>
+                            <div class="worked-box">
+                                <div class="worked-title">📝 Problem 2 — Negative Discrimination</div>
+                                <div class="worked-step">For Item 12: R_U = 5, R_L = 15, N_U = N_L = 27</div>
+                                <div class="worked-title" style="margin-top:.7rem;">✅ Solution</div>
+                                <div class="worked-step">p_U = 5/27 = 0.19 | p_L = 15/27 = 0.56<br>
+                                D = 0.19 − 0.56 = <strong>−0.37</strong> → Negative discrimination<br>
+                                p = (5+15)/54 = 0.37 (moderate difficulty but)<br>
+                                <strong>Decision: REJECT</strong> — low-achieving students are outperforming high-achievers. Item is likely miskeyed or contains misleading language.</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="distractor">
+                        <h2 class="section-heading"><span class="section-number">5</span>Distractor Analysis</h2>
+                        <div class="section-content">
+                            <p><strong>Distractor analysis</strong> examines how each wrong option (distractor) in an MCQ performs. A good distractor should attract more students from the Lower Group than the Upper Group.</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Option</th><th>UG (n=27)</th><th>LG (n=27)</th><th>Analysis</th></tr></thead>
+                                <tbody>
+                                    <tr><td>A (correct key)</td><td>20</td><td>8</td><td>✅ Correct answer chosen more by UG — good</td></tr>
+                                    <tr><td>B (distractor)</td><td>4</td><td>10</td><td>✅ Functioning distractor — attracts more LG students</td></tr>
+                                    <tr><td>C (distractor)</td><td>3</td><td>7</td><td>✅ Functioning distractor</td></tr>
+                                    <tr><td>D (distractor)</td><td>0</td><td>2</td><td>⚠️ Non-functioning — barely chosen; replace with better distractor</td></tr>
+                                </tbody>
+                            </table>
+                            <ul class="key-points-list">
+                                <li><strong>Functional distractor:</strong> Chosen by at least 5% of test-takers; attracts more lower-group than upper-group students</li>
+                                <li><strong>Non-functional distractor:</strong> Chosen by fewer than 5% — too obviously wrong; should be replaced</li>
+                                <li><strong>Miskeyed item:</strong> A distractor is chosen by more UG students than the keyed answer — suggests the key is wrong</li>
+                                <li>Good distractors represent common misconceptions or plausible errors students make</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="icc">
+                        <h2 class="section-heading"><span class="section-number">6</span>Item Characteristic Curve (ICC)</h2>
+                        <div class="section-content">
+                            <p>The <strong>Item Characteristic Curve (ICC)</strong>, also called the <strong>Item Response Function</strong>, is a graph showing the probability of a correct response as a function of the test-taker's ability (θ — theta, the latent trait level).</p>
+                            <ul class="key-points-list">
+                                <li><strong>X-axis:</strong> Ability (θ) — from low (−3) to high (+3) on a standard scale</li>
+                                <li><strong>Y-axis:</strong> Probability of correct response (0 to 1.0)</li>
+                                <li><strong>S-shaped (sigmoidal) curve:</strong> Low-ability students have low probability; high-ability students have high probability; the transition is gradual</li>
+                                <li><strong>b-parameter (difficulty):</strong> The ability level at which 50% of students answer correctly — the "location" of the curve on the x-axis</li>
+                                <li><strong>a-parameter (discrimination):</strong> Steepness of the curve — steeper = better discrimination</li>
+                                <li><strong>c-parameter (guessing):</strong> The lower asymptote — the probability that very low-ability students guess correctly (e.g., 0.25 for 4-option MCQ)</li>
+                                <li>ICC is the foundation of <strong>Item Response Theory (IRT)</strong> — a modern, more powerful successor to Classical Test Theory (CTT)</li>
+                            </ul>
+                            <div class="insight-box">
+                                <p><strong>CTT vs. IRT:</strong> Classical Test Theory (CTT) uses simple p and D indices that depend on the sample used. Item Response Theory (IRT) estimates item parameters independently of the sample — making item statistics "sample-free." IRT is used in large-scale assessments like NAEP, PISA, and India's NAS (National Achievement Survey).</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="decisions">
+                        <h2 class="section-heading"><span class="section-number">7</span>Item Retention Decisions</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Situation</th><th>p Value</th><th>D Value</th><th>Decision</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Ideal item</td><td>0.40 – 0.60</td><td>≥ 0.40</td><td>✅ Retain as-is</td></tr>
+                                    <tr><td>Good item</td><td>0.30 – 0.70</td><td>0.30 – 0.39</td><td>✅ Retain</td></tr>
+                                    <tr><td>Too easy, low discrimination</td><td>&gt; 0.80</td><td>&lt; 0.20</td><td>❌ Reject — replace or make harder</td></tr>
+                                    <tr><td>Too hard, low discrimination</td><td>&lt; 0.20</td><td>&lt; 0.20</td><td>❌ Reject — replace or simplify</td></tr>
+                                    <tr><td>Negative discrimination</td><td>Any</td><td>&lt; 0</td><td>❌ Reject immediately — check for miskey or ambiguity</td></tr>
+                                    <tr><td>Marginal discrimination</td><td>0.30 – 0.70</td><td>0.20 – 0.29</td><td>⚠️ Revise distractors or stem wording</td></tr>
+                                    <tr><td>CRT/Mastery test item</td><td>0.60 – 0.90</td><td>Any positive</td><td>✅ Acceptable — high p expected in mastery contexts</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="sub-heading">Summary of Key Formulae</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Index</th><th>Formula</th><th>Ideal Value</th><th>Reject If</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Difficulty Index (p)</td><td>p = (R_U + R_L) / (N_U + N_L)</td><td>0.40 – 0.60</td><td>p &lt; 0.20 or p &gt; 0.80</td></tr>
+                                    <tr><td>Discrimination Index (D)</td><td>D = p_U − p_L</td><td>≥ 0.40</td><td>D &lt; 0.20 or D &lt; 0</td></tr>
+                                    <tr><td>Upper/Lower Group</td><td>Top 27% and Bottom 27% by total score</td><td>27%</td><td>—</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q1. For an MCQ item, the Upper Group (UG, n=27) had 21 correct and the Lower Group (LG, n=27) had 9 correct. What is the Difficulty Index (p)?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) 0.78</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) 0.33</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) 0.56</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) 0.44</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 p = (R_U + R_L) / (N_U + N_L) = (21 + 9) / (27 + 27) = 30 / 54 = 0.556 ≈ 0.56. This falls in the ideal range (0.40–0.60) — the item has moderate difficulty.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q2. Using the same data (UG=21 correct, LG=9 correct, n=27 each), what is the Discrimination Index (D)?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) 0.22</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) 0.44</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) 0.56</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) 0.33</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 p_U = 21/27 = 0.778; p_L = 9/27 = 0.333; D = p_U − p_L = 0.778 − 0.333 = 0.444 ≈ 0.44. D ≥ 0.40 → Excellent discrimination. Combined with p = 0.56 (moderate), this item should be retained.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q3. An item with a Difficulty Index of p = 0.90 should generally be:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Retained — high p means high discrimination</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Retained for criterion-referenced tests only</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Revised to make it harder</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Rejected from NRT — too easy, minimal discrimination</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 p = 0.90 means 90% answered correctly — the item is very easy. For Norm-Referenced Tests, this means almost no variance in scores on this item, so discrimination (D) is necessarily near zero. Such items should be rejected or revised for NRT. For Criterion-Referenced/Mastery tests, p = 0.90 may be acceptable (most students achieving mastery is the goal).</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q4. A negative Discrimination Index (D &lt; 0) means:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) More Lower Group students answered correctly than Upper Group — the item must be rejected</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) The item is too difficult and should be made easier</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) The item perfectly discriminates between groups</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) The item has ideal difficulty and should be retained</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Negative D = p_L > p_U = lower-achieving students outperform higher-achieving ones on this item. This is paradoxical and indicates the item is flawed — possibly miskeyed (wrong answer marked as correct), ambiguous, or contains a cue that misleads good students. Such items must always be rejected immediately.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q5. In item analysis, the Upper Group and Lower Group are typically formed from the:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) Top 25% and Bottom 25% of scorers</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) Top 27% and Bottom 27% of scorers</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) Top 33% and Bottom 33% of scorers</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) Top 50% and Bottom 50% of scorers</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 The standard procedure (Kelley, 1939) uses the top 27% and bottom 27% of scorers by total test score. Research showed that 27% maximises the precision of Discrimination Index estimates while providing a sufficient sample size. The middle 46% are excluded from calculation. This 27% rule is the exam-standard answer.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit VII Evaluation topics in TRB pattern.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit VII</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>30 MCQs</strong></span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit7&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span><span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VII</h3>
+                        <div class="related-topics-grid">
+                            <a href="characteristics-of-test.html" class="related-topic-card">
+                                <span class="related-icon">✅</span>
+                                <span class="related-title">Characteristics of a Good Test</span>
+                            </a>
+                            <a href="standardization.html" class="related-topic-card">
+                                <span class="related-icon">🏆</span>
+                                <span class="related-title">Standardisation of Tests</span>
+                            </a>
+                            <a href="types-of-tests.html" class="related-topic-card">
+                                <span class="related-icon">📋</span>
+                                <span class="related-title">Types of Tests</span>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit VII Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="test-measurement-evaluation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📏</span><span class="sidebar-topic-name">Test, Measurement &amp; Evaluation</span></a>
+                                <a href="characteristics-of-test.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">✅</span><span class="sidebar-topic-name">Characteristics of a Good Test</span></a>
+                                <a href="types-of-tests.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📋</span><span class="sidebar-topic-name">Types of Tests</span></a>
+                                <a href="tools-for-assessment.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🛠️</span><span class="sidebar-topic-name">Tools for Assessment</span></a>
+                                <a href="item-analysis.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">📊</span><span class="sidebar-topic-name">Item Analysis</span></a>
+                                <a href="standardization.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🏆</span><span class="sidebar-topic-name">Standardisation of Tests</span></a>
+                                <a href="achievement-diagnostic-tests.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔍</span><span class="sidebar-topic-name">Achievement &amp; Diagnostic Tests</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

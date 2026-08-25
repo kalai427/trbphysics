@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Master Operational Amplifiers (Op-Amps) for the PG-TRB Physics exam. Learn ideal vs. practical op-amp characteristics, virtual ground concept, inverting/non-inverting gains, summers, differentiators, integrators, derivations, and solved circuit problems.">
+    <meta name="keywords" content="Operational Amplifiers, Op-Amp, IC 741, Virtual Ground, Inverting Amplifier, Non-Inverting Amplifier, Summing Amplifier, Op-Amp Integrator, Op-Amp Differentiator, Slew Rate, CMRR, PG-TRB Physics Notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Operational Amplifiers (Op-Amps) - Electronics | TRB Physics Complete Guide">
+    <meta property="og:description" content="A comprehensive, textbook-grade study guide covering operational amplifier parameters, feedback configurations, calculus circuits, and parameter derivations for the PG-TRB Physics exam.">
+    <meta property="og:type" content="article">
+
+    <title>Operational Amplifiers (Op-Amps) - Unit IX: Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/operational-amplifiers.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Operational Amplifiers</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-operational-amplifiers.svg" alt="Operational Amplifiers (Op-Amps) — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 26 min read</span>
+                        </div>
+                        <h1 class="topic-title">Operational Amplifiers (Op-Amps)</h1>
+                        <p class="topic-intro">
+                            Explore the physics, configurations, and analytical applications of Operational Amplifiers. Master feedback principles, virtual ground, closed-loop gains, integrators, and differentiators.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Derivations &amp; Circuit Math</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#opamp-characteristics">2.1 Ideal vs. Practical Op-Amp Characteristics</a></li>
+                                    <li><a href="#virtual-ground">2.2 The Virtual Ground Concept</a></li>
+                                    <li><a href="#linear-configurations">2.3 Closed-Loop Linear Configurations</a></li>
+                                    <li><a href="#nonlinear-configurations">2.4 Calculus / Non-Linear Configurations</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#derivation-inverting">4.1 Closed-Loop Gain of Inverting Amplifier</a></li>
+                                    <li><a href="#derivation-noninverting">4.2 Closed-Loop Gain of Non-Inverting Amplifier</a></li>
+                                    <li><a href="#derivation-integrator">4.3 Dynamic Integral Output of Op-Amp Integrator</a></li>
+                                    <li><a href="#derivation-summing">4.4 Inverting Summing Amplifier Output</a></li>
+                                    <li><a href="#derivation-subtractor">4.5 Subtracting (Differential) Amplifier Output</a></li>
+                                    <li><a href="#derivation-follower">4.6 Voltage Follower (Unity Gain Buffer)</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary &amp; Mnemonics</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems &amp; MCQs</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    An <strong>Operational Amplifier (Op-Amp)</strong> is a direct-coupled, high-gain, differential active voltage amplifier with extremely high input impedance, low output impedance, and a wide bandwidth, capable of executing mathematical operations (addition, subtraction, integration, differentiation) when equipped with appropriate negative feedback networks.
+                                </p>
+                            </div>
+                            <p>
+                                The term "operational" stems from their original historical role in analog computers, where they physically executed mathematical calculus functions. Modern op-amps are manufactured as tiny silicon integrated circuits (ICs), with the standard **IC 741** serving as the benchmark component in academic curricula.
+                            </p>
+                            <p>
+                                The IC 741 is housed in an 8-pin Dual In-line Package (DIP). Understanding the pin assignments is a standard conceptual metric for the PG-TRB Physics exam:
+                            </p>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table" style="max-width: 500px; margin: 15px auto;">
+                                    <thead>
+                                        <tr>
+                                            <th>Pin Number</th>
+                                            <th>Pin Name</th>
+                                            <th>Function Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold;">Pin 1</td>
+                                            <td><strong>Offset Null</strong></td>
+                                            <td>Used to cancel out internal mismatch/offset voltages.</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold; color: #ef4444;">Pin 2</td>
+                                            <td><strong>Inverting Input (V⁻)</strong></td>
+                                            <td>Produces an output signal 180° out of phase with the input.</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold; color: #10b981;">Pin 3</td>
+                                            <td><strong>Non-Inverting Input (V⁺)</strong></td>
+                                            <td>Produces an output signal in phase with the input.</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold;">Pin 4</td>
+                                            <td><strong>-V_EE Supply</strong></td>
+                                            <td>Negative DC power supply rail (typically -15V).</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold;">Pin 5</td>
+                                            <td><strong>Offset Null</strong></td>
+                                            <td>Used in conjunction with Pin 1.</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">Pin 6</td>
+                                            <td><strong>Output</strong></td>
+                                            <td>The amplified binary signal output node.</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold;">Pin 7</td>
+                                            <td><strong>+V_CC Supply</strong></td>
+                                            <td>Positive DC power supply rail (typically +15V).</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: center; font-weight: bold;">Pin 8</td>
+                                            <td><strong>No Connection (NC)</strong></td>
+                                            <td>Inactive pin; not connected internally.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- SVG 1: OP-AMP SYMBOL & EQUIVALENT MODEL -->
+                            <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <pattern id="grid-op" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                        </pattern>
+                                        <marker id="arrow-op" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                                        </marker>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="#0f172a"/>
+                                    <rect width="100%" height="100%" fill="url(#grid-op)"/>
+
+                                    <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Standard Op-Amp Symbol &amp; Equivalent Circuit Model</text>
+                                    <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Illustrating standard terminal assignments (Left) and internal dynamic parameters (Right).</text>
+
+                                    <!-- Panel A: Schematic Symbol -->
+                                    <g transform="translate(20, 40)">
+                                        <rect width="340" height="240" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Op-Amp Labeled Symbol</text>
+                                        
+                                        <!-- Trianglar Shape -->
+                                        <path d="M 120,70 L 220,120 L 120,170 Z" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="2"/>
+                                        <text x="130" y="100" fill="#ef4444" font-family="'Inter', sans-serif" font-size="18" font-weight="bold">-</text>
+                                        <text x="130" y="150" fill="#10b981" font-family="'Inter', sans-serif" font-size="16" font-weight="bold">+</text>
+                                        
+                                        <!-- Inputs wires -->
+                                        <line x1="50" y1="95" x2="120" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="50" y1="145" x2="120" y2="145" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="15" y="100" fill="#ef4444" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold">Inverting V⁻</text>
+                                        <text x="15" y="150" fill="#10b981" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold">Non-Inverting V⁺</text>
+                                        
+                                        <!-- Output wire -->
+                                        <line x1="220" y1="120" x2="290" y2="120" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="300" y="125" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">Vout</text>
+                                        
+                                        <!-- Power supplies -->
+                                        <line x1="170" y1="95" x2="170" y2="50" stroke="#f59e0b" stroke-width="1.5"/>
+                                        <line x1="170" y1="145" x2="170" y2="190" stroke="#f59e0b" stroke-width="1.5"/>
+                                        <text x="170" y="44" fill="#f59e0b" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" font-weight="bold">+Vcc</text>
+                                        <text x="170" y="202" fill="#f59e0b" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" font-weight="bold">-Vee</text>
+                                    </g>
+
+                                    <!-- Panel B: Equivalent Circuit Model -->
+                                    <g transform="translate(420, 40)">
+                                        <rect width="360" height="240" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Equivalent Internal Circuit</text>
+                                        
+                                        <!-- Inputs -->
+                                        <line x1="30" y1="80" x2="90" y2="80" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <line x1="30" y1="160" x2="90" y2="160" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <text x="15" y="84" fill="#ef4444" font-family="'Inter'" font-size="11" font-weight="bold">V⁻</text>
+                                        <text x="15" y="164" fill="#10b981" font-family="'Inter'" font-size="11" font-weight="bold">V⁺</text>
+                                        
+                                        <!-- Input Resistance Rin (Resistor box) -->
+                                        <line x1="90" y1="80" x2="90" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <line x1="90" y1="140" x2="90" y2="160" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <rect x="75" y="100" width="30" height="40" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+                                        <text x="90" y="124" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="9.5" text-anchor="middle" font-weight="bold">Rin</text>
+                                        
+                                        <!-- Differential Input Voltage Vd -->
+                                        <text x="125" y="124" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="10" text-anchor="middle">Vd</text>
+                                        <path d="M 125,90 L 125,105" stroke="#f8fafc" stroke-width="1" marker-end="url(#arrow-op)"/>
+                                        <path d="M 125,150 L 125,135" stroke="#f8fafc" stroke-width="1" marker-end="url(#arrow-op)"/>
+                                        
+                                        <!-- Controlled Voltage Source -->
+                                        <path d="M 210,100 L 230,120 L 210,140 L 190,120 Z" fill="none" stroke="#10b981" stroke-width="2"/>
+                                        <text x="210" y="124" fill="#10b981" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle" font-weight="bold">+-</text>
+                                        <text x="210" y="155" fill="#10b981" font-family="'Outfit', sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold">Aol · Vd</text>
+                                        <line x1="160" y1="120" x2="190" y2="120" stroke="#94a3b8"/>
+                                        
+                                        <!-- Output Resistance Rout (Resistor box) -->
+                                        <line x1="230" y1="120" x2="250" y2="120" stroke="#94a3b8"/>
+                                        <rect x="250" y="110" width="35" height="20" fill="#ec4899" fill-opacity="0.15" stroke="#ec4899" stroke-width="1.5"/>
+                                        <text x="267" y="123" fill="#ec4899" font-family="'Outfit', sans-serif" font-size="9.5" text-anchor="middle" font-weight="bold">Rout</text>
+                                        
+                                        <line x1="285" y1="120" x2="320" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <text x="335" y="124" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">Vout</text>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- CONCEPT 2.1: CHARACTERISTICS -->
+                            <div class="concept-block" id="opamp-characteristics">
+                                <h3 class="concept-title">2.1 Ideal vs. Practical Op-Amp Characteristics</h3>
+                                <p>
+                                    Before examining circuit behaviors, we must establish the physical parameters defining ideal op-amps compared to real silicon integrated components (like the 741). In competitive exams, solving circuit problems usually assumes an **ideal op-amp** unless non-ideal constraints (such as finite gain or slew limits) are explicitly mentioned.
+                                </p>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter Symbol</th>
+                                                <th>Electrical Feature</th>
+                                                <th>Ideal Value</th>
+                                                <th>Practical Value (IC 741)</th>
+                                                <th>Physical Meaning for Circuit Design</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>\(A_{OL}\)</strong></td>
+                                                <td>Open-Loop Voltage Gain</td>
+                                                <td style="color: #3b82f6; font-weight: bold;">\(\infty\)</td>
+                                                <td>\(2 \times 10^5\) (\(\approx 106\ \text{dB}\))</td>
+                                                <td>The amplification factor without feedback; drives the differential input to zero under negative feedback.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>\(R_{in}\) (\(Z_{in}\))</strong></td>
+                                                <td>Input Resistance</td>
+                                                <td style="color: #3b82f6; font-weight: bold;">\(\infty\)</td>
+                                                <td>\(2\ \text{M}\Omega\) (\(10^{12}\ \Omega\) for FET-input)</td>
+                                                <td>Ensures zero loading on previous circuit stages; **no current enters** the input terminals (\(I^+ = I^- = 0\)).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>\(R_{out}\) (\(Z_{out}\))</strong></td>
+                                                <td>Output Resistance</td>
+                                                <td style="color: #3b82f6; font-weight: bold;">\(0\ \Omega\)</td>
+                                                <td>\(75\ \Omega\)</td>
+                                                <td>Ensures the output voltage remains completely constant regardless of the connected load resistance.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>\(BW\)</strong></td>
+                                                <td>Bandwidth</td>
+                                                <td style="color: #3b82f6; font-weight: bold;">\(\infty\)</td>
+                                                <td>\(1\ \text{MHz}\) (Unity Gain frequency)</td>
+                                                <td>Ideal amplification of signals from DC (\(0\ \text{Hz}\)) up to infinite frequencies without signal attenuation.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>\(CMRR\)</strong></td>
+                                                <td>Common-Mode Rejection Ratio</td>
+                                                <td style="color: #3b82f6; font-weight: bold;">\(\infty\)</td>
+                                                <td>\(90\ \text{dB}\) (\(CMRR = A_d / A_c\))</td>
+                                                <td>The ability to reject electrical noise common to both inputs while amplifying the differential signal.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>\(SR\)</strong></td>
+                                                <td>Slew Rate</td>
+                                                <td style="color: #3b82f6; font-weight: bold;">\(\infty\)</td>
+                                                <td>\(0.5\ \text{V/}\mu\text{s}\)</td>
+                                                <td>The maximum rate of change of output voltage per unit time. Sets limit on high-frequency distortionless sine waves.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.2: VIRTUAL GROUND -->
+                            <div class="concept-block" id="virtual-ground">
+                                <h3 class="concept-title">2.2 The Virtual Ground Concept</h3>
+                                <p>
+                                    The **Virtual Ground** concept (and more generally, the **Virtual Short**) is the mathematical foundation for analyzing op-amp circuits operating with negative feedback.
+                                </p>
+                                <p>
+                                    Consider an op-amp operating in a closed loop. The output voltage $V_{out}$ is governed by the open-loop gain and differential input:
+                                    $$V_{out} = A_{OL}(V^+ - V^-)$$
+                                    Solving for the differential input voltage $V_d = V^+ - V^-$:
+                                    $$V_d = V^+ - V^- = \frac{V_{out}}{A_{OL}}$$
+                                    Since an ideal op-amp has an infinite open-loop gain ($A_{OL} \to \infty$), while the output voltage $V_{out}$ remains finite (clamped by supply rails $\pm V_{CC}$):
+                                    $$V^+ - V^- = \lim_{A_{OL}\to\infty} \frac{V_{out}}{A_{OL}} = 0 \implies V^+ \approx V^-$$
+                                    This identity represents a **Virtual Short**:
+                                    $$\text{Under negative feedback, the op-amp actively drives the inverting input } V^- \text{ to follow the non-inverting input } V^+.$$
+                                    If the non-inverting input ($V^+$) is connected directly to Ground ($0\ \text{V}$), then the inverting terminal $V^-$ is driven to $0\ \text{V}$. This is termed **Virtual Ground**:
+                                    $$\text{The node is at zero potential (0 V), yet it is NOT physically connected to Ground.}$$
+                                    Therefore, **no physical current can flow from this node directly to ground**. Any current arriving at the node must flow entirely through the feedback path.
+                                </p>
+                            </div>
+
+                            <!-- CONCEPT 2.3: LINEAR CONFIGURATIONS -->
+                            <div class="concept-block" id="linear-configurations">
+                                <h3 class="concept-title">2.3 Closed-Loop Linear Configurations</h3>
+                                <p>
+                                    By building negative feedback loops using resistors, the enormous open-loop gain ($10^5$) is converted into highly stable, predictable **closed-loop gains** dependent strictly on external resistor ratios.
+                                </p>
+
+                                <!-- SVG 2: INVERTING & NON-INVERTING AMPLIFIERS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-op)"/>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Standard Closed-Loop Feedback Amplifiers</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Side-by-side schematics for Inverting (with Phase Shift) and Non-Inverting configurations.</text>
+
+                                        <!-- Panel A: Inverting Amplifier Circuit -->
+                                        <g transform="translate(15, 60)">
+                                            <rect width="365" height="230" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="20" y="25" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">Inverting Amplifier (Gain: -Rf/Rin)</text>
+                                            
+                                            <!-- Op-amp Symbol -->
+                                            <path d="M 160,85 L 240,125 L 160,165 Z" fill="#ef4444" fill-opacity="0.05" stroke="#ef4444" stroke-width="2"/>
+                                            <text x="170" y="110" fill="#ef4444" font-family="'Inter'" font-size="18" font-weight="bold">-</text>
+                                            <text x="170" y="152" fill="#10b981" font-family="'Inter'" font-size="16" font-weight="bold">+</text>
+                                            
+                                            <!-- Non-inverting to ground -->
+                                            <line x1="160" y1="145" x2="120" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="120" y1="145" x2="120" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <!-- Ground symbol -->
+                                            <line x1="110" y1="165" x2="130" y2="165" stroke="#f8fafc" stroke-width="2"/>
+                                            <line x1="114" y1="170" x2="126" y2="170" stroke="#f8fafc" stroke-width="1.5"/>
+                                            <line x1="118" y1="175" x2="122" y2="175" stroke="#f8fafc" stroke-width="1"/>
+                                            
+                                            <!-- Input branch with resistor Rin -->
+                                            <line x1="30" y1="105" x2="65" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="65" y="97" width="35" height="16" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="82.5" y="108" fill="#3b82f6" font-family="'Outfit'" font-size="9" text-anchor="middle" font-weight="bold">Rin</text>
+                                            <line x1="100" y1="105" x2="160" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="25" y="120" fill="#94a3b8" font-family="'Outfit'" font-size="10.5" font-weight="bold">Vin</text>
+                                            <circle cx="30" cy="105" r="3" fill="#f8fafc"/>
+                                            
+                                            <!-- Virtual Ground Node Summing Junction -->
+                                            <circle cx="130" cy="105" r="4" fill="#ef4444"/>
+                                            <text x="130" y="120" fill="#ef4444" font-family="'Inter'" font-size="8.5" text-anchor="middle" font-weight="bold">V⁻=0V</text>
+                                            
+                                            <!-- Feedback path with resistor Rf -->
+                                            <line x1="130" y1="105" x2="130" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="130" y1="55" x2="155" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="155" y="47" width="35" height="16" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+                                            <text x="172.5" y="58" fill="#f59e0b" font-family="'Outfit'" font-size="9" text-anchor="middle" font-weight="bold">Rf</text>
+                                            <line x1="190" y1="55" x2="260" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="260" y1="55" x2="260" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Output wire -->
+                                            <line x1="240" y1="125" x2="310" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="315" y="130" fill="#3b82f6" font-family="'Outfit'" font-size="11.5" font-weight="bold">Vout</text>
+                                        </g>
+
+                                        <!-- Panel B: Non-Inverting Amplifier Circuit -->
+                                        <g transform="translate(420, 60)">
+                                            <rect width="365" height="230" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="20" y="25" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">Non-Inverting Amplifier (Gain: 1 + Rf/R1)</text>
+                                            
+                                            <!-- Op-amp Symbol -->
+                                            <path d="M 160,85 L 240,125 L 160,165 Z" fill="#10b981" fill-opacity="0.05" stroke="#10b981" stroke-width="2"/>
+                                            <text x="170" y="110" fill="#ef4444" font-family="'Inter'" font-size="18" font-weight="bold">-</text>
+                                            <text x="170" y="152" fill="#10b981" font-family="'Inter'" font-size="16" font-weight="bold">+</text>
+                                            
+                                            <!-- Input at Non-Inverting Terminal -->
+                                            <line x1="30" y1="145" x2="160" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="25" y="160" fill="#94a3b8" font-family="'Outfit'" font-size="10.5" font-weight="bold">Vin</text>
+                                            <circle cx="30" cy="145" r="3" fill="#f8fafc"/>
+                                            
+                                            <!-- Feedback path at inverting terminal -->
+                                            <line x1="160" y1="105" x2="120" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="120" y1="105" x2="120" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="120" y1="55" x2="145" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="145" y="47" width="35" height="16" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+                                            <text x="162.5" y="58" fill="#f59e0b" font-family="'Outfit'" font-size="9" text-anchor="middle" font-weight="bold">Rf</text>
+                                            <line x1="180" y1="55" x2="260" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="260" y1="55" x2="260" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- R1 resistor to ground from Node -->
+                                            <line x1="120" y1="105" x2="120" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="103" y="175" width="34" height="20" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="120" y="188" fill="#3b82f6" font-family="'Outfit'" font-size="9" text-anchor="middle" font-weight="bold">R1</text>
+                                            <line x1="120" y1="195" x2="120" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <!-- Ground -->
+                                            <line x1="110" y1="205" x2="130" y2="205" stroke="#f8fafc" stroke-width="2"/>
+                                            <line x1="114" y1="210" x2="126" y2="210" stroke="#f8fafc" stroke-width="1.5"/>
+                                            
+                                            <!-- Output -->
+                                            <line x1="240" y1="125" x2="310" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="315" y="130" fill="#3b82f6" font-family="'Outfit'" font-size="11.5" font-weight="bold">Vout</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <ol class="styled-list">
+                                    <li><strong>Inverting Amplifier:</strong> The input signal is fed through an input resistor $R_{in}$ to the inverting input terminal ($-$), while the non-inverting input terminal ($+$) is grounded. A feedback resistor $R_f$ is placed between output and the inverting input.
+                                        <div class="formula-box" style="margin: 10px 0; padding: 10px; background: rgba(59, 130, 246, 0.05); border-left: 3px solid #3b82f6; border-radius: 4px;">
+                                            $$V_{out} = -\left(\frac{R_f}{R_{in}}\right)V_{in}$$
+                                        </div>
+                                        The negative sign denotes a **180-degree electrical phase shift** between the input and output waveforms. 
+                                        <p style="margin-top: 8px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Physics & Input Impedance:</em> Since the inverting terminal is held at virtual ground ($V^- = 0\ \text{V}$), the input impedance of this configuration is strictly determined by the external input resistor, i.e., $Z_{in} = R_{in}$. This relatively low input impedance can load down weak signal sources, which is a major design consideration.
+                                        </p>
+                                    </li>
+                                    <li><strong>Non-Inverting Amplifier:</strong> The input signal is applied directly to the non-inverting input ($+$), while the inverting terminal is connected to a feedback resistor divider network ($R_f$ and $R_1$) connected to Ground.
+                                        <div class="formula-box" style="margin: 10px 0; padding: 10px; background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; border-radius: 4px;">
+                                            $$V_{out} = \left(1 + \frac{R_f}{R_1}\right)V_{in}$$
+                                        </div>
+                                        The output signal remains **exactly in phase** (zero phase shift) with the input signal.
+                                        <p style="margin-top: 8px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Physics & Input Impedance:</em> Because the input signal is applied directly to the non-inverting gate, the input impedance of this circuit is theoretically infinite ($Z_{in} \to \infty$ in the ideal case, and $10^9\ \Omega$ to $10^{12}\ \Omega$ in practical FET-input designs). It is highly favored for amplifying weak, high-impedance sensors without loading effects.
+                                        </p>
+                                    </li>
+                                    <li><strong>Voltage Follower (Unity Gain Buffer):</strong> A special case of the non-inverting amplifier where the feedback path is a direct short-circuit ($R_f = 0$) and the resistor to ground is completely removed ($R_1 = \infty$).
+                                        <div class="formula-box" style="margin: 10px 0; padding: 10px; background: rgba(245, 158, 11, 0.05); border-left: 3px solid #f59e0b; border-radius: 4px;">
+                                            $$V_{out} = V_{in} \quad (\text{Gain } A_v = 1)$$
+                                        </div>
+                                        <p style="margin-top: 8px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Impedance Isolation & Buffer Action:</em> The voltage follower possesses an **extremely high input resistance** (near infinity) and an **extremely low output resistance** (near zero). This makes it the ultimate impedance-matching isolation buffer. It isolates a high-impedance sensor (which would otherwise drop its voltage when loaded) from a low-impedance circuit, passing the voltage with unity gain while supplying the necessary output current from the op-amp's power rails.
+                                        </p>
+                                    </li>
+                                    <li><strong>Summing Amplifier (Inverting Adder):</strong> An inverting configuration that uses multiple parallel input resistors connected to the inverting input terminal (the summing junction).
+                                        <div class="formula-box" style="margin: 10px 0; padding: 10px; background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; border-radius: 4px;">
+                                            $$V_{out} = -\left(\frac{R_f}{R_1}V_1 + \frac{R_f}{R_2}V_2 + \frac{R_f}{R_3}V_3\right)$$
+                                        </div>
+                                        <p style="margin-top: 8px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Summing Node & Channel Isolation:</em> The key to the summing amplifier is the **Virtual Ground Summing Node** ($V^- = 0\ \text{V}$). Since this node is firmly held at zero volts, the currents in each input branch ($I_1 = V_1/R_1$, $I_2 = V_2/R_2$, etc.) depend solely on their individual input voltages and input resistors. There is **zero interaction or crosstalk between the inputs**, meaning each channel is perfectly isolated.
+                                        </p>
+                                        <p style="margin-top: 5px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Special Cases:</em>
+                                            <br>&bull; **True Summing Adder:** If all resistors are matched ($R_1 = R_2 = R_3 = R_f = R$), the output becomes the direct inverted sum: $V_{out} = -(V_1 + V_2 + V_3)$.
+                                            <br>&bull; **Averaging Circuit:** If all input resistors are matched to $R$, and the feedback resistor is set to $R_f = R/n$ (where $n$ is the number of inputs), the output is the negative average of the inputs: $V_{out} = -\frac{V_1 + V_2 + V_3}{3}$.
+                                            <br>&bull; **Scaling / Weighted Adder:** By selecting unequal input resistors, different weights can be assigned to different inputs, which forms the fundamental basis of binary-weighted Digital-to-Analog Converters (DACs).
+                                        </p>
+                                    </li>
+                                    <li><strong>Difference (Differential / Subtracting) Amplifier:</strong> Amplifies strictly the difference between two input signals while completely rejecting voltages common to both inputs.
+                                        <div class="formula-box" style="margin: 10px 0; padding: 10px; background: rgba(139, 92, 246, 0.05); border-left: 3px solid #8b5cf6; border-radius: 4px;">
+                                            $$V_{out} = \frac{R_f}{R_1}(V_2 - V_1)$$
+                                        </div>
+                                        <p style="margin-top: 8px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Balanced Resistor Condition:</em> To obtain the simple differential equation above, the external resistor networks must be balanced. If the inverting path has resistors $R_1$ (input) and $R_f$ (feedback), and the non-inverting path has resistors $R_3$ (input) and $R_2$ (to ground), we must satisfy the balance ratio:
+                                            $$\frac{R_f}{R_1} = \frac{R_2}{R_3}$$
+                                        </p>
+                                        <p style="margin-top: 5px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Common-Mode Noise & CMRR:</em> If the resistors are perfectly matched, any noise present on both $V_1$ and $V_2$ simultaneously (common-mode signal, $V_{cm}$) is completely cancelled out, yielding a high Common-Mode Rejection Ratio (CMRR). Even a minor mismatch of $0.1\%$ in resistor tolerance can severely degrade the CMRR, causing common-mode noise to bleed into the output.
+                                        </p>
+                                        <p style="margin-top: 5px; font-size: 13.5px; color: #94a3b8;">
+                                            <em>Loading Limitation:</em> A classic drawback of the simple differential amplifier is that its input impedance on both channels is relatively low and asymmetric. To solve this, practical high-precision systems use a **3-Op-Amp Instrumentation Amplifier** configuration, which buffers both inputs with high-impedance voltage followers prior to the differential stage.
+                                        </p>
+                                    </li>
+                                </ol>
+
+                                <!-- SVG 4: ARITHMETIC & BUFFER GATES -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 900 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-op)"/>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Voltage Follower, Summing Adder, and Differential Subtractor Circuits</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Three key arithmetic feedback layouts forming the core mathematical logic operations of operational amplifiers.</text>
+
+                                        <!-- Panel A: Voltage Follower -->
+                                        <g transform="translate(15, 65)">
+                                            <rect width="260" height="235" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="130" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">1. Voltage Follower (Gain: 1)</text>
+                                            
+                                            <!-- Op-amp symbol -->
+                                            <path d="M 100,75 L 170,115 L 100,155 Z" fill="#3b82f6" fill-opacity="0.05" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="108" y="98" fill="#ef4444" font-family="'Inter'" font-size="15" font-weight="bold">-</text>
+                                            <text x="108" y="138" fill="#10b981" font-family="'Inter'" font-size="13" font-weight="bold">+</text>
+                                            
+                                            <!-- Input directly to Non-inverting -->
+                                            <line x1="20" y1="135" x2="100" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <circle cx="20" cy="135" r="3" fill="#f8fafc"/>
+                                            <text x="18" y="152" fill="#94a3b8" font-family="'Outfit'" font-size="10" font-weight="bold">Vin</text>
+                                            
+                                            <!-- Output wire -->
+                                            <line x1="170" y1="115" x2="225" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <circle cx="225" cy="115" r="3" fill="#f8fafc"/>
+                                            <text x="232" y="118" fill="#3b82f6" font-family="'Outfit'" font-size="10.5" font-weight="bold">Vout</text>
+                                            
+                                            <!-- Direct feedback to Inverting -->
+                                            <line x1="80" y1="95" x2="80" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="80" y1="55" x2="195" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="195" y1="55" x2="195" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="80" y1="95" x2="100" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <text x="130" y="195" fill="#94a3b8" font-family="'Inter'" font-size="9" text-anchor="middle">Zin = ∞ , Zout = 0</text>
+                                            <text x="130" y="212" fill="#3b82f6" font-family="'Outfit'" font-size="11" text-anchor="middle" font-weight="bold">Vout = Vin</text>
+                                        </g>
+
+                                        <!-- Panel B: Summing Amplifier (Adder) -->
+                                        <g transform="translate(295, 65)">
+                                            <rect width="295" height="235" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="147" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">2. Summing Amplifier (Inverting)</text>
+                                            
+                                            <!-- Op-amp symbol -->
+                                            <path d="M 130,85 L 200,125 L 130,165 Z" fill="#ef4444" fill-opacity="0.05" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="138" y="108" fill="#ef4444" font-family="'Inter'" font-size="15" font-weight="bold">-</text>
+                                            <text x="138" y="148" fill="#10b981" font-family="'Inter'" font-size="13" font-weight="bold">+</text>
+                                            
+                                            <!-- Three input branches -->
+                                            <!-- Branch 1 (V1) -->
+                                            <line x1="20" y1="70" x2="45" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="45" y="63" width="25" height="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.2"/>
+                                            <text x="57" y="73" fill="#3b82f6" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R1</text>
+                                            <line x1="70" y1="70" x2="95" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="10" y="73" fill="#94a3b8" font-family="'Inter'" font-size="8.5" font-weight="bold">V1</text>
+                                            
+                                            <!-- Branch 2 (V2) -->
+                                            <line x1="20" y1="105" x2="45" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="45" y="98" width="25" height="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.2"/>
+                                            <text x="57" y="108" fill="#3b82f6" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R2</text>
+                                            <line x1="70" y1="105" x2="95" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="10" y="108" fill="#94a3b8" font-family="'Inter'" font-size="8.5" font-weight="bold">V2</text>
+                                            
+                                            <!-- Branch 3 (V3) -->
+                                            <line x1="20" y1="140" x2="45" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="45" y="133" width="25" height="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.2"/>
+                                            <text x="57" y="143" fill="#3b82f6" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R3</text>
+                                            <line x1="70" y1="140" x2="95" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="10" y="143" fill="#94a3b8" font-family="'Inter'" font-size="8.5" font-weight="bold">V3</text>
+                                            
+                                            <!-- Junction connecting all three inputs to Inverting input -->
+                                            <line x1="95" y1="70" x2="95" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="95" y1="105" x2="130" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <circle cx="95" cy="105" r="3" fill="#ef4444"/>
+                                            
+                                            <!-- Feedback resistor Rf -->
+                                            <line x1="105" y1="105" x2="105" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="105" y1="55" x2="125" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="125" y="47" width="30" height="16" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.2"/>
+                                            <text x="140" y="58" fill="#f59e0b" font-family="'Outfit'" font-size="8" text-anchor="middle" font-weight="bold">Rf</text>
+                                            <line x1="155" y1="55" x2="220" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="220" y1="55" x2="220" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Non-inverting Grounded -->
+                                            <line x1="130" y1="145" x2="110" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="110" y1="145" x2="110" y2="160" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="100" y1="160" x2="120" y2="160" stroke="#f8fafc" stroke-width="2"/>
+                                            
+                                            <!-- Output -->
+                                            <line x1="200" y1="125" x2="245" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="250" y="130" fill="#3b82f6" font-family="'Outfit'" font-size="10.5" font-weight="bold">Vout</text>
+                                            
+                                            <text x="147" y="212" fill="#3b82f6" font-family="'Outfit'" font-size="9.5" text-anchor="middle" font-weight="bold">Vout = -Rf/R · (V1+V2+V3)</text>
+                                        </g>
+
+                                        <!-- Panel C: Subtracting Amplifier (Difference) -->
+                                        <g transform="translate(605, 65)">
+                                            <rect width="280" height="235" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="140" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">3. Subtracting Amplifier (Differential)</text>
+                                            
+                                            <!-- Op-amp symbol -->
+                                            <path d="M 130,85 L 200,125 L 130,165 Z" fill="#ec4899" fill-opacity="0.05" stroke="#ec4899" stroke-width="1.5"/>
+                                            <text x="138" y="108" fill="#ef4444" font-family="'Inter'" font-size="15" font-weight="bold">-</text>
+                                            <text x="138" y="148" fill="#10b981" font-family="'Inter'" font-size="13" font-weight="bold">+</text>
+                                            
+                                            <!-- Inverting input branch (V1) -->
+                                            <line x1="20" y1="105" x2="45" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="45" y="97" width="25" height="16" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.2"/>
+                                            <text x="57" y="108" fill="#3b82f6" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R1</text>
+                                            <line x1="70" y1="105" x2="130" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="10" y="108" fill="#94a3b8" font-family="'Inter'" font-size="8.5" font-weight="bold">V1</text>
+                                            
+                                            <!-- Feedback path resistor R2 -->
+                                            <line x1="100" y1="105" x2="100" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="100" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="120" y="47" width="30" height="16" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.2"/>
+                                            <text x="135" y="58" fill="#f59e0b" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R2</text>
+                                            <line x1="150" y1="55" x2="220" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="220" y1="55" x2="220" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Non-inverting input branch (V2) -->
+                                            <line x1="20" y1="145" x2="45" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="45" y="137" width="25" height="16" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.2"/>
+                                            <text x="57" y="148" fill="#3b82f6" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R1</text>
+                                            <line x1="70" y1="145" x2="130" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="10" y="148" fill="#94a3b8" font-family="'Inter'" font-size="8.5" font-weight="bold">V2</text>
+                                            
+                                            <!-- Voltage divider resistor R2 to Ground from Non-inverting -->
+                                            <line x1="95" y1="145" x2="95" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="80" y="185" width="30" height="20" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.2"/>
+                                            <text x="95" y="197" fill="#f59e0b" font-family="'Outfit'" font-size="7.5" text-anchor="middle" font-weight="bold">R2</text>
+                                            <line x1="95" y1="205" x2="95" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="85" y1="215" x2="105" y2="215" stroke="#f8fafc" stroke-width="2"/>
+                                            
+                                            <!-- Output -->
+                                            <line x1="200" y1="125" x2="245" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <text x="250" y="130" fill="#3b82f6" font-family="'Outfit'" font-size="10.5" font-weight="bold">Vout</text>
+                                            
+                                            <text x="140" y="212" fill="#3b82f6" font-family="'Outfit'" font-size="9.5" text-anchor="middle" font-weight="bold">Vout = R2/R1 · (V2 - V1)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <p>
+                                    Replacing resistors with capacitors inside the feedback network creates circuits capable of performing calculus operations (integration and differentiation) on voltage signals.
+                                </p>
+
+                                <!-- SVG 3: INTEGRATOR & DIFFERENTIATOR W/ WAVEFORMS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="340" viewBox="0 0 800 340" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-op)"/>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Mathematical Calculus Circuits (Integrator &amp; Differentiator)</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Illustrating resistor-capacitor (RC) substitutions and input-output waveform translations.</text>
+
+                                        <!-- Panel A: Integrator Circuit & Waveforms -->
+                                        <g transform="translate(15, 60)">
+                                            <rect width="365" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="20" y="25" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold">1. Op-Amp Integrator (Capacitor in Feedback)</text>
+                                            
+                                            <!-- Op-amp symbol -->
+                                            <path d="M 140,75 L 210,115 L 140,155 Z" fill="#10b981" fill-opacity="0.05" stroke="#10b981" stroke-width="1.5"/>
+                                            <text x="148" y="98" fill="#ef4444" font-family="'Inter'" font-size="15" font-weight="bold">-</text>
+                                            <text x="148" y="138" fill="#10b981" font-family="'Inter'" font-size="13" font-weight="bold">+</text>
+                                            
+                                            <!-- Inverting input R -->
+                                            <line x1="20" y1="95" x2="50" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="50" y="87" width="30" height="16" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="65" y="98" fill="#3b82f6" font-family="'Outfit'" font-size="9" text-anchor="middle" font-weight="bold">R</text>
+                                            <line x1="80" y1="95" x2="140" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Non-inverting Grounded -->
+                                            <line x1="140" y1="135" x2="110" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="110" y1="135" x2="110" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="100" y1="150" x2="120" y2="150" stroke="#f8fafc" stroke-width="2"/>
+                                            
+                                            <!-- Capacitor in Feedback path -->
+                                            <line x1="115" y1="95" x2="115" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="115" y1="45" x2="135" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <!-- Capacitor plates -->
+                                            <line x1="135" y1="35" x2="135" y2="55" stroke="#10b981" stroke-width="2.5"/>
+                                            <line x1="141" y1="35" x2="141" y2="55" stroke="#10b981" stroke-width="2.5"/>
+                                            <text x="138" y="28" fill="#10b981" font-family="'Outfit'" font-size="10.5" text-anchor="middle" font-weight="bold">C</text>
+                                            
+                                            <line x1="141" y1="45" x2="230" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="230" y1="45" x2="230" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="210" y1="115" x2="260" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Small Waveform plots below -->
+                                            <g transform="translate(40, 165)">
+                                                <rect width="280" height="70" rx="4" fill="#0f172a" stroke="#334155"/>
+                                                <!-- Axes -->
+                                                <line x1="10" y1="35" x2="120" y2="35" stroke="#475569" stroke-width="1"/>
+                                                <line x1="150" y1="35" x2="260" y2="35" stroke="#475569" stroke-width="1"/>
+                                                <text x="65" y="12" fill="#94a3b8" font-family="'Inter'" font-size="7.5" text-anchor="middle">Input (Square)</text>
+                                                <text x="205" y="12" fill="#94a3b8" font-family="'Inter'" font-size="7.5" text-anchor="middle">Output (Triangular)</text>
+                                                
+                                                <!-- Square Wave Input -->
+                                                <path d="M 20,35 H 40 V 20 H 70 V 50 H 100 V 35" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+                                                <!-- Triangular Wave Output -->
+                                                <path d="M 160,35 L 180,50 L 210,20 L 240,50 L 250,35" fill="none" stroke="#10b981" stroke-width="1.5"/>
+                                            </g>
+                                        </g>
+
+                                        <!-- Panel B: Differentiator Circuit & Waveforms -->
+                                        <g transform="translate(420, 60)">
+                                            <rect width="365" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="20" y="25" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold">2. Op-Amp Differentiator (Capacitor at Input)</text>
+                                            
+                                            <!-- Op-amp symbol -->
+                                            <path d="M 140,75 L 210,115 L 140,155 Z" fill="#ef4444" fill-opacity="0.05" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="148" y="98" fill="#ef4444" font-family="'Inter'" font-size="15" font-weight="bold">-</text>
+                                            <text x="148" y="138" fill="#10b981" font-family="'Inter'" font-size="13" font-weight="bold">+</text>
+                                            
+                                            <!-- Capacitor at Input path -->
+                                            <line x1="20" y1="95" x2="45" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="45" y1="85" x2="45" y2="105" stroke="#10b981" stroke-width="2.5"/>
+                                            <line x1="51" y1="85" x2="51" y2="105" stroke="#10b981" stroke-width="2.5"/>
+                                            <text x="48" y="78" fill="#10b981" font-family="'Outfit'" font-size="10.5" text-anchor="middle" font-weight="bold">C</text>
+                                            <line x1="51" y1="95" x2="140" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Non-inverting Grounded -->
+                                            <line x1="140" y1="135" x2="110" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="110" y1="135" x2="110" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="100" y1="150" x2="120" y2="150" stroke="#f8fafc" stroke-width="2"/>
+                                            
+                                            <!-- Resistor in Feedback path -->
+                                            <line x1="115" y1="95" x2="115" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="115" y1="45" x2="145" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <rect x="145" y="37" width="30" height="16" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="160" y="48" fill="#3b82f6" font-family="'Outfit'" font-size="9" text-anchor="middle" font-weight="bold">Rf</text>
+                                            <line x1="175" y1="45" x2="230" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="230" y1="45" x2="230" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                                            <line x1="210" y1="115" x2="260" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                                            
+                                            <!-- Small Waveform plots below -->
+                                            <g transform="translate(40, 165)">
+                                                <rect width="280" height="70" rx="4" fill="#0f172a" stroke="#334155"/>
+                                                <!-- Axes -->
+                                                <line x1="10" y1="35" x2="120" y2="35" stroke="#475569" stroke-width="1"/>
+                                                <line x1="150" y1="35" x2="260" y2="35" stroke="#475569" stroke-width="1"/>
+                                                <text x="65" y="12" fill="#94a3b8" font-family="'Inter'" font-size="7.5" text-anchor="middle">Input (Triangular)</text>
+                                                <text x="205" y="12" fill="#94a3b8" font-family="'Inter'" font-size="7.5" text-anchor="middle">Output (Square)</text>
+                                                
+                                                <!-- Triangular Wave Input -->
+                                                <path d="M 20,35 L 45,15 L 70,50 L 95,15 L 105,35" fill="none" stroke="#10b981" stroke-width="1.5"/>
+                                                <!-- Square Wave Output -->
+                                                <path d="M 160,35 H 175 V 50 H 200 V 20 H 225 V 35" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <ul class="styled-list">
+                                    <li><strong>Integrator:</strong> Constructed by placing a capacitor $C$ in the feedback loop and a resistor $R$ at the input. The current flowing through the input resistor charges the feedback capacitor:
+                                        $$V_{out}(t) = -\frac{1}{RC}\int_{0}^{t} V_{in}(\tau)d\tau + V_{out}(0)$$
+                                        *Waveform Transformation:* Integrating a **Square Wave** produces a highly linear **Triangular Wave** output. Integrating a **Sine Wave** yields a **Cosine Wave** ($90^\circ$ phase shift).
+                                    </li>
+                                    <li><strong>Differentiator:</strong> Constructed by placing a capacitor $C$ in the input branch and a resistor $R_f$ in the feedback loop. The output voltage is directly proportional to the rate of change of the input signal:
+                                        $$V_{out}(t) = -R_f C \frac{dV_{in}(t)}{dt}$$
+                                        *Waveform Transformation:* Differentiating a **Triangular Wave** produces a **Square Wave** output. Differentiating a **Square Wave** results in sharp positive/negative **impulses (spikes)** at the transition boundaries.
+                                    </li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Practical Stability Issues:</strong> In a practical differentiator circuit, high-frequency noise is amplified significantly because capacitive reactance ($X_C = 1/2\pi f C$) drops to zero at high frequencies, raising the high-frequency gain. To prevent oscillation, a small resistor is placed in series with the input capacitor.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                The formulas listed below represent the mathematical backbone of Operational Amplifier applications. Memorizing these is crucial for competitive PG-TRB exam problems.
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Inverting Closed-Loop Gain</td>
+                                            <td class="formula-cell"><span class="formula">\(A_v = -\frac{R_f}{R_{in}}\)</span></td>
+                                            <td>Gain of inverting amplifier. Negative sign represents a 180° phase inversion.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Non-Inverting Closed-Loop Gain</td>
+                                            <td class="formula-cell"><span class="formula">\(A_v = 1 + \frac{R_f}{R_1}\)</span></td>
+                                            <td>Gain of non-inverting amplifier. Signal remains fully in phase.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Slew Rate Distortion Limit</td>
+                                            <td class="formula-cell"><span class="formula">\(SR = 2\pi f_{\text{max}} V_p\)</span></td>
+                                            <td>Calculates maximum distortionless frequency for peak output voltage \(V_p\).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Summing Inverting Output</td>
+                                            <td class="formula-cell"><span class="formula">\(V_{\text{out}} = -\left(\frac{R_f}{R_1}V_1 + \frac{R_f}{R_2}V_2 + \frac{R_f}{R_3}V_3\right)\)</span></td>
+                                            <td>Weighted summing amplifier output for three independent voltages.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Differential Gain</td>
+                                            <td class="formula-cell"><span class="formula">\(V_{\text{out}} = \frac{R_2}{R_1}(V_2 - V_1)\)</span></td>
+                                            <td>Differential amplifier subtraction (assumes matched resistor pairs).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Integrator Output Voltage</td>
+                                            <td class="formula-cell"><span class="formula">\(V_{\text{out}} = -\frac{1}{RC}\int_{0}^{t} V_{\text{in}} dt\)</span></td>
+                                            <td>Calculus integration output in time-domain.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Differentiator Output Voltage</td>
+                                            <td class="formula-cell"><span class="formula">\(V_{\text{out}} = -R_f C \frac{dV_{\text{in}}}{dt}\)</span></td>
+                                            <td>Calculus differentiation output. Proportional to rate of change.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- DERIVATION 4.1: INVERTING AMPLIFIER CLOSED-LOOP GAIN -->
+                            <div class="derivation-box" id="derivation-inverting">
+                                <h4 class="derivation-title">Derivation 4.1: Closed-Loop Gain of Inverting Amplifier</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The closed-loop gain $A_v = -R_f/R_{in}$ using KCL and the virtual ground approximation.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Apply the ideal input constraint of the op-amp: input resistance $R_{in} = \infty$. This implies that no physical current can enter the inverting terminal $V^-$:</p>
+                                        $$I^- = 0$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Apply the virtual ground concept: since the non-inverting terminal $V^+$ is physically connected to ground ($V^+ = 0\ \text{V}$), the inverting terminal is driven to $0\ \text{V}$:</p>
+                                        $$V^- = V^+ = 0\ \text{V}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Apply Kirchhoff's Current Law (KCL) at the summing node $V^-$: the input current $I_{in}$ entering the node must equal the feedback current $I_f$ leaving the node:</p>
+                                        $$I_{in} = I_f + I^- \implies I_{in} = I_f \quad (\text{since } I^- = 0)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Express $I_{in}$ and $I_f$ using Ohm's Law in terms of terminal potentials:</p>
+                                        $$I_{in} = \frac{V_{in} - V^-}{R_{in}} \quad \text{and} \quad I_f = \frac{V^- - V_{out}}{R_f}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Substitute $V^- = 0\ \text{V}$ (Virtual Ground):</p>
+                                        $$\frac{V_{in} - 0}{R_{in}} = \frac{0 - V_{out}}{R_f} \implies \frac{V_{in}}{R_{in}} = -\frac{V_{out}}{R_f}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 6:</span>
+                                        <p>Rearrange the terms to find the ratio of output voltage to input voltage:</p>
+                                        $$A_v = \frac{V_{out}}{V_{in}} = -\frac{R_f}{R_{in}}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The closed-loop gain is defined strictly by the external feedback resistor ratio.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.2: NON-INVERTING AMPLIFIER CLOSED-LOOP GAIN -->
+                            <div class="derivation-box" id="derivation-noninverting">
+                                <h4 class="derivation-title">Derivation 4.2: Closed-Loop Gain of Non-Inverting Amplifier</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The closed-loop gain $A_v = 1 + R_f/R_1$.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Since input current is zero ($I^- = 0$), the feedback path from $V_{out}$ through $R_f$ and $R_1$ to Ground forms a standard unloaded **voltage divider**. The potential at node $V^-$ is:</p>
+                                        $$V^- = V_{out} \left(\frac{R_1}{R_1 + R_f}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Apply the virtual short concept: the differential input is zero, meaning $V^- = V^+$. Since input signal $V_{in}$ is applied directly to $V^+$:</p>
+                                        $$V^- = V^+ = V_{in}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Equate the expressions for $V^-$ from Step 1 and Step 2:</p>
+                                        $$V_{in} = V_{out} \left(\frac{R_1}{R_1 + R_f}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Solve for the closed-loop gain ratio $V_{out}/V_{in}$:</p>
+                                        $$A_v = \frac{V_{out}}{V_{in}} = \frac{R_1 + R_f}{R_1}$$
+                                        $$A_v = \frac{R_1}{R_1} + \frac{R_f}{R_1} \implies A_v = 1 + \frac{R_f}{R_1}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The non-inverting closed-loop gain is always positive and $\ge 1$.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.3: INTEGRATOR -->
+                            <div class="derivation-box" id="derivation-integrator">
+                                <h4 class="derivation-title">Derivation 4.3: Dynamic Integral Output of Op-Amp Integrator</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The time-domain output equation for an op-amp integrator.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Apply KCL at the inverting node $V^-$. Since $I^- = 0$ due to infinite input resistance:</p>
+                                        $$I_{in}(t) = I_C(t)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Ohm's Law gives the current through the input resistor $R$ (using virtual ground $V^- = 0\ \text{V}$):</p>
+                                        $$I_{in}(t) = \frac{V_{in}(t) - V^-}{R} = \frac{V_{in}(t)}{R}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Express the current through the feedback capacitor $C$ using the fundamental capacitive relation $I_C(t) = C \frac{dV_C}{dt}$ (where voltage across capacitor is $V_C(t) = V^- - V_{out}(t)$):</p>
+                                        $$I_C(t) = C \frac{d(V^- - V_{out}(t))}{dt} = -C \frac{dV_{out}(t)}{dt} \quad (\text{since } V^- = 0)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Equate the currents from Step 2 and Step 3:</p>
+                                        $$\frac{V_{in}(t)}{R} = -C \frac{dV_{out}(t)}{dt} \implies \frac{dV_{out}(t)}{dt} = -\frac{1}{RC}V_{in}(t)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Integrate both sides with respect to time from $0$ to $t$:</p>
+                                        $$\int_{0}^{t} \frac{dV_{out}(\tau)}{d\tau} d\tau = -\frac{1}{RC}\int_{0}^{t} V_{in}(\tau) d\tau$$
+                                        $$V_{out}(t) - V_{out}(0) = -\frac{1}{RC}\int_{0}^{t} V_{in}(\tau) d\tau$$
+                                        $$V_{out}(t) = -\frac{1}{RC}\int_{0}^{t} V_{in}(\tau) d\tau + V_{out}(0)$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The output voltage is the scaled integral of the input signal.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.4: SUMMING AMPLIFIER -->
+                            <div class="derivation-box" id="derivation-summing">
+                                <h4 class="derivation-title">Derivation 4.4: Output Equation of Inverting Summing Amplifier</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The generalized output voltage formula $V_{out} = -\left(\frac{R_f}{R_1}V_1 + \frac{R_f}{R_2}V_2 + \frac{R_f}{R_3}V_3\right)$ using KCL and the virtual ground approximation.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Apply the ideal input constraint: the input currents entering both op-amp terminals are zero ($I^- = 0$, $I^+ = 0$) due to infinite input resistance $R_{in} = \infty$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Apply the virtual ground concept: since the non-inverting terminal $V^+$ is physically grounded ($V^+ = 0\ \text{V}$), the negative feedback loop forces the inverting summing junction $V^-$ to the same potential:</p>
+                                        $$V^- = V^+ = 0\ \text{V}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Apply Kirchhoff's Current Law (KCL) at the inverting summing node $V^-$. The sum of the currents entering the node from the parallel input paths must equal the feedback current leaving the node toward the output:</p>
+                                        $$I_1 + I_2 + I_3 = I_f + I^- \implies I_1 + I_2 + I_3 = I_f \quad (\text{since } I^- = 0)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Express each branch current using Ohm's Law in terms of node potentials:</p>
+                                        $$I_1 = \frac{V_1 - V^-}{R_1}, \quad I_2 = \frac{V_2 - V^-}{R_2}, \quad I_3 = \frac{V_3 - V^-}{R_3}, \quad I_f = \frac{V^- - V_{out}}{R_f}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Substitute the virtual ground value $V^- = 0\ \text{V}$ into the equations:</p>
+                                        $$\frac{V_1 - 0}{R_1} + \frac{V_2 - 0}{R_2} + \frac{V_3 - 0}{R_3} = \frac{0 - V_{out}}{R_f}$$
+                                        $$\frac{V_1}{R_1} + \frac{V_2}{R_2} + \frac{V_3}{R_3} = -\frac{V_{out}}{R_f}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 6:</span>
+                                        <p>Multiply both sides by $R_f$ to solve for $V_{out}$:</p>
+                                        $$V_{out} = -R_f \left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \frac{V_3}{R_3}\right) \implies V_{out} = -\left(\frac{R_f}{R_1}V_1 + \frac{R_f}{R_2}V_2 + \frac{R_f}{R_3}V_3\right)$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The output voltage is the weighted, inverted sum of the individual input voltages.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.5: SUBTRACTING AMPLIFIER -->
+                            <div class="derivation-box" id="derivation-subtractor">
+                                <h4 class="derivation-title">Derivation 4.5: Output Equation of Subtracting (Differential) Amplifier</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The output voltage $V_{out} = \frac{R_f}{R_1}(V_2 - V_1)$ under the balanced resistor ratio condition $\frac{R_f}{R_1} = \frac{R_2}{R_3}$.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>We use the **Superposition Theorem** by analyzing the response to each input source individually while setting the other input source to ground.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p><strong>Case 1: Inverting Input Active ($V_1$ active, $V_2 = 0\ \text{V}$ Grounded)</strong>. Since $V_2 = 0$, the non-inverting terminal is grounded through the $R_2, R_3$ divider, meaning $V^+ = 0\ \text{V}$. The circuit behaves as a standard inverting amplifier: </p>
+                                        $$V_{out1} = -\left(\frac{R_f}{R_1}\right)V_1$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p><strong>Case 2: Non-Inverting Input Active ($V_2$ active, $V_1 = 0\ \text{V}$ Grounded)</strong>. Since the inverting gate input is at ground ($V_1 = 0\ \text{V}$), the circuit forms a standard non-inverting amplifier with a voltage divider at the non-inverting terminal. First, determine the potential $V^+$ at the non-inverting node using the voltage divider formula:</p>
+                                        $$V^+ = V_2 \left(\frac{R_2}{R_3 + R_2}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>The closed-loop gain of a non-inverting amplifier applied to $V^+$ gives the Case 2 output $V_{out2}$:</p>
+                                        $$V_{out2} = \left(1 + \frac{R_f}{R_1}\right)V^+ = \left(\frac{R_1 + R_f}{R_1}\right) \left[V_2 \left(\frac{R_2}{R_3 + R_2}\right)\right]$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Combine Case 1 and Case 2 outputs to obtain the total output voltage $V_{out}$:</p>
+                                        $$V_{out} = V_{out1} + V_{out2} = -\frac{R_f}{R_1}V_1 + \left(\frac{R_1 + R_f}{R_1}\right) \left(\frac{R_2}{R_3 + R_2}\right)V_2$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 6:</span>
+                                        <p>Apply the **Balanced Resistor Bridge Condition**: we design the circuit such that the ratio of feedback to input resistance is identical on both paths, i.e., $\frac{R_f}{R_1} = \frac{R_2}{R_3}$. Rearranging this yields $R_2 = R_3 \left(\frac{R_f}{R_1}\right)$. Substitute this into the second term of the output equation:</p>
+                                        $$\frac{R_2}{R_3 + R_2} = \frac{R_3 (R_f/R_1)}{R_3 + R_3 (R_f/R_1)} = \frac{R_3 (R_f/R_1)}{R_3 (1 + R_f/R_1)} = \frac{R_f/R_1}{\frac{R_1 + R_f}{R_1}} = \frac{R_f}{R_1 + R_f}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 7:</span>
+                                        <p>Substitute this simplified divider expression back into the Case 2 term:</p>
+                                        $$V_{out2} = \left(\frac{R_1 + R_f}{R_1}\right) \left(\frac{R_f}{R_1 + R_f}\right) V_2 = \frac{R_f}{R_1}V_2$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 8:</span>
+                                        <p>Write the final unified output expression:</p>
+                                        $$V_{out} = -\frac{R_f}{R_1}V_1 + \frac{R_f}{R_1}V_2 \implies V_{out} = \frac{R_f}{R_1}(V_2 - V_1)$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> Under balanced conditions, the output voltage is strictly proportional to the difference between the two input voltages.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.6: VOLTAGE FOLLOWER -->
+                            <div class="derivation-box" id="derivation-follower">
+                                <h4 class="derivation-title">Derivation 4.6: Closed-Loop Gain of Voltage Follower (Unity Buffer)</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The output voltage is exactly equal to the input voltage ($V_{out} = V_{in}$) with closed-loop gain $A_v = 1$.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Derive this as a limiting case of the standard Non-Inverting Amplifier closed-loop gain equation:</p>
+                                        $$A_v = 1 + \frac{R_f}{R_1}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>In a voltage follower configuration, the feedback resistor is replaced with a solid short-circuit, which means the feedback resistance is zero:</p>
+                                        $$R_f = 0\ \Omega$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>The ground-return path resistor is deleted entirely, which is electrically equivalent to an infinite resistance (open-circuit):</p>
+                                        $$R_1 = \infty\ \Omega$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Substitute these boundary values ($R_f = 0$, $R_1 = \infty$) into the non-inverting gain equation:</p>
+                                        $$A_v = 1 + \frac{0}{\infty} = 1 + 0 = 1$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Since closed-loop gain is defined as $A_v = V_{out}/V_{in}$, we have:</p>
+                                        $$\frac{V_{out}}{V_{in}} = 1 \implies V_{out} = V_{in}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The voltage follower passes the voltage directly with a positive unity gain, providing perfect buffer isolation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- EXAMPLE 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        An inverting amplifier is designed with an input resistor $R_{in} = 5\ \text{k}\Omega$. Calculate the required feedback resistor $R_f$ to achieve a closed-loop gain of $-20$. For an input signal $V_{in} = 0.35\ \text{V}$, calculate the resulting output voltage $V_{out}$.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> Input resistor $R_{in} = 5\ \text{k}\Omega = 5000\ \Omega$, closed-loop gain $A_v = -20$, input voltage $V_{in} = 0.35\ \text{V}$.</p>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Solve for the feedback resistor $R_f$ using the inverting gain formula:</p>
+                                        $$A_v = -\frac{R_f}{R_{in}} \implies -20 = -\frac{R_f}{5\ \text{k}\Omega}$$
+                                        $$R_f = 20 \times 5\ \text{k}\Omega = 100\ \text{k}\Omega$$
+                                        <p>Step 2: Calculate the output voltage ($V_{out}$):</p>
+                                        $$V_{out} = A_v \times V_{in}$$
+                                        $$V_{out} = -20 \times 0.35\ \text{V} = -7.0\ \text{V}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The feedback resistor is <strong>\(R_f = 100\ \text{k}\Omega\)</strong> and the output voltage is <strong>\(V_{out} = -7.0\ \text{V}\)</strong>.</p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        An inverting summing amplifier has three inputs: $V_1 = +1.0\ \text{V}$, $V_2 = -0.5\ \text{V}$, and $V_3 = +2.0\ \text{V}$. The corresponding input resistors are $R_1 = 10\ \text{k}\Omega$, $R_2 = 5\ \text{k}\Omega$, and $R_3 = 20\ \text{k}\Omega$. If the feedback resistor is $R_f = 20\ \text{k}\Omega$, calculate the output voltage $V_{out}$.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>Inputs: $V_1 = 1.0\ \text{V}$, $V_2 = -0.5\ \text{V}$, $V_3 = 2.0\ \text{V}$</li>
+                                        <li>Input Resistors: $R_1 = 10\ \text{k}\Omega$, $R_2 = 5\ \text{k}\Omega$, $R_3 = 20\ \text{k}\Omega$</li>
+                                        <li>Feedback Resistor: $R_f = 20\ \text{k}\Omega$</li>
+                                    </ul>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Apply the summing amplifier equation:</p>
+                                        $$V_{out} = -\left(\frac{R_f}{R_1}V_1 + \frac{R_f}{R_2}V_2 + \frac{R_f}{R_3}V_3\right)$$
+                                        <p>Step 2: Substitute the values into the equation:</p>
+                                        $$V_{out} = -\left(\frac{20\ \text{k}\Omega}{10\ \text{k}\Omega}(1.0\ \text{V}) + \frac{20\ \text{k}\Omega}{5\ \text{k}\Omega}(-0.5\ \text{V}) + \frac{20\ \text{k}\Omega}{20\ \text{k}\Omega}(2.0\ \text{V})\right)$$
+                                        <p>Step 3: Simplify each terms inside the parentheses:</p>
+                                        $$V_{out} = -\left(2(1.0\ \text{V}) + 4(-0.5\ \text{V}) + 1(2.0\ \text{V})\right)$$
+                                        $$V_{out} = -\left(2.0\ \text{V} - 2.0\ \text{V} + 2.0\ \text{V}\right)$$
+                                        $$V_{out} = -\left(2.0\ \text{V}\right) = -2.0\ \text{V}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The output voltage is <strong>\(V_{out} = -2.0\ \text{V}\)</strong>.</p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 3 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p><strong>Part A (Slew Rate Limit):</strong> An operational amplifier has a Slew Rate limit of $1.2\ \text{V/}\mu\text{s}$. If the op-amp is configured to amplify an input sinusoidal signal to a peak output voltage of $8\ \text{V}$, calculate the maximum frequency ($f_{\text{max}}$) of the signal that can be reproduced without slew-rate distortion.</p>
+                                    <p><strong>Part B (Integrator DC response):</strong> An ideal integrator has input resistance $R = 50\ \text{k}\Omega$ and feedback capacitor $C = 0.2\ \mu\text{F}$. If a constant DC input voltage of $+2.0\ \text{V}$ is applied to the input at $t=0$, calculate the output voltage at $t = 15\ \text{ms}$, assuming the initial capacitor charge is zero.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    
+                                    <!-- Part A -->
+                                    <p><strong>Part A Calculation:</strong></p>
+                                    <p>Given: $SR = 1.2\ \text{V/}\mu\text{s} = 1.2 \times 10^6\ \text{V/s}$, Peak output $V_p = 8\ \text{V}$.</p>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Write down the Slew Rate frequency relation:</p>
+                                        $$SR = 2\pi f_{\text{max}} V_p$$
+                                        <p>Step 2: Solve for maximum frequency ($f_{\text{max}}$):</p>
+                                        $$f_{\text{max}} = \frac{SR}{2\pi V_p}$$
+                                        $$f_{\text{max}} = \frac{1.2 \times 10^6\ \text{V/s}}{2 \times \pi \times 8\ \text{V}} = \frac{1.2 \times 10^6}{16\pi} = \frac{75,000}{\pi} \approx 23,873\ \text{Hz} \approx 23.87\ \text{kHz}$$
+                                    </div>
+                                    
+                                    <!-- Part B -->
+                                    <p><strong>Part B Calculation:</strong></p>
+                                    <p>Given: $R = 50\ \text{k}\Omega = 50 \times 10^3\ \Omega$, $C = 0.2\ \mu\text{F} = 0.2 \times 10^{-6}\ \text{F}$, DC input $V_{in} = 2.0\ \text{V}$, interval $t = 15\ \text{ms} = 15 \times 10^{-3}\ \text{s}$, initial output $V_{out}(0) = 0\ \text{V}$.</p>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Calculate the time constant ($RC$):</p>
+                                        $$RC = (50 \times 10^3\ \Omega) \times (0.2 \times 10^{-6}\ \text{F}) = 10 \times 10^{-3}\ \text{s} = 10\ \text{ms}$$
+                                        <p>Step 2: Since $V_{in} = 2.0\ \text{V}$ is a constant DC voltage, integrate the output equation:</p>
+                                        $$V_{out}(t) = -\frac{1}{RC}\int_{0}^{t} V_{in} dt = -\frac{V_{in}}{RC} \cdot t$$
+                                        <p>Step 3: Substitute the calculated values:</p>
+                                        $$V_{out}(15\ \text{ms}) = -\frac{2.0\ \text{V}}{10\ \text{ms}} \times 15\ \text{ms}$$
+                                        $$V_{out}(15\ \text{ms}) = -2.0 \times 1.5 = -3.0\ \text{V}$$
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> 
+                                        Part A: The maximum distortionless frequency is <strong>\(f_{\text{max}} \approx 23.87\ \text{kHz}\)</strong>. 
+                                        Part B: The output voltage at \(t=15\ \text{ms}\) is <strong>\(V_{out} = -3.0\ \text{V}\)</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Operational Amplifiers are highly versatile blocks found in almost every electronic controller:
+                            </p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">📊</div>
+                                    <h4>Active Filter Circuits</h4>
+                                    <p>Integrating op-amps with resistors and capacitors creates highly sharp active low-pass, high-pass, and band-pass filters (Butterworth filters) that reject noise without signal attenuation.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🏥</div>
+                                    <h4>Instrumentation Amplifiers</h4>
+                                    <p>Cascading three op-amps builds an instrumentation amplifier with massive input impedance and extreme CMRR, ideal for amplifying tiny biomedical signals like ECG or EEG.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚡</div>
+                                    <h4>Analog-to-Digital Converters</h4>
+                                    <p>High-speed op-amps configured as comparators form the voltage threshold sensors inside Flash and Successive Approximation register ADCs and R-2R ladder digital-to-analog converters.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔄</div>
+                                    <h4>Precision Rectifiers</h4>
+                                    <p>Placing diodes in the op-amp feedback loop bypasses the standard diode threshold barrier ($0.7\ \text{V}$), making it possible to rectify weak AC micro-volt signals with perfect precision.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary &amp; Mnemonics
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Ideal parameters:</strong> $A_{OL}=\infty$, $R_{in}=\infty$, $R_{out}=0$, $BW=\infty$, $CMRR=\infty$, and Slew Rate $=\infty$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Virtual Ground Rule:</strong> If there is negative feedback, the two input terminal potentials are driven to equality: $V^- = V^+$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Inverting phase:</strong> Inverting gain is $-R_f/R_{in}$; the minus sign denotes a perfect $180^\circ$ phase shift.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Buffer isolation:</strong> A voltage follower ($A_v=1$) has infinite input resistance and zero output resistance, serving as a perfect impedance match buffer.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Calculus blocks:</strong> Integrators have capacitors in the feedback loop; differentiators have capacitors in the input path.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips &amp; Mnemonics</h4>
+                                </div>
+                                <p>
+                                    <strong>Mnemonic: "C.I.D. - Capacitor in Differentiator"</strong><br>
+                                    Students often swap the resistor and capacitor paths for calculus circuits. Think of the abbreviation **C.I.D.** to easily remember:
+                                    $$\text{**C**apacitor is at the **I**nput in a **D**ifferentiator.}$$
+                                    Conversely, the capacitor is in the feedback loop for an integrator.
+                                </p>
+                                <p>
+                                    <strong>Quick Gain Mnemonic:</strong><br>
+                                    *Inverting gain* has a division: $R_f$ is always on top (feedback dominates).
+                                    *Non-Inverting gain* has a $+1$ added: $1 + R_f/R_1$. The gain is always positive and never less than 1.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What physically limits an op-amp's maximum output voltage?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-1">
+                                        <p>
+                                            An op-amp is an active component whose output voltage is physically capped by the DC supply rails $+V_{CC}$ and $-V_{EE}$ (saturation potentials). 
+                                        </p>
+                                        <p>
+                                            For a typical op-amp supplied with $+15\ \text{V}$ and $-15\ \text{V}$, the output can never exceed approximately $\pm 13\ \text{V}$ to $\pm 14\ \text{V}$ (due to internal transistor voltage drops). If the closed-loop equation calculates an output voltage of $20\ \text{V}$, the physical op-amp output will clip flat at the positive saturation level ($\approx +14\ \text{V}$), exhibiting severe clipping distortion.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does negative feedback reduce gain but increase bandwidth?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-2">
+                                        <p>
+                                            An op-amp is governed by a constant **Gain-Bandwidth Product (GBW)**:
+                                            $$GBW = \text{Gain} \times \text{Bandwidth} = \text{Constant}$$
+                                        </p>
+                                        <p>
+                                            In open-loop mode, the gain is massive ($2 \times 10^5$), which restricts the usable bandwidth to a tiny range (typically only a few Hertz). By applying negative feedback, we trade off the enormous gain for stability, locking the closed-loop gain at a much lower level (e.g., $10$ or $100$). Since the product remains constant, dropping the gain by several orders of magnitude causes the operating bandwidth to expand dramatically into the kilohertz or megahertz range.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between Slew Rate and Bandwidth?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-3">
+                                        <p>
+                                            Though both limit high-frequency operations, their causes are fundamentally different:
+                                        </p>
+                                        <ul class="styled-list">
+                                            <li><strong>Bandwidth</strong> is a small-signal linear parameter determined by the internal RC cutoff frequencies of the transistors. It represents the frequency where the signal amplitude drops to $70.7\%$ of its low-frequency value.</li>
+                                            <li><strong>Slew Rate</strong> is a large-signal non-linear parameter physically limited by the rate at which the internal compensation capacitor can charge. It represents the absolute speed limit of the internal circuit ($\text{V/}\mu\text{s}$). Exceeding this rate deforms sine waves into triangular waves.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the "Virtual Short" concept and how does it differ from a physical short?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-4">
+                                        <p>
+                                            A **virtual short** means that under negative feedback, the potential difference between the inverting and non-inverting terminals is driven to zero ($V_d = V^+ - V^- = 0\ \text{V}$), making them behave as if they are shorted together.
+                                        </p>
+                                        <p>
+                                            However, it differs from a physical short because **no current can actually flow between the two terminals** due to the infinite internal input impedance ($R_{in} = \infty$). In a physical short-circuit, infinite current can flow under a zero voltage drop; in a virtual short, zero current flows despite the zero potential difference.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems &amp; MCQs
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>PG-TRB Practice Session</h3>
+                                        <p>Practice with 5 high-probability operational amplifier problems. Truth tables, derivations, and full solutions are included below.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>TRB Grade</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">For an inverting amplifier with \(R_1 = 1\) kΩ and \(R_f = 10\) kΩ, find the gain and the output for \(V_{in} = 0.5\) V.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(A_V = -R_f/R_1 = -10\). \(V_{out} = A_V V_{in} = -5\) V. Virtual ground at the inverting input makes the closed-loop gain depend only on the resistor ratio.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Why is a non-inverting amplifier's input impedance much higher than that of an inverting amplifier?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>In the non-inverting configuration the signal drives the op-amp's high-impedance non-inverting input directly (\(Z_{in} \approx (1 + A\beta)Z_{in}^{open}\), boosted by feedback). In the inverting configuration the input sees \(R_1\) plus the virtual-ground node, so \(Z_{in} \approx R_1\) — modest. This explains why non-inverting buffers (followers) are used to isolate sources.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Design an inverting adder that produces \(V_{out} = -(V_1 + 2V_2 + 4V_3)\) using \(R_f = 8\) kΩ.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>For each branch \(R_i = R_f/|A_i|\): \(R_1 = 8\) kΩ, \(R_2 = 4\) kΩ, \(R_3 = 2\) kΩ. \(V_{out} = -R_f(V_1/R_1 + V_2/R_2 + V_3/R_3) = -(V_1 + 2V_2 + 4V_3)\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] A non-inverting amplifier has a finite open-loop gain \(A = 10^5\) and feedback \(\beta = 0.1\). Estimate the closed-loop gain and the effect of the finite gain.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(A_f = A/(1 + A\beta) = 10^5/(1 + 10^4) \approx 9.999\). Ideal \(1/\beta = 10\); finite gain lowers it slightly. The feedback gain is set almost entirely by \(\beta = R_1/(R_1 + R_f)\), giving temperature-stable, predictable gain.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Ideal op-amp: infinite input impedance, zero output impedance, infinite gain</li>
+                                        <li>Virtual short: V+ = V- (for negative feedback)</li>
+                                        <li>Inverting amplifier: Av = -Rf/Rin</li>
+                                        <li>Non-inverting: Av = 1 + Rf/Rin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Inverting and non-inverting amplifier circuits</li>
+                                        <li>TRB 2020: Summing amplifier</li>
+                                        <li>TRB 2018: Comparator circuit</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Virtual short</h4>
+                                    <p>For ideal op-amp with negative feedback: voltage at inverting = voltage at non-inverting</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Inverting = negative gain</h4>
+                                    <p>Inverting amplifier always has negative gain (180 degree phase shift)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$A_{v,inv} = -\frac{R_f}{R_{in}}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$A_{v,non-inv} = 1 + \frac{R_f}{R_{in}}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="diodes.html" class="related-topic-card">
+                                <span class="related-icon">▶|</span>
+                                <span class="related-title">Diodes</span>
+                            </a>
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">🔀</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                            <a href="logic-gates.html" class="related-topic-card">
+                                <span class="related-icon">⊕</span>
+                                <span class="related-title">Logic Gates</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="diodes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                                <a href="transistors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                                <a href="fet.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                                <a href="amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                                <a href="logic-gates.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                                <a href="digital-circuits.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+
+</html>

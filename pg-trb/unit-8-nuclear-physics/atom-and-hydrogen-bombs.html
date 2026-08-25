@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Graduate-level theoretical notes on the physics, construction, working, and reactions of fission and fusion weapons. In-depth coverage of Bohr-Wheeler deformation, Strutinsky barriers, Boltzmann transport, Gamow tunneling, Teller-Ulam stages, critical mass, threshold energies, and prompt k-value kinetics.">
+    <meta name="keywords" content="Bohr-Wheeler Theory, Strutinsky Method, Double-Humped Barrier, Boltzmann Transport Equation, Gamow Tunneling, Teller-Ulam Design, Critical Mass, Fission Threshold Energy, Prompt Criticality, Graduate Physics">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Graduate Physics: Fission &amp; Thermonuclear Fusion Theory, Construction &amp; Kinetics">
+    <meta property="og:description" content="Advanced academic notes on uncontrolled nuclear kinetics, including construction, reactions, critical mass, thresholds, and k-value dynamics.">
+    <meta property="og:type" content="article">
+
+    <title>Graduate Physics: Fission &amp; Thermonuclear Fusion</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-8-nuclear-physics/atom-and-hydrogen-bombs.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit VIII: Nuclear &amp; Particle Physics</a></li>
+                <li class="current" aria-current="page">Atom &amp; Hydrogen Bombs</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-atom-and-hydrogen-bombs.svg" alt="Fission & Fusion Weapons: Theory, Construction & Kinetics — Unit VIII: Nuclear Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VIII: Nuclear &amp; Particle Physics</span>
+                            <span class="topic-reading-time">📖 50 min read</span>
+                        </div>
+                        <h1 class="topic-title">Fission &amp; Fusion Weapons: Theory, Construction &amp; Kinetics</h1>
+                        <p class="topic-intro">
+                            This advanced graduate-level study guide presents a rigorous, textbook-level treatment of uncontrolled nuclear reactions. We explore the complete mathematical physics, mechanical construction models, nuclear reactions, critical dimensions, excitation and thermal thresholds, and prompt multiplication kinetics governing fission (atomic) and thermonuclear (hydrogen) devices.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Topic</span>
+                            <span class="tag">Graduate Level</span>
+                            <span class="tag">Theoretical &amp; Mechanical Physics</span>
+                        </div>
+                    </header>
+
+                    <!-- ═══════════════════════ TABLE OF CONTENTS ═══════════════════════ -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#fission-mechanics">1. Theoretical Physics of Nuclear Fission</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#bohr-wheeler">1.1 Bohr-Wheeler Deformation Dynamics &amp; Stability Limits</a></li>
+                                    <li><a href="#strutinsky">1.2 Strutinsky Double-Humped Fission Barrier &amp; Shape Isomers</a></li>
+                                    <li><a href="#boltzmann">1.3 Prompt Neutron Kinetics &amp; The Boltzmann Transport Equation</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#fusion-mechanics">2. Theoretical Physics of Thermonuclear Fusion</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#gamow-tunneling">2.1 Quantum Penetration &amp; The Sommerfeld Parameter</a></li>
+                                    <li><a href="#gamow-peak">2.2 Saddle-Point Integration &amp; The Gamow Peak</a></li>
+                                    <li><a href="#plasma-shielding">2.3 Debye-Hückel Shielding &amp; Matter-Radiation Coupling</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#construction-working">3. Mechanical Construction &amp; Working Principles</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#fission-assembly">3.1 Fission Assemblies: Gun-Type vs Implosion-Type</a></li>
+                                    <li><a href="#thermonuclear-assembly">3.2 Thermonuclear Assemblies: The Teller-Ulam Design</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#nuclear-reactions">4. Governing Nuclear Reactions</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#fission-eq">4.1 Nuclear Fission Reactions: U-235 &amp; Pu-239</a></li>
+                                    <li><a href="#fusion-eq">4.2 Thermonuclear Fusion &amp; In-situ Tritium Breeding</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#criticality-thresholds">5. Critical Mass, Size, and Activation Thresholds</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#critical-math">5.1 One-Group Diffusion Criticality &amp; Bare Spheres</a></li>
+                                    <li><a href="#density-reflector">5.2 Density Scaling and Reflector Boundary Shifts</a></li>
+                                    <li><a href="#threshold-energies">5.3 Activation Thresholds: Fission Barriers &amp; Coulomb Barriers</a></li>
+                                    <li><a href="#multiplication-k">5.4 Neutron Multiplication Factor (k) &amp; Prompt Criticality Kinetics</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#custom-schematics">6. Graduate-Level Theoretical Schematics</a></li>
+                            <li><a href="#derivations">7. Advanced Mathematical Derivations</a></li>
+                            <li><a href="#numerical-examples">8. Advanced Solved Numerical Problems</a></li>
+                            <li><a href="#comparison-table">9. Advanced Comparison Matrix</a></li>
+                            <li><a href="#summary-mnemonics">10. Key Concepts Summary</a></li>
+                            <li><a href="#faqs">11. Advanced Frequently Asked Questions (FAQs)</a></li>
+                            <li><a href="#practice-mcqs">12. Graduate-Level Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ═══════════════════════ 1. FISSION PHYSICS ═══════════════════════ -->
+                    <section class="content-section" id="fission-mechanics">
+                        <h2 class="section-heading"><span class="section-number">1</span> Theoretical Physics of Nuclear Fission</h2>
+                        <div class="section-content">
+                            
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Nuclear fission</strong> is the splitting of a heavy nucleus (e.g., \(^{235}\text{U}\)) into two lighter nuclei of comparable mass, accompanied by the release of a large amount of energy (~200 MeV per fission) and typically 2–3 neutrons. A <strong>fission (atom) bomb</strong> converts this energy into an explosive blast by assembling a supercritical mass of fissile material through an uncontrolled chain reaction. A <strong>hydrogen (thermonuclear) bomb</strong> instead releases energy primarily from the fusion of light nuclei (deuterium–tritium), ignited by a fission primary.
+                                </p>
+                            </div>
+
+                            <div class="concept-block" id="bohr-wheeler">
+                                <h3 class="concept-title">1.1 Bohr-Wheeler Deformation Dynamics &amp; Stability Limits</h3>
+                                <p>
+                                    Under the Bohr-Wheeler liquid-drop model, the nucleus is treated as an incompressible, charged liquid drop of radius \(R(\theta, \phi)\). Symmetrical prolate ellipsoidal deformations are expanded in terms of deformation parameters \(\beta_d\):
+                                </p>
+                                <div class="equation">
+                                    \[ R(\theta) = R_0 \left(1 + \beta_d Y_{20}(\theta)\right) \]
+                                </div>
+                                <p>
+                                    As the nucleus deforms, the surface energy \(E_s\) (which acts as an attractive surface tension restoring force) increases, while the Coulomb energy \(E_c\) (which acts as a repulsive deforming force) decreases:
+                                </p>
+                                <div class="equation">
+                                    \[ E_s(\beta_d) = E_{s0} \left(1 + \frac{1}{2\pi}\beta_d^2\right) \quad \text{and} \quad E_c(\beta_d) = E_{c0} \left(1 - \frac{1}{4\pi}\beta_d^2\right) \]
+                                </div>
+                                <p>
+                                    Where the spherical ground-state energies from the semi-empirical mass formula are \(E_{s0} = a_s A^{2/3}\) and \(E_{c0} = a_c Z^2 A^{-1/3}\). The net energy change due to deformation is:
+                                </p>
+                                <div class="equation">
+                                    \[ \Delta E(\beta_d) = E(\beta_d) - E_0 = \frac{\beta_d^2}{4\pi} \left(2 E_{s0} - E_{c0}\right) \]
+                                </div>
+                                <p>
+                                    The spherical shape becomes classically unstable against spontaneous quadrupole deformation when \(\Delta E < 0\), defining the spontaneous fission limit:
+                                </p>
+                                <div class="equation">
+                                    \[ E_{c0} \ge 2 E_{s0} \implies \frac{Z^2}{A} \ge \frac{2 a_s}{a_c} \approx 47 \text{ to } 50 \]
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="strutinsky">
+                                <h3 class="concept-title">1.2 Strutinsky Double-Humped Fission Barrier &amp; Shape Isomers</h3>
+                                <p>
+                                    To reconcile macroscopic liquid-drop stability with microscopic shell structures, V. M. Strutinsky introduced the shell correction method:
+                                </p>
+                                <div class="equation">
+                                    \[ E(\beta_d) = E_{\text{LDM}}(\beta_d) + \Delta E_{\text{shell}}(\beta_d) \quad \text{where } \Delta E_{\text{shell}} = \sum_{i=1}^A e_i - \int_{-\infty}^{\lambda_F} e \tilde{g}(e) de \]
+                                </div>
+                                <p>
+                                    As the nucleus deforms, the shell correction \(\Delta E_{\text{shell}}\) oscillates, producing the famous **Double-Humped Fission Barrier**. The localized potential well at highly elongated shapes (\(\beta_d \approx 0.4\) to \(0.6\)) creates metastable **shape isomers** (or fission isomers), which decay primarily by spontaneous fission.
+                                </p>
+                            </div>
+
+                            <div class="concept-block" id="boltzmann">
+                                <h3 class="concept-title">1.3 Prompt Neutron Kinetics &amp; The Boltzmann Transport Equation</h3>
+                                <p>
+                                    Uncontrolled fast neutron populations in a highly supercritical medium are governed by the integro-differential **Boltzmann Neutron Transport Equation**:
+                                </p>
+                                <div class="equation">
+                                    \[ \frac{1}{v}\frac{\partial \Psi}{\partial t} + \hat{\Omega}\cdot\nabla\Psi + \Sigma_t\Psi = \int_{0}^\infty dE' \int_{4\pi} d\hat{\Omega}' \Sigma_s(E'\to E, \hat{\Omega}'\to \hat{\Omega})\Psi(\vec{r}, \hat{\Omega}', E', t) + S(\vec{r}, \hat{\Omega}, E, t) \]
+                                </div>
+                                <p>
+                                    Under the first-order spherical harmonics expansion (\(P_1\) approximation) for a monoenergetic fast neutron system, this simplifies to the time-dependent diffusion equation:
+                                </p>
+                                <div class="equation">
+                                    \[ D\nabla^2 \Phi(\vec{r}, t) + (\nu \Sigma_f - \Sigma_a)\Phi(\vec{r}, t) = \frac{1}{v} \frac{\partial \Phi(\vec{r}, t)}{\partial t} \]
+                                </div>
+                                <p>
+                                    Using separation of variables \(\Phi(\vec{r}, t) = \phi(\vec{r}) e^{\alpha t}\) in a sphere of radius \(R\) yields the **Rossi-alpha prompt growth kinetics parameter**:
+                                </p>
+                                <div class="equation">
+                                    \[ \alpha = v \left( \nu \Sigma_f - \Sigma_a - D \left(\frac{\pi}{R}\right)^2 \right) \]
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 2. FUSION PHYSICS ═══════════════════════ -->
+                    <section class="content-section" id="fusion-mechanics">
+                        <h2 class="section-heading"><span class="section-number">2</span> Theoretical Physics of Thermonuclear Fusion</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="gamow-tunneling">
+                                <h3 class="concept-title">2.1 Quantum Penetration &amp; The Sommerfeld Parameter</h3>
+                                <p>
+                                    For light nuclei to undergo fusion, they must penetrate their mutual electrostatic Coulomb repulsion barrier \(V_c = \frac{Z_1 Z_2 e^2}{4\pi\varepsilon_0 r}\). Under the WKB quantum approximation, the penetration probability is governed by the **Sommerfeld parameter \(\eta\)**:
+                                </p>
+                                <div class="equation">
+                                    \[ P(E) = \exp(-2\pi\eta) \quad \text{where } \eta = Z_1 Z_2 \alpha \sqrt{\frac{m_r c^2}{2E}} \]
+                                </div>
+                                <p>
+                                    Factoring out this highly energy-dependent Coulomb penetrability defines the slow-varying **Astrophysical S-Factor \(S(E)\)**:
+                                </p>
+                                <div class="equation">
+                                    \[ \sigma(E) = \frac{S(E)}{E} \exp(-2\pi\eta) = \frac{S(E)}{E} \exp\left(-\sqrt{\frac{E_G}{E}}\right) \]
+                                </div>
+                                <p>
+                                    Where the **Gamow energy** \(E_G\) is \(E_G = 2 m_r c^2 (\pi \alpha Z_1 Z_2)^2\).
+                                </p>
+                            </div>
+
+                            <div class="concept-block" id="gamow-peak">
+                                <h3 class="concept-title">2.2 Saddle-Point Integration &amp; The Gamow Peak</h3>
+                                <p>
+                                    In a thermalized plasma, the average reaction rate \(\langle \sigma v \rangle\) is the Maxwell-Boltzmann average of the cross-section:
+                                </p>
+                                <div class="equation">
+                                    \[ \langle \sigma v \rangle \propto \int_0^\infty \exp\left(-\frac{E}{k_B T} - \sqrt{\frac{E_G}{E}}\right) dE \]
+                                </div>
+                                <p>
+                                    The overlap of the decaying Maxwellian distribution and the rising quantum tunneling probability forms a narrow energy window—the **Gamow Peak**. Evaluating the integral using the **saddle-point approximation** yields the peak location \(E_0\):
+                                </p>
+                                <div class="equation">
+                                    \[ E_0 = \left(\frac{E_G (k_B T)^2}{4}\right)^{1/3} \]
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="plasma-shielding">
+                                <h3 class="concept-title">2.3 Debye-Hückel Shielding &amp; Matter-Radiation Coupling</h3>
+                                <p>
+                                    At thermonuclear temperatures, matter is fully ionized. Electrostatic potentials around nuclei are screened by the surrounding plasma particles, a process described by the **Debye-Hückel shielding length \(\lambda_D\)**:
+                                </p>
+                                <div class="equation">
+                                    \[ \Phi(r) = \frac{Z e}{4\pi\varepsilon_0 r} \exp\left(-\frac{r}{\lambda_D}\right) \quad \text{where } \lambda_D = \sqrt{\frac{\varepsilon_0 k_B T}{e^2 \left(n_e + \sum Z_i^2 n_i\right)}} \]
+                                </div>
+                                <p>
+                                    In highly compressed plasmas, this screening lowers the effective Coulomb barrier, significantly enhancing the quantum tunneling probability. Symmetrical implosion is driven by matter-radiation coupling in a blackbody radiation field, where the radiation pressure scales as:
+                                </p>
+                                <div class="equation">
+                                    \[ P_{\text{rad}} = \frac{1}{3} a T^4 \]
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 3. CONSTRUCTION & WORKING ═══════════════════════ -->
+                    <section class="content-section" id="construction-working">
+                        <h2 class="section-heading"><span class="section-number">3</span> Mechanical Construction &amp; Working Principles</h2>
+                        <div class="section-content">
+                            
+                            <div class="concept-block" id="fission-assembly">
+                                <h3 class="concept-title">3.1 Fission Assemblies: Gun-Type vs Implosion-Type</h3>
+                                <p>
+                                    To trigger a successful fission blast, a subcritical assembly of fissile material must be transformed into a supercritical state extremely rapidly—before spontaneous fission neutrons cause the core to blow itself apart prematurely (known as a "fizzle").
+                                </p>
+                                <ul class="styled-list">
+                                    <li>
+                                        <strong>Gun-Type Assembly:</strong>
+                                        <br>This device is constructed with a conventional steel barrel containing a subcritical "bullet" of highly enriched Uranium-235 at one end and a subcritical "target" cylinder at the other. When triggered, high explosives fire the bullet down the barrel into the target. Once they merge, they form a supercritical mass.
+                                        <br><em>Physical Boundary:</em> This mechanical merge takes milliseconds. It can only be used with Uranium-235 because of its low spontaneous neutron emission rate (\(\approx 0.01\text{ neutrons/g}\cdot\text{s}\)).
+                                    </li>
+                                    <li>
+                                        <strong>Implosion-Type Assembly:</strong>
+                                        <br>This device is constructed with a solid, subcritical sphere ("pit") of Plutonium-239 surrounded by symmetrical high-explosive wedges called "explosive lenses." Upon ignition, these lenses generate a highly spherical, converging shockwave that compresses the plutonium pit to twice its normal density in microseconds.
+                                        <br><em>Physical Boundary:</em> Because critical mass scales inversely with the square of density (\(M_c \propto \rho^{-2}\)), compression instantly drops the required critical mass to a fraction of its original value, making the pit highly supercritical. This microsecond assembly speed is essential for Plutonium-239 to overcome spontaneous neutrons from impurities like Plutonium-240 (\(\approx 900\text{ neutrons/g}\cdot\text{s}\)).
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="thermonuclear-assembly">
+                                <h3 class="concept-title">3.2 Thermonuclear Assemblies: The Teller-Ulam Design</h3>
+                                <p>
+                                    Modern thermonuclear weapons utilize the **Teller-Ulam design**, which segregates the weapon into a fission **Primary stage** and a fusion **Secondary stage** inside a heavy, radiation-reflecting casing.
+                                </p>
+                                <ol class="styled-list">
+                                    <li>
+                                        <strong>Primary Stage Detonation:</strong> Symmetrical conventional explosives compress the primary Plutonium core, triggering a fast-neutron fission chain reaction that emits an intense burst of soft X-rays.
+                                    </li>
+                                    <li>
+                                        <strong>Radiation Transport:</strong> These X-rays travel down a highly reflective channel, filling the blackbody cavity of the casing faster than the physical shockwave of the primary explosion can expand.
+                                    </li>
+                                    <li>
+                                        <strong>Radiative Ablation and Compression:</strong> The X-rays heat a plastic foam lining inside the cavity to a high-temperature plasma. This plasma expands and vaporizes (ablates) the outer surface of a heavy Uranium-238 pusher/tamper surrounding the secondary stage. This ablation generates a massive rocket-like reaction force that implodes the secondary stage inward, compressing the fusion fuel by a factor of 1000.
+                                    </li>
+                                    <li>
+                                        <strong>Sparkplug Ignition:</strong> A central rod of fissile material (the "sparkplug") running along the axis of the secondary is compressed to supercriticality and undergoes fission, heating the surrounding fusion fuel from the inside.
+                                    </li>
+                                    <li>
+                                        <strong>Thermonuclear Ignition:</strong> The combination of external radiation compression and internal sparkplug fission heats the compressed fusion fuel to the required \(T \sim 10^8\text{ K}\), triggering sustained thermonuclear fusion.
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 4. GOVERNING NUCLEAR REACTIONS ═══════════════════════ -->
+                    <section class="content-section" id="nuclear-reactions">
+                        <h2 class="section-heading"><span class="section-number">4</span> Governing Nuclear Reactions</h2>
+                        <div class="section-content">
+                            
+                            <div class="concept-block" id="fission-eq">
+                                <h3 class="concept-title">4.1 Nuclear Fission Reactions: U-235 &amp; Pu-239</h3>
+                                <p>
+                                    Fission weapons utilize fissile isotopes that split upon absorbing neutrons of any energy, releasing energy and prompt neutrons:
+                                </p>
+                                <div class="equation">
+                                    \[ ^{235}_{92}\text{U} + ^{1}_{0}\text{n} \longrightarrow ^{236}_{92}\text{U}^* \longrightarrow ^{141}_{56}\text{Ba} + ^{92}_{36}\text{Kr} + 3\,^{1}_{0}\text{n} + Q \quad [Q \approx 200\text{ MeV}] \]
+                                </div>
+                                <div class="equation">
+                                    \[ ^{239}_{94}\text{Pu} + ^{1}_{0}\text{n} \longrightarrow ^{240}_{94}\text{Pu}^* \longrightarrow X + Y + \nu\,^{1}_{0}\text{n} + Q \quad [\nu \approx 2.9, \ Q \approx 207\text{ MeV}] \]
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="fusion-eq">
+                                <h3 class="concept-title">4.2 Thermonuclear Fusion &amp; In-situ Tritium Breeding</h3>
+                                <p>
+                                    Fusion weapons utilize the highly reactive Deuterium-Tritium (D-T) reaction. Because Tritium (\(^3\text{H}\)) is highly unstable (half-life of 12.3 years), modern thermonuclear weapons breed it *in-situ* during the explosion from solid **Lithium Deuteride (\(^6\text{LiD}\))**:
+                                </p>
+                                <ul class="styled-list">
+                                    <li>
+                                        <strong>In-Situ Tritium Breeding (Lithium Transmutation):</strong>
+                                        <div class="equation">
+                                            \[ ^{6}_{3}\text{Li} + ^{1}_{0}\text{n} \longrightarrow ^{4}_{2}\text{He} \;(2.05\text{ MeV}) + ^{3}_{1}\text{H} \;(2.73\text{ MeV}) \quad [Q = 4.78\text{ MeV}] \]
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <strong>Deuterium-Tritium Fusion:</strong>
+                                        <div class="equation">
+                                            \[ ^{2}_{1}\text{H} + ^{3}_{1}\text{H} \longrightarrow ^{4}_{2}\text{He} \;(3.52\text{ MeV}) + ^{1}_{0}\text{n} \;(14.07\text{ MeV}) \quad [Q = 17.59\text{ MeV}] \]
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>The Neutronic Cycle:</strong> The high-energy \(14.07\text{ MeV}\) neutron produced by the D-T fusion reaction can go on to split a nearby Uranium-238 nucleus in the weapon's outer casing or transmute another Lithium-6 nucleus, creating a highly efficient, self-sustaining loop.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 5. CRITICALITY & THRESHOLDS ═══════════════════════ -->
+                    <section class="content-section" id="criticality-thresholds">
+                        <h2 class="section-heading"><span class="section-number">5</span> Critical Mass, Size, and Activation Thresholds</h2>
+                        <div class="section-content">
+                            
+                            <div class="concept-block" id="critical-math">
+                                <h3 class="concept-title">5.1 One-Group Diffusion Criticality &amp; Bare Spheres</h3>
+                                <p>
+                                    The **critical mass (\(M_c\))** is the minimum mass of fissile material required to sustain a self-sustaining chain reaction. Using one-group neutron diffusion theory, the critical radius \(R_c\) of a bare sphere is:
+                                </p>
+                                <div class="equation">
+                                    \[ R_c = \pi \sqrt{\frac{D}{\nu\Sigma_f - \Sigma_a}} \]
+                                </div>
+                                <p>
+                                    For alpha-phase high-purity fissile spheres at normal density:
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Uranium-235:</strong> Critical radius \(R_c \approx 8.4\text{ cm}\) &rarr; Critical mass \(M_c \approx 52\text{ kg}\).</li>
+                                    <li><strong>Plutonium-239:</strong> Critical radius \(R_c \approx 4.9\text{ cm}\) &rarr; Critical mass \(M_c \approx 10\text{ kg}\).</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="density-reflector">
+                                <h3 class="concept-title">5.2 Density Scaling and Reflector Boundary Shifts</h3>
+                                <p>
+                                    We can reduce the critical mass required for an explosion using two primary methods:
+                                </p>
+                                <ul class="styled-list">
+                                    <li>
+                                        <strong>Density Scaling:</strong> Macroscopic cross-sections increase with density (\(\Sigma \propto \rho\)) and the diffusion coefficient decreases as \(D \propto \rho^{-1}\). Thus, the critical radius scales as \(R_c \propto \rho^{-1}\). The critical mass scales as:
+                                        <div class="equation">
+                                            \[ M_c \propto R_c^3 \rho \propto \left(\frac{1}{\rho}\right)^3 \rho = \frac{1}{\rho^2} \]
+                                        </div>
+                                        Compressing a subcritical mass to twice its density (\(\rho = 2\rho_0\)) reduces the required critical mass to **25%** of its original value.
+                                    </li>
+                                    <li>
+                                        <strong>Neutron Reflectors:</strong> Surrounding the core with a highly dense, low-absorbing scattering material (such as Beryllium) scatters escaping neutrons back into the core. This alters the boundary conditions of the diffusion equation, reducing the critical mass requirement by up to **70%**.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="threshold-energies">
+                                <h3 class="concept-title">5.3 Activation Thresholds: Fission Barriers &amp; Coulomb Barriers</h3>
+                                <p>
+                                    Uncontrolled nuclear reactions are governed by two distinct activation energy barriers:
+                                </p>
+                                <ul class="styled-list">
+                                    <li>
+                                        <strong>Fission Activation Barrier:</strong>
+                                        <br>According to the Bohr-Wheeler theory, a nucleus must be excited beyond its fission barrier \(E_f\) to undergo fission. The excitation energy \(E^*\) is the sum of the neutron's binding energy \(S_n\) and its kinetic energy \(E_k\). Fission occurs if \(S_n + E_k > E_f\).
+                                        <br>• **Uranium-235:** The compound nucleus \(^{236}\text{U}\) is even-even, yielding a pairing energy bonus (\(S_n \approx 6.5\text{ MeV}\)) that exceeds the fission barrier (\(E_f \approx 5.7\text{ MeV}\)). The threshold kinetic energy is **zero** (thermal neutrons can cause fission).
+                                        <br>• **Uranium-238:** The compound nucleus \(^{239}\text{U}\) is even-odd, yielding a lower binding energy (\(S_n \approx 4.8\text{ MeV}\)). Since this is less than the barrier (\(E_f \approx 6.6\text{ MeV}\)), incoming neutrons must be fast neutrons carrying a **kinetic threshold energy of \(E_k > 1.8\text{ MeV}\)**.
+                                    </li>
+                                    <li>
+                                        <strong>Fusion Coulomb Barrier:</strong>
+                                        <br>To undergo fusion, positive nuclei must overcome their electrostatic repulsion. The classical Coulomb potential barrier height at contact distance \(r_0 \approx 3\text{ fm}\) for a Deuterium-Tritium pair is:
+                                        <div class="equation">
+                                            \[ V_c = \frac{1}{4\pi\varepsilon_0} \frac{e^2}{r_0} \approx 480\text{ keV} \]
+                                        </div>
+                                        While quantum mechanical tunneling (Gamow Peak) allows fusion to occur at lower energies, the thermal kinetic energy threshold for ignition requires temperatures of:
+                                        <div class="equation">
+                                            \[ T \ge 1.0 \times 10^8\text{ Kelvin} \quad (k_B T \approx 8.6\text{ keV}) \]
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="multiplication-k">
+                                <h3 class="concept-title">5.4 Neutron Multiplication Factor (k) &amp; Prompt Criticality Kinetics</h3>
+                                <p>
+                                    The neutron multiplication factor \(k\) is the ratio of the number of neutrons in a given generation to the number of neutrons in the preceding generation:
+                                </p>
+                                <div class="equation">
+                                    \[ k = \frac{N_{g+1}}{N_g} \]
+                                </div>
+                                <p>
+                                    Nuclear weapons must achieve a **prompt supercritical state** (\(k_p > 1\)), where the chain reaction is sustained entirely by fast, prompt neutrons released directly during fission events (without waiting for delayed neutrons).
+                                </p>
+                                <p>
+                                    In weapons assemblies, the prompt multiplication factor is designed to reach \(k_p \approx 2.0\text{ to }2.5\). The neutron population grows exponentially:
+                                </p>
+                                <div class="equation">
+                                    \[ N(t) = N_0 e^{\left(\frac{k_p - 1}{\tau_f}\right)t} \]
+                                </div>
+                                <p>
+                                    Where \(\tau_f \approx 10^{-8}\text{ seconds}\) is the fast neutron lifetime. For \(k_p = 2.0\), the Rossi-alpha growth rate is \(\alpha = 10^8\text{ s}^{-1}\), causing the neutron population to increase by a factor of \(e\) every **10 nanoseconds**.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 6. GRADUATE SCHEMATICS ═══════════════════════ -->
+                    <section class="content-section" id="custom-schematics">
+                        <h2 class="section-heading"><span class="section-number">6</span> Graduate-Level Theoretical Schematics</h2>
+                        <div class="section-content">
+
+                            <!-- SVG 1: Double-Humped Fission Barrier -->
+                            <div style="text-align:center; margin: 2rem 0;">
+                                <svg viewBox="0 0 700 360" width="100%" height="360" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff; border-radius:12px; border:1px solid #e0e7ff">
+                                    <text x="350" y="25" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="bold" fill="#1e293b">Strutinsky Double-Humped Fission Barrier</text>
+                                    
+                                    <!-- Axes -->
+                                    <line x1="80" y1="300" x2="620" y2="300" stroke="#475569" stroke-width="2"/>
+                                    <line x1="80" y1="60" x2="80" y2="300" stroke="#475569" stroke-width="2"/>
+                                    <text x="350" y="335" text-anchor="middle" font-family="Inter" font-size="12" font-weight="bold" fill="#475569">Deformation Coordinate (β)</text>
+                                    <text x="35" y="180" text-anchor="middle" font-family="Inter" font-size="12" font-weight="bold" fill="#475569" transform="rotate(-90 35 180)">Potential Energy E(β)</text>
+
+                                    <!-- LDM Potential (Symmetric Curve - Dashed) -->
+                                    <path d="M 80 200 Q 150 100 280 150 T 560 300" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+                                    <text x="180" y="110" font-family="Inter" font-size="10" font-weight="600" fill="#94a3b8">Classical LDM</text>
+
+                                    <!-- Double-Humped Barrier (Solid Blue Line) -->
+                                    <!-- Well 1 (Ground State β ~ 0.2) -> Peak 1 -> Well 2 (Isomer state β ~ 0.4) -> Peak 2 -> Scission -->
+                                    <path d="M 80 200 Q 130 180 150 250 Q 200 80 240 160 Q 280 260 330 220 Q 380 90 420 170 Q 460 280 560 300" fill="none" stroke="#2563eb" stroke-width="3"/>
+                                    
+                                    <!-- Labels on the Solid Curve -->
+                                    <circle cx="150" cy="250" r="4" fill="#ef4444"/>
+                                    <text x="150" y="270" text-anchor="middle" font-family="Inter" font-size="10" font-weight="bold" fill="#1e293b">1st Minimum</text>
+                                    <text x="150" y="282" text-anchor="middle" font-family="Inter" font-size="9" fill="#475569">(Ground State)</text>
+
+                                    <circle cx="215" cy="115" r="4" fill="#ef4444"/>
+                                    <text x="215" y="100" text-anchor="middle" font-family="Inter" font-size="10" font-weight="bold" fill="#1e293b">Inner Barrier</text>
+
+                                    <circle cx="330" cy="220" r="4" fill="#ef4444"/>
+                                    <text x="330" y="240" text-anchor="middle" font-family="Inter" font-size="10" font-weight="bold" fill="#1e293b">2nd Minimum</text>
+                                    <text x="330" y="252" text-anchor="middle" font-family="Inter" font-size="9" fill="#475569">(Fission Isomer State)</text>
+
+                                    <circle cx="395" cy="125" r="4" fill="#ef4444"/>
+                                    <text x="395" y="110" text-anchor="middle" font-family="Inter" font-size="10" font-weight="bold" fill="#1e293b">Outer Barrier</text>
+                                    
+                                    <text x="560" y="285" text-anchor="middle" font-family="Inter" font-size="10" font-weight="bold" fill="#b91c1c">Scission</text>
+                                </svg>
+                                <p style="font-size:0.9em; color:#64748b; margin-top:0.5rem;">
+                                    <strong>Figure 6.1:</strong> Strutinsky double-humped potential energy surface as a function of nuclear deformation. The superposition of shell corrections onto the classical liquid drop model produces a secondary potential well hosting shape (fission) isomers.
+                                </p>
+                            </div>
+
+                            <!-- SVG 2: The Gamow Peak -->
+                            <div style="text-align:center; margin: 2rem 0;">
+                                <svg viewBox="0 0 700 360" width="100%" height="360" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff; border-radius:12px; border:1px solid #e0e7ff">
+                                    <text x="350" y="25" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="bold" fill="#1e293b">Saddle-Point Evaluation: The Gamow Peak</text>
+                                    
+                                    <!-- Axes -->
+                                    <line x1="80" y1="300" x2="620" y2="300" stroke="#475569" stroke-width="2"/>
+                                    <line x1="80" y1="60" x2="80" y2="300" stroke="#475569" stroke-width="2"/>
+                                    <text x="350" y="335" text-anchor="middle" font-family="Inter" font-size="12" font-weight="bold" fill="#475569">Relative Energy (E)</text>
+                                    <text x="35" y="180" text-anchor="middle" font-family="Inter" font-size="12" font-weight="bold" fill="#475569" transform="rotate(-90 35 180)">Probability Density</text>
+
+                                    <!-- Maxwell-Boltzmann Distribution (Dashed Red Line) -->
+                                    <!-- High at start, drops exponentially -->
+                                    <path d="M 80 70 Q 150 150 300 270 T 600 300" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 4"/>
+                                    <text x="130" y="120" font-family="Inter" font-size="10" font-weight="bold" fill="#ef4444">Maxwell-Boltzmann: exp(-E/kT)</text>
+
+                                    <!-- Coulomb Tunneling Probability (Dashed Blue Line) -->
+                                    <!-- Low at start, rises exponentially -->
+                                    <path d="M 80 295 Q 350 280 450 150 T 600 70" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4"/>
+                                    <text x="470" y="110" font-family="Inter" font-size="10" font-weight="bold" fill="#3b82f6">Tunneling: exp(-√(Eg/E))</text>
+
+                                    <!-- Gamow Peak (Solid Purple Line) -->
+                                    <!-- Low -> High peak around 240 -> Low -->
+                                    <path d="M 80 295 C 150 290 200 280 230 180 C 250 120 270 120 290 180 C 320 270 450 290 600 298" fill="none" stroke="#8b5cf6" stroke-width="4"/>
+                                    
+                                    <!-- Peak indicator -->
+                                    <line x1="260" y1="135" x2="260" y2="300" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                    <circle cx="260" cy="135" r="5" fill="#7c3aed"/>
+                                    <text x="260" y="95" text-anchor="middle" font-family="Outfit" font-size="11" font-weight="bold" fill="#7c3aed">GAMOW PEAK</text>
+                                    <text x="260" y="110" text-anchor="middle" font-family="Inter" font-size="9" font-weight="bold" fill="#7c3aed">Energy (E₀)</text>
+                                    
+                                    <!-- Width indicator -->
+                                    <line x1="220" y1="210" x2="300" y2="210" stroke="#7c3aed" stroke-width="1.5"/>
+                                    <text x="325" y="213" font-family="Inter" font-size="9" font-weight="bold" fill="#7c3aed">Width (Δ)</text>
+                                </svg>
+                                <p style="font-size:0.9em; color:#64748b; margin-top:0.5rem;">
+                                    <strong>Figure 6.2:</strong> Mathematical origin of the Gamow Peak in thermonuclear fusion kinetics. The product of the exponentially decaying Maxwellian velocity distribution and the exponentially rising quantum barrier tunneling probability creates a highly selective energy window.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 7. GRADUATE DERIVATIONS ═══════════════════════ -->
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">7</span> Advanced Mathematical Derivations</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation 7.1: Saddle-Point Evaluation of the Thermonuclear Reactivity \(\langle \sigma v \rangle\)</h4>
+                                <div class="derivation-intro">
+                                    This derivation calculates the reactivity integral using the saddle-point approximation (Method of Steepest Descents), evaluating the peak energy and the analytically simplified thermonuclear reaction rate.
+                                </div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Express the reactivity integrand in exponential form.</span>
+                                        The reactivity is proportional to the integral:
+                                        <div class="equation">
+                                            \[ I = \int_0^\infty \exp\left( f(E) \right) dE \quad \text{where } f(E) = -\frac{E}{k_B T} - \sqrt{\frac{E_G}{E}} \]
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Find the saddle-point energy \(E_0\) where the exponent is maximized.</span>
+                                        Take the derivative of \(f(E)\) with respect to \(E\) and set it to zero:
+                                        <div class="equation">
+                                            \[ f'(E) = -\frac{1}{k_B T} + \frac{1}{2} E_G^{1/2} E^{-3/2} = 0 \]
+                                        </div>
+                                        <div class="equation">
+                                            \[ E^{-3/2} = \frac{2}{k_B T \sqrt{E_G}} \implies E_0 = \left(\frac{\sqrt{E_G} k_B T}{2}\right)^{2/3} = \left(\frac{E_G (k_B T)^2}{4}\right)^{1/3} \]
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Evaluate the value of \(f(E_0)\) and the second derivative \(f''(E_0)\).</span>
+                                        Substitute \(E_0\) back into \(f(E)\):
+                                        <div class="equation">
+                                            \[ f(E_0) = -\frac{E_0}{k_B T} - \sqrt{\frac{E_G}{E_0}} = -\frac{E_0}{k_B T} - 2\frac{E_0}{k_B T} = -3\frac{E_0}{k_B T} \]
+                                        </div>
+                                        Define the dimensionless parameter \(\tau = \frac{3 E_0}{k_B T} = 3 \left(\frac{E_G}{4 k_B T}\right)^{1/3}\), giving \(f(E_0) = -\tau\).
+                                        Now, find the second derivative of \(f(E)\):
+                                        <div class="equation">
+                                            \[ f''(E) = -\frac{3}{4} E_G^{1/2} E^{-5/2} \implies f''(E_0) = -\frac{3}{4} E_G^{1/2} E_0^{-5/2} = -\frac{3}{E_0^2} \left(\frac{E_0}{k_B T}\right) = -\frac{\tau}{E_0^2} \]
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Perform Gaussian integration using the Taylor expansion.</span>
+                                        Expanding \(f(E)\) about \(E_0\) to second order:
+                                        <div class="equation">
+                                            \[ I \approx \int_0^\infty \exp\left( f(E_0) + \frac{1}{2} f''(E_0) (E - E_0)^2 \right) dE = e^{-\tau} \int_{-\infty}^\infty \exp\left( -\frac{\tau}{2 E_0^2} (E - E_0)^2 \right) dE \]
+                                        </div>
+                                        Using the standard Gaussian integral \(\int_{-\infty}^\infty e^{-a x^2} dx = \sqrt{\frac{\pi}{a}}\):
+                                        <div class="equation">
+                                            \[ I \approx e^{-\tau} \sqrt{\frac{2\pi E_0^2}{\tau}} = E_0 \sqrt{\frac{2\pi}{\tau}} e^{-\tau} \]
+                                        </div>
+                                    </div>
+                                    <div class="step-conclusion">
+                                        <strong>Conclusion:</strong> Evaluating the saddle-point integral yields the reactivity scaling:
+                                        \[ \langle \sigma v \rangle \propto \frac{1}{T^{2/3}} \exp\left(-3\left(\frac{E_G}{4 k_B T}\right)^{1/3}\right) \]
+                                        This derived temperature dependence shows that thermonuclear fusion reactivity increases exceptionally rapidly as temperature rises.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 8. SOLVED GRADUATE PROBLEMS ═══════════════════════ -->
+                    <section class="content-section" id="numerical-examples">
+                        <h2 class="section-heading"><span class="section-number">8</span> Advanced Solved Numerical Problems</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 -->
+                            <div class="example-box">
+                                <h4 class="example-title">Example 8.1: Gamow Peak Parameters for D-T Fusion in Thermonuclear Weapons</h4>
+                                <div class="example-problem">
+                                    <strong>Problem:</strong> For a Deuterium-Tritium plasma compressed to a temperature of \(T = 1.5 \times 10^8\text{ K}\) (corresponding to \(k_B T \approx 12.9\text{ keV}\)), calculate:
+                                    <br>1. The Gamow Energy \(E_G\) in MeV (use \(m_r c^2 \approx 1125\text{ MeV}\) and \(\alpha \approx 1/137\)).
+                                    <br>2. The location of the Gamow Peak \(E_0\) in keV.
+                                    <br>3. The effective width of the peak \(\Delta\) in keV.
+                                </div>
+                                <div class="example-solution">
+                                    <strong>Solution:</strong>
+                                    <br><strong>Part 1: Calculate the Gamow Energy \(E_G\)</strong>
+                                    <div class="equation">
+                                        \[ E_G = 2 m_r c^2 (\pi \alpha Z_1 Z_2)^2 \]
+                                    </div>
+                                    With \(Z_1 = Z_2 = 1\), \(m_r c^2 \approx 1125\text{ MeV}\), and \(\alpha \approx 1/137\):
+                                    <div class="equation">
+                                        \[ E_G = 2 \times 1125 \times \left(\frac{\pi}{137}\right)^2 \approx 2250 \times 0.000526 \approx 1.18\text{ MeV} = 1180\text{ keV} \]
+                                    </div>
+                                    
+                                    <br><strong>Part 2: Calculate the Gamow Peak Energy \(E_0\)</strong>
+                                    Using the derived peak location:
+                                    <div class="equation">
+                                        \[ E_0 = \left(\frac{E_G (k_B T)^2}{4}\right)^{1/3} \]
+                                    </div>
+                                    Substitute \(E_G = 1180\text{ keV}\) and \(k_B T = 12.9\text{ keV}\):
+                                    <div class="equation">
+                                        \[ E_0 = \left(\frac{1180 \times (12.9)^2}{4}\right)^{1/3} = \left(\frac{1180 \times 166.4}{4}\right)^{1/3} = \left(49088\right)^{1/3} \approx 36.6\text{ keV} \]
+                                    </div>
+
+                                    <br><strong>Part 3: Calculate the Effective Peak Width \(\Delta\)</strong>
+                                    Using the width relation derived from the saddle-point approximation:
+                                    <div class="equation">
+                                        \[ \Delta = \frac{4}{\sqrt{3}} \sqrt{E_0 k_B T} = 2.309 \times \sqrt{36.6 \times 12.9} = 2.309 \times \sqrt{472.1} = 2.309 \times 21.7 \approx 50.1\text{ keV} \]
+                                    </div>
+                                    <p class="solution-final">
+                                        <strong>Final Answer:</strong> The Gamow Energy is **1.18 MeV**, the peak of the thermonuclear reaction window lies at **\(36.6\text{ keV}\)**, and the effective width of this active window is **\(50.1\text{ keV}\)**.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Problem 2 -->
+                            <div class="example-box">
+                                <h4 class="example-title">Example 8.2: Debye-Hückel Shielding in Compressed Thermonuclear Core</h4>
+                                <div class="example-problem">
+                                    <strong>Problem:</strong> In the compressed core of the secondary fusion stage, the plasma consists of fully ionized Deuterium and Tritium at a density of \(n_i = 1.0 \times 10^{26}\text{ ions/cm}^3\) and a temperature of \(T = 1.0 \times 10^8\text{ K}\) (so \(k_B T \approx 8.62\text{ keV}\)). Calculate the Debye shielding length \(\lambda_D\).
+                                </div>
+                                <div class="example-solution">
+                                    <strong>Solution:</strong>
+                                    <br><strong>Step 1: Express the Debye length equation in SI units.</strong>
+                                    <div class="equation">
+                                        \[ \lambda_D = \sqrt{\frac{\varepsilon_0 k_B T}{e^2 (n_e + n_i)}} \]
+                                    </div>
+                                    For a fully ionized hydrogen isotope plasma (\(Z=1\)), the electron density equals the ion density: \(n_e = n_i\). The term in the denominator becomes:
+                                    <div class="equation">
+                                        \[ n_e + \sum Z_i^2 n_i = 2 n_i = 2 \times 10^{32}\text{ particles/m}^3 \]
+                                    </div>
+                                    <strong>Step 2: Substitute constant parameters.</strong>
+                                    *   \(\varepsilon_0 = 8.854 \times 10^{-12}\text{ F/m}\)
+                                    *   \(k_B T = 8.62\text{ keV} = 8.62 \times 10^3 \times 1.602 \times 10^{-19}\text{ J} \approx 1.38 \times 10^{-15}\text{ J}\)
+                                    *   \(e = 1.602 \times 10^{-19}\text{ C}\)
+                                    <div class="equation">
+                                        \[ \lambda_D = \sqrt{\frac{8.854 \times 10^{-12} \times 1.38 \times 10^{-15}}{(1.602 \times 10^{-19})^2 \times 2 \times 10^{32}}} \]
+                                    </div>
+                                    <div class="equation">
+                                        \[ \lambda_D = \sqrt{\frac{1.222 \times 10^{-26}}{2.566 \times 10^{-38} \times 2 \times 10^{32}}} = \sqrt{\frac{1.222 \times 10^{-26}}{5.132 \times 10^{-6}}} = \sqrt{2.38 \times 10^{-21}} \approx 4.88 \times 10^{-11}\text{ m} \]
+                                    </div>
+                                    <p class="solution-final">
+                                        <strong>Final Answer:</strong> The Debye shielding length in the ultra-dense compressed thermonuclear plasma is **\(4.88 \times 10^{-11}\text{ m}\)** (or **\(0.49\text{ \AA}\)**), which is smaller than the Bohr radius of a hydrogen atom. This severe shielding significantly reduces the effective Coulomb barrier height.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 9. COMPARISON MATRIX ═══════════════════════ -->
+                    <section class="content-section" id="comparison-table">
+                        <h2 class="section-heading"><span class="section-number">9</span> Advanced Comparison Matrix</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Theoretical Feature</th>
+                                            <th>Atomic Bomb (Fission)</th>
+                                            <th>Hydrogen Bomb (Thermonuclear Fusion)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Governing Physical Theory</strong></td>
+                                            <td>Bohr-Wheeler Liquid Drop Model &amp; Strutinsky Barriers</td>
+                                            <td>WKB Sommerfeld Barrier Penetration &amp; Gamow Peak Kinetics</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mechanical Construction</strong></td>
+                                            <td>Gun-Type steel barrel or Implosion lenses surrounding a Plutonium sphere</td>
+                                            <td>Teller-Ulam Primary stage triggering secondary stage radiation-implosion cavity</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Primary Nuclear Reactions</strong></td>
+                                            <td>Neutron absorption fission of U-235 or Pu-239</td>
+                                            <td>In-situ Lithium-6 neutron breeding + Deuterium-Tritium (D-T) fusion</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fissile / Fusible Stoichiometry</strong></td>
+                                            <td>Pure solid metal elements (\(^{235}\text{U}\) or \(^{239}\text{Pu}\))</td>
+                                            <td>Solid-state ionic lattice of Lithium Deuteride (\(^6\text{LiD}\))</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Critical Mass &amp; Dimensions</strong></td>
+                                            <td>Bare spherical critical parameters: U-235 (\(52\text{ kg}\), \(8.4\text{ cm}\)), Pu-239 (\(10\text{ kg}\), \(4.9\text{ cm}\))</td>
+                                            <td>No critical mass constraints for fusion secondary stage</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Activation Barriers</strong></td>
+                                            <td>Fission barrier activation threshold \(S_n + E_k > E_f\)</td>
+                                            <td>Electrostatic Coulomb potential repulsion barrier \(V_c \approx 480\text{ keV}\)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Kinetics and k-value</strong></td>
+                                            <td>Prompt supercriticality (\(k_p \approx 2.0\)), Rossi-alpha growth \(\alpha = 10^8\text{ s}^{-1}\)</td>
+                                            <td>Maxwell-Boltzmann thermal average reactivity rate \(\langle \sigma v \rangle\)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 10. SUMMARY ═══════════════════════ -->
+                    <section class="content-section" id="summary-mnemonics">
+                        <h2 class="section-heading"><span class="section-number">10</span> Key Concepts Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <h4 class="summary-title">🔑 Core Graduate Takeaways</h4>
+                                <ul class="styled-list">
+                                    <li><strong>Bohr-Wheeler Stability Boundary:</strong> Quadrupole ellipsoidal deformation leads to classical instability when the fissility parameter satisfies \(\frac{Z^2}{A} \ge \frac{2a_s}{a_c} \approx 47\).</li>
+                                    <li><strong>Strutinsky Shell Correction:</strong> Quantizes single-particle shell structures as a correction to LDM energy. This creates the double-humped fission barrier, hosting metastable **shape isomers** in the secondary minimum.</li>
+                                    <li><strong>Fission Assemblies:</strong> Gun-type fires a subcritical bullet down a barrel into a target (used with U-235 only); Implosion-type uses lenses to compress a subcritical plutonium sphere, squaring its density and lowering critical mass (\(M_c \propto \rho^{-2}\)).</li>
+                                    <li><strong>Teller-Ulam secondary compression:</strong> Soft X-rays from the primary blackbody trigger create an expanding foam plasma, whose rocket-like ablation pressure (\(P_{rad} = \frac{1}{3}aT^4\)) compresses the solid secondary \(^6\text{LiD}\) fusion core by a factor of 1000.</li>
+                                    <li><strong>In-situ Tritium Breeding:</strong> Energetic neutrons transmute stable Lithium-6 directly inside the solid Lithium Deuteride matrix during the blast: \(^6\text{Li} + \text{n} \to ^4\text{He} + ^3\text{H} + 4.78\text{ MeV}\).</li>
+                                    <li><strong>Fission Barriers:</strong> Fission occurs when the excitation energy exceeds the barrier: \(S_n + E_k > E_f\). Even-even nuclei (U-235) have zero kinetic threshold due to pairing energy; even-odd nuclei (U-238) have a threshold of \(E_k > 1.8\text{ MeV}\).</li>
+                                    <li><strong>Prompt Criticality:</strong> Weapons must maintain a prompt supercritical state (\(k_p > 1\)). Rossi-alpha growth kinetics yield e-folding times under \(10\text{ nanoseconds}\).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 11. FAQS ═══════════════════════ -->
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">11</span> Advanced Frequently Asked Questions (FAQs)</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is Plutonium-239 completely unsuitable for a gun-type assembly?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                            <p>Plutonium-239 is produced in reactors alongside trace amounts of Plutonium-240. Plutonium-240 has an exceptionally high spontaneous fission rate (\(\approx 900\text{ neutrons/g}\cdot\text{s}\)). Because a gun-type barrel merge is slow (taking milliseconds), these spontaneous neutrons are highly likely to trigger a chain reaction prematurely—before the subcritical parts have fully merged. This leads to a premature low-yield explosion (a fizzle). Implosion compression occurs in microseconds, fast enough to bypass this spontaneous neutron threat.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the physical significance of the critical mass density scaling relation (\(M_c \propto \rho^{-2}\))?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                            <p>Macroscopic cross-sections increase linearly with density (\(\Sigma_i \propto \rho\)) because the target nuclei are more tightly packed. Consequently, the diffusion coefficient decreases as \(D \propto \rho^{-1}\). Substituting these into the critical radius equation shows that the critical radius scales as \(R_c \propto \rho^{-1}\). Since mass is volume times density, we get: \(M_c \propto R_c^3 \rho \propto (\rho^{-1})^3 \rho = \rho^{-2}\). Symmetrical implosion uses this relation to achieve criticality using only a fraction of the normal critical mass.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">How does a neutron reflector reduce the critical mass?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                            <p>A reflector (such as Beryllium) scatters escaping neutrons back into the active core. In terms of one-group diffusion theory, this alters the boundary conditions at the core-reflector interface. Instead of the neutron flux dropping to zero at the core's boundary, the extrapolated boundary is shifted outward. This reduces neutron leakage and lowers the critical radius \(R_c\) and mass \(M_c\) requirements by up to 70%.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does the D-T fusion reaction dominate over other fusion reactions in thermonuclear weapons?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                            <p>The Deuterium-Tritium reaction has a much larger cross-section at lower temperatures than Deuterium-Deuterium reactions, and it releases a high-energy \(14.07\text{ MeV}\) neutron. This high-energy neutron is highly supercritical, which makes it highly effective at triggering fast fission in the surrounding Uranium-238 tamper casing, significantly boosting the weapon's total energy yield.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 12. GRADUATE MCQS ═══════════════════════ -->
+                                        <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">12</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Atom and Hydrogen Bombs. Check your understanding and identify areas for improvement.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-8" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">The energy released in a single \(^{235}\text{U}\) fission event is about 200 MeV. How many fissions per second are needed to sustain a 100 MW nuclear reactor?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(N = P/E = 100\times10^6/(200\times10^6\times1.6\times10^{-19}) = 100\times10^6/3.2\times10^{-11} = 3.125\times10^{18}\) fissions per second.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Write the thermonuclear fusion reaction for the deuterium–tritium cycle and compute the Q-value. Take \(m_D = 2.014102\,u\), \(m_T = 3.016049\,u\), \(m_n = 1.008665\,u\), \(m_{He} = 4.002603\,u\).</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(^{2}\text{H} + {}^{3}\text{H} \to {}^{4}\text{He} + n + Q\). Mass defect: \(\Delta m = 2.014102+3.016049-(4.002603+1.008665) = 0.018883\,u\). \(Q = 0.018883\times931.5 \approx 17.6\) MeV — the energy that powers hydrogen bombs and future fusion reactors.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Why must the fissile material in an atom bomb be assembled into a supercritical mass rather than simply stacked at subcritical sizes?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>At subcritical sizes the neutron multiplication factor \(k < 1\) — each generation produces fewer neutrons than the last, so the chain reaction dies out. Only when \(k > 1\) (supercritical) does the neutron population (and energy release) grow exponentially, producing the explosive yield. The implosion/gun assembly compresses or joins subcritical pieces to achieve \(k > 1\) in a fraction of a microsecond.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Explain the role of a reflector (tamper) in a fission bomb in terms of neutron economy.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>The tamper surrounds the core and reflects escaping neutrons back in, reducing neutron leakage. It also provides inertial confinement that keeps the core assembled longer during the explosion. Both effects lower the critical mass required and raise the yield by improving the neutron multiplication factor \(k\).</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VIII</h3>
+                        <div class="related-topics-grid">
+                            <a href="nuclear-reactor.html" class="related-topic-card">
+                                <span class="related-icon">🏭</span>
+                                <span class="related-title">Nuclear Reactor</span>
+                            </a>
+                            <a href="binding-energy.html" class="related-topic-card">
+                                <span class="related-icon">🔗</span>
+                                <span class="related-title">Binding Energy</span>
+                            </a>
+                            <a href="nuclear-reactions.html" class="related-topic-card">
+                                <span class="related-icon">💥</span>
+                                <span class="related-title">Nuclear Reactions</span>
+                            </a>
+                            <a href="radioactive-decay.html" class="related-topic-card">
+                                <span class="related-icon">⚡</span>
+                                <span class="related-title">Radioactive Decay</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ═══════════════════════ SIDEBAR NAVIGATION ═══════════════════════ -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="nuclear-models.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">☢️</span>
+                                    <span class="sidebar-topic-name">Nuclear Models</span>
+                                </a>
+                                <a href="binding-energy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔗</span>
+                                    <span class="sidebar-topic-name">Binding Energy</span>
+                                </a>
+                                <a href="radioactive-decay.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Radioactive Decay</span>
+                                </a>
+                                <a href="nuclear-reactor.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🏭</span>
+                                    <span class="sidebar-topic-name">Nuclear Reactor</span>
+                                </a>
+                                <a href="fundamental-forces.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Fundamental Forces</span>
+                                </a>
+                                <a href="nuclear-forces.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💪</span>
+                                    <span class="sidebar-topic-name">Nuclear Forces</span>
+                                </a>
+                                <a href="atom-and-hydrogen-bombs.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">💥</span>
+                                    <span class="sidebar-topic-name">Atom &amp; H-Bombs</span>
+                                </a>
+                                <a href="quark-model.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔴</span>
+                                    <span class="sidebar-topic-name">Quark Model</span>
+                                </a>
+                                <a href="elementary-particles.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚫</span>
+                                    <span class="sidebar-topic-name">Elementary Particles</span>
+                                </a>
+                                <a href="nuclear-reactions.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💥</span>
+                                    <span class="sidebar-topic-name">Nuclear Reactions</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

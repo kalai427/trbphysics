@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Artificial Intelligence in education enables personalised learning, intelligent tutoring systems, automated assessment, and data-driven decision making — a growing focus in NEP 2020 and PG TRB Paper II.">
+    <meta name="keywords" content="AI in Education, Artificial Intelligence, ITS, Personalised Learning, ChatGPT, NEP 2020, PG TRB Paper II, Unit X">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>AI in Education — Unit X | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-10-instructional-technology/ai-in-education.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;}
+        .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;}
+        .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;}
+        .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+
+        .stage-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.85rem;margin:1.25rem 0 1.75rem;}
+        .stage-overview-card{background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.2);border-radius:10px;padding:.9rem .85rem;text-align:center;}
+        .stage-overview-card .s-icon{font-size:2rem;display:block;margin-bottom:.35rem;}
+        .stage-overview-card .s-name{font-weight:700;font-size:.88rem;color:#059669;display:block;margin-bottom:.2rem;}
+        .stage-overview-card .s-age{font-size:.82rem;color:var(--text-muted,#6b7280);font-weight:600;display:block;margin-bottom:.15rem;}
+        .stage-overview-card .s-label{font-size:.78rem;color:var(--text-muted,#6b7280);line-height:1.35;}
+
+        .domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:1.1rem 0;}
+        .domain-card{border:1px solid rgba(5,150,105,.2);border-radius:8px;padding:.8rem .95rem;background:rgba(5,150,105,.04);}
+        .domain-card .d-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.35rem;}
+        .domain-card ul{margin:0;padding-left:1.1rem;font-size:.83rem;line-height:1.55;}
+        .domain-card ul li{margin-bottom:.25rem;}
+
+        .insight-box{background:linear-gradient(135deg,rgba(5,150,105,.07),rgba(13,148,136,.05));border-left:4px solid #059669;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.25rem 0;font-size:.92rem;line-height:1.65;color:var(--text-secondary,#374151);}
+        .insight-box strong{color:#059669;}
+
+        .concept-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;}
+        .concept-chip{background:rgba(5,150,105,.1);color:#059669;border:1px solid rgba(5,150,105,.25);border-radius:20px;padding:.28rem .75rem;font-size:.8rem;font-weight:600;}
+
+        .comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.87rem;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .85rem;text-align:left;}
+        .comp-table td{padding:.55rem .85rem;border-bottom:1px solid rgba(5,150,105,.15);vertical-align:top;line-height:1.5;}
+        .comp-table tr:last-child td{border-bottom:none;}
+        .comp-table tr:nth-child(even) td{background:rgba(5,150,105,.04);}
+
+        .phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem;margin:1rem 0;}
+        .phase-card{border:1px solid rgba(5,150,105,.2);border-radius:8px;padding:.75rem .9rem;background:rgba(5,150,105,.04);}
+        .phase-card .p-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.3rem;}
+        .phase-card .p-def{font-size:.82rem;line-height:1.5;color:var(--text-secondary,#374151);}
+
+        .sub-heading{font-size:1rem;font-weight:700;color:#047857;margin:1.3rem 0 .55rem;border-bottom:2px solid #bbf7d0;padding-bottom:.3rem;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit X: Instructional Technology</a></li>
+                <li class="current" aria-current="page">AI in Education</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Instructional Technology</span>
+                            <span class="topic-reading-time">📖 20 min read</span>
+                        </div>
+                        <h1 class="topic-title">🤖 Artificial Intelligence in Education</h1>
+                        <p class="topic-intro">Artificial Intelligence (AI) is transforming education through personalised learning, Intelligent Tutoring Systems (ITS), automated assessment, learning analytics, and generative AI tools like ChatGPT. NEP 2020 emphasises AI integration, and it is a growing focus area in PG TRB Paper II Unit X.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Unit X</span>
+                        </div>
+                    </header>
+
+                    <!-- Overview Cards -->
+                    <div class="stage-overview-grid">
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🧑‍💻</span>
+                            <span class="s-name">Intelligent Tutoring Systems</span>
+                            <span class="s-age">ITS — Personalised AI tutor</span>
+                            <span class="s-label">SOPHIE, SHERLOCK, Carnegie Learning, ALEKS, Khanmigo</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🎯</span>
+                            <span class="s-name">Personalised Learning</span>
+                            <span class="s-age">Adaptive learning systems</span>
+                            <span class="s-label">BYJU's AI, Duolingo, DreamBox, Knewton — adapts to each learner</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">📊</span>
+                            <span class="s-name">Learning Analytics</span>
+                            <span class="s-age">Data-driven insights</span>
+                            <span class="s-label">LMS dashboards, at-risk prediction, dropout alerts, LAK conference</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">✨</span>
+                            <span class="s-name">Generative AI</span>
+                            <span class="s-age">ChatGPT, Gemini era</span>
+                            <span class="s-label">Content generation, tutoring bots, feedback, lesson planning, coding</span>
+                        </div>
+                    </div>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#its">1. Intelligent Tutoring Systems (ITS)</a></li>
+                            <li><a href="#personalised">2. Personalised &amp; Adaptive Learning</a></li>
+                            <li><a href="#analytics">3. Learning Analytics &amp; Automated Assessment</a></li>
+                            <li><a href="#genai">4. Generative AI &amp; Ethics in Education</a></li>
+                            <li><a href="#comparison">5. Comparative Overview</a></li>
+                            <li><a href="#practice">Practice Questions</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- SECTION 1: ITS -->
+                    <section class="content-section" id="its">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Intelligent Tutoring Systems (ITS)
+                        </h2>
+                        <div class="section-content">
+                            <p>An <strong>Intelligent Tutoring System (ITS)</strong> is a computer-based instructional system that provides immediate and customised instruction or feedback to learners, usually without requiring intervention from a human teacher. ITS simulate the one-to-one human tutoring experience by diagnosing a student's knowledge state, selecting appropriate instructional strategies, and adapting content in real time. The concept was pioneered by <strong>John Anderson (Carnegie Mellon University)</strong> with his <em>ACT* (Adaptive Control of Thought)</em> theory and the development of the <strong>LISP Tutor (1985)</strong>. Bloom's famous <em>"2-sigma problem" (1984)</em> showed that students with individual human tutors outperform classroom-taught peers by 2 standard deviations — ITS aims to replicate this at scale.</p>
+
+                            <h3 class="sub-heading">Four Core Components of an ITS</h3>
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">1. Domain Model</div>
+                                    <div class="p-def">Contains the knowledge to be taught — facts, concepts, rules, and procedures of the subject. Also called the "expert model" — the ITS's representation of what a competent expert knows. Defines the target knowledge state.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">2. Student Model</div>
+                                    <div class="p-def">Tracks and represents what the learner knows and doesn't know — their current knowledge state, misconceptions, and learning pace. Updated continuously as the student interacts. This is what makes ITS "intelligent" — it knows the gap between expert and learner.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">3. Pedagogical Model</div>
+                                    <div class="p-def">Decides <em>how</em> to teach — which instructional strategy to use, when to give hints, how much scaffolding to provide, when to advance or revisit. May use tutoring strategies: Socratic dialogue, worked examples, error feedback, or spaced practice.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">4. Interface</div>
+                                    <div class="p-def">The interaction layer between the student and the ITS — the screens, questions, hints, feedback messages, and visualisations the learner sees. Modern ITS use natural language processing (NLP) so students can interact through conversation.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Key ITS Examples</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">🖥️ LISP Tutor / Cognitive Tutor</div>
+                                    <ul>
+                                        <li>John Anderson, Carnegie Mellon (1985)</li>
+                                        <li>Teaches LISP programming and algebra</li>
+                                        <li>Based on ACT* theory of skill acquisition</li>
+                                        <li>First widely deployed ITS — used in hundreds of US schools</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">✈️ SHERLOCK</div>
+                                    <ul>
+                                        <li>US Air Force ITS for avionics troubleshooting (1988)</li>
+                                        <li>Simulates aircraft electrical systems for trainee technicians</li>
+                                        <li>Learners diagnose faults in a realistic virtual cockpit</li>
+                                        <li>Outcome: 25 hours of SHERLOCK = 4 years of on-job experience</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔢 ALEKS</div>
+                                    <ul>
+                                        <li>Assessment and LEarning in Knowledge Spaces — maths ITS</li>
+                                        <li>Uses <strong>Knowledge Space Theory</strong> to map all possible knowledge states</li>
+                                        <li>Adaptive: identifies exactly what a student knows and what is learnable next</li>
+                                        <li>Widely used in US K–12 and higher education maths courses</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎓 Carnegie Learning &amp; Khanmigo</div>
+                                    <ul>
+                                        <li><strong>Carnegie Learning MATHia</strong>: AI-powered maths tutor used by 700,000+ students</li>
+                                        <li><strong>Khanmigo</strong> (Khan Academy, 2023): GPT-4 powered AI tutor — uses Socratic method, never just gives answers</li>
+                                        <li>BYJU's Tutor AI: India's largest AI tutoring platform — 150 million registered students</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🧠 4 Components: Domain, Student, Pedagogy, Interface</span>
+                                <span class="concept-chip">🛠️ LISP Tutor: John Anderson (CMU, 1985)</span>
+                                <span class="concept-chip">✈️ SHERLOCK: USAF avionics ITS (1988)</span>
+                                <span class="concept-chip">📐 ALEKS: Knowledge Space Theory</span>
+                                <span class="concept-chip">🎓 Khanmigo: GPT-4 Socratic tutor (2023)</span>
+                                <span class="concept-chip">📊 Bloom's 2-Sigma Problem (1984)</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> ITS has <strong>4 components</strong>: Domain Model (expert knowledge), Student Model (learner's current state), Pedagogical Model (how to teach), Interface (interaction layer). First major ITS = <strong>LISP Tutor</strong> (John Anderson, Carnegie Mellon, 1985). <strong>Bloom's 2-Sigma Problem (1984)</strong>: individual tutoring outperforms classroom teaching by 2 standard deviations — ITS tries to solve this at scale. <strong>ALEKS</strong> uses Knowledge Space Theory. <strong>Khanmigo</strong> (2023) = GPT-4 Socratic AI tutor.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2: PERSONALISED LEARNING -->
+                    <section class="content-section" id="personalised">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Personalised &amp; Adaptive Learning
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>Personalised Learning</strong> tailors the educational experience to the individual learner's strengths, needs, skills, and interests. When powered by AI, it becomes <strong>Adaptive Learning</strong> — the system continuously adjusts the difficulty, pace, content type, and instructional approach in real time based on learner performance data. Unlike traditional one-size-fits-all instruction, AI-powered adaptive systems ensure that each student is always learning at the <em>zone of proximal development</em> (Vygotsky) — challenged, but not overwhelmed.</p>
+
+                            <h3 class="sub-heading">How AI Enables Adaptive Learning</h3>
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">Step 1: Pre-Assessment</div>
+                                    <div class="p-def">The system assesses the learner's prior knowledge through a diagnostic quiz or initial task. This establishes a baseline knowledge map — which concepts are mastered, which are fragile, and which are unknown.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 2: Learning Path Generation</div>
+                                    <div class="p-def">AI algorithms (machine learning, knowledge graphs) generate a personalised learning sequence — selecting which topic to study next, at what depth, and in what format (video, text, interactive, problem-set) based on the learner's profile.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 3: Real-Time Adaptation</div>
+                                    <div class="p-def">As the learner progresses, the system monitors every response — correct answers, time taken, error patterns, help-seeking — and adjusts the next question or activity accordingly. If a student struggles, it provides easier scaffolding; if they excel, it advances them.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 4: Feedback &amp; Analytics</div>
+                                    <div class="p-def">Immediate, targeted feedback is given after each response. Progress dashboards show the student (and teacher) which competencies are mastered. Teachers can identify which students need intervention — data-driven differentiation.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Key Adaptive Learning Platforms</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">🎵 Duolingo</div>
+                                    <ul>
+                                        <li>AI-powered language learning app — 500 million+ users</li>
+                                        <li>Uses spaced repetition, gamification, and adaptive difficulty</li>
+                                        <li>Birdbrain AI model predicts which exercises each user needs</li>
+                                        <li>Personalises lesson order, vocabulary selection, and review frequency</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔢 DreamBox &amp; Knewton</div>
+                                    <ul>
+                                        <li><strong>DreamBox</strong>: K–8 maths adaptive platform; adjusts in real time mid-lesson</li>
+                                        <li><strong>Knewton</strong>: adaptive learning infrastructure used by publishers (Wiley, Pearson)</li>
+                                        <li>Both use machine learning to predict knowledge mastery probability</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🇮🇳 BYJU's Adaptive AI</div>
+                                    <ul>
+                                        <li>India's largest edtech — 150 million registered students</li>
+                                        <li>AI tracks learning pace, weak areas, and adjusts video recommendations</li>
+                                        <li>Personalised study plans updated daily based on quiz performance</li>
+                                        <li>Emotion AI (facial recognition) pilot — detects boredom/confusion in learners</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎮 Gamified Adaptive Learning</div>
+                                    <ul>
+                                        <li>Kahoot! + AI: recommends review topics based on class performance</li>
+                                        <li>Prodigy Math: RPG game that adapts maths difficulty to curriculum level</li>
+                                        <li>Minecraft Education Edition: AI sandbox for collaborative project learning</li>
+                                        <li>Adaptive games increase intrinsic motivation while tracking learning</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🎯 Adaptive Learning: AI adjusts in real-time</span>
+                                <span class="concept-chip">🧠 Vygotsky ZPD: Always at the right challenge</span>
+                                <span class="concept-chip">🎵 Duolingo: Spaced repetition + AI</span>
+                                <span class="concept-chip">🔢 DreamBox: K-8 maths, real-time</span>
+                                <span class="concept-chip">🇮🇳 BYJU's: 150 million students</span>
+                                <span class="concept-chip">🔗 Knewton: Adaptive infrastructure</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Adaptive learning = AI adjusts difficulty, pace, and content in real time based on each learner's performance. Theoretical basis: <strong>Vygotsky's ZPD</strong> (always at the right challenge level) and <strong>Mastery Learning</strong> (Bloom — advance only when mastery is achieved). India's biggest adaptive platform: <strong>BYJU's</strong> (150 million students). <strong>Duolingo</strong> = AI language learning (500 million+ users). <strong>ALEKS</strong> uses Knowledge Space Theory for adaptive maths. Key feature of adaptive systems: <strong>personalised learning path</strong> = no two students follow the same sequence.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: LEARNING ANALYTICS -->
+                    <section class="content-section" id="analytics">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Learning Analytics &amp; Automated Assessment
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>Learning Analytics (LA)</strong> is the measurement, collection, analysis, and reporting of data about learners and their contexts, for the purpose of understanding and optimising learning and the environments in which it occurs. The field was formally defined at the <strong>1st International Conference on Learning Analytics and Knowledge (LAK, 2011)</strong>. Learning analytics transforms the raw data generated by LMS interactions — page views, time-on-task, quiz scores, discussion posts, submission timestamps — into actionable insights for teachers, institutions, and learners. AI powers the analysis layer, identifying patterns humans cannot detect across thousands of student interactions.</p>
+
+                            <h3 class="sub-heading">Types of Learning Analytics</h3>
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">Descriptive Analytics</div>
+                                    <div class="p-def">What happened? Summarises past learner behaviour: login frequency, time-on-task, quiz completion rates, page views. Presented as dashboards in Moodle, Canvas, or Google Classroom. Most common type — tells teachers what students did.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Diagnostic Analytics</div>
+                                    <div class="p-def">Why did it happen? Identifies causes of poor performance: which students are struggling and why. Correlates engagement data (logins, video watch time) with assessment scores to find at-risk predictors.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Predictive Analytics</div>
+                                    <div class="p-def">What will happen? Predicts future outcomes — dropout risk, likely final grade, probability of passing. AI models trained on historical data flag at-risk students weeks before an exam. Enables early intervention.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Prescriptive Analytics</div>
+                                    <div class="p-def">What should be done? Recommends specific actions: "Student X should review Chapter 3 and attempt 5 more practice problems." The most advanced level — AI prescribes the next step, not just diagnoses the problem.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Automated Assessment &amp; AI Grading</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">📝 Automated Essay Scoring (AES)</div>
+                                    <ul>
+                                        <li>AI models score free-text essays — checking content, coherence, grammar, and argument structure</li>
+                                        <li>E-rater (ETS): used in GRE and TOEFL essay scoring since 1999</li>
+                                        <li>Turnitin Feedback Studio: AI checks grammar, citations, and writing feedback</li>
+                                        <li>Limitations: AES cannot evaluate creativity, cultural nuance, or novel arguments</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">✅ Automated MCQ Generation</div>
+                                    <ul>
+                                        <li>AI (NLP) generates MCQs from any text passage automatically</li>
+                                        <li>Tools: Quillionz, QGen, Coursera's question bank AI</li>
+                                        <li>Reduces teacher workload in creating large item banks</li>
+                                        <li>Can generate distractors (wrong options) that target common misconceptions</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎙️ AI-Based Speaking Assessment</div>
+                                    <ul>
+                                        <li>Speech recognition AI assesses pronunciation, fluency, and vocabulary</li>
+                                        <li>Duolingo English Test: AI scores speaking, reading, writing, listening — accepted by 4,000+ universities</li>
+                                        <li>ELSA Speak: AI English pronunciation coach for Indian learners</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔍 AI Plagiarism Detection</div>
+                                    <ul>
+                                        <li>Turnitin: checks student work against 70 billion web pages and published work</li>
+                                        <li>AI Content Detection: identifies text generated by ChatGPT/AI tools</li>
+                                        <li>iThenticate: used by Indian universities and journals for research integrity</li>
+                                        <li>Limitation: AI detection has false positive rates — not 100% reliable</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📊 LA defined at LAK 2011</span>
+                                <span class="concept-chip">🔮 Predictive Analytics: Dropout alerts</span>
+                                <span class="concept-chip">📝 AES: E-rater (ETS) — GRE scoring</span>
+                                <span class="concept-chip">🔍 Turnitin: Plagiarism detection</span>
+                                <span class="concept-chip">🎙️ Duolingo English Test: AI assessment</span>
+                                <span class="concept-chip">📋 4 Types: Descriptive→Prescriptive</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> <strong>Learning Analytics</strong> defined at <strong>LAK 2011</strong>. 4 types: <strong>Descriptive</strong> (what happened), <strong>Diagnostic</strong> (why), <strong>Predictive</strong> (what will happen — dropout prediction), <strong>Prescriptive</strong> (what to do next). <strong>AES</strong> = Automated Essay Scoring — E-rater (ETS, 1999) used in GRE. <strong>Turnitin</strong> = AI plagiarism detection. <strong>Duolingo English Test</strong> = AI-assessed language proficiency exam (accepted by 4,000+ universities). Key ethical concern: <strong>student data privacy</strong> in learning analytics.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: GENERATIVE AI & ETHICS -->
+                    <section class="content-section" id="genai">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Generative AI &amp; Ethics in Education
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>Generative AI (GenAI)</strong> refers to AI systems that can generate new text, images, audio, video, and code from natural language prompts. The launch of <strong>ChatGPT (OpenAI, November 2022)</strong> triggered a worldwide rethinking of education — from assessments to lesson planning to student support. Generative AI is powered by <strong>Large Language Models (LLMs)</strong> trained on massive text datasets using transformer architecture. In education, GenAI acts as a 24/7 tutor, content creator, feedback provider, and lesson planner — but also raises serious ethical concerns about academic integrity, bias, and the future role of human teachers.</p>
+
+                            <h3 class="sub-heading">Educational Applications of Generative AI</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">✏️ For Teachers</div>
+                                    <ul>
+                                        <li>Lesson plan generation in seconds — including objectives, activities, and assessment</li>
+                                        <li>Automated rubric creation aligned to learning outcomes</li>
+                                        <li>Differentiated materials: same topic adapted for different reading levels</li>
+                                        <li>Email drafting, parent communication, and report card comments</li>
+                                        <li>MCQ and assignment creation from uploaded curriculum content</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎓 For Students</div>
+                                    <ul>
+                                        <li>24/7 on-demand tutoring and concept explanation</li>
+                                        <li>Personalised study guides and revision summaries</li>
+                                        <li>Socratic dialogue: AI asks guiding questions rather than giving answers (Khanmigo)</li>
+                                        <li>Writing feedback: grammar, structure, argument strength suggestions</li>
+                                        <li>Code debugging and explanation (GitHub Copilot for CS students)</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🏛️ For Institutions</div>
+                                    <ul>
+                                        <li>AI chatbots for student support (admissions, timetable, library queries)</li>
+                                        <li>Automated plagiarism and AI-content detection</li>
+                                        <li>Predictive dropout models for early intervention</li>
+                                        <li>Curriculum gap analysis: AI compares current syllabus to industry needs</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🇮🇳 GenAI in Indian Education</div>
+                                    <ul>
+                                        <li>NEP 2020 identifies AI as a key future-skills domain — AI taught from Class 6</li>
+                                        <li>CBSE introduced AI as an optional subject (Class 8, 9, 10, 11) from 2019</li>
+                                        <li>DIKSHA and SWAYAM integrate AI recommendation engines</li>
+                                        <li>IIT Bombay, IIT Madras offer free AI/ML courses on SWAYAM/NPTEL</li>
+                                        <li>AICTE mandated AI/ML in all engineering curricula from 2020</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Ethical Concerns &amp; Challenges of AI in Education</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">⚠️ Academic Integrity</div>
+                                    <ul>
+                                        <li>Students submitting AI-generated essays as their own work</li>
+                                        <li>AI detection tools are imperfect — false positives harm innocent students</li>
+                                        <li>Need to redesign assessments: oral exams, process portfolios, project-based</li>
+                                        <li>Institutions globally debating AI use policies — plagiarism redefinition</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚠️ Bias &amp; Fairness</div>
+                                    <ul>
+                                        <li>AI trained on biased data perpetuates racial, gender, and socioeconomic bias</li>
+                                        <li>AES systems may score minority dialect writing lower unfairly</li>
+                                        <li>Facial recognition in proctoring software shows higher error rates for darker skin</li>
+                                        <li>Algorithmic decisions about student placement must be auditable</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚠️ Privacy &amp; Data Protection</div>
+                                    <ul>
+                                        <li>AI systems collect vast amounts of sensitive student data</li>
+                                        <li>Who owns student learning data? Institution, platform, or student?</li>
+                                        <li>India's Digital Personal Data Protection Act (2023) applies</li>
+                                        <li>Children's data requires parental consent — COPPA (USA), GDPR (EU)</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚠️ Over-Dependence &amp; De-Skilling</div>
+                                    <ul>
+                                        <li>Students may stop developing critical thinking if AI always answers</li>
+                                        <li>Writing, coding, and problem-solving skills may atrophy</li>
+                                        <li>Teacher role must evolve: AI handles routine — teachers focus on mentoring</li>
+                                        <li>Digital divide: AI tools amplify inequality if access is unequal</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">✨ ChatGPT: OpenAI, November 2022</span>
+                                <span class="concept-chip">🤖 LLM: Large Language Model</span>
+                                <span class="concept-chip">🎓 Khanmigo: GPT-4 Socratic tutor</span>
+                                <span class="concept-chip">🇮🇳 CBSE AI subject: Class 8–11 (2019)</span>
+                                <span class="concept-chip">📜 NEP 2020: AI from Class 6</span>
+                                <span class="concept-chip">⚠️ Key Ethics: Bias, Privacy, Integrity</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> <strong>ChatGPT</strong> launched November 2022 (OpenAI) — triggered global education AI debate. GenAI runs on <strong>LLMs (Large Language Models)</strong>. India: <strong>CBSE introduced AI</strong> as subject from Class 8 (2019); <strong>NEP 2020</strong> mandates AI education from Class 6; <strong>AICTE</strong> made AI/ML mandatory in engineering (2020). 3 key ethical concerns: <strong>Academic integrity</strong> (AI-written essays), <strong>Bias</strong> (unfair scoring), <strong>Privacy</strong> (student data). UNESCO's Recommendation on the Ethics of AI (2021) provides global guidance.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5: COMPARISON -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Comparative Overview
+                        </h2>
+                        <div class="section-content">
+                            <p>This master comparison table covers the four key AI applications in education — the distinctions most tested in PG TRB Paper II.</p>
+                            <table class="comp-table">
+                                <thead>
+                                    <tr>
+                                        <th>Aspect</th>
+                                        <th>🧑‍💻 ITS</th>
+                                        <th>🎯 Adaptive Learning</th>
+                                        <th>📊 Learning Analytics</th>
+                                        <th>✨ Generative AI</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Core Function</strong></td>
+                                        <td>One-to-one AI tutoring — diagnoses learner, provides instruction &amp; feedback</td>
+                                        <td>Adjusts content difficulty, pace, and sequence in real time per learner</td>
+                                        <td>Analyses learner data to understand and optimise learning</td>
+                                        <td>Generates text, images, code — tutors, plans, creates content</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Pioneer / Origin</strong></td>
+                                        <td>John Anderson, CMU; LISP Tutor (1985)</td>
+                                        <td>Knewton (2008); ALEKS; DreamBox</td>
+                                        <td>LAK Conference (2011)</td>
+                                        <td>ChatGPT, OpenAI (November 2022)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AI Technology Used</strong></td>
+                                        <td>Rule-based AI, cognitive modelling, NLP</td>
+                                        <td>Machine learning, knowledge graphs, Bayesian networks</td>
+                                        <td>Machine learning, data mining, prediction models</td>
+                                        <td>Large Language Models (LLMs), transformer architecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Key Examples</strong></td>
+                                        <td>LISP Tutor, SHERLOCK, ALEKS, Khanmigo, Carnegie Learning</td>
+                                        <td>Duolingo, DreamBox, Knewton, BYJU's, ALEKS</td>
+                                        <td>Moodle analytics, Turnitin, E-rater (ETS), Dropout prediction</td>
+                                        <td>ChatGPT, Gemini, Khanmigo, GitHub Copilot, Duolingo Max</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Who Benefits Most</strong></td>
+                                        <td>Individual learners needing intensive tutoring support</td>
+                                        <td>All learners — each gets a personalised path</td>
+                                        <td>Teachers and institutions — data-driven decisions</td>
+                                        <td>Teachers (planning), Students (tutoring), Institutions (admin)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>India's Context</strong></td>
+                                        <td>BYJU's AI tutor; IIT virtual labs with ITS components</td>
+                                        <td>BYJU's adaptive platform (150M users); Vedantu AI</td>
+                                        <td>SWAYAM analytics; IIT dropout prediction research</td>
+                                        <td>CBSE AI subject (2019); NEP 2020; NPTEL AI courses</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Key Challenge</strong></td>
+                                        <td>High development cost; limited to narrow domains</td>
+                                        <td>Requires large data; equity gap for low-connectivity learners</td>
+                                        <td>Student data privacy; ethical use of predictive models</td>
+                                        <td>Academic integrity; AI bias; over-dependence; digital divide</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Theoretical Link</strong></td>
+                                        <td>Bloom's 2-Sigma Problem; ACT* theory; Vygotsky ZPD</td>
+                                        <td>Vygotsky ZPD; Mastery Learning (Bloom); Behaviourism</td>
+                                        <td>Evidence-based education; formative assessment theory</td>
+                                        <td>Constructivism; Scaffolding; Socratic method</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="insight-box">
+                                <strong>Quick Recall for TRB:</strong> <strong>ITS</strong> = AI tutor (LISP Tutor, 1985; John Anderson; 4 components). <strong>Adaptive Learning</strong> = AI adjusts in real-time (Duolingo, BYJU's, Knewton). <strong>Learning Analytics</strong> = data analysis for learning insight (LAK 2011; 4 types: descriptive→prescriptive). <strong>Generative AI</strong> = ChatGPT era (November 2022; LLMs). India: CBSE AI (2019), NEP 2020 (AI from Class 6), AICTE AI/ML mandate (2020). Ethics: <strong>privacy, bias, academic integrity</strong>. Bloom's <strong>2-Sigma Problem</strong> = one-to-one tutoring outperforms classroom by 2 SD — ITS and adaptive AI aim to solve this.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">✎</span>
+                            Practice Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on AI in Education for PG TRB Paper II Unit X.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit X</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>MCQ</strong> Format</span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit10&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            <a href="ar-vr-virtual-modes.html" class="related-topic-card">
+                                <span class="related-icon">🥽</span>
+                                <span class="related-title">AR, VR &amp; Virtual Modes of Learning</span>
+                            </a>
+                            <a href="ict-tools-moocs-lms.html" class="related-topic-card">
+                                <span class="related-icon">🌐</span>
+                                <span class="related-title">ICT Tools, MOOCs &amp; LMS</span>
+                            </a>
+                            <a href="blooms-taxonomy.html" class="related-topic-card">
+                                <span class="related-icon">🧠</span>
+                                <span class="related-title">Bloom's Taxonomy</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit X Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="blooms-taxonomy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧠</span>
+                                    <span class="sidebar-topic-name">Bloom's Taxonomy</span>
+                                </a>
+                                <a href="levels-of-teaching.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Levels of Teaching</span>
+                                </a>
+                                <a href="instructional-design.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🎨</span>
+                                    <span class="sidebar-topic-name">Instructional Design</span>
+                                </a>
+                                <a href="programmed-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Programmed Learning</span>
+                                </a>
+                                <a href="ict-tools-moocs-lms.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌐</span>
+                                    <span class="sidebar-topic-name">ICT Tools, MOOCs &amp; LMS</span>
+                                </a>
+                                <a href="smart-blended-flipped-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🏫</span>
+                                    <span class="sidebar-topic-name">SMART, Blended &amp; Flipped Learning</span>
+                                </a>
+                                <a href="ar-vr-virtual-modes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🥽</span>
+                                    <span class="sidebar-topic-name">AR, VR &amp; Virtual Modes of Learning</span>
+                                </a>
+                                <a href="ai-in-education.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🤖</span>
+                                    <span class="sidebar-topic-name">AI in Education</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+</body>
+</html>

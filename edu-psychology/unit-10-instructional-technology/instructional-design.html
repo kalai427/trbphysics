@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Instructional Design is the systematic process of creating effective educational experiences using models like ADDIE, Gagne's Nine Events, and Dick & Carey to ensure learning goals are met.">
+    <meta name="keywords" content="Instructional Design, ADDIE Model, Gagne Nine Events, Dick Carey, Instructional Technology, PG TRB Paper II, Unit X">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Instructional Design — Unit X | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-10-instructional-technology/instructional-design.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;}
+        .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;}
+        .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;}
+        .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+
+        .stage-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.85rem;margin:1.25rem 0 1.75rem;}
+        .stage-overview-card{background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.2);border-radius:10px;padding:.9rem .85rem;text-align:center;}
+        .stage-overview-card .s-icon{font-size:2rem;display:block;margin-bottom:.35rem;}
+        .stage-overview-card .s-name{font-weight:700;font-size:.88rem;color:#059669;display:block;margin-bottom:.2rem;}
+        .stage-overview-card .s-age{font-size:.82rem;color:var(--text-muted,#6b7280);font-weight:600;display:block;margin-bottom:.15rem;}
+        .stage-overview-card .s-label{font-size:.78rem;color:var(--text-muted,#6b7280);line-height:1.35;}
+
+        .domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:1.1rem 0;}
+        .domain-card{border:1px solid rgba(5,150,105,.2);border-radius:8px;padding:.8rem .95rem;background:rgba(5,150,105,.04);}
+        .domain-card .d-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.35rem;}
+        .domain-card ul{margin:0;padding-left:1.1rem;font-size:.83rem;line-height:1.55;}
+        .domain-card ul li{margin-bottom:.25rem;}
+
+        .insight-box{background:linear-gradient(135deg,rgba(5,150,105,.07),rgba(13,148,136,.05));border-left:4px solid #059669;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.25rem 0;font-size:.92rem;line-height:1.65;color:var(--text-secondary,#374151);}
+        .insight-box strong{color:#059669;}
+
+        .concept-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;}
+        .concept-chip{background:rgba(5,150,105,.1);color:#059669;border:1px solid rgba(5,150,105,.25);border-radius:20px;padding:.28rem .75rem;font-size:.8rem;font-weight:600;}
+
+        .comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.87rem;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .85rem;text-align:left;}
+        .comp-table td{padding:.55rem .85rem;border-bottom:1px solid rgba(5,150,105,.15);vertical-align:top;line-height:1.5;}
+        .comp-table tr:last-child td{border-bottom:none;}
+        .comp-table tr:nth-child(even) td{background:rgba(5,150,105,.04);}
+
+        .phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem;margin:1rem 0;}
+        .phase-card{border:1px solid rgba(5,150,105,.2);border-radius:8px;padding:.75rem .9rem;background:rgba(5,150,105,.04);}
+        .phase-card .p-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.3rem;}
+        .phase-card .p-def{font-size:.82rem;line-height:1.5;color:var(--text-secondary,#374151);}
+
+        .sub-heading{font-size:1rem;font-weight:700;color:#047857;margin:1.3rem 0 .55rem;border-bottom:2px solid #bbf7d0;padding-bottom:.3rem;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit X: Instructional Technology</a></li>
+                <li class="current" aria-current="page">Instructional Design</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Instructional Technology</span>
+                            <span class="topic-reading-time">📖 18 min read</span>
+                        </div>
+                        <h1 class="topic-title">🎨 Instructional Design</h1>
+                        <p class="topic-intro">Instructional Design (ID) is the systematic process of analysing learning needs and designing effective educational experiences. Key models — ADDIE, Gagne's Nine Events, Dick &amp; Carey — guide teachers and curriculum developers to create goal-aligned, learner-centred instruction.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Unit X</span>
+                        </div>
+                    </header>
+
+                    <!-- Overview Cards -->
+                    <div class="stage-overview-grid">
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🔄</span>
+                            <span class="s-name">ADDIE Model</span>
+                            <span class="s-age">Most Widely Used</span>
+                            <span class="s-label">5 phases: Analyse, Design, Develop, Implement, Evaluate</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">9️⃣</span>
+                            <span class="s-name">Gagne's Nine Events</span>
+                            <span class="s-age">Robert Gagne (1965)</span>
+                            <span class="s-label">9 instructional events aligned to cognitive information processing</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">⚙️</span>
+                            <span class="s-name">Dick &amp; Carey Model</span>
+                            <span class="s-age">Walter Dick &amp; Lou Carey (1978)</span>
+                            <span class="s-label">Systematic, 10-step behavioural model with feedback loops</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🧩</span>
+                            <span class="s-name">Other ID Models</span>
+                            <span class="s-age">Kemp, SAM, Rapid Prototyping</span>
+                            <span class="s-label">Non-linear, agile, and iterative alternatives to ADDIE</span>
+                        </div>
+                    </div>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#addie">1. ADDIE Model</a></li>
+                            <li><a href="#gagne">2. Gagne's Nine Events of Instruction</a></li>
+                            <li><a href="#dick-carey">3. Dick &amp; Carey Model and Other ID Models</a></li>
+                            <li><a href="#comparison">4. Comparative Overview of ID Models</a></li>
+                            <li><a href="#practice">Practice Questions</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- SECTION 1: ADDIE -->
+                    <section class="content-section" id="addie">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            ADDIE Model
+                        </h2>
+                        <div class="section-content">
+                            <p>The <strong>ADDIE model</strong> is the most widely used Instructional Design framework in education and training worldwide. Developed in the 1970s at Florida State University for the US Army, ADDIE is an acronym for its five phases: <strong>Analysis, Design, Development, Implementation, and Evaluation</strong>. It is an iterative model — findings from the Evaluation phase feed back into earlier phases, enabling continuous improvement. ADDIE provides a systematic, learner-centred approach applicable to classroom teaching, online learning, and blended environments.</p>
+
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">A — Analysis</div>
+                                    <div class="p-def">Identify the learning problem, target learners, learning context, existing knowledge, and performance gap. Outputs: needs analysis, learner profile, task analysis, learning goals.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">D — Design</div>
+                                    <div class="p-def">Write SMART learning objectives, plan assessment strategies, sequence content, choose instructional strategies and media. Outputs: instructional blueprint, assessment plan, content outline.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">D — Development</div>
+                                    <div class="p-def">Create the actual instructional materials — lesson content, activities, multimedia, handouts, and assessments. Includes formative review and piloting with a small group. Outputs: complete course materials.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">I — Implementation</div>
+                                    <div class="p-def">Deliver the instruction to the full learner group. Includes teacher preparation, learner orientation, and technical setup. Ongoing monitoring of learner engagement and progress.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">E — Evaluation</div>
+                                    <div class="p-def">Assess whether instruction achieved its goals. Formative evaluation occurs during all phases; summative evaluation measures final learning outcomes using Kirkpatrick's four levels.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Evaluation: Kirkpatrick's Four Levels</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">😊 Level 1 — Reaction</div>
+                                    <ul>
+                                        <li>How did learners feel about the instruction?</li>
+                                        <li>Tools: questionnaires, feedback forms, smile sheets</li>
+                                        <li>Measures satisfaction, not learning</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📚 Level 2 — Learning</div>
+                                    <ul>
+                                        <li>What knowledge, skills, or attitudes were acquired?</li>
+                                        <li>Tools: pre-test/post-test, skills demonstration</li>
+                                        <li>Most relevant to classroom instruction</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔧 Level 3 — Behaviour</div>
+                                    <ul>
+                                        <li>Has the learner applied new skills on the job/in life?</li>
+                                        <li>Tools: observation, supervisor reports, follow-up surveys</li>
+                                        <li>Measured weeks/months after training</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📈 Level 4 — Results</div>
+                                    <ul>
+                                        <li>What was the organisational impact of the instruction?</li>
+                                        <li>Tools: performance metrics, productivity data, ROI</li>
+                                        <li>Most difficult to measure directly</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🔄 ADDIE: 5 Phases</span>
+                                <span class="concept-chip">📋 Analysis: Needs &amp; Learner Profile</span>
+                                <span class="concept-chip">✏️ Design: SMART Objectives</span>
+                                <span class="concept-chip">🔁 Iterative — Evaluation Feeds Back</span>
+                                <span class="concept-chip">📊 Kirkpatrick: 4 Levels of Evaluation</span>
+                                <span class="concept-chip">🏫 Classroom + Online + Blended</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> ADDIE stands for <strong>Analysis → Design → Development → Implementation → Evaluation</strong>. It is <strong>iterative</strong> — not a one-way process. Evaluation has two types: <strong>Formative</strong> (during instruction, improves the process) and <strong>Summative</strong> (after instruction, judges outcomes). Kirkpatrick's 4 levels: Reaction → Learning → Behaviour → Results. The most commonly tested phase is <strong>Analysis</strong> (identifying needs before design begins).
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2: GAGNE'S NINE EVENTS -->
+                    <section class="content-section" id="gagne">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Gagne's Nine Events of Instruction
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>Robert Gagne</strong> published <em>The Conditions of Learning</em> in <strong>1965</strong>, proposing that different types of learning outcomes require different instructional conditions. His <strong>Nine Events of Instruction</strong> are a structured sequence of activities designed to activate specific internal cognitive processes — based on Information Processing Theory. The nine events provide a practical lesson-planning framework that moves learners from attention and motivation through to mastery and transfer.</p>
+
+                            <h3 class="sub-heading">Gagne's Nine Events — Detailed Breakdown</h3>
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">Event 1 — Gain Attention</div>
+                                    <div class="p-def">Use a novel stimulus, surprising fact, demonstration, or provocative question to capture learners' attention and activate alertness. Without attention, no learning can occur.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 2 — Inform Learners of Objectives</div>
+                                    <div class="p-def">Share what learners will be able to do by the end of the lesson. Creates expectancy, activates goal-directed processing, and helps learners organise their attention.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 3 — Stimulate Recall of Prior Learning</div>
+                                    <div class="p-def">Activate relevant existing knowledge in long-term memory. Connects new material to prior schemata — facilitates encoding and meaningful learning (links to Ausubel's advance organiser).</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 4 — Present Content</div>
+                                    <div class="p-def">Deliver new information in a clear, organised way using appropriate media — text, diagrams, demonstrations, examples. Chunk content to avoid cognitive overload (Miller's 7±2).</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 5 — Provide Learning Guidance</div>
+                                    <div class="p-def">Help learners encode and understand the content through examples, analogies, mnemonics, concept maps, and elaboration strategies — not just repeating information.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 6 — Elicit Performance (Practice)</div>
+                                    <div class="p-def">Have learners actively practise the new skill or apply the new knowledge. Guided practice comes before independent application. Activates retrieval and strengthens encoding.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 7 — Provide Feedback</div>
+                                    <div class="p-def">Give immediate, specific, informative feedback on learner performance — not just "correct/incorrect" but explanatory correction that shows how to improve.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 8 — Assess Performance</div>
+                                    <div class="p-def">Test whether learning objectives have been met through formal or informal assessment. Distinct from practice — this is the check of independent mastery without teacher guidance.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Event 9 — Enhance Retention &amp; Transfer</div>
+                                    <div class="p-def">Promote long-term retention and transfer to new contexts through spaced practice, varied application examples, review activities, and real-world problem-solving tasks.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Gagne's Five Categories of Learning Outcomes</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">💬 Verbal Information</div>
+                                    <ul>
+                                        <li>Stating facts, labelling, describing</li>
+                                        <li>Example: "Name the planets in order"</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🧠 Intellectual Skills</div>
+                                    <ul>
+                                        <li>Discriminations, concepts, rules, problem-solving</li>
+                                        <li>Example: Applying the quadratic formula</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔧 Motor Skills</div>
+                                    <ul>
+                                        <li>Executing physical procedures smoothly</li>
+                                        <li>Example: Operating lab equipment</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">❤️ Attitudes</div>
+                                    <ul>
+                                        <li>Choosing to act in certain ways based on values</li>
+                                        <li>Example: Choosing to read for pleasure</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🪞 Cognitive Strategies</div>
+                                    <ul>
+                                        <li>Managing one's own thinking and learning</li>
+                                        <li>Example: Using a revision strategy, self-monitoring</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📅 Gagne: 1965</span>
+                                <span class="concept-chip">9️⃣ Nine Events of Instruction</span>
+                                <span class="concept-chip">🧠 Information Processing Theory</span>
+                                <span class="concept-chip">🎯 Gain Attention First</span>
+                                <span class="concept-chip">🔁 Event 9: Transfer &amp; Retention</span>
+                                <span class="concept-chip">5️⃣ Five Learning Outcome Categories</span>
+                                <span class="concept-chip">💬 Verbal Info · Intellectual · Motor · Attitude · Cognitive Strategy</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Gagne's Nine Events begin with <strong>Gain Attention (Event 1)</strong> and end with <strong>Enhance Retention and Transfer (Event 9)</strong>. Events 6, 7, 8 form the practice-feedback-assessment sequence. Gagne also proposed <strong>5 categories of learning outcomes</strong> — Verbal Information, Intellectual Skills, Motor Skills, Attitudes, Cognitive Strategies. His work is rooted in <strong>Information Processing Theory</strong>.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: DICK & CAREY + OTHER MODELS -->
+                    <section class="content-section" id="dick-carey">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Dick &amp; Carey Model and Other ID Models
+                        </h2>
+                        <div class="section-content">
+                            <p>The <strong>Dick &amp; Carey Systems Approach Model</strong> (Walter Dick &amp; Lou Carey, 1978) is a highly systematic, behaviourist-rooted ID model consisting of <strong>10 interconnected steps</strong>. Unlike ADDIE's broad phases, Dick &amp; Carey's steps are more granular and prescriptive — each step has specific outputs that feed into the next. It uses a systems approach: all components (objectives, instruction, assessments) are interdependent, and changing one affects the others.</p>
+
+                            <h3 class="sub-heading">Dick &amp; Carey — 10 Steps</h3>
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">Step 1 — Identify Instructional Goal</div>
+                                    <div class="p-def">Determine what learners will be able to do after instruction. Based on needs assessment, job analysis, or curriculum requirements.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 2 — Conduct Instructional Analysis</div>
+                                    <div class="p-def">Break the instructional goal into sub-skills and identify the hierarchical relationships between them (learning hierarchy).</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 3 — Analyse Learners &amp; Context</div>
+                                    <div class="p-def">Profile the target learners (prior knowledge, motivation, learning styles) and analyse the instructional and performance contexts.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 4 — Write Performance Objectives</div>
+                                    <div class="p-def">Write specific, measurable objectives for each sub-skill — stating the behaviour, condition, and criterion (Mager's format).</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 5 — Develop Assessment Instruments</div>
+                                    <div class="p-def">Create criterion-referenced tests aligned directly to the performance objectives before developing the instruction.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 6 — Develop Instructional Strategy</div>
+                                    <div class="p-def">Plan pre-instructional activities, content presentation, learner participation, and follow-through activities for each objective.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 7 — Develop / Select Instruction</div>
+                                    <div class="p-def">Create or select instructional materials, media, and activities based on the strategy. Develop student guides and instructor manuals.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 8 — Design &amp; Conduct Formative Evaluation</div>
+                                    <div class="p-def">Evaluate instruction during development using one-to-one, small group, and field trial evaluations. Revise based on findings.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 9 — Revise Instruction</div>
+                                    <div class="p-def">Use formative evaluation data to revise all components — objectives, materials, assessments, and strategies — before full implementation.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Step 10 — Conduct Summative Evaluation</div>
+                                    <div class="p-def">Evaluate the overall effectiveness of the instruction after full implementation. Usually conducted by an independent evaluator.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Other Major ID Models</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">🧩 Kemp's (Morrison–Ross–Kemp) Model</div>
+                                    <ul>
+                                        <li>Non-linear, flexible — designer can start at any component</li>
+                                        <li>9 elements: instructional problems, learner characteristics, task analysis, objectives, content sequencing, instructional strategies, resources, evaluation, support services</li>
+                                        <li>Best for: adaptive course redesign, iterative projects</li>
+                                        <li>Continuous evaluation integrated throughout (not just at the end)</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚡ SAM — Successive Approximation Model</div>
+                                    <ul>
+                                        <li>Agile, iterative model — Allen Interactions (2012)</li>
+                                        <li>3 phases: Preparation → Iterative Design → Iterative Development</li>
+                                        <li>Build rapid prototypes early; test with learners; refine quickly</li>
+                                        <li>Best for: technology-based, e-learning, time-constrained projects</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔁 Rapid Prototyping</div>
+                                    <ul>
+                                        <li>Build a working prototype early; test and revise in fast cycles</li>
+                                        <li>Reduces time compared to sequential ADDIE</li>
+                                        <li>Stakeholder feedback collected continuously during development</li>
+                                        <li>Best for: technology-rich, agile, short-deadline environments</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📐 Backward Design (Wiggins &amp; McTighe, 1998)</div>
+                                    <ul>
+                                        <li>Also called Understanding by Design (UbD)</li>
+                                        <li>3 stages: Identify desired results → Determine acceptable evidence → Plan learning experiences</li>
+                                        <li>Starts with end goals; assessment designed before instruction</li>
+                                        <li>Widely used in school curriculum design</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📅 Dick &amp; Carey: 1978 — 10 Steps</span>
+                                <span class="concept-chip">⚙️ Systems Approach</span>
+                                <span class="concept-chip">🎯 Behavioural Objectives (Mager format)</span>
+                                <span class="concept-chip">🧩 Kemp: Non-Linear, Flexible</span>
+                                <span class="concept-chip">⚡ SAM: Agile &amp; Iterative</span>
+                                <span class="concept-chip">📐 Backward Design: Goals First</span>
+                                <span class="concept-chip">🔁 Formative + Summative Evaluation</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Dick &amp; Carey = <strong>10 steps</strong>, systematic, behaviourist. Key feature: assessments are developed (Step 5) <em>before</em> instructional materials (Step 7). Kemp's model is <strong>non-linear</strong> — designer can begin at any point. Backward Design (UbD) starts with <strong>desired results</strong>, then evidence, then instruction. ADDIE has <strong>5 phases</strong>; Dick &amp; Carey has <strong>10 steps</strong>; Gagne has <strong>9 events</strong>.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: COMPARISON -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Comparative Overview of ID Models
+                        </h2>
+                        <div class="section-content">
+                            <p>This master comparison table integrates the key ID models most commonly tested in PG TRB Paper II.</p>
+                            <table class="comp-table">
+                                <thead>
+                                    <tr>
+                                        <th>Aspect</th>
+                                        <th>🔄 ADDIE</th>
+                                        <th>9️⃣ Gagne's Nine Events</th>
+                                        <th>⚙️ Dick &amp; Carey</th>
+                                        <th>🧩 Kemp's Model</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Author / Year</strong></td>
+                                        <td>Florida State Univ. (1970s)</td>
+                                        <td>Robert Gagne (1965)</td>
+                                        <td>Dick &amp; Carey (1978)</td>
+                                        <td>Morrison–Ross–Kemp</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>No. of Steps/Phases</strong></td>
+                                        <td>5 phases</td>
+                                        <td>9 events</td>
+                                        <td>10 steps</td>
+                                        <td>9 elements (non-linear)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Structure</strong></td>
+                                        <td>Linear but iterative</td>
+                                        <td>Sequential lesson events</td>
+                                        <td>Systematic, sequential</td>
+                                        <td>Non-linear, flexible</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Focus</strong></td>
+                                        <td>Overall instructional system</td>
+                                        <td>Single lesson delivery</td>
+                                        <td>Objectives &amp; performance</td>
+                                        <td>Holistic, adaptive design</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Theoretical Base</strong></td>
+                                        <td>Systems theory</td>
+                                        <td>Information processing</td>
+                                        <td>Behaviourism / systems</td>
+                                        <td>Constructivism + systems</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Best Used For</strong></td>
+                                        <td>Course/curriculum design</td>
+                                        <td>Lesson planning, classroom</td>
+                                        <td>Training programmes</td>
+                                        <td>Adaptive redesign</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Evaluation Type</strong></td>
+                                        <td>Formative + Summative (Kirkpatrick)</td>
+                                        <td>Event 8: Assess performance</td>
+                                        <td>Formative (Step 8) + Summative (Step 10)</td>
+                                        <td>Continuous throughout</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="insight-box">
+                                <strong>Quick Recall for TRB:</strong> ADDIE = 5 phases (most widely used). Gagne = 9 events (lesson delivery, starts with Gain Attention). Dick &amp; Carey = 10 steps (assessment designed BEFORE instruction). Kemp = non-linear, flexible. Backward Design (UbD) = start with desired results, then evidence, then teaching. Kirkpatrick's 4 levels of evaluation: <strong>Reaction → Learning → Behaviour → Results</strong>.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">✎</span>
+                            Practice Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Instructional Design for PG TRB Paper II.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit X</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>MCQ</strong> Format</span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit10&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            <a href="blooms-taxonomy.html" class="related-topic-card">
+                                <span class="related-icon">🧠</span>
+                                <span class="related-title">Bloom's Taxonomy</span>
+                            </a>
+                            <a href="programmed-learning.html" class="related-topic-card">
+                                <span class="related-icon">💻</span>
+                                <span class="related-title">Programmed Learning</span>
+                            </a>
+                            <a href="levels-of-teaching.html" class="related-topic-card">
+                                <span class="related-icon">📊</span>
+                                <span class="related-title">Levels of Teaching</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit X Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="blooms-taxonomy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧠</span>
+                                    <span class="sidebar-topic-name">Bloom's Taxonomy</span>
+                                </a>
+                                <a href="levels-of-teaching.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Levels of Teaching</span>
+                                </a>
+                                <a href="instructional-design.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🎨</span>
+                                    <span class="sidebar-topic-name">Instructional Design</span>
+                                </a>
+                                <a href="programmed-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Programmed Learning</span>
+                                </a>
+                                <a href="ict-tools-moocs-lms.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌐</span>
+                                    <span class="sidebar-topic-name">ICT Tools, MOOCs &amp; LMS</span>
+                                </a>
+                                <a href="smart-blended-flipped-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🏫</span>
+                                    <span class="sidebar-topic-name">SMART, Blended &amp; Flipped Learning</span>
+                                </a>
+                                <a href="ar-vr-virtual-modes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🥽</span>
+                                    <span class="sidebar-topic-name">AR, VR &amp; Virtual Modes of Learning</span>
+                                </a>
+                                <a href="ai-in-education.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🤖</span>
+                                    <span class="sidebar-topic-name">AI in Education</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+</body>
+</html>

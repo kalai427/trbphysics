@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Comprehensive guide to Electron Spin Resonance (ESR/EPR) Spectroscopy for PG TRB Physics. Covers electron Zeeman effect, g-factor, hyperfine splitting, line shapes, relaxation, and instrumentation with SVG diagrams and solved problems.">
+    <meta name="keywords" content="ESR, EPR, Electron Spin Resonance, Electron Paramagnetic Resonance, g-factor, hyperfine splitting, TRB Physics, Atomic Spectroscopy">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="ESR Spectroscopy - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master ESR/EPR Spectroscopy with detailed explanations, diagrams, formulas, and practice questions for PG TRB.">
+    <meta property="og:type" content="article">
+    <title>ESR Spectroscopy - Atomic Physics &amp; Spectroscopy</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-6-atomic-physics/esr-spectroscopy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header"><div class="container"><nav class="navbar"><a href="../../index.html" class="logo"><div class="logo-icon"><span class="atom-symbol">&#x269B;</span></div><div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div></a><ul class="nav-menu"><li><a href="../../index.html">Home</a></li><li><a href="../index.html" class="active">PG TRB Physics</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../about.html">About</a></li></ul></nav></div></header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb"><div class="container"><ol class="breadcrumb"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">PG TRB Physics</a></li><li><a href="index.html">Unit VI: Atomic Physics &amp; Spectroscopy</a></li><li class="current" aria-current="page">ESR Spectroscopy</li></ol></div></nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-esr-spectroscopy.svg" alt="Electron Spin Resonance (ESR) Spectroscopy — Unit VI: Atomic Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VI: Atomic Physics &amp; Spectroscopy</span>
+                            <span class="topic-reading-time">&#x1F4D6; 25 min read</span>
+                        </div>
+                        <h1 class="topic-title">Electron Spin Resonance (ESR) Spectroscopy</h1>
+                        <p class="topic-intro">
+                            A comprehensive guide to Electron Spin Resonance (ESR), also known as <strong>Electron Paramagnetic Resonance (EPR)</strong> &#x2014; the spectroscopic technique that detects species with <strong>unpaired electrons</strong> by measuring microwave absorption in an applied magnetic field. ESR is indispensable for studying free radicals, transition metal complexes, point defects in solids, and biological systems. This topic covers the resonance condition, g-factor, hyperfine interactions, line shapes, relaxation, and instrumentation.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header"><span class="toc-icon">&#x1F4D1;</span><h2>Table of Contents</h2><button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">&#x2212;</span></button></div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Electron Zeeman Effect &amp; Resonance Condition</a></li>
+                                    <li><a href="#concept-2">2.2 The g-Factor</a></li>
+                                    <li><a href="#concept-3">2.3 Hyperfine Interaction</a></li>
+                                    <li><a href="#concept-4">2.4 Line Shapes &amp; Linewidth</a></li>
+                                    <li><a href="#concept-5">2.5 Relaxation (T&#x2081; &amp; T&#x2082;)</a></li>
+                                    <li><a href="#concept-6">2.6 ESR Instrumentation</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <!-- SECTION 1 -->
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Definition &amp; Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text"><strong>Electron Spin Resonance (ESR)</strong>, also called <strong>Electron Paramagnetic Resonance (EPR)</strong>, is a spectroscopic technique in which species with one or more <strong>unpaired electrons</strong>, placed in an external magnetic field \(B_0\), absorb <strong>microwave radiation</strong> at a frequency satisfying the resonance condition \(h\nu = g_e \mu_B B_0\). The technique provides detailed information about the electronic structure, symmetry, and local environment of paramagnetic centres.</p>
+                            </div>
+                            <p>ESR was first observed by <strong>Yevgeny Zavoisky</strong> in 1944. Key features:</p>
+                            <ul class="styled-list">
+                                <li>ESR detects <strong>unpaired electrons</strong> &#x2014; present in free radicals, transition metal ions (d&#x00B9;&#x2013;d&#x2079;), rare earth ions (f-electrons), triplet states, and defect centres.</li>
+                                <li>The electron Bohr magneton \(\mu_B = e\hbar/(2m_e) = 9.274 \times 10^{-24}\) J/T is ~660 times larger than the nuclear magneton, so ESR operates in the <strong>microwave region</strong> (~9&#x2013;10 GHz at X-band, \(B_0 \sim 0.34\) T).</li>
+                                <li>ESR is inherently more <strong>sensitive</strong> than NMR &#x2014; the larger magnetic moment gives greater Boltzmann population difference and stronger signals.</li>
+                                <li>The \(g\)-factor measures the deviation from the free-electron value (\(g_e = 2.0023\)) due to <strong>spin-orbit coupling</strong>.</li>
+                            </ul>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">&#x1F4A1;</div>
+                                <div class="info-content"><strong>ESR vs NMR:</strong> ESR detects <strong>electron</strong> spins (&#x03BC;W, ~GHz), NMR detects <strong>nuclear</strong> spins (RF, ~MHz). ESR sensitivity is ~1000&#x00D7; higher. ESR requires unpaired electrons; NMR works with any nucleus having \(I \neq 0\).</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2 -->
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span> Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Electron Zeeman Effect &amp; Resonance Condition</h3>
+                                <p>An electron with spin \(S = 1/2\) has two spin states in a magnetic field \(B_0\):</p>
+                                <div class="equation">\[ E_{m_s} = g_e \mu_B B_0 \, m_s \]</div>
+                                <p>where \(m_s = \pm 1/2\). Note: because the electron magnetic moment is <strong>antiparallel</strong> to the spin (negative charge), \(m_s = +1/2\) is the <em>higher</em> energy state.</p>
+                                <p>The energy splitting and resonance condition:</p>
+                                <div class="equation">\[ \boxed{\Delta E = g_e \mu_B B_0 = h\nu} \]</div>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="ezBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#faf5ff"/>
+                                                <stop offset="100%" stop-color="#f0f4ff"/>
+                                            </linearGradient>
+                                            <marker id="arUpG" markerWidth="8" markerHeight="8" refX="4" refY="8" orient="auto">
+                                                <path d="M0,8 L4,0 L8,8 Z" fill="#16a34a"/>
+                                            </marker>
+                                        </defs>
+                                        <rect width="700" height="400" rx="16" fill="url(#ezBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#1e293b">Electron Zeeman Splitting (S = 1/2)</text>
+
+                                        <!-- No field region -->
+                                        <text x="100" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#64748b">B&#x2080; = 0</text>
+                                        <line x1="40" y1="200" x2="180" y2="200" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="110" y="228" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#7c3aed" font-weight="600">Degenerate</text>
+                                        <text x="110" y="245" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b">E = 0</text>
+
+                                        <!-- Diverging lines -->
+                                        <text x="330" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#64748b">External Field B&#x2080; Applied</text>
+                                        <line x1="195" y1="200" x2="290" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                                        <line x1="195" y1="200" x2="290" y2="280" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+                                        <!-- Upper level ms = +1/2 -->
+                                        <line x1="300" y1="120" x2="500" y2="120" stroke="#ef4444" stroke-width="3.5"/>
+                                        <text x="520" y="115" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#ef4444">m&#x209B; = +&#xBD;</text>
+                                        <text x="520" y="133" font-family="Inter,sans-serif" font-size="11" fill="#ef4444">&#x03B2; (spin antiparallel to B&#x2080;)</text>
+                                        <text x="520" y="150" font-family="Inter,sans-serif" font-size="11" fill="#64748b">Higher energy</text>
+
+                                        <!-- Lower level ms = -1/2 -->
+                                        <line x1="300" y1="280" x2="500" y2="280" stroke="#2563eb" stroke-width="3.5"/>
+                                        <text x="520" y="275" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#2563eb">m&#x209B; = &#x2212;&#xBD;</text>
+                                        <text x="520" y="293" font-family="Inter,sans-serif" font-size="11" fill="#2563eb">&#x03B1; (spin parallel to B&#x2080;)</text>
+                                        <text x="520" y="310" font-family="Inter,sans-serif" font-size="11" fill="#64748b">Lower energy</text>
+
+                                        <!-- Transition arrow -->
+                                        <line x1="400" y1="275" x2="400" y2="130" stroke="#16a34a" stroke-width="3" marker-end="url(#arUpG)"/>
+                                        <text x="425" y="195" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#16a34a">h&#x03BD;</text>
+                                        <text x="425" y="213" font-family="Inter,sans-serif" font-size="11" fill="#16a34a">= g&#x2091;&#x03BC;&#x1D435;B&#x2080;</text>
+
+                                        <!-- Energy gap bracket -->
+                                        <line x1="265" y1="120" x2="265" y2="280" stroke="#334155" stroke-width="1"/>
+                                        <line x1="260" y1="120" x2="270" y2="120" stroke="#334155" stroke-width="1"/>
+                                        <line x1="260" y1="280" x2="270" y2="280" stroke="#334155" stroke-width="1"/>
+                                        <text x="250" y="205" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#334155">&#x0394;E</text>
+
+                                        <!-- Note: opposite convention to NMR -->
+                                        <rect x="50" y="310" width="280" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+                                        <text x="190" y="335" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#92400e">&#x26A0; Note: For electrons, &#x03BC; is antiparallel</text>
+                                        <text x="190" y="345" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#92400e">to S, so m&#x209B;=+1/2 is the HIGHER energy state</text>
+
+                                        <!-- Resonance formula -->
+                                        <rect x="370" y="335" width="300" height="45" rx="10" fill="white" stroke="#7c3aed" stroke-width="1.5"/>
+                                        <text x="520" y="355" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#7c3aed">Resonance Condition:</text>
+                                        <text x="520" y="373" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#334155">h&#x03BD; = g&#x2091;&#x03BC;&#x1D435;B&#x2080;  (microwave region)</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 1:</strong> Electron Zeeman splitting for a free electron (S = 1/2). Unlike nuclear spins, the electron magnetic moment is antiparallel to the spin, so m&#x209B; = +1/2 is the higher energy state. ESR absorption occurs at microwave frequencies when h&#x03BD; = g&#x2091;&#x03BC;&#x1D435;B&#x2080;.</figcaption>
+                                </div>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">&#x26A0;&#xFE0F;</div>
+                                    <div class="info-content"><strong>Boltzmann advantage:</strong> At room temperature and X-band (\(B_0 = 0.34\) T): \(\Delta E \approx 0.3\) cm&#x207B;&#xB9;. The population excess \(\Delta N/N \approx 10^{-3}\), which is ~1000&#x00D7; larger than proton NMR, making ESR much more sensitive per spin.</div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 The g-Factor</h3>
+                                <p>The \(g\)-factor connects the magnetic moment to the angular momentum. For a free electron: \(g_e = 2.0023\) (the Dirac value plus QED corrections). In real systems:</p>
+                                <div class="equation">\[ g = g_e + \Delta g \]</div>
+                                <p>where \(\Delta g\) arises from <strong>spin-orbit coupling</strong> mixing orbital angular momentum into the spin-only ground state.</p>
+                                <ul class="styled-list">
+                                    <li><strong>Organic radicals:</strong> \(g \approx 2.002\text{--}2.006\) (small \(\Delta g\), weak spin-orbit coupling for light atoms C, N, O).</li>
+                                    <li><strong>Transition metal ions:</strong> \(g\) can range from 1.4 to 6+ depending on the electronic configuration, crystal field, and symmetry.</li>
+                                    <li><strong>g-anisotropy:</strong> In non-cubic environments, the g-factor becomes a <strong>tensor</strong> with components \(g_x, g_y, g_z\) (or \(g_\parallel, g_\perp\) in axial symmetry).</li>
+                                </ul>
+                                <p>The \(g\)-value is experimentally determined from:</p>
+                                <div class="equation">\[ g = \frac{h\nu}{\mu_B B_0} = \frac{0.07145 \times \nu(\text{GHz})}{B_0(\text{T})} \]</div>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="gtBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="320" rx="16" fill="url(#gtBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">Characteristic g-Values in ESR Spectroscopy</text>
+
+                                        <!-- Table headers -->
+                                        <rect x="40" y="50" width="200" height="35" rx="6" fill="#7c3aed"/>
+                                        <text x="140" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="white">Species</text>
+                                        <rect x="240" y="50" width="130" height="35" rx="6" fill="#7c3aed"/>
+                                        <text x="305" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="white">g-value</text>
+                                        <rect x="370" y="50" width="290" height="35" rx="6" fill="#7c3aed"/>
+                                        <text x="515" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="white">Significance</text>
+
+                                        <!-- Row 1: Free electron -->
+                                        <rect x="40" y="87" width="200" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="140" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Free electron</text>
+                                        <rect x="240" y="87" width="130" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="305" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#16a34a">2.0023</text>
+                                        <rect x="370" y="87" width="290" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="515" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Reference value (g&#x2091;)</text>
+
+                                        <!-- Row 2: Organic radicals -->
+                                        <rect x="40" y="121" width="200" height="32" rx="4" fill="white"/>
+                                        <text x="140" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Organic free radicals</text>
+                                        <rect x="240" y="121" width="130" height="32" rx="4" fill="white"/>
+                                        <text x="305" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#2563eb">2.002 &#x2013; 2.004</text>
+                                        <rect x="370" y="121" width="290" height="32" rx="4" fill="white"/>
+                                        <text x="515" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Close to g&#x2091;; weak spin-orbit coupling</text>
+
+                                        <!-- Row 3: Transition metals -->
+                                        <rect x="40" y="155" width="200" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="140" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Transition metal ions</text>
+                                        <rect x="240" y="155" width="130" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="305" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#ef4444">1.4 &#x2013; 3.0+</text>
+                                        <rect x="370" y="155" width="290" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="515" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Strong spin-orbit coupling; large shifts</text>
+
+                                        <!-- Row 4: DPPH -->
+                                        <rect x="40" y="189" width="200" height="32" rx="4" fill="white"/>
+                                        <text x="140" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">DPPH (standard)</text>
+                                        <rect x="240" y="189" width="130" height="32" rx="4" fill="white"/>
+                                        <text x="305" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#7c3aed">2.0036</text>
+                                        <rect x="370" y="189" width="290" height="32" rx="4" fill="white"/>
+                                        <text x="515" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Field/frequency calibration standard</text>
+
+                                        <!-- Row 5: Cu2+ -->
+                                        <rect x="40" y="223" width="200" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="140" y="244" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Cu&#xB2;&#x207A; (d&#x2079;)</text>
+                                        <rect x="240" y="223" width="130" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="305" y="244" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d97706">2.1 &#x2013; 2.4</text>
+                                        <rect x="370" y="223" width="290" height="32" rx="4" fill="#f8fafc"/>
+                                        <text x="515" y="244" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">g&#x2016; and g&#x22A5; differ (anisotropy)</text>
+
+                                        <!-- Row 6: Mn2+ -->
+                                        <rect x="40" y="257" width="200" height="32" rx="4" fill="white"/>
+                                        <text x="140" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Mn&#xB2;&#x207A; (d&#x2075;)</text>
+                                        <rect x="240" y="257" width="130" height="32" rx="4" fill="white"/>
+                                        <text x="305" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d97706">2.0 (isotropic)</text>
+                                        <rect x="370" y="257" width="290" height="32" rx="4" fill="white"/>
+                                        <text x="515" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">6 hyperfine lines (I = 5/2 for &#x2075;&#x2075;Mn)</text>
+
+                                        <!-- Footer note -->
+                                        <text x="350" y="308" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-style="italic">g &#x2260; g&#x2091; indicates spin-orbit coupling; deviation from 2.0023 is a diagnostic tool</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 5:</strong> Characteristic g-values for different paramagnetic species. Deviation from the free-electron value (g&#x2091; = 2.0023) indicates the strength of spin-orbit coupling. Organic radicals are close to g&#x2091;, while transition metal ions show large shifts.</figcaption>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Hyperfine Interaction</h3>
+                                <p>When the unpaired electron interacts with nearby magnetic nuclei (\(I \neq 0\)), each ESR line splits into \(2nI + 1\) lines, where \(n\) is the number of equivalent nuclei and \(I\) is their spin.</p>
+                                <div class="equation">\[ \mathcal{H}_{HF} = a \, \vec{S} \cdot \vec{I} \]</div>
+                                <p>where \(a\) is the <strong>hyperfine coupling constant</strong> (in MHz or mT).</p>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="hfBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="420" rx="16" fill="url(#hfBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">Hyperfine Splitting: Hydrogen Atom (I = 1/2)</text>
+
+                                        <!-- Electron Zeeman first -->
+                                        <text x="120" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#64748b">Electron Zeeman</text>
+
+                                        <!-- ms = +1/2 level -->
+                                        <line x1="40" y1="120" x2="200" y2="120" stroke="#ef4444" stroke-width="3"/>
+                                        <text x="210" y="118" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ef4444">m&#x209B; = +&#xBD;</text>
+
+                                        <!-- ms = -1/2 level -->
+                                        <line x1="40" y1="300" x2="200" y2="300" stroke="#2563eb" stroke-width="3"/>
+                                        <text x="210" y="298" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#2563eb">m&#x209B; = &#x2212;&#xBD;</text>
+
+                                        <!-- Hyperfine splitting zone -->
+                                        <text x="390" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#64748b">+ Nuclear Hyperfine (I = 1/2)</text>
+
+                                        <!-- ms = +1/2 splits into mI = +1/2 and mI = -1/2 -->
+                                        <line x1="200" y1="120" x2="310" y2="90" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+                                        <line x1="200" y1="120" x2="310" y2="150" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+                                        <line x1="310" y1="90" x2="480" y2="90" stroke="#ef4444" stroke-width="2.5"/>
+                                        <text x="500" y="87" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#ef4444">m&#x209B;=+&#xBD;, m&#x1D400;=+&#xBD;</text>
+                                        <line x1="310" y1="150" x2="480" y2="150" stroke="#ef4444" stroke-width="2.5"/>
+                                        <text x="500" y="147" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#ef4444">m&#x209B;=+&#xBD;, m&#x1D400;=&#x2212;&#xBD;</text>
+
+                                        <!-- a/2 labels -->
+                                        <line x1="290" y1="90" x2="290" y2="150" stroke="#7c3aed" stroke-width="1"/>
+                                        <line x1="285" y1="90" x2="295" y2="90" stroke="#7c3aed" stroke-width="1"/>
+                                        <line x1="285" y1="150" x2="295" y2="150" stroke="#7c3aed" stroke-width="1"/>
+                                        <text x="278" y="125" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#7c3aed">a</text>
+
+                                        <!-- ms = -1/2 splits -->
+                                        <line x1="200" y1="300" x2="310" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+                                        <line x1="200" y1="300" x2="310" y2="330" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+                                        <line x1="310" y1="270" x2="480" y2="270" stroke="#2563eb" stroke-width="2.5"/>
+                                        <text x="500" y="267" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#2563eb">m&#x209B;=&#x2212;&#xBD;, m&#x1D400;=+&#xBD;</text>
+                                        <line x1="310" y1="330" x2="480" y2="330" stroke="#2563eb" stroke-width="2.5"/>
+                                        <text x="500" y="327" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#2563eb">m&#x209B;=&#x2212;&#xBD;, m&#x1D400;=&#x2212;&#xBD;</text>
+
+                                        <!-- a label lower -->
+                                        <line x1="290" y1="270" x2="290" y2="330" stroke="#7c3aed" stroke-width="1"/>
+                                        <line x1="285" y1="270" x2="295" y2="270" stroke="#7c3aed" stroke-width="1"/>
+                                        <line x1="285" y1="330" x2="295" y2="330" stroke="#7c3aed" stroke-width="1"/>
+                                        <text x="278" y="305" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#7c3aed">a</text>
+
+                                        <!-- Allowed transitions (Delta ms = +/-1, Delta mI = 0) -->
+                                        <line x1="395" y1="265" x2="395" y2="155" stroke="#16a34a" stroke-width="2.5"/>
+                                        <polygon points="395,155 390,165 400,165" fill="#16a34a"/>
+                                        <text x="378" y="210" text-anchor="end" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#16a34a">Line 1</text>
+
+                                        <line x1="445" y1="325" x2="445" y2="95" stroke="#16a34a" stroke-width="2.5"/>
+                                        <polygon points="445,95 440,105 450,105" fill="#16a34a"/>
+                                        <text x="462" y="210" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#16a34a">Line 2</text>
+
+                                        <!-- Result box -->
+                                        <rect x="120" y="365" width="460" height="40" rx="10" fill="white" stroke="#7c3aed" stroke-width="1.5"/>
+                                        <text x="350" y="383" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#7c3aed">Result: 2 lines separated by hyperfine coupling constant &#x201C;a&#x201D;</text>
+                                        <text x="350" y="398" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Selection rules: &#x0394;m&#x209B; = &#xB1;1, &#x0394;m&#x1D400; = 0  |  Number of lines = 2nI + 1</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 3:</strong> Hyperfine splitting of ESR levels for an electron interacting with a single proton (I = 1/2). Each electron Zeeman level splits into two sub-levels. Two allowed transitions (&#x0394;m&#x209B; = &#xB1;1, &#x0394;m&#x1D400; = 0) produce a doublet separated by the hyperfine coupling constant <em>a</em>.</figcaption>
+                                </div>
+                                <div class="info-box info-box-green">
+                                    <div class="info-icon">&#x2705;</div>
+                                    <div class="info-content"><strong>Hyperfine pattern rules:</strong><br/>
+                                    &#x2022; 1 nucleus with I: gives \(2I + 1\) lines<br/>
+                                    &#x2022; n equivalent nuclei with I: gives \(2nI + 1\) lines<br/>
+                                    &#x2022; Example: \(^1H\) atom (1 proton, I = 1/2): \(2(1)(1/2) + 1 = 2\) lines<br/>
+                                    &#x2022; Example: Benzene anion \(C_6H_6^-\) (6 equiv H, I = 1/2): \(2(6)(1/2) + 1 = 7\) lines<br/>
+                                    &#x2022; Example: \(Mn^{2+}\) (\(^{55}Mn\), I = 5/2): \(2(1)(5/2) + 1 = 6\) lines</div>
+                                </div>
+                                <p><strong>Types of hyperfine interaction:</strong></p>
+                                <ul class="styled-list">
+                                    <li><strong>Fermi contact interaction:</strong> Proportional to \(|\psi(0)|^2\), the electron density at the nucleus. Dominant for s-electrons. Isotropic.</li>
+                                    <li><strong>Dipolar interaction:</strong> Through-space magnetic dipole-dipole coupling between electron and nuclear magnetic moments. Anisotropic; averages to zero in solution.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Line Shapes &amp; Linewidth</h3>
+                                <p>ESR spectra are recorded as <strong>first derivatives</strong> of the absorption signal (due to field modulation and lock-in detection).</p>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="dsBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="360" rx="16" fill="url(#dsBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">ESR Spectrum: Absorption vs First Derivative</text>
+
+                                        <!-- LEFT: Absorption spectrum -->
+                                        <text x="175" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#2563eb">Absorption Spectrum</text>
+
+                                        <!-- Axes -->
+                                        <line x1="50" y1="210" x2="320" y2="210" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="50" y1="210" x2="50" y2="80" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="185" y="235" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">B&#x2080; &#x2192;</text>
+                                        <text x="38" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b" transform="rotate(-90,38,145)">Absorption</text>
+
+                                        <!-- Gaussian absorption peak -->
+                                        <path d="M80,210 Q100,208 120,200 Q140,180 155,140 Q165,110 175,90 Q185,110 195,140 Q210,180 230,200 Q250,208 280,210" fill="none" stroke="#2563eb" stroke-width="3"/>
+
+                                        <!-- Peak labels -->
+                                        <line x1="175" y1="85" x2="175" y2="210" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+                                        <text x="175" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#2563eb">B&#x2080;(res)</text>
+
+                                        <!-- Linewidth markers -->
+                                        <line x1="145" y1="150" x2="205" y2="150" stroke="#ef4444" stroke-width="1"/>
+                                        <line x1="145" y1="145" x2="145" y2="155" stroke="#ef4444" stroke-width="1"/>
+                                        <line x1="205" y1="145" x2="205" y2="155" stroke="#ef4444" stroke-width="1"/>
+                                        <text x="175" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#ef4444">&#x0394;B&#x2080;</text>
+
+                                        <!-- Divider -->
+                                        <line x1="345" y1="55" x2="345" y2="250" stroke="#e2e8f0" stroke-width="1"/>
+
+                                        <!-- RIGHT: First derivative spectrum -->
+                                        <text x="525" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#7c3aed">First Derivative (dP/dB)</text>
+
+                                        <!-- Axes -->
+                                        <line x1="380" y1="165" x2="670" y2="165" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="380" y1="80" x2="380" y2="250" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="525" y="270" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">B&#x2080; &#x2192;</text>
+                                        <text x="368" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b" transform="rotate(-90,368,165)">dP/dB</text>
+
+                                        <!-- Derivative curve (S-shaped) -->
+                                        <path d="M420,165 Q440,163 460,155 Q480,140 495,115 Q505,95 515,90 Q525,95 530,105 Q535,130 525,165 Q530,200 535,225 Q540,240 550,243 Q555,240 565,225 Q575,205 590,190 Q600,180 620,170 Q640,166 660,165" fill="none" stroke="#7c3aed" stroke-width="3"/>
+
+                                        <!-- Zero crossing -->
+                                        <line x1="525" y1="165" x2="525" y2="280" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+                                        <text x="525" y="292" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#7c3aed">B&#x2080;(res)</text>
+                                        <text x="525" y="305" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748b">zero crossing</text>
+
+                                        <!-- Peak-to-peak linewidth -->
+                                        <line x1="515" y1="90" x2="515" y2="75" stroke="#ef4444" stroke-width="1"/>
+                                        <line x1="550" y1="243" x2="550" y2="258" stroke="#ef4444" stroke-width="1"/>
+                                        <line x1="515" y1="75" x2="550" y2="75" stroke="#ef4444" stroke-width="1.5"/>
+                                        <text x="533" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#ef4444">&#x0394;B&#x209A;&#x209A;</text>
+
+                                        <!-- Comparison note -->
+                                        <rect x="100" y="290" width="500" height="50" rx="10" fill="white" stroke="#334155" stroke-width="1"/>
+                                        <text x="350" y="310" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">ESR spectra are recorded as first derivatives due to field modulation</text>
+                                        <text x="350" y="328" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b">g-value is measured at the zero-crossing; linewidth is peak-to-peak (&#x0394;B&#x209A;&#x209A;)</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 4:</strong> Comparison of absorption spectrum (left) and the experimentally recorded first-derivative spectrum (right). The derivative shape arises from field modulation and lock-in detection. The g-value is determined from the zero-crossing field, and linewidth is measured peak-to-peak.</figcaption>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Lorentzian:</strong> Homogeneous broadening (spin-spin relaxation, \(T_2\)). Width \(\propto 1/T_2\).</li>
+                                    <li><strong>Gaussian:</strong> Inhomogeneous broadening (unresolved hyperfine, g-strain, field inhomogeneity).</li>
+                                    <li><strong>Linewidth sources:</strong> Dipolar broadening, unresolved hyperfine, spin-lattice relaxation, motional broadening/narrowing.</li>
+                                    <li><strong>Exchange narrowing:</strong> Strong exchange interactions in concentrated samples average out dipolar broadening, producing a single sharp line.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-5">
+                                <h3 class="concept-title">2.5 Relaxation (T&#x2081; &amp; T&#x2082;)</h3>
+                                <p>As in NMR, two relaxation processes govern ESR line shapes:</p>
+                                <ul class="styled-list">
+                                    <li><strong>Spin-lattice relaxation \(T_1\):</strong> Energy transfer from the electron spin system to the lattice (phonons). Short \(T_1\) broadens lines. For transition metals, \(T_1\) can be so short that ESR is only observable at <strong>low temperatures</strong> (liquid nitrogen or helium).</li>
+                                    <li><strong>Spin-spin relaxation \(T_2\):</strong> Loss of phase coherence among electron spins. Determines the <em>homogeneous</em> linewidth: \(\Delta B = 2/(\gamma_e T_2)\).</li>
+                                    <li><strong>Saturation:</strong> When microwave power is too high, \(T_1\) cannot restore thermal equilibrium fast enough, and the signal decreases. The saturation condition is \(\gamma_e^2 B_1^2 T_1 T_2 \gg 1\).</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">&#x1F4A1;</div>
+                                    <div class="info-content"><strong>Why low temperature?</strong> Many transition metal ions have very short \(T_1\) values at room temperature (ns to ps) due to strong spin-orbit coupling, making lines too broad to observe. Cooling to cryogenic temperatures lengthens \(T_1\) and sharpens the spectrum.</div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-6">
+                                <h3 class="concept-title">2.6 ESR Instrumentation</h3>
+                                <p>A typical continuous-wave (CW) ESR spectrometer consists of:</p>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="esBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="720" height="340" rx="16" fill="url(#esBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="360" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">ESR Spectrometer &#x2014; Block Diagram (X-band, ~9.5 GHz)</text>
+
+                                        <!-- Klystron / Microwave Source -->
+                                        <rect x="30" y="60" width="110" height="65" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                        <text x="85" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#92400e">Klystron</text>
+                                        <text x="85" y="105" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#92400e">(Microwave Source)</text>
+                                        <text x="85" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748b">~9.5 GHz</text>
+
+                                        <!-- Waveguide -->
+                                        <line x1="140" y1="92" x2="185" y2="92" stroke="#d97706" stroke-width="2"/>
+                                        <rect x="185" y="72" width="70" height="40" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+                                        <text x="220" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#92400e">Attenuator</text>
+
+                                        <!-- Circulator -->
+                                        <line x1="255" y1="92" x2="300" y2="92" stroke="#d97706" stroke-width="2"/>
+                                        <circle cx="330" cy="92" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                        <text x="330" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">Circulator</text>
+                                        <text x="330" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#2563eb">3-port</text>
+
+                                        <!-- Cavity / Sample -->
+                                        <line x1="358" y1="92" x2="410" y2="92" stroke="#2563eb" stroke-width="2"/>
+                                        <rect x="410" y="55" width="100" height="75" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                                        <text x="460" y="82" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#15803d">Resonant</text>
+                                        <text x="460" y="97" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#15803d">Cavity</text>
+                                        <text x="460" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#15803d">+ Sample</text>
+
+                                        <!-- Magnet labels around cavity -->
+                                        <rect x="415" y="140" width="90" height="28" rx="6" fill="#f0f4ff" stroke="#64748b" stroke-width="1"/>
+                                        <text x="460" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#334155">Electromagnet</text>
+                                        <text x="460" y="45" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">N &#x2194; S poles</text>
+
+                                        <!-- Detector arm from circulator -->
+                                        <line x1="330" y1="120" x2="330" y2="210" stroke="#ef4444" stroke-width="2"/>
+                                        <rect x="280" y="210" width="100" height="50" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+                                        <text x="330" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#dc2626">Crystal</text>
+                                        <text x="330" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#dc2626">Detector</text>
+
+                                        <!-- Lock-in Amplifier -->
+                                        <line x1="380" y1="235" x2="440" y2="235" stroke="#334155" stroke-width="1.5"/>
+                                        <rect x="440" y="210" width="100" height="50" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+                                        <text x="490" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#6d28d9">Lock-in</text>
+                                        <text x="490" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#6d28d9">Amplifier</text>
+
+                                        <!-- Recorder -->
+                                        <line x1="540" y1="235" x2="590" y2="235" stroke="#334155" stroke-width="1.5"/>
+                                        <rect x="590" y="210" width="100" height="50" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                                        <text x="640" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#334155">Recorder /</text>
+                                        <text x="640" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#334155">Computer</text>
+
+                                        <!-- Modulation coils -->
+                                        <rect x="560" y="65" width="130" height="55" rx="10" fill="#ecfccb" stroke="#65a30d" stroke-width="1.5"/>
+                                        <text x="625" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#3f6212">Field Modulation</text>
+                                        <text x="625" y="105" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#3f6212">100 kHz coils</text>
+                                        <line x1="560" y1="92" x2="510" y2="92" stroke="#65a30d" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                                        <!-- Key feature label -->
+                                        <text x="360" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-style="italic">ESR operates at fixed microwave frequency; the magnetic field B&#x2080; is swept</text>
+                                        <text x="360" y="318" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-style="italic">Field modulation + lock-in detection &#x2192; derivative spectrum (dP/dB vs B)</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 2:</strong> Block diagram of an X-band ESR spectrometer. The klystron generates fixed-frequency microwaves (~9.5 GHz). The magnetic field is swept while microwave power reflected from the resonant cavity is detected. Field modulation at 100 kHz with lock-in detection produces the characteristic first-derivative line shape.</figcaption>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Microwave source (Klystron/Gunn diode):</strong> Generates fixed-frequency microwaves. X-band (~9.5 GHz) is most common; Q-band (~35 GHz) and W-band (~95 GHz) offer higher resolution.</li>
+                                    <li><strong>Resonant cavity:</strong> Concentrates microwave energy around the sample. Operates in TE&#x2081;&#x2080;&#x2082; mode. Quality factor \(Q \sim 10^4\).</li>
+                                    <li><strong>Electromagnet:</strong> Provides a homogeneous, sweepable field \(B_0\). For X-band: 0&#x2013;0.6 T.</li>
+                                    <li><strong>Field modulation (100 kHz):</strong> Small oscillating field superimposed on \(B_0\). Combined with lock-in detection, this produces the first-derivative spectrum and eliminates noise.</li>
+                                    <li><strong>Key difference from NMR:</strong> In ESR, the <strong>frequency is fixed</strong> and the <strong>field is swept</strong> (because microwave sources are narrowband). In NMR, either field or frequency can be swept.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: FORMULAS -->
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead><tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Description</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Resonance Condition</td><td class="formula-cell"><span class="formula">\(h\nu = g\mu_B B_0\)</span></td><td>Fundamental ESR equation</td></tr>
+                                        <tr><td>2</td><td>g-Factor</td><td class="formula-cell"><span class="formula">\(g = h\nu / (\mu_B B_0)\)</span></td><td>Experimentally from \(\nu\) and \(B_0\)</td></tr>
+                                        <tr><td>3</td><td>Bohr Magneton</td><td class="formula-cell"><span class="formula">\(\mu_B = e\hbar/(2m_e) = 9.274 \times 10^{-24}\) J/T</span></td><td>Electron magnetic moment unit</td></tr>
+                                        <tr><td>4</td><td>Free Electron g-factor</td><td class="formula-cell"><span class="formula">\(g_e = 2.0023\)</span></td><td>Including QED correction</td></tr>
+                                        <tr><td>5</td><td>Resonance Field</td><td class="formula-cell"><span class="formula">\(B_0 = h\nu/(g\mu_B)\)</span></td><td>Field for given frequency</td></tr>
+                                        <tr><td>6</td><td>Hyperfine Lines</td><td class="formula-cell"><span class="formula">\(N = 2nI + 1\)</span></td><td>n equiv nuclei with spin I</td></tr>
+                                        <tr><td>7</td><td>Hyperfine Hamiltonian</td><td class="formula-cell"><span class="formula">\(\mathcal{H}_{HF} = a\vec{S} \cdot \vec{I}\)</span></td><td>a = coupling constant</td></tr>
+                                        <tr><td>8</td><td>Spin Hamiltonian</td><td class="formula-cell"><span class="formula">\(\mathcal{H} = g\mu_B \vec{B} \cdot \vec{S} + a\vec{S} \cdot \vec{I}\)</span></td><td>Zeeman + Hyperfine</td></tr>
+                                        <tr><td>9</td><td>Boltzmann Ratio</td><td class="formula-cell"><span class="formula">\(N_+/N_- = e^{-g\mu_B B_0/(k_BT)}\)</span></td><td>Population difference</td></tr>
+                                        <tr><td>10</td><td>Linewidth (\(T_2\))</td><td class="formula-cell"><span class="formula">\(\Delta B = 2/(\gamma_e T_2)\)</span></td><td>Homogeneous linewidth</td></tr>
+                                        <tr><td>11</td><td>Practical g-formula</td><td class="formula-cell"><span class="formula">\(g = 0.07145 \times \nu(\text{GHz})/B_0(\text{T})\)</span></td><td>Quick calculation</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: DERIVATIONS -->
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span> Derivations</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">ESR Resonance Condition</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Given:</strong> An electron (\(S = 1/2\)) in an external field \(B_0\).</p>
+                                    <div class="step"><span class="step-label">Step 1:</span><p>The spin Hamiltonian for the Zeeman interaction is \(\mathcal{H} = g\mu_B \vec{B_0} \cdot \vec{S}\).</p></div>
+                                    <div class="step"><span class="step-label">Step 2:</span><p>With \(B_0\) along \(z\): \(E_{m_s} = g\mu_B B_0 m_s\), where \(m_s = \pm 1/2\).</p></div>
+                                    <div class="step"><span class="step-label">Step 3:</span><p>Energy of upper state: \(E_{+1/2} = +g\mu_B B_0/2\).<br/>Energy of lower state: \(E_{-1/2} = -g\mu_B B_0/2\).</p></div>
+                                    <div class="step"><span class="step-label">Step 4:</span><p>Transition energy: \(\Delta E = E_{+1/2} - E_{-1/2} = g\mu_B B_0\).</p></div>
+                                    <div class="step"><span class="step-label">Step 5:</span><p>Setting \(\Delta E = h\nu\):</p>
+                                    <div class="equation">\[ \boxed{h\nu = g\mu_B B_0} \]</div></div>
+                                    <p><strong>At X-band (\(\nu = 9.5\) GHz) with \(g = g_e = 2.0023\): \(B_0 = h\nu/(g_e\mu_B) = 0.3389\) T = 3389 Gauss.</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Hyperfine Splitting Pattern</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Given:</strong> An unpaired electron interacting with \(n\) equivalent nuclei, each with spin \(I\).</p>
+                                    <div class="step"><span class="step-label">Step 1:</span><p>The hyperfine Hamiltonian adds a term \(a\vec{S} \cdot \vec{I}\) to the spin Hamiltonian.</p></div>
+                                    <div class="step"><span class="step-label">Step 2:</span><p>For one nucleus: the nuclear spin projection \(m_I\) takes values \(-I, -I+1, \ldots, +I\), giving \(2I+1\) sub-levels for each electron spin state.</p></div>
+                                    <div class="step"><span class="step-label">Step 3:</span><p>Selection rule: \(\Delta m_s = \pm 1\), \(\Delta m_I = 0\). Each transition occurs at:</p>
+                                    <div class="equation">\[ B = B_0 - a m_I / (g\mu_B) \]</div></div>
+                                    <div class="step"><span class="step-label">Step 4:</span><p>For \(n\) equivalent nuclei with spin \(I\), the total nuclear spin ranges from \(nI\) to 0 (or \(1/2\)), giving:</p>
+                                    <div class="equation">\[ \text{Number of lines} = 2nI + 1 \]</div></div>
+                                    <p><strong>The relative intensities follow the coefficients of the polynomial \((1 + x + x^2 + \cdots + x^{2I})^n\).</strong> For \(I = 1/2\), this reduces to Pascal's triangle (same as NMR J-coupling).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5: EXAMPLES -->
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span> Solved Examples</h2>
+                        <div class="section-content">
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 1</span><span class="example-level level-easy">Easy</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>Calculate the resonance field for a free electron at X-band frequency \(\nu = 9.50\) GHz.</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>\(B_0 = \frac{h\nu}{g_e \mu_B} = \frac{(6.626 \times 10^{-34})(9.50 \times 10^9)}{(2.0023)(9.274 \times 10^{-24})}\)</p>
+                                    <p>\(= \frac{6.295 \times 10^{-24}}{1.857 \times 10^{-23}} = 0.3390\) T = 3390 Gauss</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> \(B_0 \approx 0.339\) T (3390 G). This is the standard X-band ESR field.</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 2</span><span class="example-level level-medium">Medium</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>An ESR spectrum shows absorption at \(B_0 = 0.3280\) T and \(\nu = 9.50\) GHz. Calculate the g-factor. What does this indicate?</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>\(g = \frac{h\nu}{\mu_B B_0} = \frac{(6.626 \times 10^{-34})(9.50 \times 10^9)}{(9.274 \times 10^{-24})(0.3280)}\)</p>
+                                    <p>\(= \frac{6.295 \times 10^{-24}}{3.042 \times 10^{-24}} = 2.069\)</p>
+                                    <p>Or using the quick formula: \(g = 0.07145 \times 9.50 / 0.3280 = 2.069\)</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> \(g = 2.069\). This is significantly above \(g_e = 2.0023\), indicating a transition metal ion with appreciable spin-orbit coupling (consistent with Cu&#xB2;&#x207A;).</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 3</span><span class="example-level level-medium">Medium</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>Predict the ESR hyperfine pattern for the methyl radical \(\cdot CH_3\) (one unpaired electron interacting with 3 equivalent protons).</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>Number of equivalent protons: \(n = 3\), each with \(I = 1/2\)</p>
+                                    <p>Number of ESR lines: \(2nI + 1 = 2(3)(1/2) + 1 = 4\)</p>
+                                    <p>For \(I = 1/2\), intensities follow Pascal's triangle row 3: <strong>1 : 3 : 3 : 1</strong></p>
+                                </div><p class="example-answer"><strong>Answer:</strong> 4 lines with intensity ratio 1:3:3:1, equally spaced by the hyperfine coupling constant \(a_H \approx 2.3\) mT.</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 4</span><span class="example-level level-hard">Hard</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>The ESR spectrum of \(Mn^{2+}\) in MgO shows 6 equally spaced lines with a hyperfine splitting of 8.7 mT. Calculate the hyperfine coupling constant in MHz. (\(g = 2.001\))</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>\(^{55}Mn\) has \(I = 5/2\), so \(2I + 1 = 6\) lines &#x2714;</p>
+                                    <p>The spacing between adjacent lines equals \(a\) in field units: \(a = 8.7\) mT</p>
+                                    <p>Converting to frequency: \(a(\text{MHz}) = \frac{g \mu_B}{h} \times a(\text{T})\)</p>
+                                    <p>\(= \frac{(2.001)(9.274 \times 10^{-24})}{6.626 \times 10^{-34}} \times 8.7 \times 10^{-3}\)</p>
+                                    <p>\(= (2.8003 \times 10^{10}) \times (8.7 \times 10^{-3}) = 243.6\) MHz</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> \(a \approx 244\) MHz. This large coupling constant reflects substantial s-character in the unpaired electron wavefunction at the Mn nucleus (Fermi contact interaction).</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 5</span><span class="example-level level-easy">Easy</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>The naphthalene negative ion \(C_{10}H_8^-\) gives an ESR spectrum with 25 lines. Explain the splitting pattern.</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>Naphthalene has two sets of protons: 4 &#x03B1;-protons and 4 &#x03B2;-protons (not equivalent).</p>
+                                    <p>Set 1 (4 &#x03B1;-H, \(a_1\)): \(2(4)(1/2) + 1 = 5\) lines</p>
+                                    <p>Set 2 (4 &#x03B2;-H, \(a_2\)): \(2(4)(1/2) + 1 = 5\) lines</p>
+                                    <p>Total: \(5 \times 5 = 25\) lines</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> 25 lines from the product of 5 &#x00D7; 5 hyperfine patterns of two inequivalent sets of 4 protons each. The coupling constants are \(a_\alpha = 0.490\) mT and \(a_\beta = 0.183\) mT.</p></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 6: APPLICATIONS -->
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span> Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card"><div class="application-icon">&#x1F9EA;</div><h4>Free Radical Detection</h4><p>ESR is the <em>definitive</em> method for detecting and quantifying free radicals in chemistry, radiation damage, food irradiation, and polymer degradation. Spin trapping extends detection to short-lived radicals.</p></div>
+                                <div class="application-card"><div class="application-icon">&#x1F9EC;</div><h4>Biological Systems</h4><p>Spin labelling with nitroxide radicals probes protein dynamics, membrane fluidity, and enzyme mechanisms. ESR detects paramagnetic metal centres in metalloproteins (Fe, Cu, Mn, Mo).</p></div>
+                                <div class="application-card"><div class="application-icon">&#x1F48E;</div><h4>Materials Science</h4><p>Characterises point defects in semiconductors, F-centres in alkali halides, paramagnetic impurities in gems (Cr&#xB3;&#x207A; in ruby), and conduction electrons in metals.</p></div>
+                                <div class="application-card"><div class="application-icon">&#x1F3E5;</div><h4>Dosimetry &amp; Dating</h4><p>ESR dosimetry measures radiation doses using stable radicals in tooth enamel or alanine. ESR dating of geological and archaeological specimens exploits radiation-induced paramagnetic centres.</p></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 7: SUMMARY -->
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header"><span class="summary-icon">&#x1F4DD;</span><h3>Key Takeaways</h3></div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">&#x2713;</span> ESR detects <strong>unpaired electrons</strong> via microwave absorption: \(h\nu = g\mu_B B_0\).</li>
+                                    <li><span class="check-icon">&#x2713;</span> Free electron \(g_e = 2.0023\); deviations indicate <strong>spin-orbit coupling</strong>.</li>
+                                    <li><span class="check-icon">&#x2713;</span> ESR operates at <strong>fixed microwave frequency</strong> (X-band ~9.5 GHz) with <strong>swept magnetic field</strong>.</li>
+                                    <li><span class="check-icon">&#x2713;</span> <strong>Hyperfine splitting:</strong> \(2nI + 1\) lines from \(n\) equivalent nuclei with spin \(I\).</li>
+                                    <li><span class="check-icon">&#x2713;</span> Spectra recorded as <strong>first derivatives</strong> (field modulation + lock-in detection).</li>
+                                    <li><span class="check-icon">&#x2713;</span> ESR is ~1000&#x00D7; more <strong>sensitive</strong> than NMR per spin (larger \(\mu_B\)).</li>
+                                    <li><span class="check-icon">&#x2713;</span> Selection rule: \(\Delta m_s = \pm 1\), \(\Delta m_I = 0\).</li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">&#x1F9E0;</span><h4>Memory Tips</h4></div>
+                                <p><strong>ESR vs NMR frequency:</strong> "<strong>E</strong>lectrons are <strong>E</strong>nergetic &#x2192; microwaves (GHz). <strong>N</strong>uclei are <strong>N</strong>ano-scale &#x2192; radio waves (MHz)."</p>
+                                <p><strong>Hyperfine lines:</strong> "2nI + 1" &#x2014; remember it as "<strong>2</strong> times <strong>n</strong>uclei times <strong>I</strong> plus <strong>1</strong>".</p>
+                                <p><strong>X-band field:</strong> "At 9.5 GHz, free electron resonates at ~3400 Gauss (0.34 T)".</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 8: FAQS -->
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">Why is ESR limited to species with unpaired electrons?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>ESR depends on the electron magnetic moment \(\mu = g\mu_B S\). If all electrons are paired (\(S = 0\)), there is no net magnetic moment and no Zeeman splitting, hence no resonance. Only species with \(S \geq 1/2\) (free radicals, transition metal ions, triplet states) produce ESR signals.</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">Why is the frequency fixed while the field is swept in ESR?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Microwave sources (klystrons, Gunn diodes) are inherently narrowband and difficult to tune over wide ranges. It is technically much simpler to sweep the magnetic field using an electromagnet. The resonant cavity also operates at a fixed frequency. This is opposite to modern FT-NMR, which uses broadband RF pulses.</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">What is DPPH and why is it important in ESR?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>DPPH (2,2-diphenyl-1-picrylhydrazyl) is a stable organic free radical with \(g = 2.0036\), very close to the free electron value. It gives a single, sharp, easily detectable ESR line and is universally used as a <strong>field/frequency calibration standard</strong> and a reference for g-value measurements.</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">How does the g-factor differ from \(g_e = 2.0023\)?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>The deviation \(\Delta g = g - g_e\) arises from <strong>spin-orbit coupling</strong>, which mixes orbital angular momentum into the ground state. For light atoms (C, N, O), \(\Delta g\) is small (\(\sim 10^{-3}\)). For heavy atoms and transition metals, spin-orbit coupling is strong, causing large g-shifts. The g-tensor also becomes anisotropic in non-cubic crystal fields.</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">How is ESR sensitivity compared to NMR?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>ESR is ~1000&#x00D7; more sensitive per spin because: (1) \(\mu_B/\mu_N \approx 660\), so the energy splitting is much larger; (2) the Boltzmann population difference is proportionally larger; (3) the transition probability (and hence signal) scales as \(\mu^2\). Minimum detectable spins: ~10&#xB9;&#xB9; for ESR vs ~10&#xB9;&#x2075; for NMR.</p></div></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 9: PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span> Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on ESR Spectroscopy. Covers g-factors, resonance conditions, hyperfine splitting, and applications.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-6" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <ol class="problems-list">
+                                    <li><p class="problem-text">Calculate the resonance frequency of a free electron at \(B_0 = 0.5\) T.</p><details class="problem-hint"><summary>Show Hint</summary><p>\(\nu = g_e \mu_B B_0 / h = (2.0023)(9.274 \times 10^{-24})(0.5)/(6.626 \times 10^{-34}) = 14.01\) GHz (Ku-band).</p></details></li>
+                                    <li><p class="problem-text">How many ESR hyperfine lines does the nitrogen atom (\(^{14}N\), \(I = 1\)) produce when coupled to one unpaired electron?</p><details class="problem-hint"><summary>Show Hint</summary><p>\(2nI + 1 = 2(1)(1) + 1 = 3\) lines, equally spaced by the nitrogen hyperfine constant.</p></details></li>
+                                    <li><p class="problem-text">The benzene anion radical \(C_6H_6^-\) has one unpaired electron delocalized over 6 equivalent protons. Predict the number of ESR lines and their relative intensities.</p><details class="problem-hint"><summary>Show Hint</summary><p>\(2nI + 1 = 2(6)(1/2) + 1 = 7\) lines. Intensities follow Pascal's triangle row 6: 1:6:15:20:15:6:1.</p></details></li>
+                                    <li><p class="problem-text">An ESR signal appears at \(B = 0.3500\) T at a microwave frequency of 9.85 GHz. Calculate the g-factor and identify the likely species.</p><details class="problem-hint"><summary>Show Hint</summary><p>\(g = 0.07145 \times 9.85 / 0.3500 = 2.011\). Close to \(g_e\) &#x2192; organic free radical or light-element defect centre.</p></details></li>
+                                    <li><p class="problem-text">Explain why the ESR spectrum of Cu&#xB2;&#x207A; in a single crystal shows different resonance fields when the crystal is rotated in the magnetic field.</p><details class="problem-hint"><summary>Show Hint</summary><p>Cu&#xB2;&#x207A; has a \(d^9\) configuration with strong spin-orbit coupling. The g-factor is a <strong>tensor</strong> (\(g_\parallel \neq g_\perp\)) due to the non-cubic crystal field. As the crystal rotates, the effective g-value changes, shifting the resonance field \(B_0 = h\nu/(g_{eff}\mu_B)\).</p></details></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>ESR (EPR): electron spin in magnetic field</li>
+                                        <li>Resonance: h nu = g muB B</li>
+                                        <li>g-factor: g approx 2.0023 for free electron</li>
+                                        <li>Hyperfine splitting: interaction with nuclear spin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2021: ESR basics and resonance condition</li>
+                                        <li>TRB 2019: g-factor calculation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>h nu = g muB B</h4>
+                                    <p>This is the ESR resonance condition - same form as NMR but for electrons</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>g approx 2</h4>
+                                    <p>Free electron g-factor is approximately 2. Deviations indicate spin-orbit coupling</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$h\nu = g\mu_B B$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$g \approx 2.0023$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VI</h3>
+                        <div class="related-topics-grid">
+                            <a href="nmr-spectroscopy.html" class="related-topic-card"><span class="related-icon">&#x1F4D8;</span><span class="related-title">NMR Spectroscopy</span></a>
+                            <a href="zeeman-effect.html" class="related-topic-card"><span class="related-icon">&#x1F4D7;</span><span class="related-title">Zeeman Effect</span></a>
+                            <a href="spin-orbit-coupling.html" class="related-topic-card"><span class="related-icon">&#x1F4D9;</span><span class="related-title">Spin-Orbit Coupling</span></a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>&#x1F4DA; In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="hydrogen-spectrum.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F308;</span>
+                                    <span class="sidebar-topic-name">Hydrogen Spectrum</span>
+                                </a>
+                                <a href="spin-orbit-coupling.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F504;</span>
+                                    <span class="sidebar-topic-name">Spin-Orbit Coupling</span>
+                                </a>
+                                <a href="zeeman-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F9F2;</span>
+                                    <span class="sidebar-topic-name">Zeeman Effect</span>
+                                </a>
+                                <a href="stark-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x26A1;</span>
+                                    <span class="sidebar-topic-name">Stark Effect</span>
+                                </a>
+                                <a href="nmr-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F9F2;</span>
+                                    <span class="sidebar-topic-name">NMR Spectroscopy</span>
+                                </a>
+                                <a href="esr-spectroscopy.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">&#x1F4E1;</span>
+                                    <span class="sidebar-topic-name">ESR Spectroscopy</span>
+                                </a>
+                                <a href="rotational-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F300;</span>
+                                    <span class="sidebar-topic-name">Rotational Spectroscopy</span>
+                                </a>
+                                <a href="vibrational-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x3030;&#xFE0F;</span>
+                                    <span class="sidebar-topic-name">Vibrational Spectroscopy</span>
+                                </a>
+                                <a href="selection-rules.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x2713;</span>
+                                    <span class="sidebar-topic-name">Selection Rules</span>
+                                </a>
+                                <a href="hund-rules.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F4CB;</span>
+                                    <span class="sidebar-topic-name">Hund's Rules</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav"><button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>&#x2191;</span></button><button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>&#x2193;</span></button><button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>&#x2B06;</span></button></div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div></div></footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

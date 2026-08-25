@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Euler's Equations of Motion & Euler Angles — High-Yield PG TRB Physics Coaching Module. Rotating frames, Torque-free symmetric top precession, Coriolis force, PYQs & MCQs.">
+    <meta name="keywords" content="Euler Equations, Euler Angles, Precession, Nutation, Spin, Symmetric Top, Rotating Frames, Coriolis Force, TRB Physics, Classical Mechanics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Euler's Equations &amp; Euler Angles — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-2-classical-mechanics/euler-equations.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit II: Classical Mechanics</a></li>
+                <li class="current" aria-current="page">Euler's Equations &amp; Euler Angles</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #7c3aed;">
+                        <img class="topic-banner" src="images/banner-euler-equations.svg" alt="Euler's Equations topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit II Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Euler's Equations of Motion, Euler Angles &amp; Precession</h1>
+                        <p class="topic-intro">
+                            Master rigid body dynamics in rotating frames for PG TRB Physics: Euler's dynamic equations, torque-free motion of a symmetric top, body and space cones, Euler angles ($\phi, \theta, \psi$), and Coriolis/Centrifugal fictitious forces.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Concept &amp; Formula</div>
+                                    <div class="coaching-meta-lbl">Exam Focus</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 45 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Euler's Equations</span>
+                            <span class="tag">Euler Angles</span>
+                            <span class="tag">Coriolis Force</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#rotating-frames">1. Rotating Frames of Reference &amp; The Vector Operator Relation</a></li>
+                            <li><a href="#euler-eqns">2. Euler's Equations of Motion (in Body Frame)</a></li>
+                            <li><a href="#symmetric-top">3. Torque-Free Motion of a Symmetric Top (Precession Frequency)</a></li>
+                            <li><a href="#euler-angles">4. Euler Angles ($\phi, \theta, \psi$) Definition &amp; Transformation</a></li>
+                            <li><a href="#fictitious-forces">5. Fictitious Forces: Coriolis &amp; Centrifugal Forces</a></li>
+                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: ROTATING FRAMES ================= -->
+                    <section class="content-section" id="rotating-frames">
+                        <h2 class="section-heading"><span class="section-number">1</span>Rotating Frames &amp; Vector Transformation Operator</h2>
+                        <div class="section-content">
+                            <p>
+                                If a reference frame (body frame) is rotating with instantaneous angular velocity $\boldsymbol{\omega}$ relative to an inertial reference frame (space frame), the time derivative of any arbitrary vector $\mathbf{G}$ is related by the <strong>Fundamental Operator Equation</strong>:
+                            </p>
+                            $$\boxed{\left(\frac{d\mathbf{G}}{dt}\right)_{\text{space}} = \left(\frac{d\mathbf{G}}{dt}\right)_{\text{body}} + \boldsymbol{\omega} \times \mathbf{G}}$$
+                            <ul class="styled-list">
+                                <li>Applied to the position vector $\mathbf{r}$: $\mathbf{v}_{\text{space}} = \mathbf{v}_{\text{body}} + \boldsymbol{\omega}\times\mathbf{r}$.</li>
+                                <li>Applied to the angular momentum vector $\mathbf{L}$:
+                                $$\left(\frac{d\mathbf{L}}{dt}\right)_{\text{space}} = \left(\frac{d\mathbf{L}}{dt}\right)_{\text{body}} + \boldsymbol{\omega} \times \mathbf{L} = \mathbf{N}$$</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: EULER'S EQUATIONS ================= -->
+                    <section class="content-section" id="euler-eqns">
+                        <h2 class="section-heading"><span class="section-number">2</span>Euler's Equations of Motion</h2>
+                        <div class="section-content">
+                            <p>
+                                In the body-fixed principal axes frame, $\mathbf{L} = (I_1\omega_1, I_2\omega_2, I_3\omega_3)$ and the moment of inertia tensor is constant in time. Expanding $\dot{\mathbf{L}}_{\text{body}} + \boldsymbol{\omega}\times\mathbf{L} = \mathbf{N}$ component-wise gives:
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Euler's Dynamic Equations of Motion</h4>
+                                </div>
+                                <div class="equation">
+                                    $$\boxed{I_1 \dot{\omega}_1 - (I_2 - I_3)\omega_2 \omega_3 = N_1}$$
+                                    $$\boxed{I_2 \dot{\omega}_2 - (I_3 - I_1)\omega_3 \omega_1 = N_2}$$
+                                    $$\boxed{I_3 \dot{\omega}_3 - (I_1 - I_2)\omega_1 \omega_2 = N_3}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>$I_1, I_2, I_3$ are the <strong>principal moments of inertia</strong>.</li>
+                                    <li>$\omega_1, \omega_2, \omega_3$ are components of angular velocity along principal axes.</li>
+                                    <li>$N_1, N_2, N_3$ are components of external applied torque.</li>
+                                    <li>Notice the cyclic permutation of indices: $(1,2,3) \to (2,3,1) \to (3,1,2)$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: SYMMETRIC TOP ================= -->
+                    <section class="content-section" id="symmetric-top">
+                        <h2 class="section-heading"><span class="section-number">3</span>Torque-Free Motion of a Symmetric Top</h2>
+                        <div class="section-content">
+                            <p>
+                                For a <strong>torque-free symmetric top</strong> ($\mathbf{N} = 0$ with $I_1 = I_2 \neq I_3$ where axis 3 is the symmetry/figure axis):
+                            </p>
+                            <ol class="styled-list">
+                                <li>The third Euler equation gives: $I_3 \dot{\omega}_3 = 0 \implies \mathbf{\omega_3 = \text{constant}}$.</li>
+                                <li>The remaining two equations become:
+                                $$\dot{\omega}_1 = -\Omega_{\text{body}}\,\omega_2, \qquad \dot{\omega}_2 = +\Omega_{\text{body}}\,\omega_1$$
+                                Where the <strong>Precession Frequency relative to the Body Frame</strong> is:
+                                $$\boxed{\Omega_{\text{body}} = \frac{I_1 - I_3}{I_1}\omega_3}$$</li>
+                                <li>$\boldsymbol{\omega}$ executes uniform circular motion around the symmetry axis $\hat{\mathbf{e}}_3$ (Body Cone).</li>
+                                <li>In the fixed space frame, $\mathbf{L} = \text{constant}$ (since $\mathbf{N} = 0$). The symmetry axis precesses around the constant $\mathbf{L}$ vector (Space Cone).</li>
+                            </ol>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Earth's Chandler Wobble Direct Calculation</h4>
+                                </div>
+                                <p>
+                                    Earth is an oblate symmetric top with $(I_3 - I_1)/I_1 \approx 1/300$. With $\omega_3 = 1\text{ rev/day}$:
+                                    $$\Omega_{\text{body}} = \frac{1}{300}\text{ rev/day} \implies T_{\text{precess}} \approx 300\text{ days (Euler predicted)}$$
+                                    (Actual observed Chandler wobble $\approx 435\text{ days}$ due to Earth's non-rigid elasticity).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: EULER ANGLES ================= -->
+                    <section class="content-section" id="euler-angles">
+                        <h2 class="section-heading"><span class="section-number">4</span>Euler Angles ($\phi, \theta, \psi$)</h2>
+                        <div class="section-content">
+                            <p>
+                                Any orientation of a rigid body can be achieved by three successive rotations in a specific standard sequence ($z-x'-z''$ convention):
+                            </p>
+
+                            <!-- Physics Diagram Card: Euler Angles & Precession -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 270" width="100%" height="270" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <marker id="eulerArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#1e293b"/>
+                                        </marker>
+                                        <marker id="angleArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#7c3aed"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Origin -->
+                                    <g transform="translate(380, 150)">
+                                        <!-- Space Z axis -->
+                                        <line x1="0" y1="0" x2="0" y2="-120" stroke="#1e293b" stroke-width="2.5" marker-end="url(#eulerArrow)"/>
+                                        <text x="-15" y="-125" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1e1b4b">Z (Space)</text>
+
+                                        <!-- Body z' axis (tilted by theta) -->
+                                        <line x1="0" y1="0" x2="95" y2="-95" stroke="#7c3aed" stroke-width="3" marker-end="url(#eulerArrow)"/>
+                                        <text x="105" y="-100" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#6d28d9">z' (Body Figure Axis)</text>
+
+                                        <!-- Nutation Angle Arc (theta) -->
+                                        <path d="M 0 -60 A 60 60 0 0 1 42 -42" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#angleArrow)"/>
+                                        <text x="28" y="-62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#7c3aed">&theta; (Nutation)</text>
+
+                                        <!-- Space X and Y axes -->
+                                        <line x1="0" y1="0" x2="-140" y2="40" stroke="#64748b" stroke-width="2" marker-end="url(#eulerArrow)"/>
+                                        <text x="-160" y="45" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569">X</text>
+                                        <line x1="0" y1="0" x2="140" y2="40" stroke="#64748b" stroke-width="2" marker-end="url(#eulerArrow)"/>
+                                        <text x="150" y="45" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569">Y</text>
+
+                                        <!-- Line of Nodes (intersection of space XY and body x'y' planes) -->
+                                        <line x1="0" y1="0" x2="-80" y2="80" stroke="#dc2626" stroke-width="3" marker-end="url(#eulerArrow)"/>
+                                        <text x="-190" y="90" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">Line of Nodes (N = x')</text>
+
+                                        <!-- Precession Angle Arc (phi) -->
+                                        <path d="M -70 20 A 72 72 0 0 1 -40 40" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#angleArrow)"/>
+                                        <text x="-65" y="42" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#dc2626">&phi;</text>
+
+                                        <!-- Spin Arrow around Body Axis (psi) -->
+                                        <path d="M 60 -60 A 20 20 0 1 1 80 -40" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#angleArrow)"/>
+                                        <text x="92" y="-45" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1d4ed8">&psi; (Spin)</text>
+                                    </g>
+
+                                    <!-- 3 Rotation Steps Guide Cards -->
+                                    <rect x="25" y="20" width="165" height="65" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <text x="35" y="38" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#dc2626">1. &phi; (Precession)</text>
+                                    <text x="35" y="55" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#475569">About Space Z-axis</text>
+                                    <text x="35" y="70" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#475569">Generates Line of Nodes</text>
+
+                                    <rect x="25" y="95" width="165" height="65" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <text x="35" y="113" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#7c3aed">2. &theta; (Nutation)</text>
+                                    <text x="35" y="130" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#475569">About Line of Nodes</text>
+                                    <text x="35" y="145" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#475569">Tilts figure axis by &theta;</text>
+
+                                    <rect x="25" y="170" width="165" height="65" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <text x="35" y="188" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#2563eb">3. &psi; (Body Spin)</text>
+                                    <text x="35" y="205" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#475569">About Body z'-axis</text>
+                                    <text x="35" y="220" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#475569">Final body rotation</text>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 6.1:</strong> Euler Angles Transformation ($z-x'-z''$ sequence): Precession $\phi$ about space $Z$, Nutation $\theta$ about Line of Nodes, and Body Spin $\psi$ about figure axis $z'$.
+                                </div>
+                            </div>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Angle</th>
+                                            <th>Name</th>
+                                            <th>Rotation Axis</th>
+                                            <th>Range of Values</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>$\phi$ (Phi)</strong></td>
+                                            <td><strong>Precession Angle</strong></td>
+                                            <td>Rotation about initial space $z$-axis (brings $x$-axis to line of nodes)</td>
+                                            <td>$0 \le \phi \le 2\pi$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>$\theta$ (Theta)</strong></td>
+                                            <td><strong>Nutation Angle</strong></td>
+                                            <td>Rotation about Line of Nodes (new $x'$-axis; tilts $z$-axis to body $z'$-axis)</td>
+                                            <td>$0 \le \theta \le \pi$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>$\psi$ (Psi)</strong></td>
+                                            <td><strong>Body Spin Angle</strong></td>
+                                            <td>Rotation about final body $z''$-axis</td>
+                                            <td>$0 \le \psi \le 2\pi$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Angular Velocity in Euler Angles</h4>
+                                </div>
+                                <p>Along the body-fixed principal axes:</p>
+                                $$\omega_1 = \dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi$$
+                                $$\omega_2 = \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi$$
+                                $$\omega_3 = \dot{\phi}\cos\theta + \dot{\psi}$$
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: FICTITIOUS FORCES ================= -->
+                    <section class="content-section" id="fictitious-forces">
+                        <h2 class="section-heading"><span class="section-number">5</span>Fictitious Forces: Coriolis &amp; Centrifugal Forces</h2>
+                        <div class="section-content">
+                            <p>
+                                In a rotating reference frame, Newton's second law takes the effective form:
+                            </p>
+                            $$m \mathbf{a}_{\text{body}} = \mathbf{F}_{\text{real}} + \mathbf{F}_{\text{coriolis}} + \mathbf{F}_{\text{centrifugal}} + \mathbf{F}_{\text{euler}}$$
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fictitious Force</th>
+                                            <th>Formula</th>
+                                            <th>Key Physical Properties for TRB</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Coriolis Force</strong></td>
+                                            <td>$\mathbf{F}_{\text{cor}} = -2m(\boldsymbol{\omega} \times \mathbf{v}_r)$</td>
+                                            <td>• Acts ONLY when particle is moving ($\mathbf{v}_r \neq 0$).<br>• Perpendicular to velocity $\implies$ <strong>Does ZERO work</strong> ($\mathbf{F}\cdot\mathbf{v}=0$).<br>• Deflects moving bodies to the <strong>RIGHT in Northern hemisphere</strong>, to the <strong>LEFT in Southern hemisphere</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Centrifugal Force</strong></td>
+                                            <td>$\mathbf{F}_{\text{cent}} = -m\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r}) = m\omega^2\mathbf{r}_\perp$</td>
+                                            <td>• Acts outwards from the rotation axis.<br>• Independent of velocity.<br>• Conservative $\implies V_{\text{cent}} = -\frac{1}{2}m\omega^2 r_\perp^2$.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 1</span>
+                                    <h4 class="trap-title">Coriolis Deflection on Falling Body</h4>
+                                </div>
+                                <p style="margin: 0; font-weight: 600; color: #991b1b;">
+                                    A body dropped freely from rest from height $h$ at latitude $\lambda$ in the Northern Hemisphere is deflected toward the <strong>EAST</strong> by an amount:
+                                    $$d = \frac{1}{3}\omega g \left(\frac{2h}{g}\right)^{3/2}\cos\lambda = \frac{1}{3}\omega\cos\lambda \sqrt{\frac{8h^3}{g}}$$
+                                    (Common mistake: choosing West; remember: Earth rotates Eastward, top of tower moves faster than base $\implies$ deflected EAST!).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2019</span>
+                                    <span class="pyq-topic-tag">Euler's Equations</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. In a body-fixed principal axes frame, Euler's equation of motion for $\omega_1$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) $I_1 \dot{\omega}_1 - (I_2 - I_3)\omega_2 \omega_3 = N_1$</div>
+                                        <div class="pyq-option-item">(B) $I_1 \dot{\omega}_1 + (I_2 - I_3)\omega_2 \omega_3 = N_1$</div>
+                                        <div class="pyq-option-item">(C) $I_1 \dot{\omega}_1 - (I_3 - I_2)\omega_2 \omega_3 = N_1$</div>
+                                        <div class="pyq-option-item">(D) $I_1 \dot{\omega}_1 - (I_2 + I_3)\omega_2 \omega_3 = N_1$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Derivation</span>
+                                            <p>$N_1 = \dot{L}_1 + (\boldsymbol{\omega}\times\mathbf{L})_1 = I_1\dot{\omega}_1 + (\omega_2 L_3 - \omega_3 L_2) = I_1\dot{\omega}_1 + \omega_2(I_3\omega_3) - \omega_3(I_2\omega_2) = I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Index Permutation Rule</span>
+                                            <p>• For index 1: must be $I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3 = N_1$.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Coriolis Force</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. In the Northern Hemisphere, a horizontally moving particle experiences a Coriolis force that deflects it:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) To the right of its direction of motion</div>
+                                        <div class="pyq-option-item">(B) To the left of its direction of motion</div>
+                                        <div class="pyq-option-item">(C) Vertically upwards</div>
+                                        <div class="pyq-option-item">(D) Vertically downwards</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Vector Calculation</span>
+                                            <p>$\mathbf{F}_{\text{cor}} = -2m(\boldsymbol{\omega}\times\mathbf{v})$. In Northern hemisphere, $\boldsymbol{\omega}$ points upwards from Earth's surface $\implies -(\boldsymbol{\omega}\times\mathbf{v})$ points to the right.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Flash Rule</span>
+                                            <p>• Northern: **Right** | Southern: **Left**.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012</span>
+                                    <span class="pyq-topic-tag">Euler Angles</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. In Euler's transformation, the angle $\theta$ through which rotation takes place about the line of nodes is called:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Precession angle</div>
+                                        <div class="pyq-option-item correct">(B) Nutation angle</div>
+                                        <div class="pyq-option-item">(C) Spin angle</div>
+                                        <div class="pyq-option-item">(D) Azimuthal angle</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Definition</span>
+                                            <p>$\phi$: Precession (about space $z$). $\theta$: Nutation (about line of nodes). $\psi$: Body spin (about body $z'$).</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Result</span>
+                                            <p>• $\theta$ is the Nutation Angle.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formula &amp; Angle Properties (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> Euler's equations of motion are valid in:</p>
+                                            <p>(A) Inertial frame only &nbsp;&nbsp; (B) Body-fixed principal axes frame &nbsp;&nbsp; (C) Center of momentum frame &nbsp;&nbsp; (D) Any arbitrary space frame</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Body-fixed principal axes frame</strong><br>In this frame, the moment of inertia tensor is diagonal and constant in time.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> The work done by the Coriolis force on any moving particle is always:</p>
+                                            <p>(A) Positive &nbsp;&nbsp; (B) Negative &nbsp;&nbsp; (C) Zero &nbsp;&nbsp; (D) Proportional to $\omega^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Zero</strong><br>$\mathbf{F}_{\text{cor}} = -2m(\boldsymbol{\omega}\times\mathbf{v})$ is strictly perpendicular to velocity $\mathbf{v}$ ($\mathbf{F}_{\text{cor}}\cdot\mathbf{v} = 0 \implies dW = 0$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> For a torque-free spherical top ($I_1 = I_2 = I_3$), Euler's equations yield:</p>
+                                            <p>(A) $\dot{\omega}_1 = \dot{\omega}_2 = \dot{\omega}_3 = 0$ (Uniform rotation) &nbsp;&nbsp; (B) Harmonic oscillation &nbsp;&nbsp; (C) Exponential growth &nbsp;&nbsp; (D) Chaos</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\dot{\omega}_1 = \dot{\omega}_2 = \dot{\omega}_3 = 0$</strong><br>Since all $I_i - I_j = 0$, $\dot{\omega}_i = 0 \implies \boldsymbol{\omega} = \text{constant}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> The line of nodes in Euler angle transformation is the intersection of:</p>
+                                            <p>(A) Space $xy$-plane and body $x'y'$-plane &nbsp;&nbsp; (B) Space $xz$-plane and body $xz$-plane &nbsp;&nbsp; (C) Body $yz$-plane and space $yz$-plane &nbsp;&nbsp; (D) Precession and spin axes</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Space $xy$-plane and body $x'y'$-plane</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> The Coriolis acceleration is given by:</p>
+                                            <p>(A) $\boldsymbol{\omega}\times\mathbf{v}$ &nbsp;&nbsp; (B) $2(\boldsymbol{\omega}\times\mathbf{v})$ &nbsp;&nbsp; (C) $\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r})$ &nbsp;&nbsp; (D) $\dot{\boldsymbol{\omega}}\times\mathbf{r}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $2(\boldsymbol{\omega}\times\mathbf{v})$</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Precession &amp; Deflection Calculations (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 45s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A symmetric top has principal moments $I_1 = I_2 = 2 I_3$. If it rotates with spin $\omega_3 = 100\text{ rad/s}$ with no external torque, its body precession frequency $\Omega_{\text{body}}$ is:</p>
+                                            <p>(A) $50\text{ rad/s}$ &nbsp;&nbsp; (B) $100\text{ rad/s}$ &nbsp;&nbsp; (C) $200\text{ rad/s}$ &nbsp;&nbsp; (D) $25\text{ rad/s}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $50\text{ rad/s}$</strong><br>$\Omega_{\text{body}} = \frac{I_1 - I_3}{I_1}\omega_3 = \frac{2I_3 - I_3}{2I_3}(100) = \frac{1}{2}(100) = 50\text{ rad/s}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> A body of mass $m$ is dropped from a tower of height $100\text{ m}$ at the equator ($\lambda = 0^\circ$). The Coriolis deflection will be toward:</p>
+                                            <p>(A) West &nbsp;&nbsp; (B) East &nbsp;&nbsp; (C) North &nbsp;&nbsp; (D) South</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) East</strong><br>Freely falling bodies are always deflected toward the East in both hemispheres.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> In Foucault's pendulum, the plane of oscillation rotates with period $T = \frac{24\text{ hours}}{\sin\lambda}$. At the North Pole ($\lambda = 90^\circ$), the period of rotation of the plane is:</p>
+                                            <p>(A) 12 hours &nbsp;&nbsp; (B) 24 hours &nbsp;&nbsp; (C) 48 hours &nbsp;&nbsp; (D) Infinite (no rotation)</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) 24 hours</strong><br>$T = \frac{24}{\sin 90^\circ} = 24\text{ hours}$ (Clockwise rotation). At the equator ($\lambda=0^\circ$), $T = \infty$ (plane does not rotate).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> In the torque-free motion of a symmetric top, the angular velocity vector $\boldsymbol{\omega}$, the angular momentum vector $\mathbf{L}$, and the symmetry axis $\hat{\mathbf{e}}_3$:</p>
+                                            <p>(A) Are mutually perpendicular &nbsp;&nbsp; (B) Lie in the same plane (Coplanar) &nbsp;&nbsp; (C) Are all parallel &nbsp;&nbsp; (D) Form a right-handed triad</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Lie in the same plane (Coplanar)</strong><br>$\mathbf{L} = I_1(\omega_1\hat{\mathbf{e}}_1 + \omega_2\hat{\mathbf{e}}_2) + I_3\omega_3\hat{\mathbf{e}}_3 = I_1\boldsymbol{\omega} + (I_3 - I_1)\omega_3\hat{\mathbf{e}}_3 \implies \mathbf{L}, \boldsymbol{\omega}, \hat{\mathbf{e}}_3$ are strictly coplanar.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> For a body rotating about a fixed axis with constant angular velocity $\boldsymbol{\omega}$, the centrifugal potential is:</p>
+                                            <p>(A) $-\frac{1}{2}m\omega^2 r^2$ &nbsp;&nbsp; (B) $+\frac{1}{2}m\omega^2 r^2$ &nbsp;&nbsp; (C) $-m\omega r$ &nbsp;&nbsp; (D) zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $-\frac{1}{2}m\omega^2 r^2$</strong><br>$\mathbf{F}_{\text{cent}} = -\nabla V_{\text{cent}} = m\omega^2 r \hat{\mathbf{r}} \implies V_{\text{cent}} = -\frac{1}{2}m\omega^2 r^2$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Assertion-Reason &amp; Tops (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> A body dropped vertically from rest in the northern hemisphere lands slightly to the east of the vertical.<br>
+                                            <strong>Reason (R):</strong> Because of Earth's eastward rotation, the top of a tower has a higher linear tangential velocity than its base.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> For torque-free motion of a prolate symmetric top ($I_1 = I_2 > I_3$), the body cone rolls outside the space cone.<br>
+                                            <strong>Reason (R):</strong> The precession frequency $\Omega_{\text{body}} = \frac{I_1 - I_3}{I_1}\omega_3 > 0$, so precession is in the same sense as the spin.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> Match List-I (Euler Angle) with List-II (Physical Rotation):<br>
+                                            <table style="width:100%; font-size:0.9rem; margin-top:8px;">
+                                                <tr><td><strong>List-I</strong></td><td><strong>List-II</strong></td></tr>
+                                                <tr><td>a. $\phi$ (Phi)</td><td>1. Body spin about $z''$-axis</td></tr>
+                                                <tr><td>b. $\theta$ (Theta)</td><td>2. Precession about space $z$-axis</td></tr>
+                                                <tr><td>c. $\psi$ (Psi)</td><td>3. Nutation about line of nodes</td></tr>
+                                            </table>
+                                            </p>
+                                            <p>(A) a-2, b-3, c-1 &nbsp;&nbsp; (B) a-1, b-2, c-3 &nbsp;&nbsp; (C) a-3, b-2, c-1 &nbsp;&nbsp; (D) a-2, b-1, c-3</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) a-2, b-3, c-1</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> If a projectile is fired horizontally due East at latitude $\lambda$ in the Northern hemisphere, the Coriolis force deflects it:</p>
+                                            <p>(A) South and Upward (Eötvös effect) &nbsp;&nbsp; (B) North and Downward &nbsp;&nbsp; (C) Due West &nbsp;&nbsp; (D) Downward only</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) South and Upward (Eötvös effect)</strong><br>$\mathbf{v} = v\hat{\mathbf{j}}$ (East). $\mathbf{F}_{\text{cor}} = -2m(\boldsymbol{\omega}\times\mathbf{v}) = 2m\omega v(\sin\lambda\hat{\mathbf{i}} + \cos\lambda\hat{\mathbf{k}})$, pointing South ($\hat{\mathbf{i}}$) and Upward ($\hat{\mathbf{k}}$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> The rotation of the plane of oscillation of a Foucault pendulum at the Equator ($\lambda = 0^\circ$) is:</p>
+                                            <p>(A) Clockwise with period 24 h &nbsp;&nbsp; (B) Counterclockwise with period 24 h &nbsp;&nbsp; (C) Zero (no rotation) &nbsp;&nbsp; (D) Clockwise with period 12 h</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Zero (no rotation)</strong><br>Rate of rotation $\Omega_F = \omega\sin\lambda = \omega\sin(0^\circ) = 0$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">8</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">EULER'S EQUATIONS &amp; ROTATING FRAMES — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Concept</th>
+                                                <th>Core Formula / Relation</th>
+                                                <th>Key Exam Takeaway</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Vector Transformation</strong></td>
+                                                <td>$\left(\frac{d\mathbf{G}}{dt}\right)_{\text{space}} = \left(\frac{d\mathbf{G}}{dt}\right)_{\text{body}} + \boldsymbol{\omega}\times\mathbf{G}$</td>
+                                                <td>Relates rate of change between frames</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Euler's Equations</strong></td>
+                                                <td>$I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3 = N_1$</td>
+                                                <td>Holds in Body Principal Axes frame</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Symmetric Top Precession</strong></td>
+                                                <td>$\Omega_{\text{body}} = \frac{I_1 - I_3}{I_1}\omega_3$</td>
+                                                <td>$\omega_3 = \text{const}$; $\mathbf{L}, \boldsymbol{\omega}, \hat{\mathbf{e}}_3$ are coplanar</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Euler Angles</strong></td>
+                                                <td>$\phi$ (Precession), $\theta$ (Nutation), $\psi$ (Spin)</td>
+                                                <td>Standard $z-x'-z''$ rotation sequence</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Coriolis Force</strong></td>
+                                                <td>$\mathbf{F}_{\text{cor}} = -2m(\boldsymbol{\omega}\times\mathbf{v}_r)$</td>
+                                                <td>$W = 0$; Deflects Right in North, Left in South</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Falling Body Deflection</strong></td>
+                                                <td>$d = \frac{1}{3}\omega\cos\lambda \sqrt{\frac{8h^3}{g}}$</td>
+                                                <td>Always deflected toward the **EAST**</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Foucault Pendulum</strong></td>
+                                                <td>$T = \frac{24\text{ hours}}{\sin\lambda}$</td>
+                                                <td>Period is $24\text{ h}$ at poles, $\infty$ at equator</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Centrifugal Force</strong></td>
+                                                <td>$\mathbf{F}_{\text{cent}} = m\omega^2\mathbf{r}_\perp = -\nabla\left(-\frac{1}{2}m\omega^2 r_\perp^2\right)$</td>
+                                                <td>Radially outward; conservative potential</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit II Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="constraints-coordinates.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔗</span>
+                                <span class="sidebar-topic-name">Constraints &amp; Coordinates</span>
+                            </a>
+                            <a href="conservation-laws.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚖️</span>
+                                <span class="sidebar-topic-name">Conservation Laws</span>
+                            </a>
+                            <a href="lagrangian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℒ</span>
+                                <span class="sidebar-topic-name">Lagrangian Mechanics</span>
+                            </a>
+                            <a href="hamiltonian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℋ</span>
+                                <span class="sidebar-topic-name">Hamiltonian Mechanics</span>
+                            </a>
+                            <a href="rigid-body-dynamics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🎯</span>
+                                <span class="sidebar-topic-name">Rigid Body Dynamics</span>
+                            </a>
+                            <a href="euler-equations.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Euler Equations</span>
+                            </a>
+                            <a href="applications.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚙️</span>
+                                <span class="sidebar-topic-name">Applications</span>
+                            </a>
+                            <a href="special-relativity.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🚀</span>
+                                <span class="sidebar-topic-name">Special Relativity</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit II.</p>
+                        <a href="../quiz.html?unit=unit-2" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit II Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

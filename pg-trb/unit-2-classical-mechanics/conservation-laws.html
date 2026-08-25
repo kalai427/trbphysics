@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Conservation Laws & Symmetries — High-Yield PG TRB Physics Coaching Module. Linear/Angular momentum, Energy conservation, Noether's Theorem, Virial Theorem, PYQs and MCQs.">
+    <meta name="keywords" content="Conservation Laws, Noether's Theorem, Linear Momentum, Angular Momentum, Energy Conservation, Virial Theorem, Space Homogeneity, Space Isotropy, TRB Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Conservation Laws &amp; Symmetries — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-2-classical-mechanics/conservation-laws.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit II: Classical Mechanics</a></li>
+                <li class="current" aria-current="page">Conservation Laws &amp; Symmetries</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #7c3aed;">
+                        <img class="topic-banner" src="images/banner-conservation-laws.svg" alt="Conservation Laws topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit II Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Conservation Laws, Symmetries &amp; Noether's Theorem</h1>
+                        <p class="topic-intro">
+                            Master the deep connection between continuous space-time symmetries and physical conservation laws: linear and angular momentum conservation, energy conservation, Noether's theorem, Virial theorem, center of mass dynamics, and past TRB exam question drills.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Core &amp; Direct</div>
+                                    <div class="coaching-meta-lbl">Question Type</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 30 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB High Yield</span>
+                            <span class="tag">Noether's Theorem</span>
+                            <span class="tag">Virial Theorem</span>
+                            <span class="tag">Symmetries</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#noether-theorem">1. Noether's Theorem &amp; Space-Time Symmetries (The Master Matrix)</a></li>
+                            <li><a href="#linear-momentum">2. Conservation of Linear Momentum &amp; Space Homogeneity</a></li>
+                            <li><a href="#angular-momentum">3. Conservation of Angular Momentum &amp; Space Isotropy</a></li>
+                            <li><a href="#energy-conservation">4. Conservation of Energy &amp; Time Homogeneity</a></li>
+                            <li><a href="#virial-theorem">5. The Virial Theorem ($2\langle T \rangle = n\langle V \rangle$)</a></li>
+                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: NOETHER'S THEOREM ================= -->
+                    <section class="content-section" id="noether-theorem">
+                        <h2 class="section-heading"><span class="section-number">1</span>Noether's Theorem &amp; Space-Time Symmetries</h2>
+                        <div class="section-content">
+                            <p>
+                                <strong>Noether's Theorem (1915):</strong> Every continuous global symmetry transformation of the Lagrangian of a physical system corresponds to a unique conserved quantity (constant of motion).
+                            </p>
+
+                            <!-- Physics Diagram Card: Noether's Symmetries -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <linearGradient id="symmGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#dbeafe"/>
+                                        </linearGradient>
+                                        <linearGradient id="symmGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#fdf4ff"/><stop offset="100%" stop-color="#fae8ff"/>
+                                        </linearGradient>
+                                        <linearGradient id="symmGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#ecfdf5"/><stop offset="100%" stop-color="#d1fae5"/>
+                                        </linearGradient>
+                                        <marker id="arrowRight" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#4f46e5"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Block 1: Space Translation -->
+                                    <rect x="30" y="30" width="210" height="190" rx="12" fill="url(#symmGrad1)" stroke="#3b82f6" stroke-width="2"/>
+                                    <circle cx="135" cy="70" r="22" fill="#3b82f6"/>
+                                    <text x="127" y="76" font-family="Inter, sans-serif" font-size="16" fill="#ffffff">↔</text>
+                                    <text x="135" y="115" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1e3a8a" text-anchor="middle">Spatial Translation</text>
+                                    <text x="135" y="135" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Homogeneity of Space</text>
+                                    <line x1="60" y1="150" x2="210" y2="150" stroke="#bfdbfe" stroke-width="1.5"/>
+                                    <text x="135" y="175" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">Conserved Quantity:</text>
+                                    <text x="135" y="200" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#1e40af" text-anchor="middle">Linear Momentum P</text>
+
+                                    <!-- Block 2: Space Rotation -->
+                                    <rect x="275" y="30" width="210" height="190" rx="12" fill="url(#symmGrad2)" stroke="#a855f7" stroke-width="2"/>
+                                    <circle cx="380" cy="70" r="22" fill="#a855f7"/>
+                                    <text x="372" y="76" font-family="Inter, sans-serif" font-size="16" fill="#ffffff">↻</text>
+                                    <text x="380" y="115" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#581c87" text-anchor="middle">Spatial Rotation</text>
+                                    <text x="380" y="135" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#9333ea" text-anchor="middle">Isotropy of Space</text>
+                                    <line x1="305" y1="150" x2="455" y2="150" stroke="#e9d5ff" stroke-width="1.5"/>
+                                    <text x="380" y="175" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">Conserved Quantity:</text>
+                                    <text x="380" y="200" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#6b21a8" text-anchor="middle">Angular Momentum L</text>
+
+                                    <!-- Block 3: Time Translation -->
+                                    <rect x="520" y="30" width="210" height="190" rx="12" fill="url(#symmGrad3)" stroke="#10b981" stroke-width="2"/>
+                                    <circle cx="625" cy="70" r="22" fill="#10b981"/>
+                                    <text x="618" y="75" font-family="Inter, sans-serif" font-size="15" fill="#ffffff">⏱</text>
+                                    <text x="625" y="115" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#064e3b" text-anchor="middle">Time Translation</text>
+                                    <text x="625" y="135" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#059669" text-anchor="middle">Homogeneity of Time</text>
+                                    <line x1="550" y1="150" x2="700" y2="150" stroke="#a7f3d0" stroke-width="1.5"/>
+                                    <text x="625" y="175" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">Conserved Quantity:</text>
+                                    <text x="625" y="200" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#065f46" text-anchor="middle">Total Energy H = E</text>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 2.1:</strong> Noether's Continuous Symmetry Triad: Translation in Space $\to \mathbf{P}$, Rotation in Space $\to \mathbf{L}$, Translation in Time $\to E$.
+                                </div>
+                            </div>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">The Fundamental Symmetry-Conservation Matrix</h4>
+                                </div>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="background:#fff;">
+                                        <thead>
+                                            <tr>
+                                                <th>Continuous Symmetry Operation</th>
+                                                <th>Invariance Property</th>
+                                                <th>Conserved Physical Quantity</th>
+                                                <th>Associated Cyclic Coordinate</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Spatial Translation ($\mathbf{r} \to \mathbf{r} + \delta\mathbf{r}$)</strong></td>
+                                                <td><strong>Homogeneity of Space</strong> (No preferred position in universe)</td>
+                                                <td><strong>Total Linear Momentum ($\mathbf{P}$)</strong></td>
+                                                <td>Translational coordinate $x, y, z$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Spatial Rotation ($\mathbf{r} \to \mathbf{r} + \delta\boldsymbol{\theta}\times\mathbf{r}$)</strong></td>
+                                                <td><strong>Isotropy of Space</strong> (No preferred direction in universe)</td>
+                                                <td><strong>Total Angular Momentum ($\mathbf{L}$)</strong></td>
+                                                <td>Angular coordinate $\theta, \phi$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Time Translation ($t \to t + \delta t$)</strong></td>
+                                                <td><strong>Homogeneity of Time</strong> (Laws of physics do not change over time)</td>
+                                                <td><strong>Total Energy ($H = E$)</strong></td>
+                                                <td>Time $t$ ($\frac{\partial L}{\partial t} = 0$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Global Gauge Transformation ($\psi \to e^{i\alpha}\psi$)</strong></td>
+                                                <td>Phase invariance of wave function</td>
+                                                <td><strong>Total Electric Charge ($Q$)</strong></td>
+                                                <td>Electrodynamics / Quantum Field Theory</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: LINEAR MOMENTUM ================= -->
+                    <section class="content-section" id="linear-momentum">
+                        <h2 class="section-heading"><span class="section-number">2</span>Conservation of Linear Momentum &amp; Space Homogeneity</h2>
+                        <div class="section-content">
+                            <p>
+                                For a system of $N$ particles with masses $m_i$ and velocities $\mathbf{v}_i$, total linear momentum is $\mathbf{P} = \sum_{i=1}^N m_i \mathbf{v}_i = M\mathbf{v}_{\text{cm}}$.
+                            </p>
+                            $$\frac{d\mathbf{P}}{dt} = \mathbf{F}_{\text{ext}} \implies \boxed{\text{If } \mathbf{F}_{\text{ext}} = 0 \implies \mathbf{P} = \text{constant}}$$
+                            <ul class="styled-list">
+                                <li>Internal forces cancel pairwise in equal and opposite collinear pairs by <strong>Newton's Third Law</strong>: $\sum_i \sum_{j\neq i} \mathbf{f}_{ij} = 0$.</li>
+                                <li>If external force is zero along a specific direction (e.g. $F_x^{\text{ext}} = 0$), then the component of linear momentum along that direction ($P_x$) is <strong>strictly conserved</strong>, even if $P_y$ and $P_z$ are not conserved.</li>
+                                <li>Center of Mass (CM) motion: $\mathbf{R}_{\text{cm}} = \frac{1}{M}\sum m_i \mathbf{r}_i$. If $\mathbf{F}_{\text{ext}} = 0$, $\mathbf{v}_{\text{cm}} = \text{constant}$ (CM moves with uniform rectilinear velocity).</li>
+                            </ul>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Center of Mass Shift Shortcut</h4>
+                                </div>
+                                <p>
+                                    If a person of mass $m$ walks a distance $d$ from one end of a stationary boat of mass $M$ and length $L$ on frictionless water, the displacement of the boat relative to water is:
+                                </p>
+                                $$\boxed{\Delta x_{\text{boat}} = -\frac{m \cdot d}{M + m}}$$
+                                <p>No external horizontal force $\implies \Delta x_{\text{cm}} = 0 \implies m \Delta x_{\text{man}} + M \Delta x_{\text{boat}} = 0$. Solved in 10 seconds!</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: ANGULAR MOMENTUM ================= -->
+                    <section class="content-section" id="angular-momentum">
+                        <h2 class="section-heading"><span class="section-number">3</span>Conservation of Angular Momentum &amp; Space Isotropy</h2>
+                        <div class="section-content">
+                            <p>
+                                Total angular momentum about an origin is $\mathbf{L} = \sum_{i=1}^N \mathbf{r}_i \times \mathbf{p}_i$.
+                            </p>
+                            $$\frac{d\mathbf{L}}{dt} = \boldsymbol{\tau}_{\text{ext}} = \sum_{i=1}^N \mathbf{r}_i \times \mathbf{F}_i^{\text{ext}}$$
+                            $$\boxed{\text{If } \boldsymbol{\tau}_{\text{ext}} = 0 \implies \mathbf{L} = \text{constant}}$$
+                            <ul class="styled-list">
+                                <li><strong>Central Force Motion:</strong> A central force acts along the radius vector: $\mathbf{F} = f(r)\hat{\mathbf{r}}$. Torque about center: $\boldsymbol{\tau} = \mathbf{r} \times f(r)\hat{\mathbf{r}} = 0$.</li>
+                                <li>Therefore, in ANY central force field: <strong>Angular momentum $\mathbf{L} = mr^2\dot{\theta}\hat{\mathbf{k}}$ is strictly conserved</strong>.</li>
+                                <li><strong>Kepler's Second Law:</strong> Areal velocity $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2m} = \text{constant}$. Direct consequence of conservation of angular momentum!</li>
+                            </ul>
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 1</span>
+                                    <h4 class="trap-title">Internal Forces &amp; Kinetic Energy</h4>
+                                </div>
+                                <p style="margin: 0; font-weight: 600; color: #991b1b;">
+                                    • Internal forces CANNOT change total linear momentum $\mathbf{P}$ or total angular momentum $\mathbf{L}$.<br>
+                                    • BUT internal forces CAN change total kinetic energy $T$ (e.g., explosive chemical energy release increases $T$; completely inelastic collisions dissipate $T$ into heat).
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: ENERGY CONSERVATION ================= -->
+                    <section class="content-section" id="energy-conservation">
+                        <h2 class="section-heading"><span class="section-number">4</span>Conservation of Energy &amp; Time Homogeneity</h2>
+                        <div class="section-content">
+                            <p>
+                                Total mechanical energy $E = T + V$ is conserved if all applied forces are conservative ($\nabla \times \mathbf{F} = 0 \implies \mathbf{F} = -\nabla V$) and the constraints are scleronomic (time-independent).
+                            </p>
+                            $$\frac{dE}{dt} = 0 \implies \boxed{T + V = \text{constant}}$$
+                            <ul class="styled-list">
+                                <li>Work-Energy Theorem: $W_{\text{net}} = \Delta T = T_f - T_i$.</li>
+                                <li>For conservative systems: $W_{\text{cons}} = -\Delta V = -(V_f - V_i) \implies \Delta(T + V) = 0$.</li>
+                                <li>If non-conservative forces $\mathbf{F}_{\text{nc}}$ (like friction) act: $\Delta E = W_{\text{nc}} < 0$ (mechanical energy dissipates).</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: VIRIAL THEOREM ================= -->
+                    <section class="content-section" id="virial-theorem">
+                        <h2 class="section-heading"><span class="section-number">5</span>The Virial Theorem</h2>
+                        <div class="section-content">
+                            <p>
+                                For a stable, bounded system of particles moving in a finite region of space under a potential function $V(\mathbf{r}_1, \dots, \mathbf{r}_N)$ which is a <strong>homogeneous function of degree $n$</strong> in the coordinates ($V \propto r^n$):
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">The Virial Theorem Master Formula</h4>
+                                </div>
+                                $$\boxed{2\langle T \rangle = n \langle V \rangle}$$
+                                <p>Where $\langle T \rangle$ and $\langle V \rangle$ denote time-averaged kinetic and potential energies over a long time (or one period of periodic motion).</p>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="background:#fff;">
+                                        <thead>
+                                            <tr>
+                                                <th>Physical Potential</th>
+                                                <th>Exponent ($n$)</th>
+                                                <th>Virial Relation</th>
+                                                <th>Energy Ratios ($E = \langle T \rangle + \langle V \rangle$)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Simple Harmonic Oscillator ($V = \frac{1}{2}kr^2$)</strong></td>
+                                                <td>$n = 2$</td>
+                                                <td>$2\langle T \rangle = 2\langle V \rangle \implies \mathbf{\langle T \rangle = \langle V \rangle}$</td>
+                                                <td>$\langle T \rangle = \frac{1}{2}E, \quad \langle V \rangle = \frac{1}{2}E$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Gravitational / Coulomb Potential ($V = -\frac{k}{r}$)</strong></td>
+                                                <td>$n = -1$</td>
+                                                <td>$2\langle T \rangle = -\langle V \rangle \implies \mathbf{\langle T \rangle = -\frac{1}{2}\langle V \rangle}$</td>
+                                                <td>$\mathbf{\langle T \rangle = -E, \quad \langle V \rangle = 2E}$ ($E < 0$ for bound orbit)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Anharmonic Oscillator ($V = a r^4$)</strong></td>
+                                                <td>$n = 4$</td>
+                                                <td>$2\langle T \rangle = 4\langle V \rangle \implies \mathbf{\langle T \rangle = 2\langle V \rangle}$</td>
+                                                <td>$\langle T \rangle = \frac{2}{3}E, \quad \langle V \rangle = \frac{1}{3}E$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Logarithmic Potential ($V = c\ln r$)</strong></td>
+                                                <td>$n \to 0$</td>
+                                                <td>$2\langle T \rangle = c = \text{constant}$</td>
+                                                <td>$\langle T \rangle$ is independent of orbital energy/size!</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Inverse-Square Planetary Orbit Energy Memory Triangle</h4>
+                                </div>
+                                <p>For a planet or satellite orbiting under gravity ($V = -GMm/r$):</p>
+                                $$\boxed{\langle T \rangle = -E = -\frac{1}{2}\langle V \rangle}$$
+                                <p>If total orbital energy is $E = -100\text{ J} \implies \text{Kinetic energy } \langle T \rangle = +100\text{ J}, \text{ Potential energy } \langle V \rangle = -200\text{ J}$. Instant 5-second calculation!</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2021</span>
+                                    <span class="pyq-topic-tag">Virial Theorem</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. For a system of particles interacting through an inverse square law of force ($V \propto r^{-1}$), the relation between the average kinetic energy $\langle T \rangle$ and average potential energy $\langle V \rangle$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $\langle T \rangle = \langle V \rangle$</div>
+                                        <div class="pyq-option-item correct">(B) $2\langle T \rangle = -\langle V \rangle$</div>
+                                        <div class="pyq-option-item">(C) $\langle T \rangle = -2\langle V \rangle$</div>
+                                        <div class="pyq-option-item">(D) $\langle T \rangle = -\langle V \rangle$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Proof</span>
+                                            <p>1. General Virial theorem states $2\langle T \rangle = \langle \sum \mathbf{r}_i \cdot \nabla_i V \rangle$.</p>
+                                            <p>2. For $V(r) = -k r^{-1}$, $\mathbf{r}\cdot\nabla V = r \frac{dV}{dr} = r\left(\frac{k}{r^2}\right) = \frac{k}{r} = -V$.</p>
+                                            <p>3. Thus $2\langle T \rangle = -\langle V \rangle$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Formula Hack</span>
+                                            <p>• Virial rule: $2\langle T \rangle = n\langle V \rangle$.</p>
+                                            <p>• Here potential has exponent $n = -1$.</p>
+                                            <p>• Substitute $n=-1 \implies 2\langle T \rangle = -\langle V \rangle$. Instant Option (B)!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Noether's Theorem</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. Conservation of angular momentum of an isolated physical system is a direct consequence of:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Homogeneity of space</div>
+                                        <div class="pyq-option-item correct">(B) Isotropy of space</div>
+                                        <div class="pyq-option-item">(C) Homogeneity of time</div>
+                                        <div class="pyq-option-item">(D) Gauge invariance</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Concept</span>
+                                            <p>Isotropy of space implies that the properties of space are identical in all directions (rotational symmetry). By Noether's theorem, invariance under rotation leads directly to the conservation of angular momentum $\mathbf{L}$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Flash Memory Code</span>
+                                            <p>• <strong>Translation</strong> (Position) $\longleftrightarrow$ <strong>Linear Momentum</strong></p>
+                                            <p>• <strong>Rotation</strong> (Direction / Isotropy) $\longleftrightarrow$ <strong>Angular Momentum</strong></p>
+                                            <p>• <strong>Time</strong> $\longleftrightarrow$ <strong>Energy</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012 / Poly TRB</span>
+                                    <span class="pyq-topic-tag">Kepler's Second Law</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. Kepler's second law (law of areas $\frac{dA}{dt} = \text{constant}$) for planetary motion is a direct consequence of the conservation of:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Linear momentum</div>
+                                        <div class="pyq-option-item correct">(B) Angular momentum</div>
+                                        <div class="pyq-option-item">(C) Total energy</div>
+                                        <div class="pyq-option-item">(D) Mass</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Method</span>
+                                            <p>Area swept in time $dt$ is $dA = \frac{1}{2}|\mathbf{r}\times d\mathbf{r}| = \frac{1}{2}r^2 d\theta$.</p>
+                                            <p>Rate of area swept: $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2m}$. Since central gravitational force exerts zero torque, $L = \text{const} \implies \frac{dA}{dt} = \text{const}$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Result</span>
+                                            <p>• Kepler's 2nd Law $\iff$ Angular Momentum Conservation.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Symmetries &amp; Virial Ratios (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> Homogeneity of time leads directly to the conservation of:</p>
+                                            <p>(A) Linear momentum &nbsp;&nbsp; (B) Angular momentum &nbsp;&nbsp; (C) Total energy &nbsp;&nbsp; (D) Parity</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Total energy</strong><br>Time translation invariance $\frac{\partial L}{\partial t} = 0 \implies \frac{dH}{dt} = 0 \implies E = \text{constant}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> For a 3D harmonic oscillator with potential $V(r) = \frac{1}{2}kr^2$, the time-averaged kinetic energy $\langle T \rangle$ in terms of total energy $E$ is:</p>
+                                            <p>(A) $E$ &nbsp;&nbsp; (B) $\frac{1}{2}E$ &nbsp;&nbsp; (C) $\frac{1}{3}E$ &nbsp;&nbsp; (D) $2E$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $\frac{1}{2}E$</strong><br>Virial theorem for $n=2$: $2\langle T \rangle = 2\langle V \rangle \implies \langle T \rangle = \langle V \rangle$. Total energy $E = \langle T \rangle + \langle V \rangle = 2\langle T \rangle \implies \langle T \rangle = \frac{1}{2}E$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> If a particle moves under a central force potential $V(r) = a r^6$, the ratio $\langle T \rangle / \langle V \rangle$ is:</p>
+                                            <p>(A) $1$ &nbsp;&nbsp; (B) $2$ &nbsp;&nbsp; (C) $3$ &nbsp;&nbsp; (D) $6$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) $3$</strong><br>$2\langle T \rangle = n\langle V \rangle = 6\langle V \rangle \implies \frac{\langle T \rangle}{\langle V \rangle} = \frac{6}{2} = 3$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> The center of mass of an isolated system of particles accelerates only when:</p>
+                                            <p>(A) Internal forces are non-zero &nbsp;&nbsp; (B) Net external force is non-zero &nbsp;&nbsp; (C) Inelastic collision occurs &nbsp;&nbsp; (D) Angular momentum changes</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Net external force is non-zero</strong><br>$\mathbf{F}_{\text{ext}} = M\mathbf{a}_{\text{cm}}$. Internal forces cancel in pairs and can never accelerate the CM.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> For an electron in a hydrogen atom ($V \propto -1/r$) in the ground state with total energy $E = -13.6\text{ eV}$, its kinetic energy $T$ and potential energy $V$ are:</p>
+                                            <p>(A) $T = -13.6\text{ eV}, V = 0$<br>
+                                               (B) $T = +13.6\text{ eV}, V = -27.2\text{ eV}$<br>
+                                               (C) $T = +27.2\text{ eV}, V = -13.6\text{ eV}$<br>
+                                               (D) $T = +6.8\text{ eV}, V = -20.4\text{ eV}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $T = +13.6\text{ eV}, V = -27.2\text{ eV}$</strong><br>By Virial theorem for Coulomb potential: $\langle T \rangle = -E = -(-13.6) = +13.6\text{ eV}$; $\langle V \rangle = 2E = 2(-13.6) = -27.2\text{ eV}$. Check: $T+V = 13.6 - 27.2 = -13.6\text{ eV}$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Conservation Dynamics &amp; Center of Mass (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 45s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A projectile is fired and explodes into two fragments of equal mass at the highest point of its trajectory. One fragment comes to rest immediately and falls vertically. The second fragment will:</p>
+                                            <p>(A) Land at the same spot as the original unexploded projectile<br>
+                                               (B) Land at twice the horizontal distance from the explosion point compared to the original trajectory<br>
+                                               (C) Fall vertically at the explosion point<br>
+                                               (D) Fly backwards to the launch point</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B)</strong><br>Since internal explosive forces do not affect the center of mass motion, the CM lands at the original range $R$. Since one fragment lands at $R/2$, by $R_{\text{cm}} = \frac{x_1 + x_2}{2} \implies R = \frac{R/2 + x_2}{2} \implies x_2 = \frac{3}{2}R$. Distance from explosion point $= 2 \times (R/2) = R$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> A particle moves in a potential $V(x, y, z) = \frac{1}{2}k(x^2 + y^2) + \alpha z$. Which components of linear and angular momentum are conserved?</p>
+                                            <p>(A) $P_z$ and $L_z$ &nbsp;&nbsp; (B) $L_z$ only &nbsp;&nbsp; (C) $P_x, P_y$ and $L_z$ &nbsp;&nbsp; (D) $L_x, L_y, L_z$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $L_z$ only</strong><br>Potential has rotational symmetry about the z-axis ($x^2+y^2=r^2$), so $L_z$ is conserved. Because of the $\alpha z$ term, $F_z = -\alpha \neq 0 \implies P_z$ is not conserved. $P_x$ and $P_y$ are also not conserved because of the $x, y$ harmonic forces.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> For a particle moving in a logarithmic potential $V(r) = C\ln(r/r_0)$, the orbital speed $v$ in a circular orbit of radius $r$ is:</p>
+                                            <p>(A) Proportional to $r$ &nbsp;&nbsp; (B) Proportional to $1/r$ &nbsp;&nbsp; (C) Independent of radius $r$ &nbsp;&nbsp; (D) Proportional to $\sqrt{r}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Independent of radius $r$</strong><br>Centripetal force: $\frac{m v^2}{r} = \frac{dV}{dr} = \frac{C}{r} \implies m v^2 = C \implies v = \sqrt{C/m} = \text{constant}$ (independent of orbital radius!). This model explains the flat rotation curves of spiral galaxies.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> In an inelastic collision between two particles in the absence of external forces, which of the following is TRUE?</p>
+                                            <p>(A) Kinetic energy is conserved, linear momentum is not conserved<br>
+                                               (B) Both kinetic energy and linear momentum are conserved<br>
+                                               (C) Linear momentum is conserved, kinetic energy is not conserved<br>
+                                               (D) Neither kinetic energy nor linear momentum is conserved</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Linear momentum is conserved, kinetic energy is not conserved</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> If the Lagrangian of a system is $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2 + \dot{z}^2) - V(r, z)$, the conserved quantity is:</p>
+                                            <p>(A) Linear momentum $p_r$ &nbsp;&nbsp; (B) Angular momentum $p_\theta = mr^2\dot{\theta}$ &nbsp;&nbsp; (C) Linear momentum $p_z$ &nbsp;&nbsp; (D) Total velocity</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Angular momentum $p_\theta = mr^2\dot{\theta}$</strong><br>$\theta$ does not appear in $L$ ($\frac{\partial L}{\partial \theta} = 0$), so $\theta$ is cyclic $\implies p_\theta = mr^2\dot{\theta} = \text{constant}$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Assertion-Reason &amp; Symmetries (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> In any central force field, the areal velocity of the particle is constant in time.<br>
+                                            <strong>Reason (R):</strong> The torque exerted by a central force about the force center is identically zero, leading to angular momentum conservation.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> The Virial theorem states that for a gravitational bound orbit, total energy $E$ is negative and equal to $-\langle T \rangle$.<br>
+                                            <strong>Reason (R):</strong> For an inverse-first-power potential ($V \propto r^{-1}$), the average potential energy is twice the negative of the average kinetic energy ($\langle V \rangle = -2\langle T \rangle$).
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong><br>$E = \langle T \rangle + \langle V \rangle = \langle T \rangle - 2\langle T \rangle = -\langle T \rangle < 0$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> Match the symmetry in List-I with the corresponding conserved law in List-II:<br>
+                                            <table style="width:100%; font-size:0.9rem; margin-top:8px;">
+                                                <tr><td><strong>List-I (Symmetry)</strong></td><td><strong>List-II (Conserved Quantity)</strong></td></tr>
+                                                <tr><td>a. Homogeneity of Space</td><td>1. Angular Momentum</td></tr>
+                                                <tr><td>b. Isotropy of Space</td><td>2. Total Energy</td></tr>
+                                                <tr><td>c. Homogeneity of Time</td><td>3. Linear Momentum</td></tr>
+                                                <tr><td>d. Gauge Invariance</td><td>4. Electric Charge</td></tr>
+                                            </table>
+                                            </p>
+                                            <p>(A) a-3, b-1, c-2, d-4 &nbsp;&nbsp; (B) a-1, b-3, c-2, d-4 &nbsp;&nbsp; (C) a-3, b-2, c-1, d-4 &nbsp;&nbsp; (D) a-2, b-1, c-3, d-4</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) a-3, b-1, c-2, d-4</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> A satellite in a circular orbit around Earth loses mechanical energy slowly due to atmospheric drag. What happens to its orbital speed $v$ and orbital radius $r$?</p>
+                                            <p>(A) Radius decreases, speed decreases<br>
+                                               (B) Radius decreases, speed increases<br>
+                                               (C) Radius increases, speed decreases<br>
+                                               (D) Radius remains constant, speed decreases</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Radius decreases, speed increases</strong><br>As $E$ becomes more negative ($E = -GMm/2r$), $r$ must decrease. By Virial theorem: $T = -E \implies$ as $E$ decreases (becomes more negative), kinetic energy $T = \frac{1}{2}mv^2$ INCREASES, so the satellite speeds up as it spirals downward!</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> A particle of mass $m$ moves in 3D under the potential $V(x, y, z) = \frac{1}{2}k(x^2 + y^2 + z^2)$. How many independent constants of motion exist for this system?</p>
+                                            <p>(A) 1 &nbsp;&nbsp; (B) 3 &nbsp;&nbsp; (C) 4 &nbsp;&nbsp; (D) 5</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (D) 5</strong><br>For a 3D isotropic oscillator: 3 independent energies ($E_x, E_y, E_z$), total angular momentum components ($L_x, L_y, L_z$). A maximally superintegrable system with $f=3$ degrees of freedom has $2f-1 = 5$ independent single-valued constants of motion.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">8</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">CONSERVATION LAWS &amp; SYMMETRIES — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Conservation Law</th>
+                                                <th>Underlying Symmetry (Noether)</th>
+                                                <th>Key Exam Formula / Condition</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Linear Momentum</strong></td>
+                                                <td>Homogeneity of Space (Translation)</td>
+                                                <td>$\mathbf{P} = \text{const} \iff \mathbf{F}_{\text{ext}} = 0$; $\mathbf{v}_{\text{cm}} = \text{const}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Angular Momentum</strong></td>
+                                                <td>Isotropy of Space (Rotation)</td>
+                                                <td>$\mathbf{L} = \text{const} \iff \boldsymbol{\tau}_{\text{ext}} = 0$; $\frac{dA}{dt} = \frac{L}{2m} = \text{const}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Total Energy</strong></td>
+                                                <td>Homogeneity of Time ($t$-translation)</td>
+                                                <td>$H = E = \text{const} \iff \frac{\partial L}{\partial t} = 0$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Electric Charge</strong></td>
+                                                <td>Global Gauge Invariance</td>
+                                                <td>$\psi \to e^{i\alpha}\psi \implies Q = \text{const}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Virial Theorem</strong></td>
+                                                <td>Homogeneous Potential $V \propto r^n$</td>
+                                                <td>$\mathbf{2\langle T \rangle = n\langle V \rangle}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Harmonic Oscillator</strong></td>
+                                                <td>$n = 2 \implies V \propto r^2$</td>
+                                                <td>$\langle T \rangle = \langle V \rangle = \frac{1}{2}E$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Coulomb / Gravitation</strong></td>
+                                                <td>$n = -1 \implies V \propto -1/r$</td>
+                                                <td>$\mathbf{\langle T \rangle = -E = -\frac{1}{2}\langle V \rangle}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Internal Forces</strong></td>
+                                                <td>Newton's 3rd Law ($\mathbf{f}_{ij} = -\mathbf{f}_{ji}$)</td>
+                                                <td>Cannot change $\mathbf{P}$ or $\mathbf{L}$, but CAN change $T$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Center of Mass Shift</strong></td>
+                                                <td>$\mathbf{F}_{\text{ext}} = 0$</td>
+                                                <td>$m\Delta x_1 + M\Delta x_2 = 0$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit II Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="constraints-coordinates.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔗</span>
+                                <span class="sidebar-topic-name">Constraints &amp; Coordinates</span>
+                            </a>
+                            <a href="conservation-laws.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">⚖️</span>
+                                <span class="sidebar-topic-name">Conservation Laws</span>
+                            </a>
+                            <a href="lagrangian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℒ</span>
+                                <span class="sidebar-topic-name">Lagrangian Mechanics</span>
+                            </a>
+                            <a href="hamiltonian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℋ</span>
+                                <span class="sidebar-topic-name">Hamiltonian Mechanics</span>
+                            </a>
+                            <a href="rigid-body-dynamics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🎯</span>
+                                <span class="sidebar-topic-name">Rigid Body Dynamics</span>
+                            </a>
+                            <a href="euler-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Euler Equations</span>
+                            </a>
+                            <a href="applications.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚙️</span>
+                                <span class="sidebar-topic-name">Applications</span>
+                            </a>
+                            <a href="special-relativity.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🚀</span>
+                                <span class="sidebar-topic-name">Special Relativity</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit II.</p>
+                        <a href="../quiz.html?unit=unit-2" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit II Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

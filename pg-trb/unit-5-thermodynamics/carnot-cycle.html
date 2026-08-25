@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Learn Carnot Cycle for TRB Physics exam preparation. Comprehensive notes, formulas, derivations, solved examples, and practice questions.">
+    <meta name="keywords" content="Carnot Cycle, Heat Engine, Thermodynamics, TRB Physics, PG TRB, Physics notes, exam preparation, Carnot Engine Efficiency">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Carnot Cycle - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master the Carnot Cycle with detailed explanations, P-V diagrams, derivations of efficiency, and solved numericals.">
+    <meta property="og:type" content="article">
+
+    <title>Carnot Cycle - Thermodynamics & Statistical Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-5-thermodynamics/carnot-cycle.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        .diagram-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e9ecef;
+        }
+        .svg-diagram {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit V: Thermodynamics & Statistical Mechanics</a></li>
+                <li class="current" aria-current="page">Carnot Cycle</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-carnot-cycle.svg" alt="Carnot Cycle & Ideal Heat Engine — Unit V: Thermodynamics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Thermodynamics & Statistical Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Carnot Cycle & Ideal Heat Engine</h1>
+                        <p class="topic-intro">
+                            An in-depth study of the ideal reversible heat engine proposed by N. L. Sadi Carnot. This topic establishes the absolute maximum theoretical efficiency a heat engine can achieve and lays the groundwork for the Second Law of Thermodynamics and the concept of entropy.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts & Engine Parts</a></li>
+                            <li><a href="#the-cycle">3. The Four Processes of Carnot Cycle</a></li>
+                            <li><a href="#formulas">4. Important Formulas</a></li>
+                            <li><a href="#derivations">5. Efficiency Derivation</a></li>
+                            <li><a href="#examples">6. Solved Examples</a></li>
+                            <li><a href="#applications">7. Carnot's Theorem & Significance</a></li>
+                            <li><a href="#summary">8. Quick Summary</a></li>
+                            <li><a href="#faqs">9. FAQs</a></li>
+                            <li><a href="#practice">10. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Definition & Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    The <strong>Carnot Cycle</strong> is a theoretical, ideal reversible thermodynamic cycle proposed by French engineer Sadi Carnot in 1824. It provides an upper limit on the efficiency that any classical thermodynamic engine can achieve during the conversion of heat into work, operating between two thermal reservoirs.
+                                </p>
+                            </div>
+                            <p>
+                                A heat engine is a device that operates in a cycle, extracts heat from a high-temperature reservoir (source), converts a part of it into useful work, and rejects the remaining heat to a low-temperature reservoir (sink). The Carnot cycle consists entirely of reversible processes, making it free from dissipative effects like friction or heat conduction across a finite temperature difference.
+                            </p>
+                            
+                            <div class="diagram-container">
+                                <svg viewBox="0 0 500 350" width="100%" height="auto" class="svg-diagram">
+                                    <defs>
+                                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#333" />
+                                        </marker>
+                                    </defs>
+                                    
+                                    <!-- Source -->
+                                    <rect x="150" y="20" width="200" height="70" fill="#ff7675" rx="8"/>
+                                    <text x="250" y="50" text-anchor="middle" font-weight="bold" fill="white" font-size="16">Hot Reservoir (Source)</text>
+                                    <text x="250" y="75" text-anchor="middle" font-weight="bold" fill="white" font-size="18">Temperature \(T_1\)</text>
+                                    
+                                    <!-- Sink -->
+                                    <rect x="150" y="260" width="200" height="70" fill="#74b9ff" rx="8"/>
+                                    <text x="250" y="290" text-anchor="middle" font-weight="bold" fill="white" font-size="16">Cold Reservoir (Sink)</text>
+                                    <text x="250" y="315" text-anchor="middle" font-weight="bold" fill="white" font-size="18">Temperature \(T_2\)</text>
+                                    
+                                    <!-- Engine -->
+                                    <circle cx="250" cy="175" r="50" fill="#ffeaa7" stroke="#fdcb6e" stroke-width="4"/>
+                                    <text x="250" y="170" text-anchor="middle" font-weight="bold" font-size="16">Heat</text>
+                                    <text x="250" y="190" text-anchor="middle" font-weight="bold" font-size="16">Engine</text>
+                                    
+                                    <!-- Heat Flow Arrows -->
+                                    <line x1="250" y1="90" x2="250" y2="120" stroke="#ff7675" stroke-width="6" marker-end="url(#arrow)"/>
+                                    <text x="270" y="115" font-weight="bold" font-size="16" fill="#d63031">Heat \(Q_1\)</text>
+                                    
+                                    <line x1="250" y1="225" x2="250" y2="255" stroke="#74b9ff" stroke-width="6" marker-end="url(#arrow)"/>
+                                    <text x="270" y="245" font-weight="bold" font-size="16" fill="#0984e3">Heat \(Q_2\)</text>
+                                    
+                                    <!-- Work Output Arrow -->
+                                    <line x1="300" y1="175" x2="420" y2="175" stroke="#2d3436" stroke-width="6" marker-end="url(#arrow)"/>
+                                    <text x="360" y="160" font-weight="bold" font-size="16" text-anchor="middle">Work Output</text>
+                                    <text x="360" y="200" font-weight="bold" font-size="16" text-anchor="middle">\(W = Q_1 - Q_2\)</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span> Key Concepts & Engine Parts</h2>
+                        <div class="section-content">
+                            <p>An ideal Carnot engine consists of the following essential components:</p>
+                            
+                            <div class="concept-block">
+                                <h3 class="concept-title">1. Source (Hot Reservoir)</h3>
+                                <p>A hot body maintained at a constant high temperature \(T_1\) (in Kelvin). It has an infinite heat capacity, meaning that any amount of heat (\(Q_1\)) can be extracted from it without changing its temperature.</p>
+                            </div>
+                            
+                            <div class="concept-block">
+                                <h3 class="concept-title">2. Sink (Cold Reservoir)</h3>
+                                <p>A cold body maintained at a constant lower temperature \(T_2\) (\(T_1 > T_2\)). It also has infinite heat capacity, meaning any amount of heat (\(Q_2\)) can be rejected to it without raising its temperature.</p>
+                            </div>
+                            
+                            <div class="concept-block">
+                                <h3 class="concept-title">3. Working Substance</h3>
+                                <p>An ideal gas enclosed in a cylinder with perfectly non-conducting (insulating) walls but a perfectly conducting base. The cylinder is fitted with a perfectly frictionless and non-conducting piston.</p>
+                            </div>
+                            
+                            <div class="concept-block">
+                                <h3 class="concept-title">4. Insulating Stand</h3>
+                                <p>A perfectly non-conducting stand. When the cylinder is placed on it, the gas can undergo perfectly adiabatic processes (no heat exchange with the surroundings).</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="content-section" id="the-cycle">
+                        <h2 class="section-heading"><span class="section-number">3</span> The Four Processes of Carnot Cycle</h2>
+                        <div class="section-content">
+                            <p>The Carnot cycle consists of four distinct, reversible thermodynamic operations. Below is the Pressure-Volume (P-V) indicator diagram illustrating these changes.</p>
+                            
+                            <div class="diagram-container">
+                                <svg viewBox="0 0 500 450" width="100%" height="auto" class="svg-diagram">
+                                    <defs>
+                                        <marker id="arrowHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#333" />
+                                        </marker>
+                                        <marker id="arrowRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#d63031" />
+                                        </marker>
+                                        <marker id="arrowBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#0984e3" />
+                                        </marker>
+                                    </defs>
+                                    
+                                    <!-- Axes -->
+                                    <line x1="50" y1="400" x2="450" y2="400" stroke="#333" stroke-width="2" marker-end="url(#arrowHead)"/>
+                                    <line x1="50" y1="400" x2="50" y2="50" stroke="#333" stroke-width="2" marker-end="url(#arrowHead)"/>
+                                    
+                                    <!-- Grid/Labels -->
+                                    <text x="440" y="430" font-weight="bold" font-size="16">Volume (V)</text>
+                                    <text x="20" y="60" font-weight="bold" font-size="16">Pressure (P)</text>
+                                    
+                                    <!-- Isotherms Background Curves -->
+                                    <path d="M 70 80 Q 200 120 400 210" fill="none" stroke="#ddd" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <text x="410" y="210" fill="#999">Isotherm T₁</text>
+                                    <path d="M 70 190 Q 200 240 400 350" fill="none" stroke="#ddd" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <text x="410" y="350" fill="#999">Isotherm T₂</text>
+                                    
+                                    <!-- Path 1: Isothermal Expansion A to B -->
+                                    <!-- A (100, 100) -> B (250, 150) -->
+                                    <path d="M 100 100 Q 170 120 250 150" fill="none" stroke="#d63031" stroke-width="3" />
+                                    <!-- Midpoint arrow -->
+                                    <path d="M 170 120 L 175 125" fill="none" stroke="#d63031" stroke-width="3" marker-end="url(#arrowRed)"/>
+                                    
+                                    <!-- Path 2: Adiabatic Expansion B to C -->
+                                    <!-- B (250, 150) -> C (350, 300) -->
+                                    <path d="M 250 150 Q 295 210 350 300" fill="none" stroke="#0984e3" stroke-width="3" />
+                                    <!-- Midpoint arrow -->
+                                    <path d="M 297 213 L 300 220" fill="none" stroke="#0984e3" stroke-width="3" marker-end="url(#arrowBlue)"/>
+                                    
+                                    <!-- Path 3: Isothermal Compression C to D -->
+                                    <!-- C (350, 300) -> D (180, 230) -->
+                                    <path d="M 350 300 Q 260 260 180 230" fill="none" stroke="#d63031" stroke-width="3" />
+                                    <!-- Midpoint arrow -->
+                                    <path d="M 260 260 L 255 258" fill="none" stroke="#d63031" stroke-width="3" marker-end="url(#arrowRed)"/>
+                                    
+                                    <!-- Path 4: Adiabatic Compression D to A -->
+                                    <!-- D (180, 230) -> A (100, 100) -->
+                                    <path d="M 180 230 Q 130 160 100 100" fill="none" stroke="#0984e3" stroke-width="3" />
+                                    <!-- Midpoint arrow -->
+                                    <path d="M 134 167 L 132 163" fill="none" stroke="#0984e3" stroke-width="3" marker-end="url(#arrowBlue)"/>
+                                    
+                                    <!-- Area Fill (optional, but looks nice for work done) -->
+                                    <path d="M 100 100 Q 170 120 250 150 Q 295 210 350 300 Q 260 260 180 230 Q 130 160 100 100 Z" fill="#ffeaa7" fill-opacity="0.3" stroke="none" />
+                                    <text x="210" y="200" font-weight="bold" font-size="18" fill="#e1b12c">Work Done = Area</text>
+                                    
+                                    <!-- Points and Labels -->
+                                    <circle cx="100" cy="100" r="5" fill="#333"/>
+                                    <text x="60" y="90" font-weight="bold" font-size="14">A(P₁,V₁)</text>
+                                    
+                                    <circle cx="250" cy="150" r="5" fill="#333"/>
+                                    <text x="260" y="140" font-weight="bold" font-size="14">B(P₂,V₂)</text>
+                                    
+                                    <circle cx="350" cy="300" r="5" fill="#333"/>
+                                    <text x="360" y="315" font-weight="bold" font-size="14">C(P₃,V₃)</text>
+                                    
+                                    <circle cx="180" cy="230" r="5" fill="#333"/>
+                                    <text x="120" y="245" font-weight="bold" font-size="14">D(P₄,V₄)</text>
+                                    
+                                    <!-- Process Labels -->
+                                    <text x="170" y="110" font-weight="bold" fill="#d63031" font-size="14">Isothermal Expansion</text>
+                                    <text x="310" y="210" font-weight="bold" fill="#0984e3" font-size="14" transform="rotate(50, 310, 210)">Adiabatic Exp.</text>
+                                    <text x="220" y="295" font-weight="bold" fill="#d63031" font-size="14">Isothermal Compression</text>
+                                    <text x="120" y="190" font-weight="bold" fill="#0984e3" font-size="14" transform="rotate(60, 120, 190)">Adiabatic Comp.</text>
+                                </svg>
+                            </div>
+                            
+                            <ul class="styled-list">
+                                <li><strong>1. Isothermal Expansion (A \(\rightarrow\) B):</strong> The cylinder is placed on the source at temperature \(T_1\). The gas expands isothermally, absorbing heat \(Q_1\). The work done by the gas is \(W_1 = \int_{V_1}^{V_2} P dV = R T_1 \ln\left(\frac{V_2}{V_1}\right)\).</li>
+                                <li><strong>2. Adiabatic Expansion (B \(\rightarrow\) C):</strong> The cylinder is moved to the insulating stand. The gas continues to expand adiabatically until its temperature falls to \(T_2\). No heat is exchanged. Work done is \(W_2 = \frac{R(T_1 - T_2)}{\gamma - 1}\).</li>
+                                <li><strong>3. Isothermal Compression (C \(\rightarrow\) D):</strong> The cylinder is placed on the sink at temperature \(T_2\). The gas is compressed isothermally, rejecting heat \(Q_2\) to the sink. The work done <em>on</em> the gas is \(W_3 = -R T_2 \ln\left(\frac{V_3}{V_4}\right)\).</li>
+                                <li><strong>4. Adiabatic Compression (D \(\rightarrow\) A):</strong> The cylinder is moved back to the insulating stand and compressed adiabatically until its temperature rises back to \(T_1\), returning to its initial state. Work done <em>on</em> the gas is \(W_4 = -\frac{R(T_1 - T_2)}{\gamma - 1}\).</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">4</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Net Work Done</td>
+                                            <td class="formula-cell"><span class="formula">\( W = Q_1 - Q_2 \)</span></td>
+                                            <td>Difference between heat absorbed from source and rejected to sink</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Efficiency (Heat terms)</td>
+                                            <td class="formula-cell"><span class="formula">\( \eta = \frac{W}{Q_1} = 1 - \frac{Q_2}{Q_1} \)</span></td>
+                                            <td>General thermodynamic efficiency formula</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Carnot Efficiency (Temperatures)</td>
+                                            <td class="formula-cell"><span class="formula">\( \eta = 1 - \frac{T_2}{T_1} \)</span></td>
+                                            <td>Maximum efficiency, relies only on absolute temperatures in Kelvin</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Heat-Temperature Relation</td>
+                                            <td class="formula-cell"><span class="formula">\( \frac{Q_1}{T_1} = \frac{Q_2}{T_2} \)</span></td>
+                                            <td>For a reversible Carnot cycle (leads to Clausius inequality and Entropy)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Coefficient of Performance (Refrigerator)</td>
+                                            <td class="formula-cell"><span class="formula">\( \beta = \frac{Q_2}{W} = \frac{T_2}{T_1 - T_2} \)</span></td>
+                                            <td>COP of a Carnot engine working in reverse (Refrigerator)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Crucial Point:</strong> In all Carnot cycle calculations, the temperatures \(T_1\) and \(T_2\) <strong>must be in Kelvin</strong>. Never substitute Celsius directly into the efficiency formula!
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">5</span> Efficiency Derivation</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: \(\eta = 1 - \frac{T_2}{T_1}\)</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Derive:</strong> The efficiency of a Carnot Engine depends only on the reservoir temperatures.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Total Work</span>
+                                        <p>Net work done in one cycle is the sum of works in the four processes:</p>
+                                        <div class="equation">\[ W = W_1 + W_2 + W_3 + W_4 \]</div>
+                                        <p>Since \(W_2\) (adiabatic expansion) and \(W_4\) (adiabatic compression) are equal and opposite, \(W_2 + W_4 = 0\).</p>
+                                        <div class="equation">\[ W = W_1 - |W_3| = R T_1 \ln\left(\frac{V_2}{V_1}\right) - R T_2 \ln\left(\frac{V_3}{V_4}\right) \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Adiabatic Relations</span>
+                                        <p>For the adiabatic process B \(\rightarrow\) C:</p>
+                                        <div class="equation">\[ T_1 V_2^{\gamma-1} = T_2 V_3^{\gamma-1} \implies \frac{T_1}{T_2} = \left(\frac{V_3}{V_2}\right)^{\gamma-1} \]</div>
+                                        <p>For the adiabatic process D \(\rightarrow\) A:</p>
+                                        <div class="equation">\[ T_1 V_1^{\gamma-1} = T_2 V_4^{\gamma-1} \implies \frac{T_1}{T_2} = \left(\frac{V_4}{V_1}\right)^{\gamma-1} \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Volume Ratios</span>
+                                        <p>Equating the two expressions for \(T_1/T_2\):</p>
+                                        <div class="equation">\[ \left(\frac{V_3}{V_2}\right)^{\gamma-1} = \left(\frac{V_4}{V_1}\right)^{\gamma-1} \implies \frac{V_3}{V_2} = \frac{V_4}{V_1} \implies \frac{V_3}{V_4} = \frac{V_2}{V_1} \]</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Efficiency Calculation</span>
+                                        <p>Substitute \(\frac{V_3}{V_4}\) into the work equation:</p>
+                                        <div class="equation">\[ W = R (T_1 - T_2) \ln\left(\frac{V_2}{V_1}\right) \]</div>
+                                        <p>The heat absorbed from the source is \(Q_1 = W_1 = R T_1 \ln\left(\frac{V_2}{V_1}\right)\). Thermal efficiency is \( \eta = \frac{W}{Q_1} \):</p>
+                                        <div class="equation">\[ \eta = \frac{R (T_1 - T_2) \ln(V_2/V_1)}{R T_1 \ln(V_2/V_1)} = \frac{T_1 - T_2}{T_1} \]</div>
+                                        <div class="equation">\[ \boxed{ \eta = 1 - \frac{T_2}{T_1} } \]</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">6</span> Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A Carnot engine operates between reservoirs at \(227^\circ\text{C}\) and \(27^\circ\text{C}\). If it absorbs 500 J of heat per cycle from the hot reservoir, what is the work done per cycle?</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>First, convert temperatures to Kelvin:</strong></p>
+                                    <p>\(T_1 = 227 + 273 = 500\text{ K}\)</p>
+                                    <p>\(T_2 = 27 + 273 = 300\text{ K}\)</p>
+                                    <p>Given: \(Q_1 = 500\text{ J}\)</p>
+                                    <div class="calculation-steps">
+                                        <p>Efficiency \(\eta = 1 - \frac{T_2}{T_1} = 1 - \frac{300}{500} = 1 - 0.6 = 0.4\) (or 40%).</p>
+                                        <p>Since \(\eta = \frac{W}{Q_1}\), we have:</p>
+                                        <p>\(W = \eta \times Q_1 = 0.4 \times 500 = 200\text{ J}\).</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The work done per cycle is 200 J.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The efficiency of a Carnot engine is 1/6. By lowering the sink temperature by 62 K, the efficiency becomes 1/3. Find the original temperatures of the source and the sink.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Case 1:</strong> Initial efficiency is 1/6.</p>
+                                    <div class="calculation-steps">
+                                        <p>\(\eta_1 = 1 - \frac{T_2}{T_1} = \frac{1}{6}\) \(\implies \frac{T_2}{T_1} = \frac{5}{6}\) \(\implies T_2 = \frac{5}{6}T_1 \quad \text{...(Eq. 1)}\)</p>
+                                        <p><strong>Case 2:</strong> Sink is lowered by 62 K, new efficiency is 1/3.</p>
+                                        <p>\(\eta_2 = 1 - \frac{T_2 - 62}{T_1} = \frac{1}{3}\)</p>
+                                        <p>\(\frac{T_2 - 62}{T_1} = \frac{2}{3} \implies T_2 - 62 = \frac{2}{3}T_1 \quad \text{...(Eq. 2)}\)</p>
+                                        <p>Substitute \(T_2\) from Eq. 1 into Eq. 2:</p>
+                                        <p>\(\frac{5}{6}T_1 - \frac{2}{3}T_1 = 62 \implies \left(\frac{5 - 4}{6}\right)T_1 = 62 \implies \frac{1}{6}T_1 = 62\)</p>
+                                        <p>\(T_1 = 372\text{ K}\)</p>
+                                        <p>Now, substituting \(T_1\) back to find \(T_2\): <br> \(T_2 = \frac{5}{6} \times 372 = 310\text{ K}\)</p>
+                                        <p>Converting to Celsius (optional but good practice format):<br>
+                                        Source: \(372 - 273 = 99^\circ\text{C}\)<br>
+                                        Sink: \(310 - 273 = 37^\circ\text{C}\)
+                                        </p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The source is at 372 K (99°C) and the sink is at 310 K (37°C).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">7</span> Carnot's Theorem & Significance</h2>
+                        <div class="section-content">
+                            <p>Carnot's theorem consists of two powerful statements determining the thermal efficiency of engines:</p>
+                            
+                            <ul class="styled-list">
+                                <li><strong>Theorem 1:</strong> No heat engine operating between two given temperatures can be more efficient than a reversible Carnot engine operating between the same two temperatures.</li>
+                                <li><strong>Theorem 2:</strong> All reversible engines operating between the same two temperatures have exactly the same efficiency, regardless of the working substance.</li>
+                            </ul>
+                            
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🏛️</div>
+                                    <h4>Second Law Foundation</h4>
+                                    <p>The Carnot cycle provides the quantitative foundation for the Second Law of Thermodynamics and the formal definition of entropy.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌡️</div>
+                                    <h4>Absolute Kelvin Scale</h4>
+                                    <p>Because \(\eta\) relies solely on temperature, Lord Kelvin used it to define the absolute thermodynamic temperature scale independently of substance properties.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">❄️</div>
+                                    <h4>Refrigeration Limit</h4>
+                                    <p>Operating the cycle in reverse forms a Carnot Refrigerator, setting the maximum Coefficient of Performance (COP) theoretically attainable.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🏭</div>
+                                    <h4>Power Plant Benchmarks</h4>
+                                    <p>Provides the ultimate benchmark for real-world thermal power plants (steam turbines, internal combustion engines, etc.).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">8</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span> A Carnot cycle operates between two temperatures \(T_1\) (hot) and \(T_2\) (cold).</li>
+                                    <li><span class="check-icon">✓</span> It consists of 4 reversible processes: Isothermal Exp., Adiabatic Exp., Isothermal Comp., Adiabatic Comp.</li>
+                                    <li><span class="check-icon">✓</span> Maximum theoretical efficiency: \(\eta = 1 - \frac{T_2}{T_1}\).</li>
+                                    <li><span class="check-icon">✓</span> Efficiency can never be 100% unless the sink is at absolute zero (0 K).</li>
+                                    <li><span class="check-icon">✓</span> The efficiency is independent of the nature of the working substance.</li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p><strong>Rule of Thumb:</strong> To increase efficiency, it's always more effective to <strong>decrease the sink temperature (\(T_2\))</strong> than to increase the source temperature (\(T_1\)) by the same amount.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">9</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Can a Carnot engine have 100% efficiency?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>No. For efficiency to be 1 (\(100\%\)), the sink temperature \(T_2\) must be \(0\text{ K}\) (absolute zero). According to the Third Law of Thermodynamics, it is impossible to reach absolute zero. Hence, 100% efficiency is a practical and theoretical impossibility.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why must temperatures always be in Kelvin?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The efficiency formula \(\eta = 1 - T_2/T_1\) is derived directly from the relationship \(Q_1/T_1 = Q_2/T_2\), which is a definition utilizing the absolute thermodynamic temperature scale. Using Celsius will yield fundamentally incorrect, nonsensical ratios (and sometimes negative efficiency when below \(0^\circ\text{C}\)).</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Is the Carnot engine practically realizable?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>No, it's an idealization. Real engines involve irreversible processes like friction, heat dissipation across finite temperature gradients, and non-ideal material properties. Therefore, real engine efficiencies are always noticeably lower than the Carnot limit.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">10</span> Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with 20 MCQs based on Unit 5 Thermodynamics topics. Check your understanding and identify areas for improvement.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-5" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A Carnot engine operating between temperatures \(T_1\) and \(T_2\) has efficiency 1/6. When \(T_2\) is lowered by 62K, its efficiency increases to 1/3. Then \(T_1\) and \(T_2\) are respectively _____.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Refer to Solved Example 2 above. Formulate two equations: \(1 - x = 1/6\) and \(1 - y = 1/3\).</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">An ideal Carnot engine, whose efficiency is 40%, receives heat at 500 K. If its efficiency is to be increased to 50%, what must be the new source temperature, keeping sink temperature constant?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>First find \(T_2\) using \(0.4 = 1 - T_2/500\). Then use \(T_2\) to find new \(T_1\) solving \(0.5 = 1 - T_2/T_{1,new}\).</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A reverse Carnot engine serves as a refrigerator. If it operates between \(-10^\circ\text{C}\) and \(27^\circ\text{C}\), how much work is required to extract 500 J of heat from the cold reservoir?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Convert to Kelvin. COP \(\beta = \frac{T_2}{T_1 - T_2} = \frac{Q_2}{W}\).</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Four processes: 2 isothermal + 2 adiabatic</li>
+                                        <li>Efficiency: eta = 1 - TL/TH (only depends on temperatures)</li>
+                                        <li>Carnot theorem: no engine can be more efficient than Carnot engine between same temperatures</li>
+                                        <li>Reversible process: system and surroundings return to initial states with no net entropy change</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Derive Carnot efficiency</li>
+                                        <li>TRB 2020: P-V diagram analysis of Carnot cycle</li>
+                                        <li>TRB 2018: Comparison with other cycles (Otto, Diesel)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Carnot = ideal</h4>
+                                    <p>Carnot engine is the most efficient possible engine - no real engine can beat it</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>TH and TL</h4>
+                                    <p>Always use Kelvin (absolute) temperature in Carnot efficiency formula</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\eta_{Carnot} = 1 - \frac{T_L}{T_H}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            <a href="laws-of-thermodynamics.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Laws of Thermodynamics</span>
+                            </a>
+                            <a href="thermodynamic-potentials.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Thermodynamic Potentials</span>
+                            </a>
+                            <a href="entropy.html" class="related-topic-card">
+                                <span class="related-icon">📙</span>
+                                <span class="related-title">Entropy</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="laws-of-thermodynamics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌡️</span>
+                                    <span class="sidebar-topic-name">Laws of Thermodynamics</span>
+                                </a>
+                                <a href="thermodynamic-potentials.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Thermodynamic Potentials</span>
+                                </a>
+                                <a href="carnot-cycle.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Carnot Cycle</span>
+                                </a>
+                                <a href="entropy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">S</span>
+                                    <span class="sidebar-topic-name">Entropy</span>
+                                </a>
+                                <a href="maxwell-distribution.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📈</span>
+                                    <span class="sidebar-topic-name">Maxwell Distribution</span>
+                                </a>
+                                <a href="bose-einstein-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔵</span>
+                                    <span class="sidebar-topic-name">Bose-Einstein Statistics</span>
+                                </a>
+                                <a href="fermi-dirac-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔴</span>
+                                    <span class="sidebar-topic-name">Fermi-Dirac Statistics</span>
+                                </a>
+                                <a href="kinetic-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💨</span>
+                                    <span class="sidebar-topic-name">Kinetic Theory of Gases</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

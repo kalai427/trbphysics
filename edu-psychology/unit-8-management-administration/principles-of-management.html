@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Principles of Management — Fayol's 14 Principles, Taylor's Scientific Management, and their application in educational administration. PG TRB Paper II Unit VIII.">
+    <meta name="keywords" content="Fayol 14 Principles, Scientific Management, Taylor, Educational Administration, Unit VIII, PG TRB Paper II">
+    <title>Principles of Management — Unit VIII | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-8-management-administration/principles-of-management.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .sub-heading{font-size:1.05rem;font-weight:700;color:#065f46;margin:1.4rem 0 0.5rem;border-left:4px solid #059669;padding-left:.7rem;}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box .insight-icon{font-size:1.3rem;margin-bottom:.4rem;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        .concept-strip{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0;}
+        .concept-chip{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #6ee7b7;border-radius:20px;padding:.35rem .9rem;font-size:.85rem;font-weight:600;color:#065f46;}
+        /* Fayol principle cards */
+        .principle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;margin:1.1rem 0;}
+        .principle-card{background:#fff;border:1.5px solid #6ee7b7;border-radius:12px;padding:.9rem 1rem;position:relative;}
+        .principle-num{position:absolute;top:.6rem;right:.8rem;font-size:1.5rem;font-weight:800;color:#d1fae5;}
+        .principle-title{font-weight:700;color:#065f46;font-size:.93rem;margin-bottom:.3rem;}
+        .principle-body{font-size:.84rem;color:#374151;line-height:1.55;}
+        .principle-school{font-size:.8rem;color:#059669;font-style:italic;margin-top:.35rem;}
+        /* Taylor principles */
+        .taylor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0;}
+        .taylor-card{background:#f0fdf4;border-left:4px solid #059669;border-radius:8px;padding:.8rem 1rem;}
+        .taylor-card-title{font-weight:700;color:#065f46;font-size:.9rem;margin-bottom:.3rem;}
+        .taylor-card p{font-size:.84rem;color:#374151;margin:0;line-height:1.5;}
+        /* MCQ */
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-check-btn:hover{background:#047857;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit VIII: Educational Management</a></li>
+                <li class="current" aria-current="page">Principles of Management</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VIII: Educational Management and Administration</span>
+                            <span class="topic-reading-time">📖 17 min read</span>
+                        </div>
+                        <h1 class="topic-title">📊 Principles of Management</h1>
+                        <p class="topic-intro">Fayol's 14 Principles of Management, Taylor's Scientific Management, Weber's Bureaucracy, and modern management principles — with their application in educational administration for PG TRB Paper II.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Unit VIII</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#meaning">1. Meaning of Management</a></li>
+                            <li><a href="#fayol">2. Fayol's 14 Principles</a></li>
+                            <li><a href="#taylor">3. Taylor's Scientific Management</a></li>
+                            <li><a href="#weber">4. Weber's Bureaucracy Theory</a></li>
+                            <li><a href="#modern">5. Modern Management Principles in Education</a></li>
+                            <li><a href="#comparison">6. Comparison Table</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- Section 1 -->
+                    <section class="content-section" id="meaning">
+                        <h2 class="section-heading"><span class="section-number">1</span>Meaning and Nature of Management</h2>
+                        <div class="section-content">
+                            <p><strong>Management</strong> is the process of planning, organising, leading, and controlling the efforts of organisation members and using all organisational resources to achieve stated organisational goals (Stoner, Freeman &amp; Gilbert).</p>
+                            <div class="insight-box">
+                                <div class="insight-icon">📌</div>
+                                <p><strong>Key Definitions:</strong><br>
+                                <strong>Henri Fayol:</strong> "To manage is to forecast and plan, to organise, to command, to coordinate, and to control."<br>
+                                <strong>Mary Parker Follett:</strong> "Management is the art of getting things done through people."<br>
+                                <strong>Harold Koontz:</strong> "Management is the art of getting things done through and with people in formally organised groups."</p>
+                            </div>
+                            <p class="sub-heading">Characteristics of Management</p>
+                            <div class="concept-strip">
+                                <span class="concept-chip">Goal-Oriented</span>
+                                <span class="concept-chip">Universal Process</span>
+                                <span class="concept-chip">Continuous Activity</span>
+                                <span class="concept-chip">Group Activity</span>
+                                <span class="concept-chip">Dynamic Function</span>
+                                <span class="concept-chip">Multidisciplinary</span>
+                                <span class="concept-chip">Intangible Force</span>
+                            </div>
+                            <p>In educational institutions, management aims to provide quality education efficiently by coordinating human and material resources — teachers, students, infrastructure, curriculum, and finances — towards educational goals.</p>
+                        </div>
+                    </section>
+
+                    <!-- Section 2 -->
+                    <section class="content-section" id="fayol">
+                        <h2 class="section-heading"><span class="section-number">2</span>Fayol's 14 Principles of Management</h2>
+                        <div class="section-content">
+                            <p><strong>Henri Fayol (1841–1925)</strong>, a French mining engineer and management theorist, proposed 14 universal principles in his 1916 work <em>Administration Industrielle et Générale</em>. He is called the <strong>"Father of Modern Management"</strong>.</p>
+
+                            <div class="principle-grid">
+                                <div class="principle-card">
+                                    <div class="principle-num">1</div>
+                                    <div class="principle-title">Division of Work</div>
+                                    <div class="principle-body">Specialisation increases efficiency. Each person performs limited tasks.</div>
+                                    <div class="principle-school">🏫 Subject specialisation — physics teacher teaches only physics.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">2</div>
+                                    <div class="principle-title">Authority and Responsibility</div>
+                                    <div class="principle-body">Authority = right to give orders; Responsibility = obligation to perform. Must be balanced — authority without responsibility is dangerous; responsibility without authority is frustrating.</div>
+                                    <div class="principle-school">🏫 Principal has authority over teachers and is responsible for school outcomes.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">3</div>
+                                    <div class="principle-title">Discipline</div>
+                                    <div class="principle-body">Obedience, application, respect, and outward marks of respect in accordance with standing agreements. Essential for smooth functioning.</div>
+                                    <div class="principle-school">🏫 Staff punctuality, adherence to school rules and service code of conduct.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">4</div>
+                                    <div class="principle-title">Unity of Command</div>
+                                    <div class="principle-body">An employee should receive orders from <em>one superior only</em> to avoid confusion and conflict.</div>
+                                    <div class="principle-school">🏫 Teachers receive instructions from HoD who in turn reports to Principal — not from multiple sources.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">5</div>
+                                    <div class="principle-title">Unity of Direction</div>
+                                    <div class="principle-body">One head and one plan for a group of activities having the same objective. (Different from Unity of Command.)</div>
+                                    <div class="principle-school">🏫 Academic department follows one annual teaching plan under one HoD.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">6</div>
+                                    <div class="principle-title">Subordination of Individual to General Interest</div>
+                                    <div class="principle-body">Organisational interest must supersede individual interest. Loyalty to the school over personal convenience.</div>
+                                    <div class="principle-school">🏫 Teachers prioritise student welfare over personal preferences.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">7</div>
+                                    <div class="principle-title">Remuneration</div>
+                                    <div class="principle-body">Fair wages/salaries to employees and employers. Remuneration should be equitable, reasonable, and satisfy both parties.</div>
+                                    <div class="principle-school">🏫 7th Pay Commission scales, DA, HRA, medical allowance for Tamil Nadu government teachers.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">8</div>
+                                    <div class="principle-title">Centralisation</div>
+                                    <div class="principle-body">Degree to which authority is concentrated (centralisation) or dispersed (decentralisation). Optimal balance depends on the organisation's size and nature.</div>
+                                    <div class="principle-school">🏫 NEP 2020 promotes decentralisation — local school planning, SMC empowerment.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">9</div>
+                                    <div class="principle-title">Scalar Chain (Hierarchy)</div>
+                                    <div class="principle-body">Line of authority from top to bottom. Communication flows through this chain. "Gang plank" allows horizontal communication when urgency demands.</div>
+                                    <div class="principle-school">🏫 Director → Joint Director → DEO → BEO → Headmaster → HoD → Teacher.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">10</div>
+                                    <div class="principle-title">Order</div>
+                                    <div class="principle-body">Material order (a place for everything) and Social order (right person in the right place). Ensures efficiency and organisation.</div>
+                                    <div class="principle-school">🏫 Proper placement of teachers based on subject competence; organised lab, library.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">11</div>
+                                    <div class="principle-title">Equity</div>
+                                    <div class="principle-body">Combination of kindness and justice in dealing with employees — creates loyalty and devotion.</div>
+                                    <div class="principle-school">🏫 Fair treatment of all teachers regardless of seniority, gender, or community.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">12</div>
+                                    <div class="principle-title">Stability of Tenure</div>
+                                    <div class="principle-body">Employees need time to settle into their jobs. High employee turnover is both cause and effect of bad management.</div>
+                                    <div class="principle-school">🏫 Frequent teacher transfers undermine school effectiveness — stable staffing is vital.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">13</div>
+                                    <div class="principle-title">Initiative</div>
+                                    <div class="principle-body">Employees should be encouraged to think out and execute plans, even if they sometimes make mistakes. Creates satisfaction and zeal.</div>
+                                    <div class="principle-school">🏫 Encouraging teachers to innovate in teaching methods, develop TLMs, initiate projects.</div>
+                                </div>
+                                <div class="principle-card">
+                                    <div class="principle-num">14</div>
+                                    <div class="principle-title">Esprit de Corps</div>
+                                    <div class="principle-body">"Union is strength." Harmony and team spirit among personnel. Avoid divide-and-rule; use verbal rather than written communication where possible.</div>
+                                    <div class="principle-school">🏫 Building a collaborative school culture — team teaching, joint staff meetings, celebrations.</div>
+                                </div>
+                            </div>
+
+                            <div class="insight-box">
+                                <div class="insight-icon">💡</div>
+                                <p><strong>Memory Aid for 14 Principles:</strong> <em>DD-UUS-RCS-OES-IE</em> — Division, Discipline, Unity of Command, Unity of Direction, Subordination, Remuneration, Centralisation, Scalar Chain, Order, Equity, Stability, Initiative, Esprit de Corps. Fayol considered these principles as <em>flexible guidelines</em>, not rigid laws.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3 -->
+                    <section class="content-section" id="taylor">
+                        <h2 class="section-heading"><span class="section-number">3</span>Taylor's Scientific Management</h2>
+                        <div class="section-content">
+                            <p><strong>Frederick Winslow Taylor (1856–1915)</strong> is called the <strong>"Father of Scientific Management."</strong> His book <em>Principles of Scientific Management</em> (1911) proposed replacing rule-of-thumb with scientific methods to maximise efficiency.</p>
+
+                            <p class="sub-heading">Taylor's Four Principles of Scientific Management</p>
+                            <div class="taylor-grid">
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">1. Science, not Rule of Thumb</div>
+                                    <p>Replace guesswork with scientific study of each task. Use time-and-motion studies to find the "one best way."</p>
+                                </div>
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">2. Harmony, not Discord</div>
+                                    <p>Cooperation between management and workers for mutual benefit — mental revolution in attitude.</p>
+                                </div>
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">3. Cooperation, not Individualism</div>
+                                    <p>Replace competition with cooperation; group effort over individual effort.</p>
+                                </div>
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">4. Maximum Output, not Restricted Output</div>
+                                    <p>Develop workers to their fullest capacity; train each to their highest level of efficiency.</p>
+                                </div>
+                            </div>
+
+                            <p class="sub-heading">Taylor's Techniques</p>
+                            <ul class="key-points-list">
+                                <li><strong>Time Study:</strong> Determine standard time for each task using stopwatch</li>
+                                <li><strong>Motion Study:</strong> Eliminate unnecessary movements (Gilbreth's Therbligs)</li>
+                                <li><strong>Fatigue Study:</strong> Determine rest intervals to maintain productivity</li>
+                                <li><strong>Differential Piece Rate:</strong> Higher pay for exceeding standard; lower for below standard</li>
+                                <li><strong>Functional Foremanship:</strong> 8 specialists instead of one foreman (planning + execution)</li>
+                                <li><strong>Standardisation:</strong> Standard tools, materials, and methods</li>
+                            </ul>
+
+                            <p class="sub-heading">Criticisms of Taylor's Scientific Management</p>
+                            <ul class="key-points-list">
+                                <li>Treats workers as machines — ignores social and psychological needs</li>
+                                <li>Monotony from over-specialisation and repetition</li>
+                                <li>Trade unions opposed it as a tool of exploitation</li>
+                                <li>Functional foremanship violates unity of command</li>
+                                <li>Limited applicability in educational settings where outcomes are not easily quantifiable</li>
+                            </ul>
+
+                            <p class="sub-heading">Fayol vs Taylor: Key Differences</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Aspect</th><th>Henri Fayol</th><th>Frederick Taylor</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Focus</td><td>Top management (General principles)</td><td>Shop floor level (Operational efficiency)</td></tr>
+                                    <tr><td>Approach</td><td>Top-down (Administrative)</td><td>Bottom-up (Scientific)</td></tr>
+                                    <tr><td>Scope</td><td>Universal — applies to all organisations</td><td>Industrial — factory/workshop setting</td></tr>
+                                    <tr><td>Emphasis</td><td>Functions of management (POC³)</td><td>Efficiency, standardisation, productivity</td></tr>
+                                    <tr><td>Title</td><td>Father of Modern Management</td><td>Father of Scientific Management</td></tr>
+                                    <tr><td>Key Work</td><td>Administration Industrielle (1916)</td><td>Principles of Scientific Management (1911)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Section 4 -->
+                    <section class="content-section" id="weber">
+                        <h2 class="section-heading"><span class="section-number">4</span>Weber's Bureaucracy Theory</h2>
+                        <div class="section-content">
+                            <p><strong>Max Weber (1864–1920)</strong>, German sociologist, proposed the <strong>ideal type of bureaucracy</strong> as the most rational and efficient form of organisation. His work <em>The Theory of Social and Economic Organisation</em> (published posthumously, 1947) identified characteristics of bureaucracy.</p>
+
+                            <p class="sub-heading">Characteristics of Weber's Ideal Bureaucracy</p>
+                            <ul class="key-points-list">
+                                <li><strong>Fixed Rules:</strong> Clearly defined rules and regulations governing conduct</li>
+                                <li><strong>Hierarchy:</strong> Clearly defined chain of command — each position supervised by a higher one</li>
+                                <li><strong>Division of Labour:</strong> Specialisation — each official has fixed area of jurisdiction</li>
+                                <li><strong>Impersonality:</strong> Decisions based on rules, not personal relationships — all clients treated equally</li>
+                                <li><strong>Formal Selection:</strong> Employees selected on the basis of technical qualification, not personal connections</li>
+                                <li><strong>Career Orientation:</strong> Employment as a career — promotion based on seniority or merit</li>
+                                <li><strong>Written Records:</strong> All decisions and rules recorded in writing (files)</li>
+                            </ul>
+
+                            <p class="sub-heading">Weber's Three Types of Authority</p>
+                            <div class="taylor-grid">
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">Traditional Authority</div>
+                                    <p>Based on custom, tradition, inherited position. E.g., Gurukul system, hereditary rulers. Obedience given to the person by tradition.</p>
+                                </div>
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">Charismatic Authority</div>
+                                    <p>Based on personal charm, heroism, or exceptional qualities. E.g., Mahatma Gandhi, Swami Vivekananda. Unstable — depends on the individual.</p>
+                                </div>
+                                <div class="taylor-card">
+                                    <div class="taylor-card-title">Rational-Legal Authority</div>
+                                    <p>Based on formally enacted rules and procedures. Obedience given to the office/position, not the person. Basis of modern bureaucracy.</p>
+                                </div>
+                            </div>
+
+                            <p class="sub-heading">Bureaucracy in Indian Education</p>
+                            <ul class="key-points-list">
+                                <li>The Ministry of Education → State Department → Directorate → District → Block → School chain is a classic bureaucratic hierarchy</li>
+                                <li>IAS officers heading education departments exercise rational-legal authority</li>
+                                <li>Rigid bureaucracy is criticised for delaying educational reforms and innovation</li>
+                                <li>NEP 2020 calls for moving away from over-centralised bureaucracy towards school-level autonomy</li>
+                            </ul>
+
+                            <div class="insight-box">
+                                <div class="insight-icon">📌</div>
+                                <p><strong>Dysfunctions of Bureaucracy (Merton, 1957):</strong> Goal displacement (means become ends), red tape, rigidity, impersonality, trained incapacity. In education: excessive paper work, slow decision-making, and resistance to change are common dysfunctions.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 5 -->
+                    <section class="content-section" id="modern">
+                        <h2 class="section-heading"><span class="section-number">5</span>Modern Management Principles in Education</h2>
+                        <div class="section-content">
+                            <p class="sub-heading">Management by Objectives (MBO) — Peter Drucker (1954)</p>
+                            <ul class="key-points-list">
+                                <li>Managers and subordinates jointly set goals; performance is evaluated against those goals</li>
+                                <li>Four-step cycle: Set objectives → Develop action plan → Monitor progress → Evaluate performance</li>
+                                <li>In education: school goals (e.g., 100% enrolment, 90% pass rate) set collaboratively between principal and teachers</li>
+                                <li>Annual performance appraisal of teachers aligned to school development goals</li>
+                            </ul>
+
+                            <p class="sub-heading">Total Quality Management (TQM) — Deming, Juran</p>
+                            <ul class="key-points-list">
+                                <li>Continuous improvement in all processes to meet or exceed customer (student/parent) expectations</li>
+                                <li>Deming's 14 Points emphasise: constancy of purpose, continuous improvement (Kaizen), eliminate fear, break down barriers</li>
+                                <li>NAAC accreditation in India applies TQM principles to higher education quality assurance</li>
+                            </ul>
+
+                            <p class="sub-heading">Systems Approach to Management (Katz &amp; Kahn, 1966)</p>
+                            <ul class="key-points-list">
+                                <li>Organisation as an open system: Inputs → Processes → Outputs → Feedback</li>
+                                <li>School as a system: Inputs (students, teachers, funds) → Process (teaching-learning) → Output (educated graduates) → Feedback (exam results, placement)</li>
+                                <li>Environment interacts with the system — social, economic, political factors affect schools</li>
+                            </ul>
+
+                            <p class="sub-heading">Contingency Approach (Lawrence &amp; Lorsch, 1967)</p>
+                            <ul class="key-points-list">
+                                <li>"There is no one best way to manage" — the best approach depends on the situation</li>
+                                <li>Variables: technology, environment, people, task</li>
+                                <li>In education: rural government schools need different management approaches than urban private schools</li>
+                            </ul>
+
+                            <p class="sub-heading">Human Relations Approach (Elton Mayo — Hawthorne Studies, 1927–32)</p>
+                            <ul class="key-points-list">
+                                <li>Workers are social beings — informal groups, social needs, and morale affect productivity more than physical conditions</li>
+                                <li>Hawthorne Effect: workers improve performance when they know they are being observed/cared for</li>
+                                <li>In education: teacher morale, collegial relationships, and emotional climate affect school effectiveness</li>
+                                <li>Social recognition and participation are powerful motivators for teachers</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Section 6 -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading"><span class="section-number">6</span>Management Theories — Comparison</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Theory</th><th>Proponent</th><th>Focus</th><th>Key Concept</th><th>Educational Application</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Classical / Administrative</td><td>Fayol (1916)</td><td>Top management, 14 principles</td><td>POC³, Scalar chain, Division of work</td><td>Principal as administrator using formal authority</td></tr>
+                                    <tr><td>Scientific Management</td><td>Taylor (1911)</td><td>Shop floor efficiency</td><td>Time &amp; motion study, standardisation</td><td>Optimising teaching methods, time-on-task</td></tr>
+                                    <tr><td>Bureaucracy</td><td>Weber (1922)</td><td>Rational organisation</td><td>Hierarchy, rules, impersonality</td><td>Education department hierarchy; formal rules</td></tr>
+                                    <tr><td>Human Relations</td><td>Mayo (1927)</td><td>Social needs, morale</td><td>Hawthorne effect, informal groups</td><td>Teacher morale, school climate, staff welfare</td></tr>
+                                    <tr><td>MBO</td><td>Drucker (1954)</td><td>Goal-setting, appraisal</td><td>Joint objective-setting, performance evaluation</td><td>Annual teacher appraisal, school targets</td></tr>
+                                    <tr><td>Systems Approach</td><td>Katz &amp; Kahn (1966)</td><td>Organisation as open system</td><td>Input-Process-Output-Feedback</td><td>School as an open system with environment</td></tr>
+                                    <tr><td>Contingency</td><td>Lawrence &amp; Lorsch (1967)</td><td>Situational management</td><td>No single best way</td><td>Context-specific school management strategies</td></tr>
+                                    <tr><td>TQM</td><td>Deming, Juran</td><td>Continuous improvement</td><td>Customer focus, Kaizen, zero defects</td><td>NAAC, ISO in education, school quality circles</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Practice MCQs -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q1. Henri Fayol is called the "Father of _____ Management."</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) Modern Management</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) Scientific Management</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) Human Relations</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) Bureaucratic Management</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Henri Fayol is the "Father of Modern Management" (also called Father of Administrative Management). Frederick Taylor is the "Father of Scientific Management." Max Weber is associated with Bureaucratic theory.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q2. Fayol's principle of "Esprit de Corps" means:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) Each employee reports to only one superior</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) Authority must equal responsibility</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) Right person in the right place</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) Team spirit and unity among staff</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 "Esprit de Corps" (French: spirit of the body) is Fayol's 14th principle — "union is strength." It emphasises harmony, team spirit, and avoiding divide-and-rule tactics. Option A is Unity of Command; B is Authority &amp; Responsibility; C is Order (Social).</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q3. The "Hawthorne Effect" in management refers to:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Increase in productivity due to better lighting and physical conditions</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Workers improving performance when they know they are being observed or paid attention to</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Application of time-and-motion studies in the factory</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Effect of economic incentives on worker motivation</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 The Hawthorne Effect (Elton Mayo, 1927–32) is the tendency of people to work harder when they know they are being watched or when management shows interest in them. The experiments began as studies of lighting, but found social factors mattered more than physical conditions.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q4. According to Fayol's principle of "Unity of Command," each employee should receive orders from:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) All superiors in the organisation</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) Multiple specialists based on task type</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) One superior only</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) A committee of managers</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Unity of Command (Principle 4) states that an employee should receive orders from ONE superior only. This avoids conflict, confusion, and divided loyalty. Taylor's Functional Foremanship violated this principle (8 foremen), which is one of its criticisms.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q5. Management by Objectives (MBO) was developed by:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) Peter Drucker (1954)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) Elton Mayo (1927)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) Max Weber (1922)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) Douglas McGregor (1960)</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Peter Drucker introduced MBO in "The Practice of Management" (1954). It involves managers and subordinates jointly setting goals, then evaluating performance against those goals. McGregor (1960) is known for Theory X and Theory Y in "The Human Side of Enterprise."</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>More Practice</h3>
+                                        <p>Take the full Unit VIII mock exam with 30+ MCQs on all management topics.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit VIII</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>30 MCQs</strong></span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit8&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span><span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VIII</h3>
+                        <div class="related-topics-grid">
+                            <a href="posdcorb-functions.html" class="related-topic-card">
+                                <span class="related-icon">🗂️</span>
+                                <span class="related-title">POSDCORB Functions</span>
+                            </a>
+                            <a href="leadership-theories.html" class="related-topic-card">
+                                <span class="related-icon">🌟</span>
+                                <span class="related-title">Leadership Theories</span>
+                            </a>
+                            <a href="tqm-accreditation.html" class="related-topic-card">
+                                <span class="related-icon">🏅</span>
+                                <span class="related-title">TQM and Accreditation</span>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit VIII Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="principles-of-management.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Principles of Management</span>
+                                </a>
+                                <a href="posdcorb-functions.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🗂️</span>
+                                    <span class="sidebar-topic-name">POSDCORB Functions</span>
+                                </a>
+                                <a href="swoc-analysis.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔎</span>
+                                    <span class="sidebar-topic-name">SWOC Analysis</span>
+                                </a>
+                                <a href="tqm-accreditation.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🏅</span>
+                                    <span class="sidebar-topic-name">TQM and Accreditation</span>
+                                </a>
+                                <a href="leadership-theories.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌟</span>
+                                    <span class="sidebar-topic-name">Leadership Theories</span>
+                                </a>
+                                <a href="roles-in-administration.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">👔</span>
+                                    <span class="sidebar-topic-name">Roles in Administration</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer'); if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct'));
+          var opts=item.querySelectorAll('.mcq-opt');
+          var exp=item.querySelector('.mcq-explanation');
+          var btn=item.querySelector('.mcq-check-btn');
+          if(btn) btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked'); if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){ o.querySelector('input').disabled=true; if(i===correct)o.classList.add('correct'); else if(i===chosen&&chosen!==correct)o.classList.add('wrong'); });
+            if(exp)exp.classList.add('visible'); btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn) subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){ o.querySelector('input').disabled=true; if(i===correct)o.classList.add('show-correct'); else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong'); });
+            if(exp)exp.classList.add('visible'); var cb=item.querySelector('.mcq-check-btn'); if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn) resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation'); if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn'); if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none'; if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

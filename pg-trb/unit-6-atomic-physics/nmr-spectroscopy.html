@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Comprehensive guide to Nuclear Magnetic Resonance (NMR) Spectroscopy for PG TRB Physics. Covers nuclear spin, Larmor precession, resonance condition, chemical shift, spin-spin coupling, relaxation, and solved problems with SVG diagrams.">
+    <meta name="keywords" content="NMR Spectroscopy, Nuclear Magnetic Resonance, Larmor Precession, Chemical Shift, Spin-Spin Coupling, TRB Physics, Atomic Spectroscopy">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="NMR Spectroscopy - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master NMR Spectroscopy with detailed explanations, diagrams, formulas, and practice questions for PG TRB.">
+    <meta property="og:type" content="article">
+    <title>NMR Spectroscopy - Atomic Physics &amp; Spectroscopy</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-6-atomic-physics/nmr-spectroscopy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header"><div class="container"><nav class="navbar"><a href="../../index.html" class="logo"><div class="logo-icon"><span class="atom-symbol">&#x269B;</span></div><div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div></a><ul class="nav-menu"><li><a href="../../index.html">Home</a></li><li><a href="../index.html" class="active">PG TRB Physics</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../about.html">About</a></li></ul></nav></div></header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb"><div class="container"><ol class="breadcrumb"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">PG TRB Physics</a></li><li><a href="index.html">Unit VI: Atomic Physics &amp; Spectroscopy</a></li><li class="current" aria-current="page">NMR Spectroscopy</li></ol></div></nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-nmr-spectroscopy.svg" alt="Nuclear Magnetic Resonance (NMR) Spectroscopy — Unit VI: Atomic Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VI: Atomic Physics &amp; Spectroscopy</span>
+                            <span class="topic-reading-time">&#x1F4D6; 25 min read</span>
+                        </div>
+                        <h1 class="topic-title">Nuclear Magnetic Resonance (NMR) Spectroscopy</h1>
+                        <p class="topic-intro">
+                            A comprehensive guide to NMR spectroscopy &#x2014; the technique that exploits the quantum mechanical property of <strong>nuclear spin</strong> in an external magnetic field. NMR underpins one of the most powerful analytical tools in physics, chemistry, and medicine (MRI). This topic covers the resonance condition, Larmor precession, chemical shift, spin-spin coupling, relaxation, and instrumentation for the PG TRB Physics examination.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header"><span class="toc-icon">&#x1F4D1;</span><h2>Table of Contents</h2><button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">&#x2212;</span></button></div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Nuclear Spin &amp; Magnetic Moment</a></li>
+                                    <li><a href="#concept-2">2.2 Zeeman Splitting &amp; Resonance Condition</a></li>
+                                    <li><a href="#concept-3">2.3 Larmor Precession</a></li>
+                                    <li><a href="#concept-4">2.4 Chemical Shift &amp; Shielding</a></li>
+                                    <li><a href="#concept-5">2.5 Spin-Spin Coupling (J-Coupling)</a></li>
+                                    <li><a href="#concept-6">2.6 Relaxation Mechanisms (T&#x2081; &amp; T&#x2082;)</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <!-- SECTION 1 -->
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Definition &amp; Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text"><strong>Nuclear Magnetic Resonance (NMR)</strong> is a spectroscopic technique in which nuclei with non-zero spin, placed in a strong static magnetic field \(B_0\), absorb and re-emit electromagnetic radiation in the <strong>radiofrequency (RF)</strong> region. The resonance frequency depends on the nuclear gyromagnetic ratio \(\gamma\) and the local magnetic environment, making NMR an extraordinarily sensitive probe of molecular structure.</p>
+                            </div>
+                            <p>NMR was discovered independently by <strong>Felix Bloch</strong> and <strong>Edward Purcell</strong> in 1946 (Nobel Prize 1952). The key physics:</p>
+                            <ul class="styled-list">
+                                <li>Nuclei with spin \(I \neq 0\) possess a <strong>magnetic dipole moment</strong> \(\vec{\mu} = \gamma \hbar \vec{I}\).</li>
+                                <li>In an external field \(B_0\), the nuclear spin energy splits into \(2I+1\) levels (nuclear Zeeman effect).</li>
+                                <li>Transitions between adjacent levels are induced by RF radiation at the <strong>Larmor frequency</strong> \(\nu_0 = \gamma B_0 / 2\pi\).</li>
+                                <li>The resonance frequency is sensitive to the <strong>local electronic environment</strong> (chemical shift), making NMR a powerful structural tool.</li>
+                            </ul>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">&#x1F4A1;</div>
+                                <div class="info-content"><strong>Key Distinction:</strong> NMR involves <strong>nuclear</strong> spins (protons, neutrons) in the RF region (~MHz), while ESR involves <strong>electron</strong> spins in the microwave region (~GHz). The electron's gyromagnetic ratio is ~660 times larger than the proton's.</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2 -->
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span> Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Nuclear Spin &amp; Magnetic Moment</h3>
+                                <p>Not all nuclei are NMR-active. A nucleus is NMR-active only if its <strong>nuclear spin quantum number \(I \neq 0\)</strong>.</p>
+                                <ul class="styled-list">
+                                    <li><strong>Even-even nuclei</strong> (even Z, even N): \(I = 0\) &#x2192; NMR <em>inactive</em> (e.g., \(^{12}C\), \(^{16}O\), \(^4He\)).</li>
+                                    <li><strong>Odd mass number</strong>: \(I\) is half-integer (e.g., \(^1H\): \(I = 1/2\); \(^{13}C\): \(I = 1/2\); \(^{14}N\): \(I = 1\)).</li>
+                                    <li><strong>Even mass, odd Z &amp; N</strong>: \(I\) is integer &#x2265; 1 (e.g., \(^2H\): \(I = 1\); \(^{14}N\): \(I = 1\)).</li>
+                                </ul>
+                                <p>The nuclear magnetic moment is:</p>
+                                <div class="equation">\[ \vec{\mu} = \gamma \hbar \vec{I} = g_N \mu_N \vec{I} \]</div>
+                                <p>where \(\gamma\) is the <strong>gyromagnetic ratio</strong>, \(g_N\) is the nuclear g-factor, and \(\mu_N = e\hbar/(2m_p) = 5.051 \times 10^{-27}\) J/T is the <strong>nuclear magneton</strong>.</p>
+                                <div class="info-box info-box-green">
+                                    <div class="info-icon">&#x2705;</div>
+                                    <div class="info-content"><strong>Most important NMR nucleus:</strong> \(^1H\) (proton) with \(I = 1/2\) and \(\gamma/(2\pi) = 42.577\) MHz/T. At \(B_0 = 1\) T, the proton resonance frequency is \(\nu_0 = 42.577\) MHz.</div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Nuclear Zeeman Splitting &amp; Resonance Condition</h3>
+                                <p>In an external magnetic field \(B_0\) (along \(z\)-axis), the nuclear spin component along \(z\) is quantized:</p>
+                                <div class="equation">\[ m_I = -I, -I+1, \dots, +I \quad (2I+1 \text{ values}) \]</div>
+                                <p>The energy of each level is:</p>
+                                <div class="equation">\[ E_{m_I} = -\gamma \hbar B_0 \, m_I = -g_N \mu_N B_0 \, m_I \]</div>
+                                <p>For a spin-1/2 nucleus (\(I = 1/2\)): two levels \(m_I = +1/2\) (\(\alpha\), parallel, lower energy) and \(m_I = -1/2\) (\(\beta\), antiparallel, higher energy).</p>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="zsBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                            <marker id="arrowUp" markerWidth="8" markerHeight="8" refX="4" refY="8" orient="auto">
+                                                <path d="M0,8 L4,0 L8,8 Z" fill="#ef4444"/>
+                                            </marker>
+                                        </defs>
+                                        <rect width="700" height="380" rx="16" fill="url(#zsBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#1e293b">Nuclear Zeeman Splitting (Spin-1/2 Nucleus)</text>
+
+                                        <!-- No field region -->
+                                        <text x="100" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#64748b">No Field (B&#x2080; = 0)</text>
+                                        <line x1="40" y1="200" x2="180" y2="200" stroke="#7c3aed" stroke-width="4"/>
+                                        <text x="110" y="225" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#7c3aed" font-weight="600">Degenerate</text>
+                                        <text x="110" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b">E = 0</text>
+
+                                        <!-- Arrow indicating field turns on -->
+                                        <text x="295" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#64748b">External Field B&#x2080; Applied</text>
+                                        <line x1="200" y1="200" x2="290" y2="130" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                                        <line x1="200" y1="200" x2="290" y2="270" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+                                        <!-- Upper level mI = -1/2 (beta, antiparallel) -->
+                                        <line x1="300" y1="130" x2="500" y2="130" stroke="#ef4444" stroke-width="3.5"/>
+                                        <text x="520" y="125" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#ef4444">m&#x1D400; = &#x2212;&#xBD;</text>
+                                        <text x="520" y="143" font-family="Inter,sans-serif" font-size="11" fill="#ef4444">&#x03B2; state (antiparallel)</text>
+                                        <text x="520" y="158" font-family="Inter,sans-serif" font-size="11" fill="#64748b">Higher energy</text>
+
+                                        <!-- Lower level mI = +1/2 (alpha, parallel) -->
+                                        <line x1="300" y1="270" x2="500" y2="270" stroke="#2563eb" stroke-width="3.5"/>
+                                        <text x="520" y="265" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#2563eb">m&#x1D400; = +&#xBD;</text>
+                                        <text x="520" y="283" font-family="Inter,sans-serif" font-size="11" fill="#2563eb">&#x03B1; state (parallel)</text>
+                                        <text x="520" y="298" font-family="Inter,sans-serif" font-size="11" fill="#64748b">Lower energy</text>
+
+                                        <!-- Transition arrow -->
+                                        <line x1="400" y1="265" x2="400" y2="140" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowUp)"/>
+                                        <text x="420" y="195" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#16a34a">h&#x03BD;</text>
+                                        <text x="420" y="212" font-family="Inter,sans-serif" font-size="11" fill="#16a34a">= &#x03B3;&#x210F;B&#x2080;</text>
+
+                                        <!-- Energy gap label -->
+                                        <line x1="260" y1="130" x2="260" y2="270" stroke="#334155" stroke-width="1"/>
+                                        <line x1="255" y1="130" x2="265" y2="130" stroke="#334155" stroke-width="1"/>
+                                        <line x1="255" y1="270" x2="265" y2="270" stroke="#334155" stroke-width="1"/>
+                                        <text x="245" y="205" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#334155">&#x0394;E</text>
+
+                                        <!-- Formula at bottom -->
+                                        <rect x="150" y="320" width="400" height="45" rx="10" fill="white" stroke="#7c3aed" stroke-width="1.5"/>
+                                        <text x="350" y="340" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#7c3aed">Resonance Condition:</text>
+                                        <text x="350" y="358" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#334155">&#x0394;E = h&#x03BD; = &#x03B3;&#x210F;B&#x2080;  &#x21D2;  &#x03BD; = &#x03B3;B&#x2080;/(2&#x03C0;)</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 1:</strong> Nuclear Zeeman effect for a spin-1/2 nucleus (e.g., &#xB9;H). In the absence of an external field, the two spin states are degenerate. Applying B&#x2080; splits them by &#x0394;E = &#x03B3;&#x210F;B&#x2080;. NMR absorption occurs when RF radiation of frequency &#x03BD; = &#x03B3;B&#x2080;/2&#x03C0; is applied.</figcaption>
+                                </div>
+                                <p>The <strong>resonance condition</strong> for a transition \(\Delta m_I = \pm 1\) is:</p>
+                                <div class="equation">\[ \boxed{\Delta E = h\nu_0 = \gamma \hbar B_0 \quad \Rightarrow \quad \nu_0 = \frac{\gamma B_0}{2\pi}} \]</div>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">&#x26A0;&#xFE0F;</div>
+                                    <div class="info-content"><strong>Boltzmann Population:</strong> At thermal equilibrium, the population ratio is \(N_\beta/N_\alpha = e^{-\Delta E/k_BT}\). Since \(\Delta E \sim 10^{-25}\) J at room temperature, the excess in the lower state is only ~1 in \(10^5\). This tiny difference makes NMR inherently a <strong>low-sensitivity</strong> technique, requiring strong fields and signal averaging.</div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Larmor Precession</h3>
+                                <p>Classically, a nuclear magnetic moment \(\vec{\mu}\) in a magnetic field \(\vec{B_0}\) experiences a torque \(\vec{\tau} = \vec{\mu} \times \vec{B_0}\). This causes the spin to <strong>precess</strong> about \(B_0\) (like a spinning top in gravity) at the <strong>Larmor frequency</strong>:</p>
+                                <div class="equation">\[ \omega_0 = \gamma B_0 \quad \text{or} \quad \nu_0 = \frac{\gamma B_0}{2\pi} \]</div>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="lpBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#faf5ff"/>
+                                                <stop offset="100%" stop-color="#f0f4ff"/>
+                                            </linearGradient>
+                                            <marker id="arrowBk" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+                                                <path d="M0,0 L7,3.5 L0,7 Z" fill="#1e293b"/>
+                                            </marker>
+                                            <marker id="arrowBl" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+                                                <path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/>
+                                            </marker>
+                                            <marker id="arrowRd" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+                                                <path d="M0,0 L7,3.5 L0,7 Z" fill="#ef4444"/>
+                                            </marker>
+                                        </defs>
+                                        <rect width="600" height="380" rx="16" fill="url(#lpBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="300" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">Larmor Precession of Nuclear Spin</text>
+
+                                        <!-- B0 field arrow (vertical up) -->
+                                        <line x1="200" y1="310" x2="200" y2="60" stroke="#1e293b" stroke-width="3" marker-end="url(#arrowBk)"/>
+                                        <text x="180" y="55" text-anchor="end" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1e293b">B&#x2080;</text>
+                                        <text x="180" y="75" text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="#64748b">(z-axis)</text>
+
+                                        <!-- Precession cone - drawn as ellipse -->
+                                        <ellipse cx="200" cy="140" rx="90" ry="28" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+
+                                        <!-- Mu vector (tilted) -->
+                                        <line x1="200" y1="260" x2="275" y2="120" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBl)"/>
+                                        <text x="285" y="115" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#2563eb">&#x03BC;</text>
+
+                                        <!-- Angle theta -->
+                                        <path d="M200,220 Q210,210 205,195" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                                        <text x="215" y="215" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#ef4444">&#x03B8;</text>
+
+                                        <!-- Precession arrow (curved) -->
+                                        <path d="M275,138 Q300,160 280,170" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                                        <text x="310" y="160" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">&#x03C9;&#x2080;</text>
+
+                                        <!-- Origin dot -->
+                                        <circle cx="200" cy="260" r="4" fill="#334155"/>
+
+                                        <!-- Info box on the right -->
+                                        <rect x="360" y="70" width="220" height="140" rx="12" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="470" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">Larmor Frequency</text>
+                                        <text x="470" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#334155">&#x03C9;&#x2080; = &#x03B3;B&#x2080;</text>
+                                        <line x1="380" y1="135" x2="560" y2="135" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="470" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#374151">Nuclear spin precesses</text>
+                                        <text x="470" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#374151">about B&#x2080; at angular</text>
+                                        <text x="470" y="189" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#374151">frequency &#x03C9;&#x2080; = &#x03B3;B&#x2080;</text>
+
+                                        <!-- Torque explanation -->
+                                        <rect x="360" y="230" width="220" height="70" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+                                        <text x="470" y="255" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#15803d">Torque = &#x03BC; &#x00D7; B&#x2080;</text>
+                                        <text x="470" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#15803d">Causes steady precession</text>
+                                        <text x="470" y="293" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#15803d">(not alignment!)</text>
+
+                                        <!-- Additional labels -->
+                                        <text x="300" y="355" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#64748b" font-style="italic">NMR absorption occurs when RF frequency matches the Larmor frequency</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 2:</strong> A nuclear magnetic moment &#x03BC; precesses about the static magnetic field B&#x2080; at the Larmor frequency &#x03C9;&#x2080; = &#x03B3;B&#x2080;. NMR resonance occurs when the applied RF frequency matches this precession frequency.</figcaption>
+                                </div>
+                                <ul class="styled-list">
+                                    <li>The precession frequency equals the NMR resonance frequency &#x2014; this is the deep connection between the classical and quantum pictures.</li>
+                                    <li>NMR absorption occurs when the oscillating RF field \(B_1\) (perpendicular to \(B_0\)) rotates at the Larmor frequency, tipping the net magnetization away from equilibrium.</li>
+                                    <li>In the <strong>rotating frame</strong>, the RF field appears stationary and the effective field reduces to just \(B_1\), causing simple nutation of the magnetization.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Chemical Shift &amp; Shielding</h3>
+                                <p>The resonance frequency of a nucleus depends on its <strong>local electronic environment</strong>. Surrounding electrons create a small induced field that opposes \(B_0\), <strong>shielding</strong> the nucleus:</p>
+                                <div class="equation">\[ B_{\text{eff}} = B_0(1 - \sigma) \]</div>
+                                <p>where \(\sigma\) is the <strong>shielding constant</strong> (dimensionless, typically \(10^{-6}\) to \(10^{-5}\)). The resonance frequency becomes:</p>
+                                <div class="equation">\[ \nu = \frac{\gamma B_0(1 - \sigma)}{2\pi} \]</div>
+                                <p>The <strong>chemical shift</strong> \(\delta\) is defined relative to a reference compound (TMS for \(^1H\) and \(^{13}C\)):</p>
+                                <div class="equation">\[ \delta = \frac{\nu_{\text{sample}} - \nu_{\text{ref}}}{\nu_{\text{ref}}} \times 10^6 \quad \text{(in ppm)} \]</div>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="csBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="340" rx="16" fill="url(#csBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">&#xB9;H NMR Chemical Shift Scale (&#x03B4; ppm)</text>
+
+                                        <!-- X-axis (delta scale) -->
+                                        <line x1="50" y1="180" x2="650" y2="180" stroke="#334155" stroke-width="2"/>
+                                        <!-- Tick marks -->
+                                        <line x1="50" y1="175" x2="50" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="50" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">12</text>
+                                        <line x1="100" y1="175" x2="100" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="100" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">10</text>
+                                        <line x1="150" y1="175" x2="150" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="150" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">8</text>
+                                        <line x1="200" y1="175" x2="200" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="200" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">7</text>
+                                        <line x1="250" y1="175" x2="250" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="250" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">6</text>
+                                        <line x1="350" y1="175" x2="350" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="350" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">4</text>
+                                        <line x1="450" y1="175" x2="450" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="450" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">2</text>
+                                        <line x1="550" y1="175" x2="550" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="550" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">1</text>
+                                        <line x1="650" y1="175" x2="650" y2="185" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="650" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">0</text>
+
+                                        <text x="350" y="218" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#64748b">&#x03B4; (ppm) &#x2192; Downfield (deshielded)        Upfield (shielded) &#x2190;</text>
+
+                                        <!-- TMS reference -->
+                                        <line x1="650" y1="85" x2="650" y2="175" stroke="#16a34a" stroke-width="3"/>
+                                        <text x="650" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#16a34a">TMS</text>
+                                        <text x="650" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#16a34a">&#x03B4; = 0</text>
+
+                                        <!-- Functional group regions -->
+                                        <!-- Aldehydes -->
+                                        <rect x="70" y="90" width="60" height="85" rx="6" fill="#fef2f2" opacity="0.7"/>
+                                        <text x="100" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#dc2626">R&#x2212;CHO</text>
+                                        <text x="100" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#dc2626">9&#x2013;10</text>
+                                        <line x1="100" y1="130" x2="100" y2="175" stroke="#ef4444" stroke-width="6" opacity="0.8"/>
+
+                                        <!-- Aromatics -->
+                                        <rect x="165" y="90" width="80" height="85" rx="6" fill="#fef3c7" opacity="0.7"/>
+                                        <text x="205" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#d97706">Ar&#x2212;H</text>
+                                        <text x="205" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#d97706">6.5&#x2013;8</text>
+                                        <line x1="205" y1="130" x2="205" y2="175" stroke="#eab308" stroke-width="6" opacity="0.8"/>
+
+                                        <!-- Alkenes -->
+                                        <rect x="260" y="90" width="60" height="85" rx="6" fill="#ecfccb" opacity="0.7"/>
+                                        <text x="290" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#65a30d">=C&#x2212;H</text>
+                                        <text x="290" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#65a30d">4.5&#x2013;6</text>
+                                        <line x1="290" y1="130" x2="290" y2="175" stroke="#84cc16" stroke-width="6" opacity="0.8"/>
+
+                                        <!-- C-H next to O -->
+                                        <rect x="340" y="90" width="80" height="85" rx="6" fill="#dbeafe" opacity="0.7"/>
+                                        <text x="380" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#2563eb">&#x2212;O&#x2212;CH</text>
+                                        <text x="380" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#2563eb">3.3&#x2013;4</text>
+                                        <line x1="380" y1="130" x2="380" y2="175" stroke="#3b82f6" stroke-width="6" opacity="0.8"/>
+
+                                        <!-- Alkyl C-H -->
+                                        <rect x="490" y="90" width="120" height="85" rx="6" fill="#f0f4ff" opacity="0.7"/>
+                                        <text x="550" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#7c3aed">R&#x2212;CH&#x2083;</text>
+                                        <text x="550" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#7c3aed">0.8&#x2013;2</text>
+                                        <line x1="550" y1="130" x2="550" y2="175" stroke="#7c3aed" stroke-width="6" opacity="0.8"/>
+
+                                        <!-- Annotations -->
+                                        <rect x="90" y="240" width="250" height="35" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
+                                        <text x="215" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dc2626">Deshielded &#x2192; Higher &#x03B4; &#x2192; Downfield</text>
+
+                                        <rect x="380" y="240" width="250" height="35" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+                                        <text x="505" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">Shielded &#x2192; Lower &#x03B4; &#x2192; Upfield</text>
+
+                                        <!-- Bottom note -->
+                                        <text x="350" y="310" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-style="italic">Electronegative groups withdraw electron density &#x2192; deshielding &#x2192; higher &#x03B4;</text>
+                                        <text x="350" y="328" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-style="italic">TMS (tetramethylsilane) is the standard reference at &#x03B4; = 0 ppm</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 3:</strong> &#xB9;H NMR chemical shift scale showing typical ranges for different functional groups. Electronegative environments cause deshielding (higher &#x03B4;), while shielded protons appear near TMS (&#x03B4; = 0).</figcaption>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Shielded protons</strong> (high electron density): lower \(\delta\) (upfield) &#x2014; e.g., alkyl CH&#x2083; (~0.9 ppm).</li>
+                                    <li><strong>Deshielded protons</strong> (near electronegative atoms): higher \(\delta\) (downfield) &#x2014; e.g., aldehyde CHO (~9.5 ppm).</li>
+                                    <li>Chemical shift is <strong>field-independent</strong> (expressed in ppm), making it intrinsic to the molecular environment.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-5">
+                                <h3 class="concept-title">2.5 Spin-Spin Coupling (J-Coupling)</h3>
+                                <p>Nearby magnetic nuclei interact through bonding electrons, causing each NMR peak to split into multiplets. This is <strong>scalar coupling</strong> or <strong>J-coupling</strong>, measured in Hz.</p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">&#x1F4A1;</div>
+                                    <div class="info-content"><strong>(n+1) Rule:</strong> A proton with \(n\) equivalent neighboring protons splits into \((n+1)\) peaks, with intensities given by <strong>Pascal's triangle</strong>.</div>
+                                </div>
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="ssBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="400" rx="16" fill="url(#ssBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">Spin-Spin Splitting: n+1 Rule (Ethanol CH&#x2083;CH&#x2082;OH)</text>
+
+                                        <!-- Baseline axis -->
+                                        <line x1="60" y1="330" x2="640" y2="330" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="350" y="355" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#64748b">&#x03B4; (ppm) &#x2192;</text>
+
+                                        <!-- OH singlet peak -->
+                                        <line x1="140" y1="330" x2="140" y2="250" stroke="#ef4444" stroke-width="3"/>
+                                        <text x="140" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#ef4444">OH</text>
+                                        <text x="140" y="370" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">~5.0</text>
+                                        <text x="140" y="385" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#ef4444" font-weight="600">Singlet (1)</text>
+
+                                        <!-- CH2 quartet peaks -->
+                                        <line x1="300" y1="330" x2="300" y2="280" stroke="#2563eb" stroke-width="2.5"/>
+                                        <line x1="320" y1="330" x2="320" y2="220" stroke="#2563eb" stroke-width="2.5"/>
+                                        <line x1="340" y1="330" x2="340" y2="220" stroke="#2563eb" stroke-width="2.5"/>
+                                        <line x1="360" y1="330" x2="360" y2="280" stroke="#2563eb" stroke-width="2.5"/>
+                                        <text x="330" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#2563eb">CH&#x2082;</text>
+                                        <text x="330" y="370" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">~3.7</text>
+                                        <text x="330" y="385" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#2563eb" font-weight="600">Quartet (3+1=4)</text>
+
+                                        <!-- Intensity labels for quartet: 1:3:3:1 -->
+                                        <text x="300" y="275" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#93c5fd">1</text>
+                                        <text x="320" y="215" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#93c5fd">3</text>
+                                        <text x="340" y="215" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#93c5fd">3</text>
+                                        <text x="360" y="275" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#93c5fd">1</text>
+
+                                        <!-- CH3 triplet peaks -->
+                                        <line x1="500" y1="330" x2="500" y2="250" stroke="#7c3aed" stroke-width="2.5"/>
+                                        <line x1="520" y1="330" x2="520" y2="180" stroke="#7c3aed" stroke-width="2.5"/>
+                                        <line x1="540" y1="330" x2="540" y2="250" stroke="#7c3aed" stroke-width="2.5"/>
+                                        <text x="520" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#7c3aed">CH&#x2083;</text>
+                                        <text x="520" y="370" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">~1.2</text>
+                                        <text x="520" y="385" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#7c3aed" font-weight="600">Triplet (2+1=3)</text>
+
+                                        <!-- Intensity labels for triplet: 1:2:1 -->
+                                        <text x="500" y="245" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#c4b5fd">1</text>
+                                        <text x="520" y="175" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#c4b5fd">2</text>
+                                        <text x="540" y="245" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#c4b5fd">1</text>
+
+                                        <!-- Coupling arrows -->
+                                        <path d="M340,200 Q400,120 500,165" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3"/>
+                                        <text x="430" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#16a34a">J coupling</text>
+
+                                        <!-- n+1 Rule box -->
+                                        <rect x="40" y="50" width="280" height="80" rx="10" fill="white" stroke="#7c3aed" stroke-width="1.5"/>
+                                        <text x="180" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">(n+1) Rule</text>
+                                        <text x="180" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#374151">A proton with n equivalent</text>
+                                        <text x="180" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#374151">neighbors splits into (n+1) peaks</text>
+
+                                        <!-- Pascal's triangle reference -->
+                                        <rect x="380" y="50" width="280" height="80" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+                                        <text x="520" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#2563eb">Intensity Ratios (Pascal)</text>
+                                        <text x="520" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#374151">Singlet: 1 | Doublet: 1:1</text>
+                                        <text x="520" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#374151">Triplet: 1:2:1 | Quartet: 1:3:3:1</text>
+                                        <text x="520" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#374151">Quintet: 1:4:6:4:1</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 4:</strong> Spin-spin splitting pattern for ethanol (CH&#x2083;CH&#x2082;OH). The CH&#x2083; group (3H, n=2 neighbors) gives a triplet; the CH&#x2082; group (2H, n=3 neighbors) gives a quartet. Intensities follow Pascal's triangle.</figcaption>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Coupling constant \(J\):</strong> Independent of \(B_0\) (unlike chemical shift in Hz). Measured in Hz. Typical \(^3J_{HH} = 2\text{--}12\) Hz.</li>
+                                    <li><strong>Equivalent protons</strong> do not split each other.</li>
+                                    <li><strong>Coupling through bonds:</strong> Usually observed through 2-3 bonds; dies off rapidly beyond.</li>
+                                    <li><strong>First-order vs. second-order:</strong> Simple (n+1) rule applies when \(\Delta\nu / J \gg 1\) (first-order). When \(\Delta\nu \sim J\), second-order effects distort the pattern.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-6">
+                                <h3 class="concept-title">2.6 Relaxation Mechanisms (T&#x2081; &amp; T&#x2082;)</h3>
+                                <p>After RF excitation, the nuclear magnetization returns to equilibrium through two processes:</p>
+                                <ul class="styled-list">
+                                    <li><strong>Spin-lattice (longitudinal) relaxation \(T_1\):</strong> Recovery of \(M_z\) (along \(B_0\)). Energy is transferred from nuclear spins to the surrounding lattice (molecular motions). \(M_z(t) = M_0(1 - e^{-t/T_1})\).</li>
+                                    <li><strong>Spin-spin (transverse) relaxation \(T_2\):</strong> Decay of \(M_{xy}\) (perpendicular to \(B_0\)). Loss of phase coherence among precessing spins. \(M_{xy}(t) = M_0 e^{-t/T_2}\). Always \(T_2 \leq T_1\).</li>
+                                    <li><strong>Linewidth:</strong> The NMR linewidth at half-maximum is \(\Delta\nu_{1/2} = 1/(\pi T_2^*)\), where \(T_2^*\) includes field inhomogeneity effects.</li>
+                                </ul>
+                                <div class="info-box info-box-green">
+                                    <div class="info-icon">&#x2705;</div>
+                                    <div class="info-content"><strong>In liquids:</strong> Rapid molecular tumbling averages dipolar interactions, giving long \(T_1\) and \(T_2\) (seconds) and sharp lines. <strong>In solids:</strong> Restricted motion leads to short \(T_2\) (&#x03BC;s) and very broad lines.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: FORMULAS -->
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead><tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Description</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Nuclear Magnetic Moment</td><td class="formula-cell"><span class="formula">\(\mu = \gamma \hbar I\)</span></td><td>\(\gamma\) = gyromagnetic ratio</td></tr>
+                                        <tr><td>2</td><td>Larmor Frequency</td><td class="formula-cell"><span class="formula">\(\nu_0 = \gamma B_0 / 2\pi\)</span></td><td>Precession &amp; resonance frequency</td></tr>
+                                        <tr><td>3</td><td>Energy Splitting</td><td class="formula-cell"><span class="formula">\(\Delta E = \gamma \hbar B_0 = h\nu_0\)</span></td><td>For spin-1/2; transition energy</td></tr>
+                                        <tr><td>4</td><td>Boltzmann Ratio</td><td class="formula-cell"><span class="formula">\(N_\beta / N_\alpha = e^{-\Delta E / k_B T}\)</span></td><td>Population difference drives signal</td></tr>
+                                        <tr><td>5</td><td>Chemical Shift</td><td class="formula-cell"><span class="formula">\(\delta = \frac{\nu_s - \nu_{ref}}{\nu_{ref}} \times 10^6\)</span></td><td>In ppm; field-independent</td></tr>
+                                        <tr><td>6</td><td>Effective Field</td><td class="formula-cell"><span class="formula">\(B_{eff} = B_0(1 - \sigma)\)</span></td><td>\(\sigma\) = shielding constant</td></tr>
+                                        <tr><td>7</td><td>Spin-Spin Splitting</td><td class="formula-cell"><span class="formula">\(\text{peaks} = n + 1\)</span></td><td>n = number of equivalent neighbors</td></tr>
+                                        <tr><td>8</td><td>\(T_1\) Relaxation</td><td class="formula-cell"><span class="formula">\(M_z(t) = M_0(1 - e^{-t/T_1})\)</span></td><td>Longitudinal (spin-lattice) recovery</td></tr>
+                                        <tr><td>9</td><td>\(T_2\) Relaxation</td><td class="formula-cell"><span class="formula">\(M_{xy}(t) = M_0 e^{-t/T_2}\)</span></td><td>Transverse (spin-spin) decay</td></tr>
+                                        <tr><td>10</td><td>Linewidth</td><td class="formula-cell"><span class="formula">\(\Delta\nu_{1/2} = \frac{1}{\pi T_2^*}\)</span></td><td>Full width at half maximum</td></tr>
+                                        <tr><td>11</td><td>Nuclear Magneton</td><td class="formula-cell"><span class="formula">\(\mu_N = \frac{e\hbar}{2m_p} = 5.051 \times 10^{-27}\) J/T</span></td><td>Analogous to Bohr magneton for nuclei</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: DERIVATIONS -->
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span> Derivations</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Resonance Condition from Nuclear Zeeman Effect</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Given:</strong> A nucleus with spin \(I = 1/2\) in field \(B_0\).</p>
+                                    <div class="step"><span class="step-label">Step 1:</span><p>The energy of a state with quantum number \(m_I\) is \(E_{m_I} = -\gamma \hbar B_0 m_I\).</p></div>
+                                    <div class="step"><span class="step-label">Step 2:</span><p>For \(I = 1/2\): \(E_{+1/2} = -\gamma \hbar B_0 / 2\) and \(E_{-1/2} = +\gamma \hbar B_0 / 2\).</p></div>
+                                    <div class="step"><span class="step-label">Step 3:</span><p>Energy gap: \(\Delta E = E_{-1/2} - E_{+1/2} = \gamma \hbar B_0\).</p></div>
+                                    <div class="step"><span class="step-label">Step 4:</span><p>Setting \(\Delta E = h\nu_0\): \(h\nu_0 = \gamma \hbar B_0\), so:</p><div class="equation">\[ \nu_0 = \frac{\gamma B_0}{2\pi} \]</div></div>
+                                    <p><strong>This is the NMR resonance condition. The transition occurs when the RF frequency matches the Larmor frequency.</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Bloch Equations (Classical Treatment)</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Setup:</strong> The equation of motion for the bulk nuclear magnetization \(\vec{M}\) in a field \(\vec{B}\) is:</p>
+                                    <div class="equation">\[ \frac{d\vec{M}}{dt} = \gamma (\vec{M} \times \vec{B}) - \text{relaxation terms} \]</div>
+                                    <div class="step"><span class="step-label">Step 1:</span><p>With only \(B_0\) along \(z\) and no relaxation: \(\frac{dM_x}{dt} = \gamma M_y B_0\), \(\frac{dM_y}{dt} = -\gamma M_x B_0\), \(\frac{dM_z}{dt} = 0\).</p></div>
+                                    <div class="step"><span class="step-label">Step 2:</span><p>Solution: \(M_x + iM_y = M_{\perp} e^{-i\omega_0 t}\), i.e., precession at \(\omega_0 = \gamma B_0\).</p></div>
+                                    <div class="step"><span class="step-label">Step 3:</span><p>Including relaxation (Bloch equations):</p>
+                                    <div class="equation">\[ \frac{dM_z}{dt} = \frac{M_0 - M_z}{T_1}, \quad \frac{dM_{x,y}}{dt} = -\frac{M_{x,y}}{T_2} + \text{precession} \]</div></div>
+                                    <p><strong>The Bloch equations provide the complete description of magnetization dynamics, predicting absorption and dispersion line shapes.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5: EXAMPLES -->
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span> Solved Examples</h2>
+                        <div class="section-content">
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 1</span><span class="example-level level-easy">Easy</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>Calculate the resonance frequency of \(^1H\) in a magnetic field of 2.35 T. (\(\gamma_H/(2\pi) = 42.577\) MHz/T)</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps"><p>\(\nu_0 = \frac{\gamma}{2\pi} \times B_0 = 42.577 \times 2.35 = 100.056\) MHz</p></div><p class="example-answer"><strong>Answer:</strong> \(\nu_0 \approx 100\) MHz (This is a "100 MHz NMR spectrometer")</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 2</span><span class="example-level level-medium">Medium</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>At 300 K and \(B_0 = 7.05\) T, calculate the population excess \(\Delta N / N\) for protons. (\(\gamma_H = 2.675 \times 10^8\) rad/s/T)</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>\(\Delta E = \gamma \hbar B_0 = (2.675 \times 10^8)(1.055 \times 10^{-34})(7.05) = 1.989 \times 10^{-25}\) J</p>
+                                    <p>\(k_BT = (1.381 \times 10^{-23})(300) = 4.143 \times 10^{-21}\) J</p>
+                                    <p>\(\frac{\Delta N}{N} \approx \frac{\Delta E}{2k_BT} = \frac{1.989 \times 10^{-25}}{2 \times 4.143 \times 10^{-21}} = 2.4 \times 10^{-5}\)</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> Only about 24 per million nuclei contribute to the signal. This explains why NMR requires strong magnets and signal averaging.</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 3</span><span class="example-level level-medium">Medium</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>On a 300 MHz spectrometer, a proton signal appears 900 Hz downfield from TMS. What is its chemical shift in ppm?</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>\(\delta = \frac{\nu_s - \nu_{ref}}{\nu_{ref}} \times 10^6 = \frac{900}{300 \times 10^6} \times 10^6 = 3.0\) ppm</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> \(\delta = 3.0\) ppm. This value is characteristic of protons next to an oxygen atom (&#x2013;O&#x2013;CH).</p></div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header"><span class="example-badge">Example 4</span><span class="example-level level-hard">Hard</span></div>
+                                <div class="example-problem"><h4>Problem:</h4><p>The \(T_2^*\) of a sample is 50 ms. Calculate the full linewidth at half maximum (FWHM) of the NMR signal in Hz.</p></div>
+                                <div class="example-solution"><h4>Solution:</h4><div class="calculation-steps">
+                                    <p>\(\Delta\nu_{1/2} = \frac{1}{\pi T_2^*} = \frac{1}{\pi \times 0.050} = \frac{1}{0.1571} = 6.37\) Hz</p>
+                                </div><p class="example-answer"><strong>Answer:</strong> \(\Delta\nu_{1/2} \approx 6.4\) Hz. Longer \(T_2^*\) gives sharper lines.</p></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 6: APPLICATIONS -->
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span> Applications</h2>
+                        <div class="section-content">
+
+                                <div class="content-figure">
+                                    <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+                                        <defs>
+                                            <linearGradient id="nmBg" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#f0f4ff"/>
+                                                <stop offset="100%" stop-color="#faf5ff"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="700" height="300" rx="16" fill="url(#nmBg)" stroke="#e2e8f0" stroke-width="1"/>
+                                        <text x="350" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1e293b">Continuous-Wave (CW) NMR Spectrometer &#x2014; Block Diagram</text>
+
+                                        <!-- Magnet -->
+                                        <rect x="40" y="100" width="100" height="100" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                        <text x="90" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Magnet</text>
+                                        <text x="90" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#2563eb">B&#x2080;</text>
+                                        <text x="90" y="175" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748b">(1&#x2013;20 T)</text>
+
+                                        <!-- Sample -->
+                                        <rect x="175" y="115" width="80" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                                        <text x="215" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#15803d">Sample</text>
+                                        <text x="215" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#15803d">in tube</text>
+
+                                        <!-- RF Transmitter -->
+                                        <rect x="290" y="55" width="100" height="55" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                        <text x="340" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#92400e">RF</text>
+                                        <text x="340" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#92400e">Transmitter</text>
+
+                                        <!-- RF Receiver/Detector -->
+                                        <rect x="290" y="190" width="100" height="55" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+                                        <text x="340" y="213" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#dc2626">RF</text>
+                                        <text x="340" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#dc2626">Detector</text>
+
+                                        <!-- Sweep Generator -->
+                                        <rect x="430" y="115" width="100" height="70" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+                                        <text x="480" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Sweep</text>
+                                        <text x="480" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Generator</text>
+
+                                        <!-- Amplifier + Recorder -->
+                                        <rect x="560" y="115" width="110" height="70" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                                        <text x="615" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#334155">Amplifier</text>
+                                        <text x="615" y="157" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#334155">&amp; Recorder</text>
+                                        <text x="615" y="175" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">(Computer)</text>
+
+                                        <!-- Arrows connecting -->
+                                        <line x1="140" y1="150" x2="175" y2="150" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="157" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#64748b">B&#x2080;</text>
+                                        <line x1="255" y1="130" x2="290" y2="83" stroke="#d97706" stroke-width="1.5"/>
+                                        <line x1="255" y1="170" x2="290" y2="217" stroke="#ef4444" stroke-width="1.5"/>
+                                        <line x1="390" y1="217" x2="560" y2="165" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="430" y1="150" x2="390" y2="83" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3"/>
+                                        <line x1="430" y1="150" x2="140" y2="150" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+
+                                        <!-- Labels on arrows -->
+                                        <text x="615" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">Spectrum</text>
+                                        <text x="615" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">output</text>
+
+                                        <!-- Footer note -->
+                                        <text x="350" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-style="italic">CW-NMR: Sweep B&#x2080; or RF frequency; record absorption vs field/frequency</text>
+                                    </svg>
+                                    <figcaption><strong>Figure 5:</strong> Block diagram of a CW-NMR spectrometer. The sample is placed in a strong magnetic field B&#x2080;. An RF transmitter provides radiation while the field is swept. At resonance, the detector records absorption, producing the NMR spectrum.</figcaption>
+                                </div>
+                            <div class="applications-grid">
+                                <div class="application-card"><div class="application-icon">&#x1F3E5;</div><h4>Medical Imaging (MRI)</h4><p>Magnetic Resonance Imaging uses NMR of \(^1H\) in water to produce detailed 3D images of soft tissue without ionizing radiation. \(T_1\) and \(T_2\) contrast distinguishes tissue types.</p></div>
+                                <div class="application-card"><div class="application-icon">&#x1F9EA;</div><h4>Structural Chemistry</h4><p>\(^1H\) and \(^{13}C\) NMR are the primary tools for determining molecular structure in organic chemistry. Chemical shifts and coupling patterns reveal connectivity.</p></div>
+                                <div class="application-card"><div class="application-icon">&#x1F4CA;</div><h4>Protein Structure</h4><p>Multi-dimensional NMR (2D, 3D) determines the 3D structure of proteins in solution &#x2014; complementing X-ray crystallography.</p></div>
+                                <div class="application-card"><div class="application-icon">&#x1F6E2;&#xFE0F;</div><h4>Materials &amp; Industry</h4><p>Solid-state NMR characterizes polymers, catalysts, and battery materials. Time-domain NMR measures oil/water content in food and petroleum.</p></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 7: SUMMARY -->
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header"><span class="summary-icon">&#x1F4DD;</span><h3>Key Takeaways</h3></div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">&#x2713;</span> NMR detects nuclei with \(I \neq 0\) by absorbing <strong>RF radiation</strong> at the Larmor frequency \(\nu_0 = \gamma B_0/2\pi\).</li>
+                                    <li><span class="check-icon">&#x2713;</span> The <strong>gyromagnetic ratio \(\gamma\)</strong> is nucleus-specific: \(^1H\) resonates at ~42.6 MHz/T.</li>
+                                    <li><span class="check-icon">&#x2713;</span> <strong>Chemical shift</strong> (\(\delta\), in ppm) reflects the local electronic environment; TMS is the reference at \(\delta = 0\).</li>
+                                    <li><span class="check-icon">&#x2713;</span> <strong>Spin-spin coupling</strong> (J-coupling) splits peaks into multiplets; the (n+1) rule gives the number of peaks.</li>
+                                    <li><span class="check-icon">&#x2713;</span> \(T_1\) (spin-lattice) governs longitudinal recovery; \(T_2\) (spin-spin) governs transverse decay. Always \(T_2 \leq T_1\).</li>
+                                    <li><span class="check-icon">&#x2713;</span> NMR sensitivity is inherently low due to tiny Boltzmann population differences (~ppm level).</li>
+                                    <li><span class="check-icon">&#x2713;</span> The <strong>selection rule</strong> for NMR is \(\Delta m_I = \pm 1\).</li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">&#x1F9E0;</span><h4>Memory Tips</h4></div>
+                                <p><strong>NMR vs ESR:</strong> "<strong>N</strong>uclei are <strong>N</strong>anoscopically small &#x2192; <strong>N</strong>MR uses <strong>l</strong>ow frequencies (RF). <strong>E</strong>lectrons are <strong>E</strong>nergetic &#x2192; <strong>E</strong>SR uses higher frequencies (microwave)."</p>
+                                <p><strong>Shielding:</strong> "More electrons = more shield = less field felt = lower frequency = upfield = lower &#x03B4;."</p>
+                                <p><strong>Proton NMR at 1 T:</strong> Remember 42.577 MHz/T &#x2014; "\(^1H\) at 1 Tesla &#x2248; 42.6 MHz".</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 8: FAQS -->
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">Why is \(^{12}C\) NMR-inactive while \(^{13}C\) is active?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>\(^{12}C\) has even Z (6) and even N (6), giving nuclear spin \(I = 0\). With no spin, there is no magnetic moment and no NMR signal. \(^{13}C\) has odd mass (13) and \(I = 1/2\), making it NMR-active. However, its natural abundance is only 1.1%, so \(^{13}C\) NMR requires longer acquisition times.</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">What is the difference between CW-NMR and FT-NMR?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>In <strong>CW (Continuous Wave) NMR</strong>, the magnetic field or frequency is slowly swept across a range, and absorption is recorded at each point. In <strong>FT (Fourier Transform) NMR</strong>, a short, broadband RF pulse excites all nuclei simultaneously, and the resulting time-domain signal (free induction decay, FID) is Fourier-transformed to obtain the frequency spectrum. FT-NMR is much faster and more sensitive (Fellgett advantage).</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">Why is TMS used as the reference in NMR?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Tetramethylsilane (TMS, Si(CH&#x2083;)&#x2084;) is the standard because: (1) its 12 equivalent protons give a single, sharp peak; (2) it is more shielded than almost all organic protons, so it appears at the edge of the spectrum (\(\delta = 0\)); (3) it is chemically inert; (4) it is volatile and easily removed.</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">How does increasing field strength improve NMR?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>Higher \(B_0\) increases: (1) <strong>sensitivity</strong> &#x2014; the population difference \(\Delta N \propto B_0\), so the signal is stronger; (2) <strong>resolution</strong> &#x2014; chemical shift differences (in Hz) scale with \(B_0\) while J-couplings (Hz) are fixed, so peaks separate better; (3) <strong>signal-to-noise ratio</strong> scales as \(B_0^{3/2}\). This is why modern NMR spectrometers use superconducting magnets up to 23.5 T (1 GHz for \(^1H\)).</p></div></div>
+                                <div class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-q-icon">Q</span><span class="faq-q-text">What is the physical difference between \(T_1\) and \(T_2\)?</span><span class="faq-toggle">+</span></button><div class="faq-answer"><p>\(T_1\) <strong>(spin-lattice)</strong> describes <em>energy transfer</em> from the spin system to the thermal bath (lattice). It governs how fast the longitudinal magnetization \(M_z\) recovers to \(M_0\). \(T_2\) <strong>(spin-spin)</strong> describes <em>loss of phase coherence</em> among precessing spins in the transverse plane, without necessarily involving energy exchange. \(T_2 \leq T_1\) always. In liquids \(T_1 \approx T_2\); in solids \(T_2 \ll T_1\).</p></div></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 9: PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span> Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on NMR Spectroscopy. Covers resonance frequency, chemical shift, spin-spin coupling, and relaxation.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-6" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <ol class="problems-list">
+                                    <li><p class="problem-text">Calculate the resonance frequency of \(^{13}C\) at \(B_0 = 11.74\) T. Given: \(\gamma_C/(2\pi) = 10.705\) MHz/T.</p><details class="problem-hint"><summary>Show Hint</summary><p>\(\nu_0 = (\gamma/2\pi) \times B_0 = 10.705 \times 11.74 = 125.7\) MHz.</p></details></li>
+                                    <li><p class="problem-text">A compound shows two \(^1H\) NMR peaks: a triplet at \(\delta = 1.2\) ppm (area 3) and a quartet at \(\delta = 4.1\) ppm (area 2). Identify the compound.</p><details class="problem-hint"><summary>Show Hint</summary><p>Triplet (area 3) = CH&#x2083; group; Quartet (area 2) = CH&#x2082; group. Pattern suggests &#x2013;CH&#x2082;&#x2013;CH&#x2083; fragment. The \(\delta = 4.1\) suggests CH&#x2082; next to O. This is an ester (ethyl ester, e.g., ethyl acetate).</p></details></li>
+                                    <li><p class="problem-text">The \(^1H\) NMR spectrum of acetone (CH&#x2083;COCH&#x2083;) shows a single peak at \(\delta = 2.1\) ppm. Explain why there is no splitting.</p><details class="problem-hint"><summary>Show Hint</summary><p>All 6 protons in acetone are chemically equivalent (two identical CH&#x2083; groups), so they cannot split each other. They resonate at the same frequency, producing a singlet.</p></details></li>
+                                    <li><p class="problem-text">If the \(T_1\) of a water sample is 3.0 s, how long must you wait between scans for the magnetization to recover to 99% of \(M_0\)?</p><details class="problem-hint"><summary>Show Hint</summary><p>\(M_z = M_0(1 - e^{-t/T_1})\). For 99% recovery: \(0.99 = 1 - e^{-t/3}\), so \(e^{-t/3} = 0.01\), \(t = -3\ln(0.01) = 3 \times 4.605 \approx 13.8\) s (roughly \(5T_1\)).</p></details></li>
+                                    <li><p class="problem-text">Compare \(^1H\) NMR and \(^{19}F\) NMR at the same field strength \(B_0 = 9.4\) T. Given: \(\gamma_F/(2\pi) = 40.054\) MHz/T. Which has higher resonance frequency?</p><details class="problem-hint"><summary>Show Hint</summary><p>\(\nu_H = 42.577 \times 9.4 = 400.2\) MHz; \(\nu_F = 40.054 \times 9.4 = 376.5\) MHz. \(^1H\) has the higher frequency because \(\gamma_H > \gamma_F\).</p></details></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>NMR: nuclear spin in magnetic field</li>
+                                        <li>Larmor frequency: omega0 = gamma B0</li>
+                                        <li>Chemical shift: delta = (nu - nu_ref)/nu_ref x 10^6 ppm</li>
+                                        <li>NMR works only for nuclei with non-zero spin (I != 0)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2021: NMR basics - Larmor frequency</li>
+                                        <li>TRB 2019: Chemical shift interpretation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Only odd mass numbers</h4>
+                                    <p>Nuclei with odd mass number have non-zero spin. Even-even nuclei have I=0 (no NMR)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>ppm = parts per million</h4>
+                                    <p>Chemical shift is measured in ppm to make it independent of spectrometer frequency</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\omega_0 = \gamma B_0$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\delta = \frac{\nu - \nu_{ref}}{\nu_{ref}} \times 10^6 \text{ ppm}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VI</h3>
+                        <div class="related-topics-grid">
+                            <a href="esr-spectroscopy.html" class="related-topic-card"><span class="related-icon">&#x1F4D8;</span><span class="related-title">ESR Spectroscopy</span></a>
+                            <a href="zeeman-effect.html" class="related-topic-card"><span class="related-icon">&#x1F4D7;</span><span class="related-title">Zeeman Effect</span></a>
+                            <a href="spin-orbit-coupling.html" class="related-topic-card"><span class="related-icon">&#x1F4D9;</span><span class="related-title">Spin-Orbit Coupling</span></a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>&#x1F4DA; In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="hydrogen-spectrum.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F308;</span>
+                                    <span class="sidebar-topic-name">Hydrogen Spectrum</span>
+                                </a>
+                                <a href="spin-orbit-coupling.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F504;</span>
+                                    <span class="sidebar-topic-name">Spin-Orbit Coupling</span>
+                                </a>
+                                <a href="zeeman-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F9F2;</span>
+                                    <span class="sidebar-topic-name">Zeeman Effect</span>
+                                </a>
+                                <a href="stark-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x26A1;</span>
+                                    <span class="sidebar-topic-name">Stark Effect</span>
+                                </a>
+                                <a href="nmr-spectroscopy.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">&#x1F9F2;</span>
+                                    <span class="sidebar-topic-name">NMR Spectroscopy</span>
+                                </a>
+                                <a href="esr-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F4E1;</span>
+                                    <span class="sidebar-topic-name">ESR Spectroscopy</span>
+                                </a>
+                                <a href="rotational-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F300;</span>
+                                    <span class="sidebar-topic-name">Rotational Spectroscopy</span>
+                                </a>
+                                <a href="vibrational-spectroscopy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x3030;&#xFE0F;</span>
+                                    <span class="sidebar-topic-name">Vibrational Spectroscopy</span>
+                                </a>
+                                <a href="selection-rules.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x2713;</span>
+                                    <span class="sidebar-topic-name">Selection Rules</span>
+                                </a>
+                                <a href="hund-rules.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">&#x1F4CB;</span>
+                                    <span class="sidebar-topic-name">Hund's Rules</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav"><button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>&#x2191;</span></button><button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>&#x2193;</span></button><button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>&#x2B06;</span></button></div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div></div></footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

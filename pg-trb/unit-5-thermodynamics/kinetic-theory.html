@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Kinetic Theory of Gases for PG TRB Physics - assumptions, pressure derivation, equipartition theorem, mean free path, Maxwell speeds, solved examples.">
+    <meta name="keywords" content="Kinetic Theory of Gases, mean free path, equipartition theorem, Maxwell speed distribution, rms speed, PG TRB Physics">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Kinetic Theory of Gases - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Kinetic Theory of Gases with detailed explanations, formulas, and practice questions.">
+    <meta property="og:type" content="article">
+
+    <title>Kinetic Theory of Gases - Thermodynamics & Statistical Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-5-thermodynamics/kinetic-theory.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit V: Thermodynamics & Statistical Mechanics</a></li>
+                <li class="current" aria-current="page">Kinetic Theory of Gases</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-kinetic-theory.svg" alt="Kinetic Theory of Gases — Unit V: Thermodynamics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Thermodynamics & Statistical Mechanics</span>
+                            <span class="topic-reading-time">📖 19 min read</span>
+                        </div>
+                        <h1 class="topic-title">Kinetic Theory of Gases</h1>
+                        <p class="topic-intro">
+                            The Kinetic Theory of Gases provides a microscopic molecular explanation for macroscopic properties like pressure, temperature, and viscosity. It is a high-weightage topic in PG TRB Physics with numericals on rms speeds, mean free path, and equipartition theorem appearing almost every year.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Assumptions of Kinetic Theory</a></li>
+                                    <li><a href="#concept-2">2.2 Equipartition of Energy</a></li>
+                                    <li><a href="#concept-3">2.3 Mean Free Path</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition & Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    The <strong>Kinetic Theory of Gases</strong> is a model that explains the macroscopic properties of gases (pressure, temperature, volume) in terms of the microscopic motion of their constituent molecules. It treats gas molecules as point masses in random motion that exert pressure through elastic collisions with container walls.
+                                </p>
+                            </div>
+
+                            <!-- Molecular motion SVG -->
+                            <div style="text-align:center;margin:1.2rem 0;">
+                                <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%;border-radius:10px;background:#f0f9ff;">
+                                    <!-- Container box -->
+                                    <rect x="30" y="20" width="260" height="160" rx="4" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                                    <!-- Molecules (random positions) -->
+                                    <circle cx="80"  cy="55"  r="7" fill="#7c3aed"/><line x1="80" y1="48" x2="105" y2="38" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="150" cy="80"  r="7" fill="#7c3aed"/><line x1="150" y1="73" x2="130" y2="55" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="200" cy="130" r="7" fill="#7c3aed"/><line x1="200" y1="130" x2="225" y2="115" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="100" cy="140" r="7" fill="#7c3aed"/><line x1="100" y1="140" x2="75"  y2="155" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="240" cy="60"  r="7" fill="#7c3aed"/><line x1="240" y1="60" x2="260" y2="45" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="170" cy="155" r="7" fill="#7c3aed"/><line x1="170" y1="150" x2="190" y2="170" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="60"  cy="100" r="7" fill="#ef4444"/><line x1="55"  y1="100" x2="35"  y2="90"  stroke="#ef4444" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <circle cx="230" cy="100" r="7" fill="#ef4444"/><line x1="237" y1="100" x2="258" y2="110" stroke="#ef4444" stroke-width="1.5" marker-end="url(#mv)"/>
+                                    <defs>
+                                        <marker id="mv" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#475569"/>
+                                        </marker>
+                                    </defs>
+                                    <!-- Pressure arrow on right wall -->
+                                    <line x1="290" y1="100" x2="320" y2="100" stroke="#dc2626" stroke-width="2.5" marker-end="url(#mv)"/>
+                                    <text x="325" y="104" font-size="12" fill="#dc2626" font-weight="700">P</text>
+                                    <!-- Temperature label -->
+                                    <text x="160" y="195" text-anchor="middle" font-size="11" fill="#0369a1">Molecules in random motion → collisions with walls → Pressure</text>
+                                    <!-- Labels -->
+                                    <text x="380" y="50"  font-size="11" fill="#166534" font-weight="600">T = average KE</text>
+                                    <text x="380" y="68"  font-size="11" fill="#1d4ed8">P = force/area</text>
+                                    <text x="380" y="86"  font-size="11" fill="#7c3aed">V = container</text>
+                                    <rect x="370" y="38" width="95" height="58" rx="5" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,2"/>
+                                </svg>
+                            </div>
+
+                            <p>
+                                The theory successfully derives the ideal gas law $PV = nRT$ from first principles and explains temperature as a measure of average molecular kinetic energy: $rac{3}{2}k_BT = rac{1}{2}m\overline{v^2}$.
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>PG TRB Tip:</strong> Kinetic theory questions regularly test rms speed, mean free path, equipartition energy, and the ratio of specific heats (γ). Expect 2–4 marks from this topic.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Assumptions of Kinetic Theory</h3>
+                                <p>The kinetic theory rests on the following postulates:</p>
+                                <ul class="styled-list">
+                                    <li>Gases consist of a large number of identical molecules in continuous random motion.</li>
+                                    <li>Molecules are treated as <strong>point masses</strong> — their size is negligible compared to intermolecular distance.</li>
+                                    <li>Intermolecular forces are <strong>negligible except during collisions</strong>.</li>
+                                    <li>All collisions between molecules and with walls are <strong>perfectly elastic</strong> — kinetic energy is conserved.</li>
+                                    <li>The time of collision is negligible compared to the time between collisions.</li>
+                                    <li><strong>No preferred direction</strong> of motion — all directions are equally probable (molecular chaos).</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Key Point:</strong> These assumptions define a <em>perfect ideal gas</em>. Real gases deviate — especially at high pressure and low temperature where intermolecular forces and molecular volume matter (van der Waals equation).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Law of Equipartition of Energy</h3>
+                                <p>
+                                    At thermal equilibrium, the total kinetic energy of a molecule is distributed equally among all its <strong>degrees of freedom</strong>, with each degree of freedom contributing $rac{1}{2}k_BT$ of energy.
+                                </p>
+                                <div class="formula-table-wrapper" style="margin:0.8rem 0;">
+                                    <table class="formula-table">
+                                        <thead><tr><th>Gas Type</th><th>Degrees of Freedom (f)</th><th>Total Energy per molecule</th><th>$C_v$ (molar)</th><th>$\gamma = C_p/C_v$</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Monatomic (He, Ar)</td><td>3 (translational)</td><td>$rac{3}{2}k_BT$</td><td>$rac{3}{2}R$</td><td>1.67</td></tr>
+                                            <tr><td>Diatomic (N₂, O₂) at room T</td><td>5 (3 trans + 2 rot)</td><td>$rac{5}{2}k_BT$</td><td>$rac{5}{2}R$</td><td>1.40</td></tr>
+                                            <tr><td>Diatomic (high T)</td><td>7 (+ 2 vib)</td><td>$rac{7}{2}k_BT$</td><td>$rac{7}{2}R$</td><td>1.29</td></tr>
+                                            <tr><td>Triatomic linear (CO₂)</td><td>7</td><td>$rac{7}{2}k_BT$</td><td>$rac{7}{2}R$</td><td>1.29</td></tr>
+                                            <tr><td>Triatomic non-linear (H₂O)</td><td>6</td><td>$3k_BT$</td><td>$3R$</td><td>1.33</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Exam Trap:</strong> Vibrational modes contribute <em>two</em> degrees of freedom (kinetic + potential), but they are frozen out at room temperature for most diatomic gases. Always state the temperature range when specifying $f$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Mean Free Path</h3>
+                                <p>
+                                    The <strong>mean free path</strong> $\lambda$ is the average distance a molecule travels between successive collisions. It depends on molecular size and number density:
+                                </p>
+                                $$\lambda = rac{1}{\sqrt{2}\,\pi d^2 n}$$
+                                <p>where $d$ = molecular diameter and $n = N/V$ = number density.</p>
+                                <ul class="styled-list">
+                                    <li>At STP for air: $\lambda pprox 68$ nm (much larger than molecular diameter ~0.3 nm)</li>
+                                    <li>$\lambda \propto 1/P$ at constant T (pressure decreases → fewer collisions)</li>
+                                    <li>$\lambda \propto T/P$ in general</li>
+                                    <li><strong>Knudsen number</strong> $Kn = \lambda/L$: when $Kn > 1$, flow is in the free molecular regime</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Related quantity:</strong> Mean collision frequency $z = ar{v}/\lambda = \sqrt{2}\,\pi d^2 n ar{v}$, where $ar{v}$ is the mean speed.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                The following formulas are essential for solving problems related to Kinetic Theory of Gases.
+                                Make sure to memorize these and understand when to apply each one.
+                            </p>
+
+<!-- Speed comparison SVG -->
+                            <div style="text-align:center;margin-bottom:1.2rem;">
+                                <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;width:100%;border-radius:10px;background:#fafafa;border:1px solid #e2e8f0;">
+                                    <text x="250" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Maxwell Speed Distribution — Three Characteristic Speeds</text>
+                                    <!-- Axes -->
+                                    <line x1="50" y1="140" x2="460" y2="140" stroke="#374151" stroke-width="1.5"/>
+                                    <line x1="50" y1="20"  x2="50"  y2="140" stroke="#374151" stroke-width="1.5"/>
+                                    <!-- Curve (approximate bell-skew) -->
+                                    <path d="M55,138 Q100,135 150,90 Q200,40 240,32 Q270,28 290,38 Q330,60 360,95 Q400,125 450,138" fill="none" stroke="#6366f1" stroke-width="2.5"/>
+                                    <path d="M55,138 Q100,135 150,90 Q200,40 240,32 Q270,28 290,38 Q330,60 360,95 Q400,125 450,138 L450,140 L55,140 Z" fill="rgba(99,102,241,0.08)"/>
+                                    <!-- v_mp -->
+                                    <line x1="240" y1="32" x2="240" y2="140" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+                                    <text x="220" y="155" font-size="10" fill="#ef4444" font-weight="600">v_mp</text>
+                                    <!-- v_mean -->
+                                    <line x1="268" y1="36" x2="268" y2="140" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,3"/>
+                                    <text x="252" y="165" font-size="10" fill="#f59e0b" font-weight="600">v_mean</text>
+                                    <!-- v_rms -->
+                                    <line x1="292" y1="38" x2="292" y2="140" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3"/>
+                                    <text x="280" y="175" font-size="10" fill="#10b981" font-weight="600">v_rms</text>
+                                    <!-- Axis labels -->
+                                    <text x="460" y="150" font-size="11" fill="#374151">v →</text>
+                                    <text x="34"  y="30"  font-size="11" fill="#374151">f(v)</text>
+                                    <!-- Legend -->
+                                    <text x="360" y="45" font-size="10" fill="#ef4444">v_mp = √(2RT/M)</text>
+                                    <text x="360" y="60" font-size="10" fill="#f59e0b">v_mean = √(8RT/πM)</text>
+                                    <text x="360" y="75" font-size="10" fill="#10b981">v_rms = √(3RT/M)</text>
+                                    <text x="250" y="18" text-anchor="middle" font-size="9" fill="#6b7280"></text>
+                                    <!-- Ratio note -->
+                                    <text x="250" y="95" text-anchor="middle" font-size="10" fill="#6366f1" font-weight="600">Ratio: v_mp : v_mean : v_rms = 1 : 1.128 : 1.225</text>
+                                </svg>
+                            </div>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Quantity</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Pressure of ideal gas</td><td class="formula-cell">$P = \dfrac{1}{3}\dfrac{mN}{V}\overline{v^2} = \dfrac{1}{3}
+ho\overline{v^2}$</td><td>$m$ = mass per molecule, $N$ = number</td></tr>
+                                        <tr><td>2</td><td>rms speed</td><td class="formula-cell">$v_{rms} = \sqrt{\dfrac{3RT}{M}} = \sqrt{\dfrac{3k_BT}{m}}$</td><td>$M$ = molar mass, $m$ = molecular mass</td></tr>
+                                        <tr><td>3</td><td>Mean speed</td><td class="formula-cell">$ar{v} = \sqrt{\dfrac{8RT}{\pi M}} = \sqrt{\dfrac{8k_BT}{\pi m}}$</td><td>Also called average speed</td></tr>
+                                        <tr><td>4</td><td>Most probable speed</td><td class="formula-cell">$v_{mp} = \sqrt{\dfrac{2RT}{M}} = \sqrt{\dfrac{2k_BT}{m}}$</td><td>Peak of Maxwell distribution</td></tr>
+                                        <tr><td>5</td><td>Average KE per molecule</td><td class="formula-cell">$\langle E_k 
+angle = \dfrac{3}{2}k_BT$</td><td>Independent of molecular mass</td></tr>
+                                        <tr><td>6</td><td>Internal energy (ideal gas)</td><td class="formula-cell">$U = \dfrac{f}{2}nRT$</td><td>$f$ = degrees of freedom</td></tr>
+                                        <tr><td>7</td><td>Molar specific heat at const. V</td><td class="formula-cell">$C_v = \dfrac{f}{2}R$</td><td>$C_p = C_v + R$</td></tr>
+                                        <tr><td>8</td><td>Ratio of specific heats</td><td class="formula-cell">$\gamma = \dfrac{C_p}{C_v} = 1 + \dfrac{2}{f}$</td><td>Monatomic: 5/3, Diatomic: 7/5</td></tr>
+                                        <tr><td>9</td><td>Mean free path</td><td class="formula-cell">$\lambda = \dfrac{1}{\sqrt{2}\,\pi d^2 n} = \dfrac{k_BT}{\sqrt{2}\,\pi d^2 P}$</td><td>$d$ = diameter, $n$ = number density</td></tr>
+                                        <tr><td>10</td><td>Collision frequency</td><td class="formula-cell">$z = \sqrt{2}\,\pi d^2 n ar{v}$</td><td>Collisions per second per molecule</td></tr>
+                                        <tr><td>11</td><td>Maxwell speed distribution</td><td class="formula-cell">$f(v) = 4\pi n\!\left(\dfrac{m}{2\pi k_BT}
+ight)^{3/2}\!v^2 e^{-mv^2/2k_BT}$</td><td>Number density with speed $v$</td></tr>
+                                        <tr><td>12</td><td>Viscosity of gas</td><td class="formula-cell">$\eta = \dfrac{1}{3}
+hoar{v}\lambda$</td><td>Increases with $\sqrt{T}$ (unlike liquids)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Speed Ratio to remember:</strong> $v_{mp} : ar{v} : v_{rms} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} pprox 1 : 1.128 : 1.225$. Always $v_{mp} < ar{v} < v_{rms}$.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation 1: Pressure of an Ideal Gas — $P = rac{1}{3}
+ho\overline{v^2}$</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Setup:</strong> $N$ molecules each of mass $m$ in a cubical box of side $L$. Molecule moves with velocity components $(v_x, v_y, v_z)$.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Momentum change per collision</span>
+                                        <p>A molecule with x-component $v_x$ hits the right wall and rebounds elastically:</p>
+                                        $$\Delta p = 2mv_x$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Time between successive hits on the same wall</span>
+                                        $$\Delta t = rac{2L}{v_x}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Force due to one molecule</span>
+                                        $$F_1 = rac{\Delta p}{\Delta t} = rac{2mv_x}{2L/v_x} = rac{mv_x^2}{L}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Total force on right wall from all $N$ molecules</span>
+                                        $$F = rac{m}{L}\sum_{i=1}^{N}v_{xi}^2 = rac{mN}{L}\overline{v_x^2}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5: Use isotropy $\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2} = \overline{v^2}/3$</span>
+                                        $$F = rac{mN}{L}\cdotrac{\overline{v^2}}{3}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 6: Pressure $P = F/A = F/L^2$</span>
+                                        $$oxed{P = rac{mN}{3V}\overline{v^2} = rac{1}{3}
+ho\overline{v^2}}$$
+                                    </div>
+                                    <p><strong>Hence derived. </strong>Since $PV = rac{1}{3}mN\overline{v^2} = rac{2}{3}N\cdotrac{1}{2}m\overline{v^2} = rac{2}{3}N\langle E_k
+angle$, comparing with $PV = Nk_BT$ gives $\langle E_k
+angle = rac{3}{2}k_BT$.</p>
+                                </div>
+                            </div>
+
+                            <div class="derivation-box" style="margin-top:1.5rem;">
+                                <h4 class="derivation-title">Derivation 2: Mean Free Path — $\lambda = \dfrac{1}{\sqrt{2}\,\pi d^2 n}$</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Model:</strong> A molecule of diameter $d$ sweeps a cylinder of radius $d$ as it moves. A collision occurs whenever another molecule's centre lies within this cylinder.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Volume swept per unit time</span>
+                                        <p>A molecule moving at mean speed $ar{v}$ sweeps a cylinder of cross-section $\pi d^2$ per unit time:</p>
+                                        $$	ext{Swept volume per second} = \pi d^2 ar{v}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Collision rate (relative motion correction)</span>
+                                        <p>Since other molecules also move, the effective relative speed is $\sqrt{2}ar{v}$:</p>
+                                        $$z = \sqrt{2}\,\pi d^2 n ar{v}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Mean free path</span>
+                                        $$oxed{\lambda = rac{ar{v}}{z} = rac{1}{\sqrt{2}\,\pi d^2 n} = rac{k_BT}{\sqrt{2}\,\pi d^2 P}}$$
+                                    </div>
+                                    <p><strong>Hence derived.</strong> For air at STP: $d pprox 3	imes10^{-10}$ m, $n pprox 2.7	imes10^{25}$ m⁻³ → $\lambda pprox 68$ nm.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Calculate the rms speed of nitrogen molecules (N₂) at 27°C. (Molar mass of N₂ = 28 g/mol, R = 8.314 J/mol·K)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> T = 27 + 273 = 300 K, M = 28 × 10⁻³ kg/mol, R = 8.314 J/mol·K</p>
+                                    <p><strong>Formula:</strong> $v_{rms} = \sqrt{3RT/M}$</p>
+                                    <div class="calculation-steps">
+                                        $$v_{rms} = \sqrt{rac{3 	imes 8.314 	imes 300}{28 	imes 10^{-3}}} = \sqrt{rac{7482.6}{0.028}} = \sqrt{267235} pprox 517 	ext{ m/s}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $v_{rms} pprox 517$ m/s</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The mean free path of nitrogen gas at 27°C and 1 atm pressure is 68 nm. Calculate the diameter of the nitrogen molecule. ($k_B = 1.38 	imes 10^{-23}$ J/K, 1 atm = 1.013 × 10⁵ Pa)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $\lambda = 68 	imes 10^{-9}$ m, T = 300 K, P = 1.013 × 10⁵ Pa</p>
+                                    <p><strong>Formula:</strong> $\lambda = \dfrac{k_BT}{\sqrt{2}\,\pi d^2 P}$</p>
+                                    <div class="calculation-steps">
+                                        $$d^2 = rac{k_BT}{\sqrt{2}\,\pi \lambda P} = rac{1.38	imes10^{-23} 	imes 300}{\sqrt{2}\,\pi 	imes 68	imes10^{-9} 	imes 1.013	imes10^{5}}$$
+                                        $$d^2 = rac{4.14	imes10^{-21}}{1.414 	imes 3.1416 	imes 6.888	imes10^{-3}} = rac{4.14	imes10^{-21}}{3.064	imes10^{-2}}$$
+                                        $$d^2 = 1.35	imes10^{-19} \implies d pprox 3.67	imes10^{-10} 	ext{ m} pprox 0.37 	ext{ nm}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Diameter of N₂ molecule $pprox 0.37$ nm (actual ≈ 0.37 nm ✓)</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A gas mixture contains 2 moles of oxygen (O₂) and 3 moles of argon (Ar) at temperature T. Find: (i) total internal energy of the mixture, (ii) $C_v$ of the mixture, (iii) $\gamma$ of the mixture.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Degrees of freedom:</strong> O₂ (diatomic, room T): $f = 5$; Ar (monatomic): $f = 3$</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>(i) Total internal energy:</strong></p>
+                                        $$U = U_{O_2} + U_{Ar} = rac{5}{2}n_1 RT + rac{3}{2}n_2 RT = \left(rac{5}{2}	imes2 + rac{3}{2}	imes3
+ight)RT$$
+                                        $$U = \left(5 + rac{9}{2}
+ight)RT = rac{19}{2}RT$$
+                                        <p><strong>(ii) Molar $C_v$ of mixture:</strong></p>
+                                        $$C_{v,mix} = rac{\Delta U}{\Delta T \cdot n_{total}} = rac{(19/2)R}{5} = rac{19R}{10} = 1.9R$$
+                                        <p><strong>(iii) $\gamma$ of mixture:</strong></p>
+                                        $$C_{p,mix} = C_{v,mix} + R = 1.9R + R = 2.9R$$
+                                        $$\gamma_{mix} = rac{C_p}{C_v} = rac{2.9R}{1.9R} = rac{29}{19} pprox 1.526$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answers:</strong> $U = 9.5RT$, $C_{v,mix} = 1.9R$, $\gamma_{mix} pprox 1.53$</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Understanding Kinetic Theory of Gases has numerous real-world applications across various fields:
+                            </p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🌡️</div>
+                                    <h4>Temperature & Thermometry</h4>
+                                    <p>Temperature is a direct measure of average molecular KE: $T = rac{2\langle E_k
+angle}{3k_B}$. Forms the microscopic basis of all thermometry.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Vacuum Technology</h4>
+                                    <p>Mean free path determines vacuum quality. When $\lambda > $ tube diameter, gas is in the molecular flow regime — critical for electron microscopes and thin-film deposition.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌬️</div>
+                                    <h4>Gas Diffusion & Effusion</h4>
+                                    <p>Graham's law: effusion rate $\propto 1/\sqrt{M}$. Used in isotope separation (uranium enrichment via UF₆ diffusion) and respiratory gas exchange.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🚗</div>
+                                    <h4>Internal Combustion Engines</h4>
+                                    <p>The adiabatic compression ratio and $\gamma$ of the air-fuel mixture directly determine engine efficiency via $\eta = 1 - r^{1-\gamma}$.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌦️</div>
+                                    <h4>Atmospheric Science</h4>
+                                    <p>Why H₂ and He escape Earth's atmosphere: their rms speeds (~1.9 km/s for H₂ at 300K) approach escape velocity (11.2 km/s) — a fraction exceeds it and escapes.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🏥</div>
+                                    <h4>Medical Gases & Anaesthesia</h4>
+                                    <p>Diffusion of anaesthetic gases across cell membranes, partial pressure calculations in respiratory physiology, and oxygen delivery are all governed by kinetic theory.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>Pressure: $P = rac{1}{3}
+ho\overline{v^2}$ — derived from momentum change of molecules hitting container walls.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Temperature: $\langle E_k
+angle = rac{3}{2}k_BT$ — temperature is average KE of translational motion.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Speed ordering: $v_{mp} < ar{v} < v_{rms}$ in ratio $1 : 1.128 : 1.225$. All $\propto \sqrt{T/M}$.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Equipartition: each quadratic DOF contributes $rac{1}{2}k_BT$. $\gamma = 1 + 2/f$ (monatomic 5/3, diatomic 7/5).</span></li>
+                                    <li><span class="check-icon">✓</span><span>Mean free path: $\lambda = k_BT/(\sqrt{2}\pi d^2 P)$ — increases with temperature, decreases with pressure.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Gas viscosity increases with $\sqrt{T}$ (unlike liquids) — a key kinetic theory prediction confirmed by experiment.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p><strong>Speed mnemonic:</strong> <em>"Most people run"</em> → $v_{mp}$ (Most) $< ar{v}$ (People) $< v_{rms}$ (Run).</p>
+                                <p><strong>Quick γ trick:</strong> $\gamma = (f+2)/f$. Count DOF: monatomic=3→γ=5/3; diatomic=5→γ=7/5; memorize these two.</p>
+                                <p><strong>Unit check for mean free path:</strong> $[k_BT/(\pi d^2 P)] = [J / (m^2 \cdot Pa)] = [N\cdot m/(m^2 \cdot N/m^2)] = [m]$ ✓</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is temperature related to kinetic energy and not potential energy?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In an ideal gas, molecules are assumed to have no intermolecular forces (hence no potential energy between molecules). All internal energy is kinetic. Temperature $T$ is thus directly proportional to the mean translational kinetic energy: $\langle E_k
+angle = rac{3}{2}k_BT$. In real gases and solids, potential energy also contributes to internal energy.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does gas viscosity increase with temperature while liquid viscosity decreases?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In gases, viscosity arises from momentum transfer between faster and slower layers via molecular collisions. Higher T → higher $ar{v}$ and shorter $\lambda$ (partially) but net effect is $\eta \propto \sqrt{T}$ (kinetic theory prediction). In liquids, viscosity comes from intermolecular attractive forces holding layers together — higher T breaks these bonds → lower viscosity. This difference is a classic exam question.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between $v_{rms}$, $ar{v}$, and $v_{mp}$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$v_{mp}$ (most probable speed) = speed at the peak of the Maxwell distribution $= \sqrt{2RT/M}$. $ar{v}$ (mean speed) = arithmetic average $= \sqrt{8RT/\pi M}$. $v_{rms}$ (root mean square) = $\sqrt{\langle v^2
+angle} = \sqrt{3RT/M}$. Order: $v_{mp} < ar{v} < v_{rms}$. Use $v_{rms}$ for kinetic energy calculations, $ar{v}$ for collision and transport properties, $v_{mp}$ for distribution peak.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why are vibrational degrees of freedom inactive at room temperature?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Quantum mechanics requires that energy must be absorbed in discrete quanta $\hbar\omega_{vib}$. For most diatomic molecules (like N₂, O₂), the vibrational frequency is so high that $\hbar\omega_{vib} \gg k_BT$ at room temperature — there is not enough thermal energy to excite vibrations. At high temperatures (above ~1000K for N₂), vibrational modes become active and $\gamma$ decreases from 7/5 toward 9/7.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Common mistakes in Kinetic Theory numericals?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <ul>
+                                            <li><strong>Not converting temperature to Kelvin</strong> — always T = °C + 273.</li>
+                                            <li><strong>Using g/mol instead of kg/mol</strong> for molar mass M in SI formulas.</li>
+                                            <li><strong>Forgetting √2 in mean free path</strong> formula (due to relative velocity correction).</li>
+                                            <li><strong>Confusing $f$ (DOF) for a mixture</strong> — compute energy separately for each component.</li>
+                                            <li><strong>Using wrong speed formula</strong> — $v_{rms}$ for energy, $ar{v}$ for transport properties.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with 20 MCQs based on Unit 5 Thermodynamics topics. Check your understanding and identify areas for improvement.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-5" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A gas is at temperature \(T\) with molecular mass \(m\). Find the ratio of the mean square speed of the molecules to the speed of sound in the same gas at the same temperature.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(v_{rms} = \sqrt{3RT/M}\) and \(v_{sound} = \sqrt{\gamma RT/M}\). Ratio = \(\sqrt{3/\gamma}\). For a monoatomic gas \(\gamma = 5/3\), ratio = \(\sqrt{9/5} = 1.34\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] At a given temperature, what fraction of gas molecules have speeds greater than the most probable speed \(v_p\)?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Integrate the Maxwell distribution from \(v_p\) to \(\infty\): \(\text{erfc}(1) + 2 e^{-1}/\sqrt{\pi} \approx 0.572\). Roughly 57% of molecules move faster than the most probable speed; \(v_{rms} > \bar{v} > v_p\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The pressure of a gas is \(10^5\) Pa and its density is \(1.2\) kg/m³. Find \(v_{rms}\).</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(P = \frac{1}{3}\rho \overline{v^2} \implies v_{rms} = \sqrt{3P/\rho} = \sqrt{3 \times 10^5/1.2} \approx 500\) m/s.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] State and explain the two basic assumptions of the kinetic theory of gases that lead to the derivation of \(PV = \frac{1}{3}Nm\overline{v^2}\).</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>(1) Negligible molecular volume and no intermolecular forces except during elastic collisions. (2) Molecules in random motion with an isotropic distribution of velocities — pressure arises from momentum transfer in elastic collisions with the walls. Also assume large \(N\) and Newton's laws apply to each molecule.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Pressure: P = (1/3) rho vrms^2 = nkBT/V</li>
+                                        <li>Mean free path: lambda = 1/(sqrt(2) pi d^2 n)</li>
+                                        <li>Degree of freedom: monoatomic=3, diatomic=5, polyatomic=6</li>
+                                        <li>Cv = (f/2)R, Cp = Cv + R = (f/2 + 1)R</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Derive pressure from kinetic theory</li>
+                                        <li>TRB 2020: Mean free path calculation</li>
+                                        <li>TRB 2018: Cv and Cp for different gases</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>f/2 rule</h4>
+                                    <p>Cv = (f/2)R. Monoatomic: 3R/2. Diatomic: 5R/2. Easy to remember</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Cp = Cv + R</h4>
+                                    <p>Always: Cp = Cv + R for ideal gas (Mayer's relation)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$P = \frac{1}{3}\rho v_{rms}^2$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\lambda = \frac{1}{\sqrt{2}\pi d^2 n}$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$C_V = \frac{f}{2}R$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            
+                            <a href="laws-of-thermodynamics.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Laws of Thermodynamics</span>
+                            </a>
+                            <a href="thermodynamic-potentials.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Thermodynamic Potentials</span>
+                            </a>
+                            <a href="carnot-cycle.html" class="related-topic-card">
+                                <span class="related-icon">📙</span>
+                                <span class="related-title">Carnot Cycle</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                
+            <a href="laws-of-thermodynamics.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🌡️</span>
+                <span class="sidebar-topic-name">Laws of Thermodynamics</span>
+            </a>
+        
+            <a href="thermodynamic-potentials.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">⚡</span>
+                <span class="sidebar-topic-name">Thermodynamic Potentials</span>
+            </a>
+        
+            <a href="carnot-cycle.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔄</span>
+                <span class="sidebar-topic-name">Carnot Cycle</span>
+            </a>
+        
+            <a href="entropy.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">S</span>
+                <span class="sidebar-topic-name">Entropy</span>
+            </a>
+        
+            <a href="maxwell-distribution.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">📈</span>
+                <span class="sidebar-topic-name">Maxwell Distribution</span>
+            </a>
+        
+            <a href="bose-einstein-statistics.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔵</span>
+                <span class="sidebar-topic-name">Bose-Einstein Statistics</span>
+            </a>
+        
+            <a href="fermi-dirac-statistics.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔴</span>
+                <span class="sidebar-topic-name">Fermi-Dirac Statistics</span>
+            </a>
+        
+            <a href="kinetic-theory.html" class="sidebar-topic-card active">
+                <span class="sidebar-topic-icon">💨</span>
+                <span class="sidebar-topic-name">Kinetic Theory of Gases</span>
+            </a>
+        
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

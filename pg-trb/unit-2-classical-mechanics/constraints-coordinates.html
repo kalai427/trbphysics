@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Constraints & Generalized Coordinates — High-Yield PG TRB Physics Coaching Module. Holonomic/Non-holonomic constraints, D'Alembert's principle, Virtual Work, DOF shortcuts, PYQs and MCQs.">
+    <meta name="keywords" content="Constraints, Generalized Coordinates, Holonomic, Non-holonomic, Scleronomic, Rheonomic, D'Alembert Principle, Virtual Work, TRB Physics, Classical Mechanics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Constraints &amp; Generalized Coordinates — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-2-classical-mechanics/constraints-coordinates.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit II: Classical Mechanics</a></li>
+                <li class="current" aria-current="page">Constraints &amp; Generalized Coordinates</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #7c3aed;">
+                        <img class="topic-banner" src="images/banner-constraints-coordinates.svg" alt="Constraints & Generalized Coordinates topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit II Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Constraints, Generalized Coordinates &amp; D'Alembert's Principle</h1>
+                        <p class="topic-intro">
+                            Master the core foundation of Lagrangian mechanics for PG TRB Physics: rigorous constraint classification, rapid degrees of freedom counting formulas, the Principle of Virtual Work, and D'Alembert's Principle with past exam drills.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Concept &amp; Speed</div>
+                                    <div class="coaching-meta-lbl">Question Nature</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 30 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Foundation</span>
+                            <span class="tag">Constraint Classification</span>
+                            <span class="tag">DOF Formula</span>
+                            <span class="tag">D'Alembert Principle</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#constraints-class">1. Classification of Constraints (Master Table &amp; Flowchart)</a></li>
+                            <li><a href="#dof-rules">2. Degrees of Freedom ($f = 3N - k$) &amp; Standard Systems</a></li>
+                            <li><a href="#gen-coordinates">3. Generalized Coordinates, Velocities &amp; Generalized Forces</a></li>
+                            <li><a href="#virtual-work">4. Principle of Virtual Work &amp; D'Alembert's Principle</a></li>
+                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: CONSTRAINTS CLASSIFICATION ================= -->
+                    <section class="content-section" id="constraints-class">
+                        <h2 class="section-heading"><span class="section-number">1</span>Classification of Constraints (Master Table &amp; Flowchart)</h2>
+                        <div class="section-content">
+                            <p>
+                                A <strong>constraint</strong> is any geometric or kinematic limitation imposed on the positions, velocities, or motion of particles in a dynamical system.
+                            </p>
+
+                            <!-- Physics Diagram Card: Virtual Displacement & Constraints -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <!-- Gradient Definitions -->
+                                    <defs>
+                                        <linearGradient id="surfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#e0e7ff"/>
+                                            <stop offset="100%" stop-color="#c7d2fe"/>
+                                        </linearGradient>
+                                        <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/>
+                                        </marker>
+                                        <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L8,3 z" fill="#2563eb"/>
+                                        </marker>
+                                        <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Constraint Surface -->
+                                    <path d="M 80 180 Q 240 100 440 150 T 700 130 L 700 230 L 80 230 Z" fill="url(#surfGrad)" opacity="0.6"/>
+                                    <path d="M 80 180 Q 240 100 440 150 T 700 130" fill="none" stroke="#4f46e5" stroke-width="3" stroke-dasharray="2,2"/>
+                                    <text x="540" y="165" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4338ca">Constraint Surface f(r, t) = 0</text>
+
+                                    <!-- Particle Point -->
+                                    <circle cx="340" cy="132" r="8" fill="#1e1b4b" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="315" y="120" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e1b4b">Particle m</text>
+
+                                    <!-- Tangent / Virtual Displacement (delta r) -->
+                                    <line x1="340" y1="132" x2="480" y2="155" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+                                    <text x="440" y="190" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Virtual Displacement &delta;r (&delta;t = 0)</text>
+
+                                    <!-- Real Displacement (dr) -->
+                                    <line x1="340" y1="132" x2="450" y2="70" stroke="#7c3aed" stroke-width="3" stroke-dasharray="4,4" marker-end="url(#arrowPurple)"/>
+                                    <text x="420" y="55" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">Real Displacement dr (dt &gt; 0)</text>
+
+                                    <!-- Normal Constraint Force (R) -->
+                                    <line x1="340" y1="132" x2="290" y2="30" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+                                    <text x="180" y="35" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#b91c1c">Constraint Force R &perp; &delta;r</text>
+
+                                    <!-- Right Angle Symbol -->
+                                    <path d="M 330 114 L 342 121 L 352 138" fill="none" stroke="#dc2626" stroke-width="2"/>
+                                    <circle cx="340" cy="124" r="2" fill="#dc2626"/>
+
+                                    <!-- Key Takeaway Badge -->
+                                    <rect x="50" y="25" width="160" height="50" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <text x="60" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#059669">&#10004; Principle of Virtual Work:</text>
+                                    <text x="75" y="65" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">&sum; R&bull;&delta;r = 0</text>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 1.1:</strong> Orthogonality of Constraint Force $\mathbf{R}_i$ and Virtual Displacement $\delta\mathbf{r}_i$ ($\delta t = 0$). Since constraint forces do zero virtual work ($\mathbf{R}_i \cdot \delta\mathbf{r}_i = 0$), D'Alembert's principle eliminates unknown constraint forces entirely.
+                                </div>
+                            </div>
+                            <p>
+                                Constraints are classified along three independent axes:
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Type of Constraint</th>
+                                            <th>Mathematical Definition</th>
+                                            <th>Key Physical Examples for TRB</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Holonomic</strong></td>
+                                            <td>Expressible as algebraic relation involving coordinates and time only: $f(\mathbf{r}_1, \dots, \mathbf{r}_N, t) = 0$</td>
+                                            <td>• Rigid body ($|\mathbf{r}_i - \mathbf{r}_j| = c_{ij}$)<br>• Simple pendulum bob ($r = l$)<br>• Bead sliding on a fixed wire ($y = f(x)$)<br>• Pure rolling along a 1D line ($x = R\theta$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Non-holonomic</strong></td>
+                                            <td>Cannot be integrated into coordinate relations; contains non-integrable velocity differentials $\sum a_j dq_j + a_t dt = 0$ or inequalities</td>
+                                            <td>• Gas molecules in a container ($r \le R$ or $V \le V_0$)<br>• Rolling without slipping of a sphere/disk on a 2D plane<br>• Particle sliding off a spherical dome under gravity</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Scleronomic</strong></td>
+                                            <td>Constraint equation does <strong>NOT contain explicit time</strong> $t$: $f(\mathbf{r}_1, \dots, \mathbf{r}_N) = 0$ (Stationary constraints)</td>
+                                            <td>• Simple pendulum with fixed length $l$<br>• Rigid body rotating about fixed axis<br>• Bead on stationary wire</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Rheonomic</strong></td>
+                                            <td>Constraint equation <strong>contains explicit time</strong> $t$: $f(\mathbf{r}_1, \dots, \mathbf{r}_N, t) = 0$ (Time-dependent constraints)</td>
+                                            <td>• Pendulum with length varying with time $l = l_0 + \alpha t$<br>• Bead on a rotating wire loop ($\theta = \omega t$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Conservative / Bilateral</strong></td>
+                                            <td>Forces of constraint do no virtual work; equations are strict equalities ($f=0$).</td>
+                                            <td>• Rigid rod, inextensible string, smooth surfaces.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">10-Second Constraint Classifier</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Test 1 (Holonomic vs Non-holonomic):</strong> Is there an inequality ($\le, \ge$) or non-integrable velocity component? $\implies$ <strong>Non-holonomic</strong>. Can it be written as $f(x,y,z)=0$? $\implies$ <strong>Holonomic</strong>.</li>
+                                    <li><strong>Test 2 (Scleronomic vs Rheonomic):</strong> Is the constraint boundary moving or rotating at specified speed ($\omega t, v t$)? $\implies$ <strong>Rheonomic</strong>. If stationary $\implies$ <strong>Scleronomic</strong>.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 1</span>
+                                    <h4 class="trap-title">Rolling Without Slipping: 1D Line vs 2D Plane</h4>
+                                </div>
+                                <p style="margin: 0; font-weight: 600; color: #991b1b;">
+                                    • Rolling without slipping along a straight line/track is <strong>HOLONOMIC</strong> ($x - R\theta = 0 \implies$ easily integrated).<br>
+                                    • Rolling without slipping on a 2D flat plane is <strong>NON-HOLONOMIC</strong> (the constraint on orientations $dx = R\sin\phi\,d\theta, dy = -R\cos\phi\,d\theta$ cannot be integrated into a single coordinate relation).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: DEGREES OF FREEDOM ================= -->
+                    <section class="content-section" id="dof-rules">
+                        <h2 class="section-heading"><span class="section-number">2</span>Degrees of Freedom ($f = 3N - k$) &amp; Standard Systems</h2>
+                        <div class="section-content">
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Degrees of Freedom Calculation Formula</h4>
+                                </div>
+                                <p>
+                                    The minimum number of independent coordinates required to completely specify the configuration of a system of $N$ particles with $k$ independent holonomic constraints is:
+                                </p>
+                                $$\boxed{f = 3N - k}$$
+                            </div>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Mechanical System</th>
+                                            <th>Number of Particles ($N$)</th>
+                                            <th>Constraint Equations ($k$)</th>
+                                            <th>Degrees of Freedom ($f$)</th>
+                                            <th>Independent Coordinates</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Free particle in 3D Space</strong></td>
+                                            <td>$N = 1$</td>
+                                            <td>$k = 0$</td>
+                                            <td>$\mathbf{f = 3}$</td>
+                                            <td>$x, y, z$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Particle constrained to a surface $g(x,y,z)=0$</strong></td>
+                                            <td>$N = 1$</td>
+                                            <td>$k = 1$</td>
+                                            <td>$\mathbf{f = 2}$</td>
+                                            <td>$u, v$ (Gaussian surface coords)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Particle constrained to a curve/wire</strong></td>
+                                            <td>$N = 1$</td>
+                                            <td>$k = 2$</td>
+                                            <td>$\mathbf{f = 1}$</td>
+                                            <td>Arc length $s$ or position $x$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Simple Pendulum (Planar)</strong></td>
+                                            <td>$N = 1$</td>
+                                            <td>$k = 2$ ($z=0$ and $x^2+y^2=l^2$)</td>
+                                            <td>$\mathbf{f = 1}$</td>
+                                            <td>Angular displacement $\theta$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Spherical Pendulum (3D)</strong></td>
+                                            <td>$N = 1$</td>
+                                            <td>$k = 1$ ($x^2+y^2+z^2=l^2$)</td>
+                                            <td>$\mathbf{f = 2}$</td>
+                                            <td>$\theta, \phi$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Double Pendulum (Planar)</strong></td>
+                                            <td>$N = 2$</td>
+                                            <td>$k = 4$ (2 planar + 2 fixed lengths)</td>
+                                            <td>$\mathbf{f = 2}$</td>
+                                            <td>$\theta_1, \theta_2$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Rigid Body in 2D Plane</strong></td>
+                                            <td>$N \ge 3$</td>
+                                            <td>Fixed interparticle distances in plane</td>
+                                            <td>$\mathbf{f = 3}$</td>
+                                            <td>2 translation ($x, y$) + 1 rotation ($\theta$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Rigid Body in 3D Space</strong></td>
+                                            <td>$N \ge 3$</td>
+                                            <td>Fixed interparticle distances in 3D</td>
+                                            <td>$\mathbf{f = 6}$</td>
+                                            <td>3 translation ($x,y,z$) + 3 Euler angles ($\phi,\theta,\psi$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Linear Triatomic Molecule ($CO_2$)</strong></td>
+                                            <td>$N = 3$</td>
+                                            <td>2 bond lengths + 1 collinearity ($k=4$)</td>
+                                            <td>$\mathbf{f = 3N-k = 5}$</td>
+                                            <td>3 translation + 2 rotation ($3N-5=4$ normal vibration modes)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Non-linear Triatomic Molecule ($H_2O$)</strong></td>
+                                            <td>$N = 3$</td>
+                                            <td>3 distance constraints ($k=3$)</td>
+                                            <td>$\mathbf{f = 6}$</td>
+                                            <td>3 translation + 3 rotation ($3N-6=3$ vibration modes)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: GENERALIZED COORDINATES ================= -->
+                    <section class="content-section" id="gen-coordinates">
+                        <h2 class="section-heading"><span class="section-number">3</span>Generalized Coordinates, Velocities &amp; Generalized Forces</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.1 Transformation Equations &amp; Generalized Velocity</h3>
+                                <p>
+                                    Any set of $f$ independent quantities $q_1, q_2, \dots, q_f$ that completely describe the configuration of a system are called <strong>generalized coordinates</strong>.
+                                    The position vectors of the particles are expressed as:
+                                    $$\mathbf{r}_i = \mathbf{r}_i(q_1, q_2, \dots, q_f, t) \quad (i=1, 2, \dots, N)$$
+                                    The <strong>generalized velocity</strong> $\dot{q}_j$ is the time derivative of $q_j$. The actual velocity $\mathbf{v}_i = \dot{\mathbf{r}}_i$ is:
+                                    $$\mathbf{v}_i = \sum_{j=1}^f \frac{\partial \mathbf{r}_i}{\partial q_j}\dot{q}_j + \frac{\partial \mathbf{r}_i}{\partial t}$$
+                                </p>
+                                <p><strong>Key Mathematical Relations for TRB:</strong></p>
+                                <ul class="styled-list">
+                                    <li><strong>Cancellation of Dots:</strong> $\frac{\partial \mathbf{v}_i}{\partial \dot{q}_j} = \frac{\partial \mathbf{r}_i}{\partial q_j}$</li>
+                                    <li><strong>Time Derivative Relation:</strong> $\frac{d}{dt}\left(\frac{\partial \mathbf{r}_i}{\partial q_j}\right) = \frac{\partial \mathbf{v}_i}{\partial q_j}$</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.2 Generalized Force</h3>
+                                <p>
+                                    The <strong>generalized force</strong> $Q_j$ corresponding to the generalized coordinate $q_j$ is defined from the virtual work $\delta W = \sum_j Q_j \delta q_j$:
+                                </p>
+                                $$\boxed{Q_j = \sum_{i=1}^N \mathbf{F}_i \cdot \frac{\partial \mathbf{r}_i}{\partial q_j}}$$
+                                <ul class="styled-list">
+                                    <li>If $q_j$ has dimensions of length $\implies Q_j$ has dimensions of <strong>Force (N)</strong>.</li>
+                                    <li>If $q_j$ has dimensions of angle ($\theta$) $\implies Q_j$ has dimensions of <strong>Torque ($\text{N}\cdot\text{m}$)</strong>.</li>
+                                    <li>For a conservative force field ($\mathbf{F}_i = -\nabla_i V$):
+                                    $$Q_j = -\frac{\partial V}{\partial q_j}$$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: VIRTUAL WORK & D'ALEMBERT ================= -->
+                    <section class="content-section" id="virtual-work">
+                        <h2 class="section-heading"><span class="section-number">4</span>Principle of Virtual Work &amp; D'Alembert's Principle</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.1 Principle of Virtual Work (Statics)</h3>
+                                <p>
+                                    A <strong>virtual displacement</strong> $\delta \mathbf{r}_i$ is an infinitesimal, arbitrary displacement of the system consistent with the forces and constraints imposed on the system at a <strong>given instant of time</strong> ($\delta t = 0$).
+                                </p>
+                                <p>
+                                    <strong>Principle of Virtual Work:</strong> A mechanical system with workless constraints is in static equilibrium if and only if the total virtual work done by the applied external forces is zero:
+                                </p>
+                                $$\boxed{\delta W = \sum_{i=1}^N \mathbf{F}_i^{(a)} \cdot \delta \mathbf{r}_i = 0 \iff Q_j = 0 \quad (\forall j=1,\dots,f)}$$
+                            </div>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">D'Alembert's Principle (Dynamics to Statics)</h4>
+                                </div>
+                                <p>
+                                    By writing Newton's equation as $\mathbf{F}_i^{(a)} + \mathbf{f}_i - \dot{\mathbf{p}}_i = 0$ (where $-\dot{\mathbf{p}}_i$ is the reversed effective force or inertia force), and recognizing that work done by constraint forces $\mathbf{f}_i$ under virtual displacement is zero ($\sum \mathbf{f}_i \cdot \delta \mathbf{r}_i = 0$), D'Alembert established:
+                                </p>
+                                $$\boxed{\sum_{i=1}^N \left(\mathbf{F}_i^{(a)} - \dot{\mathbf{p}}_i\right) \cdot \delta \mathbf{r}_i = 0}$$
+                                <p>
+                                    <strong>Significance:</strong> D'Alembert's principle completely eliminates the unknown forces of constraint from the equations of motion! It is the foundational cornerstone from which the <strong>Euler-Lagrange equations</strong> are directly derived.
+                                </p>
+                            </div>
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 2</span>
+                                    <h4 class="trap-title">Virtual Displacement ($\delta \mathbf{r}$) vs Real Displacement ($d\mathbf{r}$)</h4>
+                                </div>
+                                <p style="margin:0; font-weight: 600; color: #991b1b;">
+                                    • Real displacement occurs during time interval $dt$: $d\mathbf{r}_i = \sum_j \frac{\partial \mathbf{r}_i}{\partial q_j}dq_j + \frac{\partial \mathbf{r}_i}{\partial t}dt$.<br>
+                                    • Virtual displacement occurs at <strong>frozen time $\delta t = 0$</strong>: $\delta \mathbf{r}_i = \sum_j \frac{\partial \mathbf{r}_i}{\partial q_j}\delta q_j$.<br>
+                                    • For scleronomic (time-independent) systems, virtual and real displacements coincide if $dt=0$. For rheonomic systems, they are strictly different!
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2019</span>
+                                    <span class="pyq-topic-tag">Constraints Classification</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. The constraint in the case of a simple pendulum with a rigid rod of fixed length $l$ suspended from a stationary point is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) Holonomic and Scleronomic</div>
+                                        <div class="pyq-option-item">(B) Holonomic and Rheonomic</div>
+                                        <div class="pyq-option-item">(C) Non-holonomic and Scleronomic</div>
+                                        <div class="pyq-option-item">(D) Non-holonomic and Rheonomic</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Textbook Method</span>
+                                            <p>1. The position of bob satisfies $x^2 + y^2 + z^2 - l^2 = 0$.</p>
+                                            <p>2. Since this is an algebraic equation of coordinates only without derivatives $\implies$ Holonomic.</p>
+                                            <p>3. The equation does not contain explicit time $t$ ($\frac{\partial f}{\partial t} = 0$) $\implies$ Scleronomic.</p>
+                                            <p>4. Result: Holonomic and Scleronomic.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Coaching Hack</span>
+                                            <p>• Fixed length rod $\implies$ Equality relation $\implies$ Holonomic.</p>
+                                            <p>• Stationary suspension point $\implies$ Time-independent $\implies$ Scleronomic.</p>
+                                            <p>• Instant match: Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Degrees of Freedom</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. A rigid body consisting of $N$ particles moving freely in 3-dimensional space possesses how many degrees of freedom?
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $3N$</div>
+                                        <div class="pyq-option-item">(B) $3N - 6$</div>
+                                        <div class="pyq-option-item correct">(C) $6$</div>
+                                        <div class="pyq-option-item">(D) $3$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Method</span>
+                                            <p>1. Free particles have $3N$ degrees of freedom.</p>
+                                            <p>2. Internal constraints fix all inter-particle distances $r_{ij} = c_{ij}$, leaving only 3 independent translation coordinates for the center of mass $(X, Y, Z)$ and 3 independent rotational orientation angles (Euler angles $\phi, \theta, \psi$).</p>
+                                            <p>3. Total degrees of freedom $= 3 + 3 = 6$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Memory Result</span>
+                                            <p>• Any 3D rigid body has exactly <strong>6 degrees of freedom</strong> (3 translation + 3 rotation), regardless of how large $N$ is!</p>
+                                            <p>• Instant Answer: Option (C).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012 / Poly TRB</span>
+                                    <span class="pyq-topic-tag">D'Alembert's Principle</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. D'Alembert's Principle is mathematically expressed as:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) $\sum_i (\mathbf{F}_i^{(a)} - \dot{\mathbf{p}}_i)\cdot \delta\mathbf{r}_i = 0$</div>
+                                        <div class="pyq-option-item">(B) $\sum_i (\mathbf{F}_i^{(a)} + \dot{\mathbf{p}}_i)\cdot d\mathbf{r}_i = 0$</div>
+                                        <div class="pyq-option-item">(C) $\sum_i \mathbf{F}_i^{(a)}\cdot \delta\mathbf{r}_i = 0$</div>
+                                        <div class="pyq-option-item">(D) $\sum_i \dot{\mathbf{p}}_i\cdot \delta\mathbf{r}_i = 0$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Concept</span>
+                                            <p>D'Alembert combined Newton's Second Law ($\mathbf{F}_i^{(a)} + \mathbf{f}_i - \dot{\mathbf{p}}_i = 0$) with the workless constraint condition ($\sum \mathbf{f}_i \cdot \delta \mathbf{r}_i = 0$) under virtual displacement $\delta \mathbf{r}_i$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Exam Match</span>
+                                            <p>• Must involve applied force $\mathbf{F}_i^{(a)}$ MINUS inertia force $\dot{\mathbf{p}}_i$ multiplied by virtual displacement $\delta \mathbf{r}_i$.</p>
+                                            <p>• Correct: Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formula &amp; Constraint Recognition (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> A bead sliding on a uniformly rotating wire hoop of radius $R$ in a horizontal plane is an example of:</p>
+                                            <p>(A) Holonomic and Scleronomic &nbsp;&nbsp; (B) Holonomic and Rheonomic &nbsp;&nbsp; (C) Non-holonomic and Rheonomic &nbsp;&nbsp; (D) Non-holonomic and Scleronomic</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Holonomic and Rheonomic</strong><br>The constraint equation is $\theta = \omega t$ (or $x\sin\omega t - y\cos\omega t = 0$). It is an algebraic relation (Holonomic) containing explicit time $t$ (Rheonomic).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> The condition for a virtual displacement $\delta \mathbf{r}$ is that it occurs at:</p>
+                                            <p>(A) Constant velocity &nbsp;&nbsp; (B) Constant acceleration &nbsp;&nbsp; (C) Frozen instant of time ($\delta t = 0$) &nbsp;&nbsp; (D) Infinite time interval</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Frozen instant of time ($\delta t = 0$)</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> A double pendulum moving in a vertical plane has how many degrees of freedom?</p>
+                                            <p>(A) 1 &nbsp;&nbsp; (B) 2 &nbsp;&nbsp; (C) 4 &nbsp;&nbsp; (D) 6</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) 2</strong><br>Two bobs moving in a plane: $N=2$. Constraints: 2 in-plane ($z_1=0, z_2=0$) + 2 length constraints ($l_1, l_2$) $\implies k=4$. $f = 3(2)-4 = 2$ (angles $\theta_1, \theta_2$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> If the generalized coordinate $q_j$ is an angle, the corresponding generalized force $Q_j$ has dimensions of:</p>
+                                            <p>(A) Force &nbsp;&nbsp; (B) Energy &nbsp;&nbsp; (C) Torque &nbsp;&nbsp; (D) Power</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Torque</strong><br>$\delta W = Q_j \delta q_j \implies [Q_j] = \frac{[\text{Work}]}{[\text{Angle}]} = \frac{\text{Joules}}{\text{radian}} = \text{N}\cdot\text{m}$ (Torque).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> Which of the following is a non-holonomic constraint?</p>
+                                            <p>(A) Simple pendulum &nbsp;&nbsp; (B) Rigid body &nbsp;&nbsp; (C) Gas molecules enclosed in a spherical vessel &nbsp;&nbsp; (D) Bead on a parabola</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Gas molecules enclosed in a spherical vessel</strong><br>The boundary is expressed as an inequality $r \le R$, which cannot be reduced to an algebraic equality.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: DOF Calculations &amp; System Modeling (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 45s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A linear triatomic molecule (such as $CO_2$) in 3D space has how many vibrational normal modes?</p>
+                                            <p>(A) 3 &nbsp;&nbsp; (B) 4 &nbsp;&nbsp; (C) 5 &nbsp;&nbsp; (D) 6</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) 4</strong><br>For any linear molecule of $N$ atoms: Total degrees of freedom $= 3N$. Translational $= 3$, Rotational $= 2$. Vibrational modes $= 3N - 5 = 3(3) - 5 = 4$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> A non-linear triatomic molecule (such as $H_2O$) has how many vibrational normal modes?</p>
+                                            <p>(A) 3 &nbsp;&nbsp; (B) 4 &nbsp;&nbsp; (C) 6 &nbsp;&nbsp; (D) 9</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) 3</strong><br>For non-linear molecule: Vibrational modes $= 3N - 6 = 3(3) - 6 = 3$ (symmetric stretch, asymmetric stretch, bending).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> A bead of mass $m$ is constrained to move on the surface of a cone $z = c\sqrt{x^2+y^2}$ under gravity. The number of degrees of freedom is:</p>
+                                            <p>(A) 1 &nbsp;&nbsp; (B) 2 &nbsp;&nbsp; (C) 3 &nbsp;&nbsp; (D) 4</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) 2</strong><br>$N=1$ particle in 3D $\implies 3N=3$. Single surface constraint equation $k=1$. $f = 3 - 1 = 2$ (convenient coordinates: distance along cone $r$ and azimuth $\theta$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> The relation $\frac{\partial \mathbf{v}_i}{\partial \dot{q}_j} = \frac{\partial \mathbf{r}_i}{\partial q_j}$ is known as:</p>
+                                            <p>(A) D'Alembert's equality &nbsp;&nbsp; (B) Cancellation of dots &nbsp;&nbsp; (C) Hamilton's identity &nbsp;&nbsp; (D) Virial relation</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Cancellation of dots</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> A cylinder of radius $R$ rolls without slipping down a stationary inclined plane. The system has how many degrees of freedom?</p>
+                                            <p>(A) 1 &nbsp;&nbsp; (B) 2 &nbsp;&nbsp; (C) 3 &nbsp;&nbsp; (D) 6</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) 1</strong><br>Pure rolling in 1D along the incline gives the holonomic relation $x = R\theta$. Translation and rotation are coupled, leaving exactly 1 independent degree of freedom ($x$ or $\theta$).</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Assertion-Reason &amp; Conceptual Traps (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> D'Alembert's principle eliminates unknown constraint forces from dynamic equations of motion.<br>
+                                            <strong>Reason (R):</strong> The virtual work done by the forces of holonomic workless constraints is identically zero for any virtual displacement.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> Rolling without slipping on a horizontal plane is a non-holonomic constraint.<br>
+                                            <strong>Reason (R):</strong> The differential relations between linear and angular coordinates cannot be integrated into algebraic relations without knowing the entire past trajectory.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> Match List-I (Physical System) with List-II (Degrees of Freedom):<br>
+                                            <table style="width:100%; font-size:0.9rem; margin-top:8px;">
+                                                <tr><td><strong>List-I</strong></td><td><strong>List-II</strong></td></tr>
+                                                <tr><td>a. Planar simple pendulum</td><td>1. $f = 6$</td></tr>
+                                                <tr><td>b. Spherical pendulum in 3D</td><td>2. $f = 1$</td></tr>
+                                                <tr><td>c. Planar double pendulum</td><td>3. $f = 2$</td></tr>
+                                                <tr><td>d. Free rigid body in 3D space</td><td>4. $f = 2$</td></tr>
+                                            </table>
+                                            </p>
+                                            <p>(A) a-2, b-3, c-4, d-1 &nbsp;&nbsp; (B) a-1, b-2, c-3, d-4 &nbsp;&nbsp; (C) a-2, b-1, c-4, d-3 &nbsp;&nbsp; (D) a-3, b-4, c-2, d-1</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) a-2, b-3, c-4, d-1</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> For a rheonomic constraint $f(\mathbf{r}, t) = 0$, which of the following is true regarding virtual displacement $\delta \mathbf{r}$ and real displacement $d\mathbf{r}$?</p>
+                                            <p>(A) $\delta \mathbf{r} = d\mathbf{r}$ always<br>
+                                               (B) $\delta \mathbf{r} \neq d\mathbf{r}$ because $d\mathbf{r}$ includes $\frac{\partial \mathbf{r}}{\partial t}dt$ while $\delta \mathbf{r}$ assumes $\delta t = 0$<br>
+                                               (C) $\delta \mathbf{r}$ is always perpendicular to $d\mathbf{r}$<br>
+                                               (D) $\delta \mathbf{r}$ is zero for all rheonomic systems</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B)</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> A particle is moving on the surface of an expanding sphere $x^2 + y^2 + z^2 = R_0^2 e^{2\alpha t}$. This constraint is:</p>
+                                            <p>(A) Holonomic and Scleronomic &nbsp;&nbsp; (B) Holonomic and Rheonomic &nbsp;&nbsp; (C) Non-holonomic and Rheonomic &nbsp;&nbsp; (D) Non-holonomic and Scleronomic</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Holonomic and Rheonomic</strong><br>It is an algebraic equality in coordinates (Holonomic) containing explicit time dependence $e^{2\alpha t}$ (Rheonomic).</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">CONSTRAINTS &amp; GENERALIZED COORDINATES — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Concept</th>
+                                                <th>Key Formula / Condition</th>
+                                                <th>TRB Exam Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Holonomic</strong></td>
+                                                <td>$f(\mathbf{r}_1, \dots, \mathbf{r}_N, t) = 0$</td>
+                                                <td>Algebraic equality; can be used to eliminate coordinates</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Non-holonomic</strong></td>
+                                                <td>Non-integrable differential or inequality $f \le 0$</td>
+                                                <td>Gas container, 2D rolling sphere, sliding off dome</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Scleronomic vs Rheonomic</strong></td>
+                                                <td>$\frac{\partial f}{\partial t} = 0$ (Sclero) vs $\frac{\partial f}{\partial t} \neq 0$ (Rheo)</td>
+                                                <td>Stationary boundary vs moving/rotating boundary</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Degrees of Freedom</strong></td>
+                                                <td>$f = 3N - k$</td>
+                                                <td>$N$ particles, $k$ independent holonomic constraints</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Rigid Body DOF</strong></td>
+                                                <td>2D Plane: $f = 3$; 3D Space: $f = 6$</td>
+                                                <td>3 translation + 3 Euler angles ($\phi, \theta, \psi$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Linear Molecule</strong></td>
+                                                <td>$f_{\text{vib}} = 3N - 5$</td>
+                                                <td>$CO_2$ ($N=3$) has $3(3)-5 = 4$ vibrational modes</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Non-linear Molecule</strong></td>
+                                                <td>$f_{\text{vib}} = 3N - 6$</td>
+                                                <td>$H_2O$ ($N=3$) has $3(3)-6 = 3$ vibrational modes</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Virtual Displacement</strong></td>
+                                                <td>$\delta t = 0 \implies \delta \mathbf{r}_i = \sum_j \frac{\partial \mathbf{r}_i}{\partial q_j}\delta q_j$</td>
+                                                <td>Occurs at a frozen instant of time</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Principle of Virtual Work</strong></td>
+                                                <td>$\sum_i \mathbf{F}_i^{(a)} \cdot \delta \mathbf{r}_i = 0 \iff Q_j = 0$</td>
+                                                <td>Static equilibrium condition</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>D'Alembert's Principle</strong></td>
+                                                <td>$\sum_i (\mathbf{F}_i^{(a)} - \dot{\mathbf{p}}_i)\cdot \delta\mathbf{r}_i = 0$</td>
+                                                <td>Transforms dynamics into statics; eliminates constraint forces</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Cancellation of Dots</strong></td>
+                                                <td>$\frac{\partial \mathbf{v}_i}{\partial \dot{q}_j} = \frac{\partial \mathbf{r}_i}{\partial q_j}$</td>
+                                                <td>Essential identity used in Euler-Lagrange derivation</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit II Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="constraints-coordinates.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">🔗</span>
+                                <span class="sidebar-topic-name">Constraints &amp; Coordinates</span>
+                            </a>
+                            <a href="conservation-laws.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚖️</span>
+                                <span class="sidebar-topic-name">Conservation Laws</span>
+                            </a>
+                            <a href="lagrangian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℒ</span>
+                                <span class="sidebar-topic-name">Lagrangian Mechanics</span>
+                            </a>
+                            <a href="hamiltonian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℋ</span>
+                                <span class="sidebar-topic-name">Hamiltonian Mechanics</span>
+                            </a>
+                            <a href="rigid-body-dynamics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🎯</span>
+                                <span class="sidebar-topic-name">Rigid Body Dynamics</span>
+                            </a>
+                            <a href="euler-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Euler Equations</span>
+                            </a>
+                            <a href="applications.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚙️</span>
+                                <span class="sidebar-topic-name">Applications</span>
+                            </a>
+                            <a href="special-relativity.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🚀</span>
+                                <span class="sidebar-topic-name">Special Relativity</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit II.</p>
+                        <a href="../quiz.html?unit=unit-2" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit II Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

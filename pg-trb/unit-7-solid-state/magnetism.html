@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Comprehensive guide on Magnetism in Solid State Physics for PG TRB exam. Covers diamagnetic, paramagnetic, ferromagnetic, ferrimagnetic, antiferromagnetic materials, magnetic domains, Curie-Weiss law, hysteresis, and solved problems.">
+    <meta name="keywords" content="Magnetism, Diamagnetism, Paramagnetism, Ferromagnetism, Ferrimagnetism, Antiferromagnetism, Magnetic Domains, Curie Law, Hysteresis, TRB Physics, Solid State Physics, PG TRB">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Magnetism in Solid State Physics - PG TRB Physics Complete Guide">
+    <meta property="og:description" content="Master all types of magnetic materials: Dia, Para, Ferro, Ferri, and Antiferromagnetic with derivations, SVG diagrams, and practice problems for PG TRB.">
+    <meta property="og:type" content="article">
+
+    <title>Magnetism in Solid State Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-7-solid-state/magnetism.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit VII: Solid State Physics</a></li>
+                <li class="current" aria-current="page">Magnetism</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-magnetism.svg" alt="Magnetism in Solid State Physics — Unit VII: Solid State Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VII: Solid State Physics</span>
+                            <span class="topic-reading-time">📖 39 min read</span>
+                        </div>
+                        <h1 class="topic-title">Magnetism in Solid State Physics</h1>
+                        <p class="topic-intro">
+                            A comprehensive study of the magnetic properties of solids. This chapter covers the five classes of magnetic materials &mdash; <strong>Diamagnetic, Paramagnetic, Ferromagnetic, Antiferromagnetic, and Ferrimagnetic</strong> &mdash; along with the theory of <strong>magnetic domains</strong>, hysteresis, Curie&ndash;Weiss law, and the Langevin &amp; Weiss molecular field models. Essential reading for PG TRB Physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Conceptual + Numericals</span>
+                        </div>
+                    </header>
+
+                    <!-- ═══════════════════════ TABLE OF CONTENTS ═══════════════════════ -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Basic Quantities</a></li>
+                            <li><a href="#key-concepts">2. Types of Magnetic Materials</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#diamagnetic">2.1 Diamagnetic Materials</a></li>
+                                    <li><a href="#paramagnetic">2.2 Paramagnetic Materials</a></li>
+                                    <li><a href="#ferromagnetic">2.3 Ferromagnetic Materials</a></li>
+                                    <li><a href="#antiferromagnetic">2.4 Antiferromagnetic Materials</a></li>
+                                    <li><a href="#ferrimagnetic">2.5 Ferrimagnetic Materials</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#domains">3. Magnetic Domains in Ferromagnetic Materials</a></li>
+                            <li><a href="#formulas">4. Important Formulas</a></li>
+                            <li><a href="#derivations">5. Derivations</a></li>
+                            <li><a href="#examples">6. Solved Examples</a></li>
+                            <li><a href="#comparison">7. Comparison Table</a></li>
+                            <li><a href="#applications">8. Applications</a></li>
+                            <li><a href="#summary">9. Quick Summary</a></li>
+                            <li><a href="#faqs">10. FAQs</a></li>
+                            <li><a href="#practice">11. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <!-- ═══════════════════════ 1. DEFINITION & OVERVIEW ═══════════════════════ -->
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Definition &amp; Basic Quantities</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Magnetism in solids</strong> originates from the orbital motion and spin of electrons. The magnetic response of a material to an applied magnetic field $\mathbf{H}$ is characterised by its <strong>magnetization $\mathbf{M}$</strong> (magnetic moment per unit volume) and the <strong>magnetic susceptibility $\chi$</strong>.
+                                </p>
+                            </div>
+
+                            <p>The fundamental magnetic quantities and their relationships are:</p>
+
+                            <div class="equation">$$ \mathbf{B} = \mu_0 (\mathbf{H} + \mathbf{M}) $$</div>
+                            <p>where $\mathbf{B}$ is the magnetic flux density (or magnetic induction), $\mu_0 = 4\pi \times 10^{-7}$ T·m/A is the permeability of free space.</p>
+
+                            <div class="equation">$$ \mathbf{M} = \chi \mathbf{H} $$</div>
+                            <p>where $\chi$ is the <strong>magnetic susceptibility</strong> (dimensionless).</p>
+
+                            <div class="equation">$$ \mathbf{B} = \mu_0 (1 + \chi) \mathbf{H} = \mu_0 \mu_r \mathbf{H} = \mu \mathbf{H} $$</div>
+                            <p>where $\mu_r = 1 + \chi$ is the <strong>relative permeability</strong> and $\mu = \mu_0 \mu_r$ is the absolute permeability.</p>
+
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Key Insight:</strong> The sign and magnitude of $\chi$ determine the type of magnetism: $\chi < 0$ (diamagnetic), $\chi > 0$ and small (paramagnetic), $\chi \gg 1$ (ferromagnetic).
+                                </div>
+                            </div>
+
+                            <p><strong>Origin of Magnetic Moment:</strong> Each electron in an atom possesses:</p>
+                            <ul class="styled-list">
+                                <li><strong>Orbital magnetic moment:</strong> $\mu_L = -\dfrac{e}{2m_e} L$, arising from the electron orbiting the nucleus.</li>
+                                <li><strong>Spin magnetic moment:</strong> $\mu_S = -g_s \dfrac{e}{2m_e} S$, where $g_s \approx 2$ is the electron spin g-factor.</li>
+                                <li>The <strong>Bohr magneton</strong> $\mu_B = \dfrac{e\hbar}{2m_e} = 9.274 \times 10^{-24}$ A·m² is the natural unit of electronic magnetic moment.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 2. KEY CONCEPTS ═══════════════════════ -->
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span> Types of Magnetic Materials</h2>
+                        <div class="section-content">
+
+                            <!-- ── 2.1 DIAMAGNETIC ── -->
+                            <div class="concept-block" id="diamagnetic">
+                                <h3 class="concept-title">2.1 Diamagnetic Materials</h3>
+                                <p>
+                                    Diamagnetism is a <strong>universal but weak</strong> property of all materials. It arises from the change in the orbital motion of electrons when an external magnetic field is applied, as described by <strong>Lenz's law</strong>. The induced magnetic moment opposes the applied field.
+                                </p>
+
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Langevin's Theory of Diamagnetism:</strong> Classically, the applied field $B$ causes a precession of the electron orbit (Larmor precession) at frequency $\omega_L = \dfrac{eB}{2m_e}$. This precession induces a small additional magnetic moment opposing the field.
+                                    </div>
+                                </div>
+
+                                <h4>Characteristics:</h4>
+                                <ul class="styled-list">
+                                    <li>Susceptibility is <strong>negative</strong> and very small: $\chi \sim -10^{-5}$ to $-10^{-6}$.</li>
+                                    <li>$\chi$ is <strong>independent of temperature</strong> (no permanent dipoles involved).</li>
+                                    <li>No unpaired electrons &mdash; all electron shells are complete.</li>
+                                    <li>Weakly <strong>repelled</strong> by a magnetic field; moves from stronger to weaker field region.</li>
+                                    <li>$\mu_r < 1$ (relative permeability slightly less than 1).</li>
+                                </ul>
+
+                                <div class="equation">$$ \chi_{dia} = -\frac{n Z e^2}{6 m_e} \mu_0 \langle r^2 \rangle $$</div>
+                                <p>where $n$ is the number of atoms per unit volume, $Z$ is the atomic number, and $\langle r^2 \rangle$ is the mean square radius of the electron orbits.</p>
+
+                                <p><strong>Examples:</strong> Bismuth (Bi), Copper (Cu), Gold (Au), Silver (Ag), Lead (Pb), Diamond, Water, Mercury, Nitrogen, Hydrogen, Inert gases.</p>
+
+                                <!-- SVG: Diamagnetic spin alignment -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 500 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <defs>
+                                        <marker id="arrowB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#475569"/></marker>
+                                    </defs>
+                                    <!-- Title -->
+                                    <text x="250" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Diamagnetic Material in External Field</text>
+                                    <!-- No field -->
+                                    <g transform="translate(125, 90)">
+                                        <text x="0" y="-50" text-anchor="middle" font-family="Inter" font-size="12" fill="#64748b">No Applied Field (H = 0)</text>
+                                        <rect x="-60" y="-30" width="120" height="60" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                                        <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="11" fill="#475569">No net moment</text>
+                                        <text x="0" y="20" text-anchor="middle" font-family="Inter" font-size="11" fill="#475569">M = 0</text>
+                                    </g>
+                                    <!-- With field -->
+                                    <g transform="translate(375, 90)">
+                                        <text x="0" y="-50" text-anchor="middle" font-family="Inter" font-size="12" fill="#64748b">Applied Field H →</text>
+                                        <rect x="-60" y="-30" width="120" height="60" rx="8" fill="#fce4ec" stroke="#e57373" stroke-width="1.5"/>
+                                        <!-- Opposing arrows (induced moment opposes H) -->
+                                        <line x1="-35" y1="0" x2="-15" y2="0" stroke="#e53935" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="5" y1="0" x2="25" y2="0" stroke="#e53935" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <text x="-25" y="-10" text-anchor="middle" font-family="Inter" font-size="9" fill="#e53935">←M</text>
+                                        <!-- H arrow -->
+                                        <line x1="70" y1="0" x2="90" y2="0" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <text x="80" y="-8" font-family="Inter" font-size="10" fill="#1565c0" text-anchor="middle">H</text>
+                                        <text x="0" y="50" text-anchor="middle" font-family="Inter" font-size="11" fill="#e53935" font-weight="bold">χ &lt; 0, M opposes H</text>
+                                    </g>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 1: Diamagnetic response — induced magnetization opposes the applied field.</em></p>
+                                </div>
+                            </div>
+
+                            <!-- ── 2.2 PARAMAGNETIC ── -->
+                            <div class="concept-block" id="paramagnetic">
+                                <h3 class="concept-title">2.2 Paramagnetic Materials</h3>
+                                <p>
+                                    Paramagnetic materials have atoms with <strong>permanent magnetic dipole moments</strong> due to unpaired electrons. In the absence of an external field, thermal agitation randomizes these moments, so net magnetization is zero. When a field is applied, the moments partially align along the field direction.
+                                </p>
+
+                                <h4>Langevin's Classical Theory (1905):</h4>
+                                <p>
+                                    Langevin treated atomic magnetic moments as classical vectors that can orient in any direction. The competition between the aligning torque of the field ($\mu B$) and the randomizing thermal energy ($k_B T$) gives:
+                                </p>
+                                <div class="equation">$$ M = n\mu \, L(x) \quad \text{where} \quad x = \frac{\mu_0 \mu H}{k_B T} $$</div>
+                                <p>$L(x) = \coth(x) - 1/x$ is the <strong>Langevin function</strong>.</p>
+
+                                <p>For most practical cases at room temperature, $x \ll 1$, so $L(x) \approx x/3$:</p>
+                                <div class="equation">$$ M \approx \frac{n \mu_0 \mu^2 H}{3 k_B T} \implies \chi = \frac{M}{H} = \frac{n \mu_0 \mu^2}{3 k_B T} = \frac{C}{T} $$</div>
+
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Curie's Law:</strong> $\chi = C/T$ where $C = n\mu_0 \mu^2 / 3k_B$ is the <strong>Curie constant</strong>. Susceptibility is inversely proportional to absolute temperature — a hallmark of paramagnetism.
+                                    </div>
+                                </div>
+
+                                <h4>Characteristics:</h4>
+                                <ul class="styled-list">
+                                    <li>Susceptibility is <strong>positive</strong> and small: $\chi \sim 10^{-3}$ to $10^{-5}$.</li>
+                                    <li>$\chi$ <strong>decreases with increasing temperature</strong> (Curie's law).</li>
+                                    <li>Atoms have unpaired electrons with permanent magnetic dipole moments.</li>
+                                    <li>Weakly <strong>attracted</strong> into a magnetic field; moves from weaker to stronger field region.</li>
+                                    <li>$\mu_r > 1$ (slightly greater than 1).</li>
+                                </ul>
+
+                                <p><strong>Examples:</strong> Aluminium (Al), Platinum (Pt), Manganese (Mn), Chromium salts, Oxygen ($O_2$), Tungsten (W), Titanium (Ti), Liquid oxygen.</p>
+
+                                <!-- SVG: Paramagnetic behavior -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 550 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <!-- No field: random arrows -->
+                                    <text x="140" y="25" text-anchor="middle" font-family="Inter" font-size="13" font-weight="bold" fill="#334155">H = 0 (Random)</text>
+                                    <g transform="translate(140, 100)">
+                                        <rect x="-80" y="-45" width="160" height="90" rx="8" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.5"/>
+                                        <!-- Random arrows -->
+                                        <line x1="-50" y1="-20" x2="-35" y2="-30" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="-20" y1="10" x2="-10" y2="25" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="10" y1="-15" x2="25" y2="-5" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="40" y1="5" x2="30" y2="-10" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="-40" y1="20" x2="-55" y2="15" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="50" y1="20" x2="60" y2="30" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="-10" y1="-30" x2="-20" y2="-20" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="30" y1="25" x2="20" y2="15" stroke="#5c6bc0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <text x="0" y="60" text-anchor="middle" font-family="Inter" font-size="11" fill="#5c6bc0">Net M ≈ 0</text>
+                                    </g>
+
+                                    <!-- With field: partial alignment -->
+                                    <text x="410" y="25" text-anchor="middle" font-family="Inter" font-size="13" font-weight="bold" fill="#334155">H → Applied (Partial Alignment)</text>
+                                    <g transform="translate(410, 100)">
+                                        <rect x="-80" y="-45" width="160" height="90" rx="8" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>
+                                        <!-- Partially aligned arrows (mostly rightward) -->
+                                        <line x1="-55" y1="-20" x2="-35" y2="-20" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="-20" y1="10" x2="0" y2="5" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="10" y1="-15" x2="30" y2="-18" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="40" y1="5" x2="58" y2="2" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="-50" y1="20" x2="-30" y2="15" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="20" y1="20" x2="38" y2="25" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="-20" y1="-30" x2="-5" y2="-25" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <!-- one not aligned -->
+                                        <line x1="50" y1="-25" x2="42" y2="-35" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <!-- H arrow -->
+                                        <line x1="85" y1="0" x2="105" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#arrowB)"/>
+                                        <text x="95" y="-8" font-family="Inter" font-size="10" fill="#1565c0" text-anchor="middle" font-weight="bold">H</text>
+                                        <text x="0" y="60" text-anchor="middle" font-family="Inter" font-size="11" fill="#2e7d32" font-weight="bold">χ &gt; 0, M along H</text>
+                                    </g>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 2: Paramagnetic material — random dipoles partially align along the applied field.</em></p>
+                                </div>
+
+                                <!-- SVG: 1/χ vs T (Curie Law) -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 400 250" width="400" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <defs><marker id="arrowC" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+                                    <text x="200" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Curie Law: 1/χ vs T</text>
+                                    <!-- Axes -->
+                                    <line x1="60" y1="200" x2="360" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                    <line x1="60" y1="200" x2="60" y2="40" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                    <text x="350" y="220" font-family="Inter" font-size="13" fill="#475569">T (K)</text>
+                                    <text x="25" y="45" font-family="Inter" font-size="13" fill="#475569">1/χ</text>
+                                    <!-- Line through origin -->
+                                    <line x1="60" y1="200" x2="320" y2="55" stroke="#2e7d32" stroke-width="3"/>
+                                    <text x="250" y="100" font-family="Inter" font-size="12" fill="#2e7d32" font-weight="bold">Paramagnetic</text>
+                                    <text x="250" y="115" font-family="Inter" font-size="11" fill="#2e7d32">(passes through origin)</text>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 3: For a paramagnetic material, 1/χ vs T is a straight line passing through the origin (Curie's Law).</em></p>
+                                </div>
+                            </div>
+
+                            <!-- ── 2.3 FERROMAGNETIC ── -->
+                            <div class="concept-block" id="ferromagnetic">
+                                <h3 class="concept-title">2.3 Ferromagnetic Materials</h3>
+                                <p>
+                                    Ferromagnetic materials exhibit <strong>spontaneous magnetization</strong> below a critical temperature called the <strong>Curie temperature ($T_C$)</strong>. This arises from a strong <strong>exchange interaction</strong> (a quantum mechanical effect) between neighbouring atomic spins that tends to align them parallel.
+                                </p>
+
+                                <h4>Weiss Molecular Field Theory (1907):</h4>
+                                <p>
+                                    Pierre-Ernest Weiss postulated that ferromagnetic materials have an internal "molecular field" $H_m$ proportional to magnetization, which acts in addition to the external field:
+                                </p>
+                                <div class="equation">$$ H_{eff} = H + \lambda M $$</div>
+                                <p>where $\lambda$ is the Weiss molecular field constant. Using the Curie law with this effective field:</p>
+                                <div class="equation">$$ M = \frac{C(H + \lambda M)}{T} $$</div>
+                                <p>Solving for the susceptibility above $T_C$ (where $H \neq 0$ and spontaneous magnetization vanishes):</p>
+
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Curie&ndash;Weiss Law:</strong> $$ \chi = \frac{C}{T - T_C} \quad (T > T_C) $$
+                                        where $T_C = \lambda C$ is the <strong>Curie temperature</strong>. Below $T_C$, spontaneous magnetization exists even without an external field.
+                                    </div>
+                                </div>
+
+                                <h4>Characteristics:</h4>
+                                <ul class="styled-list">
+                                    <li>Susceptibility is <strong>very large and positive</strong>: $\chi \sim 10^{1}$ to $10^{6}$.</li>
+                                    <li>Exhibit <strong>spontaneous magnetization</strong> below $T_C$ (ferromagnetic phase).</li>
+                                    <li>Above $T_C$, material becomes paramagnetic and follows the Curie&ndash;Weiss law.</li>
+                                    <li>Strongly <strong>attracted</strong> by a magnetic field.</li>
+                                    <li>Show <strong>hysteresis</strong> (B-H curve is non-linear and history-dependent).</li>
+                                    <li>Organized into <strong>magnetic domains</strong> (see Section 3).</li>
+                                    <li>Exchange interaction energy: $E_{ex} = -2 J_{ex} \, \mathbf{S}_i \cdot \mathbf{S}_j$ where $J_{ex} > 0$ for ferromagnets.</li>
+                                </ul>
+
+                                <p><strong>Examples:</strong> Iron (Fe, $T_C = 1043$ K), Cobalt (Co, $T_C = 1394$ K), Nickel (Ni, $T_C = 631$ K), Gadolinium (Gd), and their alloys.</p>
+
+                                <!-- SVG: Ferromagnetic spin alignment + 1/χ vs T -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 600 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <!-- Spin alignment -->
+                                    <text x="150" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Spin Alignment (T &lt; T꜀)</text>
+                                    <g transform="translate(150, 100)">
+                                        <rect x="-70" y="-40" width="140" height="80" rx="8" fill="#ffebee" stroke="#ef5350" stroke-width="1.5"/>
+                                        <!-- All parallel arrows (↑) -->
+                                        <line x1="-50" y1="20" x2="-50" y2="-20" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="-30" y1="20" x2="-30" y2="-20" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="-10" y1="20" x2="-10" y2="-20" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="10" y1="20" x2="10" y2="-20" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="30" y1="20" x2="30" y2="-20" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="50" y1="20" x2="50" y2="-20" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <text x="0" y="55" text-anchor="middle" font-family="Inter" font-size="11" fill="#c62828" font-weight="bold">All spins parallel → Large M</text>
+                                    </g>
+
+                                    <!-- 1/χ vs T plot -->
+                                    <g transform="translate(440, 30)">
+                                        <text x="80" y="0" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">1/χ vs T (Curie–Weiss Law)</text>
+                                        <line x1="20" y1="210" x2="180" y2="210" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                        <line x1="20" y1="210" x2="20" y2="20" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                        <text x="170" y="230" font-family="Inter" font-size="11" fill="#475569">T</text>
+                                        <text x="5" y="25" font-family="Inter" font-size="11" fill="#475569">1/χ</text>
+                                        <!-- Curie-Weiss line: starts from T_C on x-axis -->
+                                        <line x1="70" y1="210" x2="170" y2="50" stroke="#c62828" stroke-width="3"/>
+                                        <!-- Dashed extension to show intercept -->
+                                        <line x1="70" y1="210" x2="20" y2="210" stroke="#c62828" stroke-width="1" stroke-dasharray="4,4"/>
+                                        <!-- Tc marker -->
+                                        <line x1="70" y1="207" x2="70" y2="213" stroke="#475569" stroke-width="2"/>
+                                        <text x="70" y="230" text-anchor="middle" font-family="Inter" font-size="12" fill="#c62828" font-weight="bold">T꜀</text>
+                                        <!-- Labels -->
+                                        <text x="130" y="110" font-family="Inter" font-size="11" fill="#c62828" font-weight="bold">Ferro</text>
+                                        <text x="40" y="195" font-family="Inter" font-size="10" fill="#64748b">Ferro region</text>
+                                        <text x="110" y="155" font-family="Inter" font-size="10" fill="#64748b">Para region</text>
+                                    </g>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 4: Left: Parallel spin alignment in ferromagnetic material. Right: 1/χ vs T — the line intercepts the T-axis at T꜀.</em></p>
+                                </div>
+
+                                <!-- SVG: Hysteresis Loop -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 450 350" width="450" height="350" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <text x="225" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Hysteresis Loop (B-H Curve)</text>
+                                    <!-- Axes -->
+                                    <line x1="50" y1="180" x2="420" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                    <line x1="225" y1="330" x2="225" y2="30" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                    <text x="410" y="200" font-family="Inter" font-size="13" fill="#475569">H</text>
+                                    <text x="235" y="45" font-family="Inter" font-size="13" fill="#475569">B</text>
+
+                                    <!-- Hysteresis curve -->
+                                    <path d="M 225 180 Q 280 100 340 70 Q 380 55 400 55" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+                                    <path d="M 400 55 Q 350 55 300 80 Q 250 110 225 130 Q 180 155 130 170 Q 80 180 50 305" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+                                    <path d="M 50 305 Q 80 305 130 290 Q 180 270 225 230 Q 280 260 340 290 Q 380 305 400 305" fill="none" stroke="#c62828" stroke-width="2.5"/>
+                                    <path d="M 400 305 Q 350 305 300 280 Q 250 250 225 180" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6,3"/>
+
+                                    <!-- Labels -->
+                                    <!-- Br (Retentivity) -->
+                                    <line x1="222" y1="130" x2="228" y2="130" stroke="#2e7d32" stroke-width="2"/>
+                                    <text x="200" y="125" text-anchor="end" font-family="Inter" font-size="11" fill="#2e7d32" font-weight="bold">B_r</text>
+                                    <text x="195" y="140" text-anchor="end" font-family="Inter" font-size="9" fill="#64748b">(Retentivity)</text>
+
+                                    <!-- -Br -->
+                                    <line x1="222" y1="230" x2="228" y2="230" stroke="#2e7d32" stroke-width="2"/>
+                                    <text x="200" y="235" text-anchor="end" font-family="Inter" font-size="11" fill="#2e7d32" font-weight="bold">−B_r</text>
+
+                                    <!-- Hc (Coercivity) -->
+                                    <line x1="130" y1="177" x2="130" y2="183" stroke="#ef6c00" stroke-width="2"/>
+                                    <text x="130" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#ef6c00" font-weight="bold">−H_c</text>
+                                    <text x="130" y="212" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">(Coercivity)</text>
+
+                                    <line x1="320" y1="177" x2="320" y2="183" stroke="#ef6c00" stroke-width="2"/>
+                                    <text x="320" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#ef6c00" font-weight="bold">H_c</text>
+
+                                    <!-- Saturation label -->
+                                    <text x="375" y="50" font-family="Inter" font-size="10" fill="#1565c0" font-weight="bold">B_s (Saturation)</text>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 5: Hysteresis loop of a ferromagnetic material showing retentivity (B_r), coercivity (H_c), and saturation (B_s).</em></p>
+                                </div>
+                            </div>
+
+                            <!-- ── 2.4 ANTIFERROMAGNETIC ── -->
+                            <div class="concept-block" id="antiferromagnetic">
+                                <h3 class="concept-title">2.4 Antiferromagnetic Materials</h3>
+                                <p>
+                                    In antiferromagnetic materials, the exchange interaction between neighbouring spins favours <strong>antiparallel alignment</strong> ($J_{ex} < 0$). The crystal can be viewed as two interpenetrating sublattices with equal but opposite magnetization, resulting in <strong>zero net magnetization</strong>.
+                                </p>
+
+                                <div class="equation">$$ E_{ex} = -2 J_{ex} \, \mathbf{S}_i \cdot \mathbf{S}_j \quad \text{with} \quad J_{ex} < 0 $$</div>
+
+                                <p>
+                                    The antiparallel ordering disappears above the <strong>Néel temperature ($T_N$)</strong>, above which the material becomes paramagnetic.
+                                </p>
+
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Susceptibility of Antiferromagnets:</strong>
+                                        <br>• Below $T_N$: $\chi$ depends on the direction of the applied field relative to the spin axis. Perpendicular $\chi_\perp$ remains roughly constant; parallel $\chi_\parallel$ drops to zero at $T = 0$ K.
+                                        <br>• Above $T_N$: Follows the modified Curie–Weiss law: $\chi = \dfrac{C}{T + \theta}$ where $\theta > 0$ (note the + sign).
+                                    </div>
+                                </div>
+
+                                <h4>Characteristics:</h4>
+                                <ul class="styled-list">
+                                    <li>Susceptibility is <strong>small and positive</strong>.</li>
+                                    <li>$\chi$ shows a <strong>maximum (cusp) at $T_N$</strong> (Néel temperature).</li>
+                                    <li>Below $T_N$: Two sublattices with opposite magnetization cancel each other &rarr; $M_{net} = 0$.</li>
+                                    <li>Above $T_N$: Paramagnetic behavior with $\chi = C/(T + \theta)$.</li>
+                                    <li>The 1/$\chi$ vs T plot intercepts the negative T-axis at $-\theta$.</li>
+                                </ul>
+
+                                <p><strong>Examples:</strong> MnO ($T_N = 116$ K), FeO, NiO, CoO, Cr₂O₃, MnF₂, Chromium metal ($T_N = 311$ K).</p>
+
+                                <!-- SVG: Antiferro spin arrangement + 1/χ vs T -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 600 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <!-- Spin arrangement -->
+                                    <text x="150" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Antiparallel Spin Arrangement</text>
+                                    <g transform="translate(150, 110)">
+                                        <rect x="-70" y="-50" width="140" height="100" rx="8" fill="#fff3e0" stroke="#ff9800" stroke-width="1.5"/>
+                                        <!-- Row 1: Up arrows -->
+                                        <line x1="-50" y1="5" x2="-50" y2="-30" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="-10" y1="5" x2="-10" y2="-30" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="30" y1="5" x2="30" y2="-30" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <!-- Row 1: Down arrows (interleaved) -->
+                                        <line x1="-30" y1="-30" x2="-30" y2="5" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="10" y1="-30" x2="10" y2="5" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="50" y1="-30" x2="50" y2="5" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <!-- Row 2 -->
+                                        <line x1="-50" y1="40" x2="-50" y2="10" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="-30" y1="10" x2="-30" y2="40" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="-10" y1="40" x2="-10" y2="10" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="10" y1="10" x2="10" y2="40" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="30" y1="40" x2="30" y2="10" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <line x1="50" y1="10" x2="50" y2="40" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                        <text x="0" y="70" text-anchor="middle" font-family="Inter" font-size="11" fill="#e65100" font-weight="bold">↑↓↑↓ → Net M = 0</text>
+                                    </g>
+
+                                    <!-- 1/χ vs T plot -->
+                                    <g transform="translate(340, 20)">
+                                        <text x="120" y="5" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">1/χ vs T (Antiferro)</text>
+                                        <line x1="60" y1="170" x2="230" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                        <line x1="60" y1="170" x2="60" y2="20" stroke="#475569" stroke-width="2" marker-end="url(#arrowC)"/>
+                                        <text x="220" y="190" font-family="Inter" font-size="11" fill="#475569">T</text>
+                                        <text x="45" y="25" font-family="Inter" font-size="11" fill="#475569">1/χ</text>
+                                        <!-- Line from -θ intercept -->
+                                        <line x1="30" y1="170" x2="210" y2="30" stroke="#e65100" stroke-width="3"/>
+                                        <!-- Dashed below TN showing cusp -->
+                                        <path d="M 60 140 Q 90 125 120 130" fill="none" stroke="#e65100" stroke-width="2" stroke-dasharray="4,3"/>
+                                        <!-- -θ label -->
+                                        <line x1="30" y1="167" x2="30" y2="173" stroke="#475569" stroke-width="2"/>
+                                        <text x="30" y="185" text-anchor="middle" font-family="Inter" font-size="10" fill="#e65100" font-weight="bold">−θ</text>
+                                        <!-- TN label -->
+                                        <line x1="120" y1="167" x2="120" y2="173" stroke="#475569" stroke-width="2"/>
+                                        <text x="120" y="190" text-anchor="middle" font-family="Inter" font-size="12" fill="#e65100" font-weight="bold">T_N</text>
+                                    </g>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 6: Left: Antiparallel spin arrangement. Right: 1/χ vs T — intercepts at −θ on the T-axis.</em></p>
+                                </div>
+                            </div>
+
+                            <!-- ── 2.5 FERRIMAGNETIC ── -->
+                            <div class="concept-block" id="ferrimagnetic">
+                                <h3 class="concept-title">2.5 Ferrimagnetic Materials (Ferrites)</h3>
+                                <p>
+                                    Ferrimagnetic materials are similar to antiferromagnets in having two sublattices with antiparallel spins, but the two sublattices have <strong>unequal magnetic moments</strong>. This results in a <strong>net spontaneous magnetization</strong>, though smaller than in ferromagnets.
+                                </p>
+
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Néel's Theory of Ferrimagnetism (1948):</strong> Louis Néel showed that in ferrites (general formula MFe₂O₄), the magnetic ions on the two sublattices (tetrahedral A-sites and octahedral B-sites) have antiparallel but unequal moments. The net moment = $|M_B - M_A|$.
+                                    </div>
+                                </div>
+
+                                <h4>Characteristics:</h4>
+                                <ul class="styled-list">
+                                    <li>Two sublattices with antiparallel but <strong>unequal magnetic moments</strong> &rarr; net spontaneous magnetization.</li>
+                                    <li>Susceptibility is large but generally <strong>less than ferromagnets</strong>.</li>
+                                    <li>Above the <strong>Curie temperature $T_C$</strong>, they become paramagnetic (1/$\chi$ vs T is <strong>non-linear/hyperbolic</strong> near $T_C$).</li>
+                                    <li>They are <strong>electrical insulators</strong> (high resistivity), unlike ferromagnets which are metallic conductors.</li>
+                                    <li>Low eddy current losses make them ideal for <strong>high-frequency applications</strong>.</li>
+                                    <li>Crystal structure is typically <strong>inverse spinel</strong>.</li>
+                                </ul>
+
+                                <p><strong>Examples:</strong> Magnetite (Fe₃O₄), ferrites (MFe₂O₄ where M = Mn, Zn, Ni, Co), Yttrium Iron Garnet (YIG), garnets.</p>
+
+                                <!-- SVG: Ferrimagnetic spin arrangement -->
+                                <div style="text-align:center;margin:1.5rem 0">
+                                <svg viewBox="0 0 500 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                    <text x="250" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Ferrimagnetic Spin Arrangement (Unequal Antiparallel)</text>
+                                    <g transform="translate(250, 100)">
+                                        <rect x="-120" y="-45" width="240" height="90" rx="8" fill="#f3e5f5" stroke="#ab47bc" stroke-width="1.5"/>
+                                        <!-- Big up arrows (sublattice B — larger) -->
+                                        <line x1="-90" y1="25" x2="-90" y2="-35" stroke="#7b1fa2" stroke-width="3.5" marker-end="url(#arrowB)"/>
+                                        <line x1="-30" y1="25" x2="-30" y2="-35" stroke="#7b1fa2" stroke-width="3.5" marker-end="url(#arrowB)"/>
+                                        <line x1="30" y1="25" x2="30" y2="-35" stroke="#7b1fa2" stroke-width="3.5" marker-end="url(#arrowB)"/>
+                                        <line x1="90" y1="25" x2="90" y2="-35" stroke="#7b1fa2" stroke-width="3.5" marker-end="url(#arrowB)"/>
+                                        <!-- Small down arrows (sublattice A — smaller) -->
+                                        <line x1="-60" y1="-20" x2="-60" y2="10" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="0" y1="-20" x2="0" y2="10" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowB)"/>
+                                        <line x1="60" y1="-20" x2="60" y2="10" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    </g>
+                                    <text x="250" y="168" text-anchor="middle" font-family="Inter" font-size="11" fill="#7b1fa2" font-weight="bold">Large ↑ + Small ↓ → Net M ≠ 0</text>
+                                </svg>
+                                <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 7: Ferrimagnetic ordering — antiparallel sublattices with unequal moments produce a net magnetization.</em></p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 3. MAGNETIC DOMAINS ═══════════════════════ -->
+                    <section class="content-section" id="domains">
+                        <h2 class="section-heading"><span class="section-number">3</span> Magnetic Domains in Ferromagnetic Materials</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>magnetic domain</strong> is a small region within a ferromagnetic material in which all the atomic magnetic moments are aligned parallel to each other (saturated in one direction). Different domains are magnetized in different directions, and the boundaries between domains are called <strong>domain walls</strong> (or <strong>Bloch walls</strong>).
+                                </p>
+                            </div>
+
+                            <h4>Why Do Domains Form?</h4>
+                            <p>
+                                The domain structure arises from the minimization of the <strong>total free energy</strong> of the system. Four types of energy compete:
+                            </p>
+
+                            <div class="grid-2col" style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                    <h4 style="color:#1565c0;">1. Exchange Energy</h4>
+                                    <p>Favours parallel alignment of neighbouring spins. Tends to create a single domain. $E_{ex} = -2J_{ex} \mathbf{S}_i \cdot \mathbf{S}_j$</p>
+                                </div>
+                                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                    <h4 style="color:#c62828;">2. Magnetostatic Energy</h4>
+                                    <p>Energy of the magnetic field extending outside the material. Favours breaking into many domains to reduce the external field. Also called <strong>demagnetization energy</strong>.</p>
+                                </div>
+                                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                    <h4 style="color:#2e7d32;">3. Magnetocrystalline Anisotropy Energy</h4>
+                                    <p>The energy depends on the direction of magnetization relative to the crystal axes. Magnetization prefers certain <strong>easy axes</strong> (e.g., [100] in Fe, [111] in Ni).</p>
+                                </div>
+                                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+                                    <h4 style="color:#e65100;">4. Magnetostrictive Energy</h4>
+                                    <p>Magnetization changes the dimensions of the crystal (magnetostriction). The elastic strain energy associated with this deformation. Also called <strong>magnetoelastic energy</strong>.</p>
+                                </div>
+                            </div>
+
+                            <h4>Domain Walls (Bloch Walls):</h4>
+                            <p>
+                                The transition between two domains does not occur abruptly. The spin direction changes gradually over many atomic planes (typically 100–1000 lattice spacings). This transition region is the <strong>Bloch wall</strong>.
+                            </p>
+                            <ul class="styled-list">
+                                <li><strong>Bloch wall thickness:</strong> $\delta = \pi \sqrt{A/K}$, where $A$ is the exchange stiffness constant and $K$ is the anisotropy constant.</li>
+                                <li><strong>Domain wall energy per unit area:</strong> $\gamma = \pi \sqrt{AK}$.</li>
+                                <li>Typical wall thickness: $\sim 10^{-7}$ m (about 300 atoms thick in iron).</li>
+                                <li>In a <strong>180° Bloch wall</strong>, the magnetization rotates by 180° from one domain to the next.</li>
+                                <li>In a <strong>90° wall</strong>, the rotation is 90° (between closure domains).</li>
+                            </ul>
+
+                            <!-- SVG: Domain structure -->
+                            <div style="text-align:center;margin:1.5rem 0">
+                            <svg viewBox="0 0 650 300" width="100%" height="300" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                <text x="325" y="25" text-anchor="middle" font-family="Inter" font-size="14" font-weight="bold" fill="#334155">Domain Structure &amp; Magnetization Process</text>
+
+                                <!-- Single domain (high magnetostatic energy) -->
+                                <g transform="translate(80, 80)">
+                                    <rect x="-50" y="-30" width="100" height="60" rx="4" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+                                    <line x1="-30" y1="0" x2="30" y2="0" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                    <text x="0" y="50" text-anchor="middle" font-family="Inter" font-size="10" fill="#c62828" font-weight="bold">Single Domain</text>
+                                    <text x="0" y="62" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">(High Estray)</text>
+                                </g>
+
+                                <!-- Multi-domain (reduced magnetostatic energy) -->
+                                <g transform="translate(230, 80)">
+                                    <rect x="-50" y="-30" width="50" height="60" rx="0" fill="#ffcdd2" stroke="#e53935" stroke-width="1"/>
+                                    <rect x="0" y="-30" width="50" height="60" rx="0" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+                                    <line x1="-30" y1="0" x2="-5" y2="0" stroke="#c62828" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="45" y1="0" x2="20" y2="0" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <text x="0" y="50" text-anchor="middle" font-family="Inter" font-size="10" fill="#334155" font-weight="bold">Two Domains</text>
+                                    <text x="0" y="62" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">(Reduced Estray)</text>
+                                </g>
+
+                                <!-- Closure domains -->
+                                <g transform="translate(390, 80)">
+                                    <rect x="-55" y="-30" width="55" height="60" rx="0" fill="#ffcdd2" stroke="#e53935" stroke-width="1"/>
+                                    <rect x="0" y="-30" width="55" height="60" rx="0" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+                                    <!-- Closure triangles at top/bottom -->
+                                    <polygon points="-55,-30 0,-30 -27,-5" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+                                    <polygon points="0,-30 55,-30 27,-5" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+                                    <polygon points="-55,30 0,30 -27,5" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+                                    <polygon points="0,30 55,30 27,5" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+                                    <line x1="-40" y1="0" x2="-15" y2="0" stroke="#c62828" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="40" y1="0" x2="15" y2="0" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <text x="0" y="50" text-anchor="middle" font-family="Inter" font-size="10" fill="#334155" font-weight="bold">Closure Domains</text>
+                                    <text x="0" y="62" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">(Estray ≈ 0)</text>
+                                </g>
+
+                                <!-- Bloch wall detail -->
+                                <g transform="translate(560, 80)">
+                                    <rect x="-30" y="-40" width="60" height="80" rx="4" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+                                    <!-- Gradual spin rotation -->
+                                    <line x1="0" y1="-30" x2="0" y2="-20" stroke="#c62828" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="0" y1="-15" x2="5" y2="-8" stroke="#d32f2f" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="0" y1="-3" x2="8" y2="0" stroke="#e65100" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="0" y1="5" x2="5" y2="12" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="0" y1="18" x2="0" y2="28" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <text x="0" y="55" text-anchor="middle" font-family="Inter" font-size="10" fill="#5c6bc0" font-weight="bold">Bloch Wall</text>
+                                    <text x="0" y="67" text-anchor="middle" font-family="Inter" font-size="9" fill="#64748b">(180° rotation)</text>
+                                </g>
+
+                                <!-- Magnetization process -->
+                                <text x="325" y="180" text-anchor="middle" font-family="Inter" font-size="13" font-weight="bold" fill="#334155">Magnetization Process under Applied Field H →</text>
+                                <g transform="translate(80, 240)">
+                                    <rect x="-50" y="-30" width="33" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+                                    <rect x="-17" y="-30" width="34" height="60" fill="#ffcdd2" stroke="#e53935" stroke-width="1"/>
+                                    <rect x="17" y="-30" width="33" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+                                    <text x="0" y="45" text-anchor="middle" font-family="Inter" font-size="10" fill="#334155">Unmagnetized</text>
+                                </g>
+                                <text x="175" y="245" font-family="Inter" font-size="20" fill="#475569">→</text>
+                                <g transform="translate(260, 240)">
+                                    <rect x="-50" y="-30" width="25" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+                                    <rect x="-25" y="-30" width="50" height="60" fill="#ffcdd2" stroke="#e53935" stroke-width="1"/>
+                                    <rect x="25" y="-30" width="25" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+                                    <text x="0" y="45" text-anchor="middle" font-family="Inter" font-size="10" fill="#334155">Domain Wall Motion</text>
+                                </g>
+                                <text x="355" y="245" font-family="Inter" font-size="20" fill="#475569">→</text>
+                                <g transform="translate(440, 240)">
+                                    <rect x="-50" y="-30" width="100" height="60" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+                                    <line x1="-25" y1="5" x2="-25" y2="-15" stroke="#c62828" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <line x1="25" y1="5" x2="25" y2="-15" stroke="#c62828" stroke-width="2" marker-end="url(#arrowB)"/>
+                                    <text x="0" y="45" text-anchor="middle" font-family="Inter" font-size="10" fill="#334155">Domain Rotation</text>
+                                </g>
+                                <text x="535" y="245" font-family="Inter" font-size="20" fill="#475569">→</text>
+                                <g transform="translate(600, 240)">
+                                    <rect x="-35" y="-30" width="70" height="60" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+                                    <line x1="-15" y1="0" x2="20" y2="0" stroke="#c62828" stroke-width="3" marker-end="url(#arrowB)"/>
+                                    <text x="0" y="45" text-anchor="middle" font-family="Inter" font-size="10" fill="#c62828" font-weight="bold">Saturated</text>
+                                </g>
+                            </svg>
+                            <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 8: Top: Evolution of domain structure to minimize magnetostatic energy. Bottom: Magnetization process — domain wall motion followed by domain rotation.</em></p>
+                            </div>
+
+                            <h4>Magnetization Process in Ferromagnets:</h4>
+                            <p>When an external field $H$ is applied, magnetization proceeds in three stages:</p>
+                            <ol class="styled-list">
+                                <li><strong>Reversible domain wall motion</strong> (at low H): Domains aligned favourably with $H$ grow at the expense of unfavourably aligned ones. Walls move easily and reversibly.</li>
+                                <li><strong>Irreversible domain wall motion</strong> (at moderate H): Walls jump past pinning sites (defects, impurities, grain boundaries) in sudden "Barkhausen jumps." This is the main cause of hysteresis.</li>
+                                <li><strong>Domain rotation</strong> (at high H): The remaining domains rotate their magnetization from the easy axis toward the field direction. Near saturation, all moments are aligned with $H$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 4. IMPORTANT FORMULAS ═══════════════════════ -->
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">4</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Magnetic Susceptibility</td>
+                                            <td class="formula-cell"><span class="formula">$\chi = M / H$</span></td>
+                                            <td>Ratio of magnetization to applied field (dimensionless).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>B-H-M Relation</td>
+                                            <td class="formula-cell"><span class="formula">$B = \mu_0(H + M) = \mu_0 \mu_r H$</span></td>
+                                            <td>Connects flux density, field, and magnetization.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Langevin Diamagnetic Susceptibility</td>
+                                            <td class="formula-cell"><span class="formula">$\chi_{dia} = -\dfrac{n Z e^2 \mu_0}{6 m_e} \langle r^2 \rangle$</span></td>
+                                            <td>Classical result for diamagnetic susceptibility.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Curie's Law (Paramagnetic)</td>
+                                            <td class="formula-cell"><span class="formula">$\chi = C / T$</span></td>
+                                            <td>Susceptibility inversely proportional to temperature.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Curie Constant</td>
+                                            <td class="formula-cell"><span class="formula">$C = \dfrac{n \mu_0 \mu^2}{3 k_B}$</span></td>
+                                            <td>Where $\mu$ is the atomic magnetic moment.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Curie&ndash;Weiss Law (Ferromagnetic, $T > T_C$)</td>
+                                            <td class="formula-cell"><span class="formula">$\chi = C / (T - T_C)$</span></td>
+                                            <td>Diverges at $T = T_C$; $T_C = \lambda C$.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Antiferromagnetic Susceptibility ($T > T_N$)</td>
+                                            <td class="formula-cell"><span class="formula">$\chi = C / (T + \theta)$</span></td>
+                                            <td>Note the + sign; $\theta$ is related to exchange interaction.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Bohr Magneton</td>
+                                            <td class="formula-cell"><span class="formula">$\mu_B = \dfrac{e\hbar}{2m_e} = 9.274 \times 10^{-24}$ A·m²</span></td>
+                                            <td>Natural unit of electronic magnetic moment.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Exchange Energy</td>
+                                            <td class="formula-cell"><span class="formula">$E_{ex} = -2 J_{ex} \, \mathbf{S}_i \cdot \mathbf{S}_j$</span></td>
+                                            <td>$J_{ex} > 0$ (ferro), $J_{ex} < 0$ (antiferro).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Domain Wall Thickness</td>
+                                            <td class="formula-cell"><span class="formula">$\delta = \pi \sqrt{A/K}$</span></td>
+                                            <td>$A$ = exchange stiffness, $K$ = anisotropy constant.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Domain Wall Energy</td>
+                                            <td class="formula-cell"><span class="formula">$\gamma = \pi \sqrt{AK}$</span></td>
+                                            <td>Energy per unit area of the Bloch wall.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>Langevin Function</td>
+                                            <td class="formula-cell"><span class="formula">$L(x) = \coth(x) - 1/x$</span></td>
+                                            <td>Describes classical paramagnetic magnetization; $x = \mu_0\mu H / k_BT$.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Remember:</strong> The sign convention matters: $\chi < 0$ for diamagnets, $\chi > 0$ for paramagnets. For Curie–Weiss law, use $(T - T_C)$ for ferromagnets and $(T + \theta)$ for antiferromagnets.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 5. DERIVATIONS ═══════════════════════ -->
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">5</span> Derivations</h2>
+                        <div class="section-content">
+                            <!-- Derivation 1: Langevin Theory of Paramagnetism -->
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Langevin's Theory of Paramagnetism &amp; Curie's Law</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Objective:</strong> Derive the expression for paramagnetic susceptibility and show $\chi = C/T$.</p>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Setup</span>
+                                        <p>Consider $n$ atoms per unit volume, each with magnetic moment $\mu$. In an applied field $H$, a dipole at angle $\theta$ to the field has potential energy:</p>
+                                        <div class="equation">$$ U = -\mu_0 \mu H \cos\theta $$</div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Boltzmann Statistics</span>
+                                        <p>By classical statistics, the number of dipoles in solid angle $d\Omega = 2\pi \sin\theta \, d\theta$ is proportional to the Boltzmann factor:</p>
+                                        <div class="equation">$$ dn = A \, e^{\mu_0 \mu H \cos\theta / k_B T} \, 2\pi \sin\theta \, d\theta $$</div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Average Magnetization</span>
+                                        <p>The average component of moment along $H$ is $\langle \mu \cos\theta \rangle$. Summing over all orientations:</p>
+                                        <div class="equation">$$ M = n\mu \left[ \frac{\int_0^\pi \cos\theta \, e^{x\cos\theta} \sin\theta \, d\theta}{\int_0^\pi e^{x\cos\theta} \sin\theta \, d\theta} \right] \quad \text{where } x = \frac{\mu_0 \mu H}{k_B T} $$</div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Evaluating the Integral</span>
+                                        <p>Substituting $u = \cos\theta$, the integrals can be evaluated to give:</p>
+                                        <div class="equation">$$ M = n\mu \left[ \coth(x) - \frac{1}{x} \right] = n\mu \, L(x) $$</div>
+                                        <p>where $L(x) = \coth(x) - 1/x$ is the <strong>Langevin function</strong>.</p>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 5: High Temperature Approximation ($x \ll 1$)</span>
+                                        <p>For $x \ll 1$ (i.e., $\mu_0 \mu H \ll k_B T$, which is valid at room temperature), $L(x) \approx x/3$:</p>
+                                        <div class="equation">$$ M \approx \frac{n \mu_0 \mu^2 H}{3 k_B T} $$</div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 6: Curie's Law</span>
+                                        <p>The susceptibility is therefore:</p>
+                                        <div class="equation">$$ \boxed{\chi = \frac{M}{H} = \frac{n \mu_0 \mu^2}{3 k_B T} = \frac{C}{T}} $$</div>
+                                        <p>where $C = n\mu_0 \mu^2 / 3k_B$ is the <strong>Curie constant</strong>. This is <strong>Curie's Law</strong>.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Derivation 2: Curie-Weiss Law -->
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Curie&ndash;Weiss Law from Weiss Molecular Field Theory</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Objective:</strong> Derive $\chi = C/(T - T_C)$ for ferromagnets above $T_C$.</p>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Weiss Molecular Field</span>
+                                        <p>Weiss postulated an internal molecular field proportional to magnetization:</p>
+                                        <div class="equation">$$ H_{eff} = H + \lambda M $$</div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Apply Curie's Law to Effective Field</span>
+                                        <p>Using the paramagnetic Curie law with the effective field:</p>
+                                        <div class="equation">$$ M = \frac{C \cdot H_{eff}}{T} = \frac{C(H + \lambda M)}{T} $$</div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Solve for $\chi$</span>
+                                        <p>Rearranging: $MT = CH + C\lambda M$, so $M(T - C\lambda) = CH$.</p>
+                                        <div class="equation">$$ \boxed{\chi = \frac{M}{H} = \frac{C}{T - C\lambda} = \frac{C}{T - T_C}} $$</div>
+                                        <p>where $T_C = C\lambda$ is the <strong>Curie temperature</strong>. This is the <strong>Curie&ndash;Weiss Law</strong>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 6. SOLVED EXAMPLES ═══════════════════════ -->
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">6</span> Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The magnetic susceptibility of a paramagnetic material at 300 K is $3.6 \times 10^{-3}$. What will be its susceptibility at 600 K?</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $\chi_1 = 3.6 \times 10^{-3}$ at $T_1 = 300$ K, $T_2 = 600$ K</p>
+                                    <p><strong>Formula Used:</strong> Curie's Law: $\chi = C/T$, so $\chi_1 T_1 = \chi_2 T_2$</p>
+                                    <div class="calculation-steps">
+                                        <p>$\chi_2 = \chi_1 \times \dfrac{T_1}{T_2} = 3.6 \times 10^{-3} \times \dfrac{300}{600}$</p>
+                                        <p>$\chi_2 = 3.6 \times 10^{-3} \times 0.5 = 1.8 \times 10^{-3}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\chi_2 = 1.8 \times 10^{-3}$. The susceptibility halves when the temperature is doubled, consistent with Curie's law.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A ferromagnetic material has a Curie temperature of $T_C = 1043$ K and Curie constant $C = 2.22$ K. Calculate the Weiss molecular field constant $\lambda$ and the susceptibility at 1100 K.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $T_C = 1043$ K, $C = 2.22$ K, $T = 1100$ K</p>
+                                    <p><strong>Formula Used:</strong> $T_C = \lambda C$ and $\chi = C/(T - T_C)$</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>Part (a): Weiss constant</strong></p>
+                                        <p>$\lambda = T_C / C = 1043 / 2.22 = 469.8$</p>
+                                        <p><strong>Part (b): Susceptibility at 1100 K</strong></p>
+                                        <p>$\chi = \dfrac{C}{T - T_C} = \dfrac{2.22}{1100 - 1043} = \dfrac{2.22}{57} = 0.039$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\lambda = 469.8$ and $\chi(1100 \text{ K}) = 0.039$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Iron has a saturation magnetization of $M_s = 1.75 \times 10^6$ A/m and the number of atoms per unit volume is $n = 8.5 \times 10^{28}$ m⁻³. Calculate the magnetic moment per atom in Bohr magnetons. ($\mu_B = 9.274 \times 10^{-24}$ A·m²)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $M_s = 1.75 \times 10^6$ A/m, $n = 8.5 \times 10^{28}$ m⁻³</p>
+                                    <p><strong>Formula Used:</strong> $M_s = n \mu_{atom}$</p>
+                                    <div class="calculation-steps">
+                                        <p>$\mu_{atom} = \dfrac{M_s}{n} = \dfrac{1.75 \times 10^6}{8.5 \times 10^{28}} = 2.06 \times 10^{-23}$ A·m²</p>
+                                        <p>In Bohr magnetons:</p>
+                                        <p>$\mu_{atom} = \dfrac{2.06 \times 10^{-23}}{9.274 \times 10^{-24}} = 2.22 \, \mu_B$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The magnetic moment per iron atom is $2.22 \, \mu_B$. (This is less than $4 \mu_B$ expected for free Fe²⁺ because of band effects in the solid state.)</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 4</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>In a Bloch wall of iron, the exchange stiffness constant is $A = 2.0 \times 10^{-11}$ J/m and the anisotropy constant is $K = 4.8 \times 10^4$ J/m³. Calculate the domain wall thickness and domain wall energy per unit area.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $A = 2.0 \times 10^{-11}$ J/m, $K = 4.8 \times 10^4$ J/m³</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>Wall thickness:</strong></p>
+                                        <p>$\delta = \pi \sqrt{A/K} = \pi \sqrt{\dfrac{2.0 \times 10^{-11}}{4.8 \times 10^4}}$</p>
+                                        <p>$\delta = \pi \sqrt{4.17 \times 10^{-16}} = \pi \times 2.04 \times 10^{-8}$ m</p>
+                                        <p>$\delta = 6.41 \times 10^{-8}$ m $= 64.1$ nm $\approx$ 200 lattice spacings</p>
+                                        <p><strong>Wall energy per unit area:</strong></p>
+                                        <p>$\gamma = \pi \sqrt{AK} = \pi \sqrt{2.0 \times 10^{-11} \times 4.8 \times 10^4}$</p>
+                                        <p>$\gamma = \pi \sqrt{9.6 \times 10^{-7}} = \pi \times 9.8 \times 10^{-4}$</p>
+                                        <p>$\gamma = 3.08 \times 10^{-3}$ J/m²</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Wall thickness $\delta \approx 64$ nm, Wall energy $\gamma \approx 3.1 \times 10^{-3}$ J/m².</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 7. COMPARISON TABLE ═══════════════════════ -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading"><span class="section-number">7</span> Comparison of Magnetic Materials</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Property</th>
+                                            <th>Diamagnetic</th>
+                                            <th>Paramagnetic</th>
+                                            <th>Ferromagnetic</th>
+                                            <th>Antiferromagnetic</th>
+                                            <th>Ferrimagnetic</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Susceptibility χ</strong></td>
+                                            <td>Small, negative</td>
+                                            <td>Small, positive</td>
+                                            <td>Very large, positive</td>
+                                            <td>Small, positive</td>
+                                            <td>Large, positive</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>χ magnitude</strong></td>
+                                            <td>~10⁻⁵ to 10⁻⁶</td>
+                                            <td>~10⁻³ to 10⁻⁵</td>
+                                            <td>~10¹ to 10⁶</td>
+                                            <td>~10⁻³ to 10⁻⁵</td>
+                                            <td>~10² to 10⁴</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Temp. Dependence</strong></td>
+                                            <td>Independent</td>
+                                            <td>$\chi = C/T$</td>
+                                            <td>$\chi = C/(T-T_C)$</td>
+                                            <td>$\chi = C/(T+\theta)$</td>
+                                            <td>Complex, non-linear</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Spin Alignment</strong></td>
+                                            <td>No permanent moments</td>
+                                            <td>Random (no interaction)</td>
+                                            <td>Parallel (↑↑↑↑)</td>
+                                            <td>Antiparallel equal (↑↓↑↓)</td>
+                                            <td>Antiparallel unequal (⬆↓⬆↓)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Net Magnetization</strong></td>
+                                            <td>Zero (opposes H)</td>
+                                            <td>Zero (without H)</td>
+                                            <td>Large spontaneous M</td>
+                                            <td>Zero (sublattices cancel)</td>
+                                            <td>Nonzero (sublattices differ)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Exchange Const. J</strong></td>
+                                            <td>N/A</td>
+                                            <td>N/A</td>
+                                            <td>$J_{ex} > 0$</td>
+                                            <td>$J_{ex} < 0$</td>
+                                            <td>$J_{ex} < 0$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Critical Temp.</strong></td>
+                                            <td>None</td>
+                                            <td>None</td>
+                                            <td>Curie Temp. $T_C$</td>
+                                            <td>Néel Temp. $T_N$</td>
+                                            <td>Curie Temp. $T_C$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hysteresis</strong></td>
+                                            <td>No</td>
+                                            <td>No</td>
+                                            <td>Yes</td>
+                                            <td>No</td>
+                                            <td>Yes</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Examples</strong></td>
+                                            <td>Cu, Au, Bi, H₂O</td>
+                                            <td>Al, Pt, Mn, O₂</td>
+                                            <td>Fe, Co, Ni, Gd</td>
+                                            <td>MnO, FeO, NiO, Cr</td>
+                                            <td>Fe₃O₄, Ferrites, YIG</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 8. APPLICATIONS ═══════════════════════ -->
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">8</span> Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">💾</div>
+                                    <h4>Data Storage</h4>
+                                    <p>Ferromagnetic materials are used in hard disk drives, magnetic tapes, and MRAM. The hysteresis property enables data storage as permanent magnetization states.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🏥</div>
+                                    <h4>MRI Scanners</h4>
+                                    <p>MRI uses strong magnetic fields from superconducting magnets and exploits the paramagnetic properties of hydrogen nuclei in the body for medical imaging.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔌</div>
+                                    <h4>Transformer Cores</h4>
+                                    <p><strong>Soft ferromagnetic</strong> materials (low $H_c$, narrow hysteresis) like silicon steel are used in transformer cores and electromagnets for minimal energy loss.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📡</div>
+                                    <h4>Microwave Devices</h4>
+                                    <p><strong>Ferrites</strong> (ferrimagnetic) are used in microwave isolators, circulators, and phase shifters because they are magnetic but electrically insulating (no eddy current losses at high frequencies).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧲</div>
+                                    <h4>Permanent Magnets</h4>
+                                    <p><strong>Hard ferromagnetic</strong> materials (high $H_c$, large $B_r$) like Nd₂Fe₁₄B (neodymium) and SmCo₅ are used in motors, speakers, and magnetic separators.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Magnetic Levitation</h4>
+                                    <p>Strong <strong>diamagnetic</strong> materials like pyrolytic graphite can levitate in strong magnetic fields. Bismuth is used in diamagnetic levitation experiments.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 9. QUICK SUMMARY ═══════════════════════ -->
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">9</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Diamagnetic:</strong> $\chi < 0$, temperature independent, no permanent dipoles, repelled by field. All materials are diamagnetic but the effect is masked in para/ferro materials.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Paramagnetic:</strong> $\chi > 0$, follows Curie's law $\chi = C/T$, permanent dipoles randomly oriented without field, weakly attracted.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Ferromagnetic:</strong> $\chi \gg 1$, spontaneous magnetization below $T_C$, follows Curie&ndash;Weiss law above $T_C$, exchange interaction ($J_{ex} > 0$) aligns spins parallel, shows hysteresis and domains.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Antiferromagnetic:</strong> Antiparallel equal spins ($J_{ex} < 0$), net $M = 0$, $\chi$ peaks at Néel temperature $T_N$, follows $\chi = C/(T + \theta)$ above $T_N$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Ferrimagnetic:</strong> Antiparallel <em>unequal</em> spins, net $M \neq 0$, high resistivity (insulators), ideal for high-frequency applications. Example: Fe₃O₄ (magnetite).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Domains:</strong> Formed to minimize total energy (exchange + magnetostatic + anisotropy + magnetostrictive). Bloch walls separate domains. Magnetization occurs via domain wall motion then domain rotation.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Hysteresis parameters:</strong> Retentivity ($B_r$) = residual B when H = 0; Coercivity ($H_c$) = reverse H needed to demagnetize; Saturation ($B_s$) = maximum B.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Mnemonic for susceptibility signs:</strong> "DiaNegatIve, ParaPositive" — <strong>D</strong>iamagnetism is <strong>N</strong>egative, <strong>P</strong>aramagnetism is <strong>P</strong>ositive.
+                                </p>
+                                <p>
+                                    <strong>Remember Curie laws:</strong> Para = $C/T$ (simple), Ferro = $C/(T - T_C)$ (minus, diverges at $T_C$), Antiferro = $C/(T + \theta)$ (plus, no divergence).
+                                </p>
+                                <p>
+                                    <strong>Ferri vs Antiferro:</strong> Both have antiparallel spins. Antiferro = equal → cancels. Ferri = unequal → net moment. Think: "Ferri = Ferro-like net result."
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 10. FAQs ═══════════════════════ -->
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">10</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What happens to a ferromagnet above the Curie temperature?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                            Above the Curie temperature $T_C$, thermal energy overcomes the exchange interaction. The spontaneous magnetization vanishes, domain structure disappears, and the material becomes <strong>paramagnetic</strong>. Its susceptibility follows the Curie&ndash;Weiss law: $\chi = C/(T - T_C)$.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why are ferrites preferred over ferromagnets for high-frequency applications?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                            Ferrites (ferrimagnetic) have <strong>very high electrical resistivity</strong> (10⁴ to 10¹² Ω·cm) compared to metallic ferromagnets. This means eddy current losses at high frequencies are negligibly small. Metallic ferromagnets like iron are good conductors, and at high frequencies, large eddy currents are induced that dissipate energy as heat.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between soft and hard magnetic materials?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p><strong>Soft magnetic materials:</strong> Low coercivity ($H_c$), narrow hysteresis loop, easy to magnetize and demagnetize. Used in transformer cores, electromagnets. Examples: Soft iron, silicon steel, permalloy.</p>
+                                        <p><strong>Hard magnetic materials:</strong> High coercivity ($H_c$), wide hysteresis loop, retain magnetization (high $B_r$). Used as permanent magnets. Examples: Alnico, Nd₂Fe₁₄B, SmCo₅, ferrite magnets.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the 1/χ vs T plot different for each type of magnetic material?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The plot reflects the underlying physics:
+                                        </p>
+                                        <ul>
+                                            <li><strong>Diamagnetic:</strong> Horizontal line (independent of T) at a negative value.</li>
+                                            <li><strong>Paramagnetic:</strong> Straight line through the origin (Curie's law $1/\chi = T/C$).</li>
+                                            <li><strong>Ferromagnetic:</strong> Straight line intercepting the +T axis at $T_C$ (Curie–Weiss law).</li>
+                                            <li><strong>Antiferromagnetic:</strong> Straight line (above $T_N$) that intercepts the −T axis at $-\theta$.</li>
+                                            <li><strong>Ferrimagnetic:</strong> Non-linear curve (hyperbolic) near $T_C$ due to different sublattice contributions.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the exchange interaction and why is it important?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                            The exchange interaction is a <strong>quantum mechanical effect</strong> arising from the overlap of electron wavefunctions and the Pauli exclusion principle. It is NOT a classical magnetic dipole-dipole interaction (which is too weak to explain ferromagnetism). The exchange energy is: $E_{ex} = -2J_{ex} \mathbf{S}_i \cdot \mathbf{S}_j$. When $J_{ex} > 0$, parallel alignment is favoured (ferromagnetism); when $J_{ex} < 0$, antiparallel alignment is favoured (antiferromagnetism).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ═══════════════════════ 11. PRACTICE PROBLEMS ═══════════════════════ -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">11</span> Practice Problems</h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with 20 MCQs based on Unit 7 Solid State topics. Check your understanding of all five types of magnetic materials and domain theory.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-7" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A paramagnetic salt has a susceptibility of $4.8 \times 10^{-4}$ at 27°C. At what temperature will the susceptibility become $2.4 \times 10^{-4}$?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use Curie's law $\chi T = $ constant. Convert °C to K first (27°C = 300 K). Answer: 600 K (327°C).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The magnetic susceptibility of an antiferromagnetic material above $T_N$ follows $\chi = 1.5 / (T + 50)$. Find $T_N$ if the paramagnetic Curie temperature $\theta = 50$ K and the Curie constant $C = 1.5$ K.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>For antiferromagnets, $T_N \approx \theta$ in the mean-field approximation for equal sublattices. Plot the given relation and identify where $\chi$ is maximum.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Calculate the Larmor precession frequency of an electron in a magnetic field of 2 T. ($e = 1.6 \times 10^{-19}$ C, $m_e = 9.1 \times 10^{-31}$ kg)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\omega_L = eB/(2m_e)$, then $f_L = \omega_L/(2\pi)$. Answer: $\approx 2.8 \times 10^{10}$ Hz = 28 GHz.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Explain why the magnetization of a ferrimagnetic material like magnetite (Fe₃O₄) is less than that of iron, despite Fe₃O₄ containing iron atoms.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>In the inverse spinel structure of Fe₃O₄, Fe³⁺ ions on A and B sites have antiparallel moments that cancel. Only the Fe²⁺ ions on B-sites contribute to net magnetization (~4 μ_B per formula unit vs 2.22 μ_B per Fe atom in metallic iron).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A ferromagnetic material has a domain wall energy of $\gamma = 1.5 \times 10^{-3}$ J/m² and wall thickness $\delta = 50$ nm. Calculate the exchange stiffness constant $A$ and the anisotropy constant $K$.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Use $\delta = \pi\sqrt{A/K}$ and $\gamma = \pi\sqrt{AK}$. From these two equations: $A = \gamma\delta/\pi^2$ and $K = \gamma\pi^2/(\delta \cdot \pi^2) = \gamma/\delta$. Actually: multiply and divide the two equations to solve for $A$ and $K$ individually.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Diamagnetic: chi < 0 (weakly repelled). Paramagnetic: chi > 0 (weakly attracted)</li>
+                                        <li>Ferromagnetic: chi >> 0 (strongly attracted, permanent magnets)</li>
+                                        <li>Curie law: chi = C/T for paramagnets</li>
+                                        <li>Curie-Weiss law: chi = C/(T - Tc) for ferromagnets above Tc</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Compare dia-, para-, and ferromagnetism</li>
+                                        <li>TRB 2020: Curie law calculation</li>
+                                        <li>TRB 2018: Hysteresis loop</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>All materials are diamagnetic</h4>
+                                    <p>Diamagnetism is universal but weak - it's overwhelmed by para/ferromagnetism when present</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Curie temperature</h4>
+                                    <p>Above Tc, ferromagnet becomes paramagnetic (thermal energy disrupts alignment)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\chi = \frac{C}{T} \text{ (Curie law)}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\chi = \frac{C}{T - T_c} \text{ (Curie-Weiss law)}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VII</h3>
+                        <div class="related-topics-grid">
+                            <a href="crystal-lattices.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Crystal Lattices</span>
+                            </a>
+                            <a href="dielectrics.html" class="related-topic-card">
+                                <span class="related-icon">🔌</span>
+                                <span class="related-title">Dielectrics in Solids</span>
+                            </a>
+                            <a href="superconductivity.html" class="related-topic-card">
+                                <span class="related-icon">❄️</span>
+                                <span class="related-title">Superconductivity</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                
+            <a href="crystal-lattices.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔷</span>
+                <span class="sidebar-topic-name">Crystal Lattices</span>
+            </a>
+
+            <a href="bravais-lattices.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">📐</span>
+                <span class="sidebar-topic-name">Bravais Lattices</span>
+            </a>
+
+            <a href="energy-band-theory.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">📊</span>
+                <span class="sidebar-topic-name">Energy Band Theory</span>
+            </a>
+
+            <a href="semiconductors.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">💻</span>
+                <span class="sidebar-topic-name">Semiconductors</span>
+            </a>
+
+            <a href="kronig-penney-model.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">〜</span>
+                <span class="sidebar-topic-name">Kronig-Penney Model</span>
+            </a>
+
+            <a href="dielectrics.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">🔌</span>
+                <span class="sidebar-topic-name">Dielectrics in Solids</span>
+            </a>
+
+            <a href="magnetism.html" class="sidebar-topic-card active">
+                <span class="sidebar-topic-icon">🧲</span>
+                <span class="sidebar-topic-name">Magnetism</span>
+            </a>
+
+            <a href="superconductivity.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">❄️</span>
+                <span class="sidebar-topic-name">Superconductivity</span>
+            </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

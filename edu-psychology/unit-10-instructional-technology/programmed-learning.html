@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Programmed Learning is a self-instructional technique presenting material in small sequential frames with immediate feedback — rooted in Skinner's operant conditioning. Covers Linear, Branching, and modern adaptive formats.">
+    <meta name="keywords" content="Programmed Learning, Skinner Linear Programme, Crowder Branching, Teaching Machine, Instructional Technology, PG TRB Paper II, Unit X">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Programmed Learning — Unit X | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-10-instructional-technology/programmed-learning.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;}
+        .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;}
+        .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;}
+        .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+
+        .stage-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.85rem;margin:1.25rem 0 1.75rem;}
+        .stage-overview-card{background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.2);border-radius:10px;padding:.9rem .85rem;text-align:center;}
+        .stage-overview-card .s-icon{font-size:2rem;display:block;margin-bottom:.35rem;}
+        .stage-overview-card .s-name{font-weight:700;font-size:.88rem;color:#059669;display:block;margin-bottom:.2rem;}
+        .stage-overview-card .s-age{font-size:.82rem;color:var(--text-muted,#6b7280);font-weight:600;display:block;margin-bottom:.15rem;}
+        .stage-overview-card .s-label{font-size:.78rem;color:var(--text-muted,#6b7280);line-height:1.35;}
+
+        .domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:1.1rem 0;}
+        .domain-card{border:1px solid rgba(5,150,105,.2);border-radius:8px;padding:.8rem .95rem;background:rgba(5,150,105,.04);}
+        .domain-card .d-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.35rem;}
+        .domain-card ul{margin:0;padding-left:1.1rem;font-size:.83rem;line-height:1.55;}
+        .domain-card ul li{margin-bottom:.25rem;}
+
+        .insight-box{background:linear-gradient(135deg,rgba(5,150,105,.07),rgba(13,148,136,.05));border-left:4px solid #059669;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.25rem 0;font-size:.92rem;line-height:1.65;color:var(--text-secondary,#374151);}
+        .insight-box strong{color:#059669;}
+
+        .concept-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;}
+        .concept-chip{background:rgba(5,150,105,.1);color:#059669;border:1px solid rgba(5,150,105,.25);border-radius:20px;padding:.28rem .75rem;font-size:.8rem;font-weight:600;}
+
+        .comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.87rem;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .85rem;text-align:left;}
+        .comp-table td{padding:.55rem .85rem;border-bottom:1px solid rgba(5,150,105,.15);vertical-align:top;line-height:1.5;}
+        .comp-table tr:last-child td{border-bottom:none;}
+        .comp-table tr:nth-child(even) td{background:rgba(5,150,105,.04);}
+
+        .phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem;margin:1rem 0;}
+        .phase-card{border:1px solid rgba(5,150,105,.2);border-radius:8px;padding:.75rem .9rem;background:rgba(5,150,105,.04);}
+        .phase-card .p-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.3rem;}
+        .phase-card .p-def{font-size:.82rem;line-height:1.5;color:var(--text-secondary,#374151);}
+
+        .sub-heading{font-size:1rem;font-weight:700;color:#047857;margin:1.3rem 0 .55rem;border-bottom:2px solid #bbf7d0;padding-bottom:.3rem;}
+
+        /* Frame diagram */
+        .frame-demo{background:#fff;border:2px solid rgba(5,150,105,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0;font-size:.9rem;}
+        .frame-demo .frame-label{font-weight:700;color:#059669;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem;}
+        .frame-demo .frame-body{line-height:1.6;}
+        .frame-demo .frame-blank{display:inline-block;border-bottom:2px solid #059669;min-width:80px;margin:0 4px;}
+        .frame-demo .frame-answer{color:#059669;font-weight:700;font-size:.85rem;margin-top:.4rem;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit X: Instructional Technology</a></li>
+                <li class="current" aria-current="page">Programmed Learning</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Instructional Technology</span>
+                            <span class="topic-reading-time">📖 18 min read</span>
+                        </div>
+                        <h1 class="topic-title">💻 Programmed Learning</h1>
+                        <p class="topic-intro">Programmed Learning is a self-instructional technique that presents material in small, sequential frames with active responding and immediate feedback — rooted in Skinner's operant conditioning. It encompasses Linear (Skinner), Branching (Crowder), and modern adaptive digital formats.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Unit X</span>
+                        </div>
+                    </header>
+
+                    <!-- Overview Cards -->
+                    <div class="stage-overview-grid">
+                        <div class="stage-overview-card">
+                            <span class="s-icon">➡️</span>
+                            <span class="s-name">Linear Programme</span>
+                            <span class="s-age">B.F. Skinner (1954)</span>
+                            <span class="s-label">Fixed sequence; small steps; overt response; immediate reinforcement</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🌿</span>
+                            <span class="s-name">Branching Programme</span>
+                            <span class="s-age">Norman Crowder (1960)</span>
+                            <span class="s-label">Multiple-choice; adaptive paths; remedial frames for wrong answers</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">🖥️</span>
+                            <span class="s-name">Teaching Machines</span>
+                            <span class="s-age">Early Hardware Devices</span>
+                            <span class="s-label">Mechanical/electronic devices delivering programmed frames to learners</span>
+                        </div>
+                        <div class="stage-overview-card">
+                            <span class="s-icon">📱</span>
+                            <span class="s-name">Modern Adaptive Learning</span>
+                            <span class="s-age">Digital Successors</span>
+                            <span class="s-label">Khan Academy, Duolingo — digital branching with AI personalisation</span>
+                        </div>
+                    </div>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#foundations">1. Foundations of Programmed Learning</a></li>
+                            <li><a href="#linear">2. Skinner's Linear Programme</a></li>
+                            <li><a href="#branching">3. Crowder's Branching Programme</a></li>
+                            <li><a href="#devices">4. Teaching Machines, Devices &amp; Modern Applications</a></li>
+                            <li><a href="#comparison">5. Comparative Overview</a></li>
+                            <li><a href="#practice">Practice Questions</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- SECTION 1: FOUNDATIONS -->
+                    <section class="content-section" id="foundations">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Foundations of Programmed Learning
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>Programmed Learning</strong> (also called Programmed Instruction) emerged in the 1950s as a systematic, self-instructional approach that applies <strong>behaviourist principles</strong> — especially Skinner's operant conditioning — to the design of learning materials. It breaks content into small, carefully sequenced units called <strong>frames</strong>. Each frame presents a piece of information, requires an active response from the learner, and provides immediate feedback. The learner works independently at their own pace.</p>
+
+                            <h3 class="sub-heading">Theoretical Roots — Operant Conditioning (Skinner)</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">🔬 Operant Conditioning Principles</div>
+                                    <ul>
+                                        <li><strong>Positive reinforcement</strong>: correct responses are immediately confirmed, reinforcing the behaviour</li>
+                                        <li><strong>Shaping</strong>: complex behaviour built up through successive approximations (small steps)</li>
+                                        <li><strong>Active response</strong>: learner must produce a response, not passively read</li>
+                                        <li><strong>Immediate feedback</strong>: confirms correct answer instantly, prevents wrong habits forming</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📋 Five Characteristics of a Good Programme</div>
+                                    <ul>
+                                        <li><strong>Small steps</strong>: content in tiny, manageable chunks</li>
+                                        <li><strong>Active responding</strong>: learner must write or select an answer</li>
+                                        <li><strong>Immediate feedback</strong>: correct answer revealed right away</li>
+                                        <li><strong>Self-pacing</strong>: learner moves at their own speed</li>
+                                        <li><strong>Mastery before progression</strong>: learner must succeed before advancing</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎓 Educational Advantages</div>
+                                    <ul>
+                                        <li>Fully individualised — each learner progresses at own pace</li>
+                                        <li>Active learning — not passive reading</li>
+                                        <li>Immediate reinforcement prevents misconceptions from taking hold</li>
+                                        <li>Can be used without a teacher present (self-instruction)</li>
+                                        <li>Effective for factual and procedural knowledge</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">⚠️ Limitations</div>
+                                    <ul>
+                                        <li>Ignores the affective (emotional/attitudinal) domain</li>
+                                        <li>Lacks social interaction and collaborative learning</li>
+                                        <li>Does not develop creativity or higher-order thinking</li>
+                                        <li>Can be monotonous; learner motivation may decline</li>
+                                        <li>Expensive to develop; rigid once designed</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🐀 Operant Conditioning (Skinner)</span>
+                                <span class="concept-chip">📦 Frame: Basic Unit of PL</span>
+                                <span class="concept-chip">✅ Active Response + Immediate Feedback</span>
+                                <span class="concept-chip">⏱️ Self-Pacing</span>
+                                <span class="concept-chip">🏆 Mastery Before Progression</span>
+                                <span class="concept-chip">🚫 No Social Interaction</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Programmed Learning is based on <strong>Skinner's operant conditioning</strong>. The basic unit is a <strong>frame</strong>. Five key features: small steps, active responding, immediate feedback, self-pacing, mastery before progression. It effectively addresses the <strong>cognitive domain</strong> (factual and procedural knowledge) but is weak on <strong>affective</strong> and <strong>psychomotor</strong> domains.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2: LINEAR PROGRAMME -->
+                    <section class="content-section" id="linear">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Skinner's Linear Programme
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>B.F. Skinner</strong> developed Linear Programming in <strong>1954</strong>, drawing directly from his laboratory research on operant conditioning with animals. In a linear programme, all learners follow the <em>same fixed sequence</em> of frames from start to finish — there is no branching or skipping. Each frame presents a small piece of information and requires a <strong>constructed response</strong> (the learner writes the answer, typically filling in a blank). The correct answer is then revealed, providing immediate positive reinforcement. Step sizes are kept very small to ensure a success rate of approximately <strong>95%</strong>, minimising errors and maximising reinforcement.</p>
+
+                            <h3 class="sub-heading">Structure of a Linear Frame</h3>
+                            <div class="frame-demo">
+                                <div class="frame-label">📄 Example Linear Frame (Frame 12 of 50)</div>
+                                <div class="frame-body">
+                                    B.F. Skinner's programmed learning is based on the principle of <span class="frame-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> conditioning, in which correct responses are immediately reinforced.
+                                </div>
+                                <div class="frame-answer">✅ Answer: operant</div>
+                            </div>
+
+                            <h3 class="sub-heading">Key Features of Linear Programming</h3>
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">➡️ Fixed Sequence</div>
+                                    <ul>
+                                        <li>All learners take every frame in exactly the same order</li>
+                                        <li>No skipping, branching, or remediation paths</li>
+                                        <li>Sequence carefully designed from simple to complex</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">✏️ Constructed (Overt) Response</div>
+                                    <ul>
+                                        <li>Learner writes an answer (fill-in-the-blank format)</li>
+                                        <li>Overt, observable response — not just thinking</li>
+                                        <li>Activates active recall, not passive recognition</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">✅ Immediate Confirmation</div>
+                                    <ul>
+                                        <li>Correct answer revealed immediately after response</li>
+                                        <li>Acts as positive reinforcement for correct answers</li>
+                                        <li>Prevents wrong information from being practised</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔬 Small Step Size</div>
+                                    <ul>
+                                        <li>Each frame contains only one small piece of new information</li>
+                                        <li>Target: ~95% correct responses — near-error-free learning</li>
+                                        <li>High success rate maintains motivation and reinforcement</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h3 class="sub-heading">Types of Frames in Linear Programming</h3>
+                            <div class="phase-grid">
+                                <div class="phase-card">
+                                    <div class="p-title">Teaching Frame</div>
+                                    <div class="p-def">Introduces new information alongside a blank to be filled. The answer is almost entirely contained within the frame itself — learner can hardly fail.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Testing Frame</div>
+                                    <div class="p-def">Tests retention of previously taught content without embedding the answer. Learner must recall from memory with no hints in the frame.</div>
+                                </div>
+                                <div class="phase-card">
+                                    <div class="p-title">Review Frame</div>
+                                    <div class="p-def">Revisits earlier content after several new frames to strengthen retention through spaced repetition. Crucial for long-term memory consolidation.</div>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📅 Skinner: 1954</span>
+                                <span class="concept-chip">➡️ Fixed Sequence — No Branching</span>
+                                <span class="concept-chip">✏️ Constructed / Overt Response</span>
+                                <span class="concept-chip">🎯 ~95% Success Rate</span>
+                                <span class="concept-chip">🔬 Small Steps</span>
+                                <span class="concept-chip">✅ Immediate Positive Reinforcement</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Linear programme = <strong>Skinner (1954)</strong> = <strong>fixed sequence</strong> — all learners take the same path. Response type = <strong>constructed/overt</strong> (fill-in-blank). Success rate target = <strong>~95%</strong> (small steps prevent errors). The theoretical base is <strong>operant conditioning</strong> — correct response → immediate reinforcement. Key contrast: Linear (Skinner) = same path for all; Branching (Crowder) = adaptive paths.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: BRANCHING PROGRAMME -->
+                    <section class="content-section" id="branching">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Crowder's Branching Programme
+                        </h2>
+                        <div class="section-content">
+                            <p><strong>Norman Crowder</strong> developed Branching Programming (also called <em>Intrinsic Programming</em>) around <strong>1960</strong>. Unlike Skinner's linear model, branching programmes use <strong>multiple-choice questions</strong> after each frame. The learner's response determines which frame they go to next — hence the name "branching." Correct responses advance the learner to the next main frame; incorrect responses route them to a <strong>remedial (wash-back) frame</strong> that explains the error before returning them to the main sequence. This allows faster learners to skip ahead and struggling learners to receive targeted help — making it more <strong>learner-adaptive</strong> than the linear programme.</p>
+
+                            <h3 class="sub-heading">How Branching Works</h3>
+                            <div class="frame-demo">
+                                <div class="frame-label">📄 Example Branching Frame</div>
+                                <div class="frame-body">
+                                    Skinner's programmed learning uses a <strong>fixed</strong> sequence. Every learner takes exactly the same frames in the same order. What is this type of programming called?<br><br>
+                                    A) Branching programme → Go to Frame 20<br>
+                                    B) Linear programme → Go to Frame 15 (correct — advance)<br>
+                                    C) Adaptive programme → Go to Frame 11 (remedial frame)
+                                </div>
+                                <div class="frame-answer">✅ Correct: B — advance to Frame 15. Wrong answer → remedial frame explains and returns you.</div>
+                            </div>
+
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">🌿 Adaptive Paths</div>
+                                    <ul>
+                                        <li>Correct answer → advance to next main frame</li>
+                                        <li>Wrong answer → branch to remedial frame, then return</li>
+                                        <li>Fast learners may skip some frames entirely</li>
+                                        <li>Slow learners receive extra explanation automatically</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🔲 Multiple-Choice Response</div>
+                                    <ul>
+                                        <li>Learner selects from 3–4 options — not a constructed response</li>
+                                        <li>Each wrong option routes to a different remedial frame</li>
+                                        <li>Distractors are carefully designed to diagnose specific misconceptions</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📖 Scrambled Book Format</div>
+                                    <ul>
+                                        <li>Classic branching programme delivered as a printed book</li>
+                                        <li>Pages are read out of numeric order based on answers chosen</li>
+                                        <li>Example: "If you chose A, turn to page 47; if B, turn to page 23"</li>
+                                        <li>Cannot be read linearly — designed to be "scrambled"</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">✅ Advantages over Linear</div>
+                                    <ul>
+                                        <li>More individualised — different learners take different paths</li>
+                                        <li>Remediation is built in — wrong answers lead to explanation</li>
+                                        <li>Larger frames possible — more natural content presentation</li>
+                                        <li>Accommodates varied learning speeds without teacher intervention</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">📅 Crowder: ~1960</span>
+                                <span class="concept-chip">🌿 Intrinsic Programming</span>
+                                <span class="concept-chip">🔲 Multiple-Choice Response</span>
+                                <span class="concept-chip">🔄 Remedial Frame for Wrong Answers</span>
+                                <span class="concept-chip">📖 Scrambled Book Format</span>
+                                <span class="concept-chip">🧑‍🎓 Adaptive Paths — Learner-Centred</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Branching programme = <strong>Crowder (~1960)</strong> = also called <strong>Intrinsic Programming</strong>. Response type = <strong>multiple-choice</strong> (not constructed). Wrong answer → <strong>remedial/wash-back frame</strong> → returns to main sequence. The physical print form = <strong>Scrambled Book</strong> (pages read out of order). Key contrast: Linear (fixed path, all same) vs Branching (adaptive path, based on response).
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: DEVICES & APPLICATIONS -->
+                    <section class="content-section" id="devices">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Teaching Machines, Devices &amp; Modern Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>Programmed learning has been delivered through various hardware and software formats since the 1950s. Sidney Pressey first demonstrated a <strong>teaching machine</strong> in 1924 (a mechanical device for testing), predating Skinner. Skinner refined the concept in the 1950s to present instruction, not just test. The progression from mechanical boxes to scrambled books to computer-based programmes to modern AI-driven adaptive platforms represents the evolution of programmed learning principles.</p>
+
+                            <div class="domain-grid">
+                                <div class="domain-card">
+                                    <div class="d-title">🖥️ Pressey's Teaching Machine (1924)</div>
+                                    <ul>
+                                        <li>First teaching machine — Sidney Pressey, Ohio State University</li>
+                                        <li>Originally a <strong>testing</strong> machine with multiple-choice questions</li>
+                                        <li>Learner pressed a key; correct answer triggered the next question</li>
+                                        <li>Demonstrated automated, self-paced testing — precursor to PL</li>
+                                        <li>Pressey is called the <strong>"father of teaching machines"</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📦 Skinner's Teaching Machine (1954)</div>
+                                    <ul>
+                                        <li>Mechanical box presenting frames on a scroll of paper</li>
+                                        <li>Learner writes answer → slides cover to reveal correct answer</li>
+                                        <li>Designed for <strong>instruction</strong> (not just testing) — true programmed learning</li>
+                                        <li>Learner confirms own answer — self-reinforcement</li>
+                                        <li>One frame at a time; programme written on paper roll</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📖 Programmed Textbook</div>
+                                    <ul>
+                                        <li>Linear programme in book form — student writes answers in blank spaces</li>
+                                        <li>Correct answer printed upside-down or on the next page</li>
+                                        <li>Portable, inexpensive alternative to the machine</li>
+                                        <li>Most common format for linear programmes in schools</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">💻 Computer-Based Instruction (CBI)</div>
+                                    <ul>
+                                        <li>Digital delivery of programmed frames on a computer</li>
+                                        <li>Can implement both linear and branching formats easily</li>
+                                        <li>Allows multimedia (images, audio, video) alongside frames</li>
+                                        <li>Automatic record-keeping of learner responses and paths taken</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">📱 Modern Adaptive Learning Platforms</div>
+                                    <ul>
+                                        <li><strong>Khan Academy</strong>: mastery-based progression, hints, immediate feedback</li>
+                                        <li><strong>Duolingo</strong>: spaced repetition, adaptive difficulty, gamified branching</li>
+                                        <li><strong>BYJU's, Coursera adaptive paths</strong>: AI-driven content sequencing</li>
+                                        <li>These are digital successors implementing Crowder's branching principles with AI personalisation</li>
+                                    </ul>
+                                </div>
+                                <div class="domain-card">
+                                    <div class="d-title">🎓 Programmed Learning in Indian Education</div>
+                                    <ul>
+                                        <li>NCERT developed programmed materials for secondary schools in the 1970s–80s</li>
+                                        <li>Used in Distance Education (IGNOU) — self-instructional study materials follow PL principles</li>
+                                        <li>Self-Instructional Material (SIM) format in ODL (Open &amp; Distance Learning) is based on PL</li>
+                                        <li>National Policy on Education (1986) encouraged programmed instruction</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🖥️ Pressey: 1924 — Testing Machine</span>
+                                <span class="concept-chip">📦 Skinner: 1954 — Instructional Machine</span>
+                                <span class="concept-chip">📖 Programmed Textbook</span>
+                                <span class="concept-chip">📖 Scrambled Book (Crowder)</span>
+                                <span class="concept-chip">💻 Computer-Based Instruction</span>
+                                <span class="concept-chip">📱 Duolingo / Khan Academy</span>
+                                <span class="concept-chip">🇮🇳 NCERT + IGNOU SIM</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> <strong>Pressey (1924)</strong> invented the first teaching machine (for testing). <strong>Skinner (1954)</strong> developed the teaching machine for instruction. The <strong>Scrambled Book</strong> is the print form of Crowder's branching programme. Modern adaptive platforms like Duolingo and Khan Academy are digital implementations of PL principles. In Indian ODL, <strong>Self-Instructional Material (SIM)</strong> follows programmed learning principles.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5: COMPARISON -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Comparative Overview
+                        </h2>
+                        <div class="section-content">
+                            <p>This master comparison table covers the most commonly tested distinctions in PG TRB Paper II.</p>
+                            <table class="comp-table">
+                                <thead>
+                                    <tr>
+                                        <th>Aspect</th>
+                                        <th>➡️ Linear Programme (Skinner)</th>
+                                        <th>🌿 Branching Programme (Crowder)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Developed by</strong></td>
+                                        <td>B.F. Skinner (1954)</td>
+                                        <td>Norman Crowder (~1960)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Also called</strong></td>
+                                        <td>Extrinsic programming</td>
+                                        <td>Intrinsic programming</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Theoretical base</strong></td>
+                                        <td>Operant conditioning (Skinner)</td>
+                                        <td>Cognitive / information-processing</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sequence</strong></td>
+                                        <td>Fixed — all learners follow same order</td>
+                                        <td>Variable — path depends on learner's response</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Response type</strong></td>
+                                        <td>Constructed / overt (fill-in-blank)</td>
+                                        <td>Selected / covert (multiple-choice)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Frame size</strong></td>
+                                        <td>Very small — one tiny piece of information</td>
+                                        <td>Larger — more natural text passages</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Error handling</strong></td>
+                                        <td>Steps small enough to minimise errors (~95% correct)</td>
+                                        <td>Wrong answer → remedial frame → back to main sequence</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Individualisation</strong></td>
+                                        <td>Same path for all — self-pacing only</td>
+                                        <td>Different paths for different learners — adaptive</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Print format</strong></td>
+                                        <td>Programmed textbook (linear pages)</td>
+                                        <td>Scrambled book (pages read out of order)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Best suited for</strong></td>
+                                        <td>Highly structured factual knowledge, language learning</td>
+                                        <td>Conceptual understanding, decision-tree topics</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="insight-box">
+                                <strong>Quick Recall for TRB:</strong> Linear (Skinner) = <strong>extrinsic</strong>, fixed sequence, constructed response, fill-in-blank. Branching (Crowder) = <strong>intrinsic</strong>, adaptive sequence, multiple-choice, remedial frames. Pressey (1924) = first teaching machine (testing). Skinner (1954) = teaching machine for instruction. Scrambled book = branching in print form. IGNOU SIM = programmed learning in Indian ODL. 5 features of a good programme: small steps, active responding, immediate feedback, self-pacing, mastery before progression.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">✎</span>
+                            Practice Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Programmed Learning for PG TRB Paper II.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit X</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>MCQ</strong> Format</span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit10&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            <a href="instructional-design.html" class="related-topic-card">
+                                <span class="related-icon">🎨</span>
+                                <span class="related-title">Instructional Design</span>
+                            </a>
+                            <a href="ict-tools-moocs-lms.html" class="related-topic-card">
+                                <span class="related-icon">🌐</span>
+                                <span class="related-title">ICT Tools, MOOCs &amp; LMS</span>
+                            </a>
+                            <a href="blooms-taxonomy.html" class="related-topic-card">
+                                <span class="related-icon">🧠</span>
+                                <span class="related-title">Bloom's Taxonomy</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit X Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="blooms-taxonomy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧠</span>
+                                    <span class="sidebar-topic-name">Bloom's Taxonomy</span>
+                                </a>
+                                <a href="levels-of-teaching.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Levels of Teaching</span>
+                                </a>
+                                <a href="instructional-design.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🎨</span>
+                                    <span class="sidebar-topic-name">Instructional Design</span>
+                                </a>
+                                <a href="programmed-learning.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Programmed Learning</span>
+                                </a>
+                                <a href="ict-tools-moocs-lms.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌐</span>
+                                    <span class="sidebar-topic-name">ICT Tools, MOOCs &amp; LMS</span>
+                                </a>
+                                <a href="smart-blended-flipped-learning.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🏫</span>
+                                    <span class="sidebar-topic-name">SMART, Blended &amp; Flipped Learning</span>
+                                </a>
+                                <a href="ar-vr-virtual-modes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🥽</span>
+                                    <span class="sidebar-topic-name">AR, VR &amp; Virtual Modes of Learning</span>
+                                </a>
+                                <a href="ai-in-education.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🤖</span>
+                                    <span class="sidebar-topic-name">AI in Education</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+</body>
+</html>

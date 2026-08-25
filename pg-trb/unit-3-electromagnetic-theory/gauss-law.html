@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Gauss's Law & Applications — High-Yield PG TRB Physics Coaching Module. Differential & integral forms, Gaussian surfaces, line charge, sheet, solid sphere, PYQs & MCQs.">
+    <meta name="keywords" content="Gauss's Law, Electric Flux, Gaussian Surface, Divergence Theorem, Electrostatic Boundary Conditions, Solid Sphere Field, TRB Physics, Electromagnetic Theory">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Gauss's Law &amp; Applications — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-3-electromagnetic-theory/gauss-law.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit III: Electromagnetic Theory</a></li>
+                <li class="current" aria-current="page">Gauss's Law &amp; Applications</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-gauss-law.svg" alt="Gauss Law topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit III Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Gauss's Law, Electric Flux &amp; High-Symmetry Fields</h1>
+                        <p class="topic-intro">
+                            Master Gauss's Law in integral and differential forms ($\nabla\cdot\mathbf{E} = \rho/\varepsilon_0$), field calculations for line charges, infinite sheets, hollow and solid spheres ($E \propto r$ inside, $1/r^2$ outside), electrostatic boundary conditions, and flux symmetry tricks.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Core &amp; Direct</div>
+                                    <div class="coaching-meta-lbl">Question Type</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 30 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB High Yield</span>
+                            <span class="tag">Gauss Integral/Diff</span>
+                            <span class="tag">Sphere Inside Field</span>
+                            <span class="tag">Boundary Conditions</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#gauss-statement">1. Electric Flux &amp; Gauss's Law (Integral &amp; Differential Forms)</a></li>
+                            <li><a href="#symmetry-applications">2. The 4 Fundamental High-Symmetry Field Applications</a></li>
+                            <li><a href="#sphere-profiles">3. Spherical Charge Distribution Master Profile ($E$ &amp; $V$ Graphs)</a></li>
+                            <li><a href="#boundary-conditions">4. Electrostatic Boundary Conditions on Conductors &amp; Dielectrics</a></li>
+                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: GAUSS STATEMENT ================= -->
+                    <section class="content-section" id="gauss-statement">
+                        <h2 class="section-heading"><span class="section-number">1</span>Electric Flux &amp; Gauss's Law Formulation</h2>
+                        <div class="section-content">
+                            <p>
+                                <strong>Electric Flux ($\Phi_E$):</strong> The total number of electric field lines passing normally through a surface area $S$:
+                                $$\Phi_E = \iint_S \mathbf{E}\cdot d\mathbf{A} = \iint_S E\cos\theta\,dA$$
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Dual Forms of Gauss's Law (Maxwell's 1st Equation)</h4>
+                                </div>
+                                <div class="equation">
+                                    $$\boxed{\oint_S \mathbf{E}\cdot d\mathbf{A} = \frac{Q_{\text{enclosed}}}{\varepsilon_0}} \quad \overset{\text{Divergence Thm}}{\iff} \quad \boxed{\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>In a linear isotropic dielectric medium: $\oint \mathbf{D}\cdot d\mathbf{A} = Q_{f,\text{enc}} \iff \nabla \cdot \mathbf{D} = \rho_f$ (where $\mathbf{D} = \varepsilon\mathbf{E}$).</li>
+                                    <li>Gauss's law is valid for <strong>any arbitrary closed surface</strong>, regardless of its shape or size.</li>
+                                    <li>If no charge is enclosed inside the Gaussian surface ($Q_{\text{enc}} = 0$), the total outward flux is <strong>identically zero</strong> ($\Phi_{\text{net}} = 0$).</li>
+                                </ul>
+                            </div>
+
+                            <!-- Physics Diagram Card: Gaussian Surfaces -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <linearGradient id="cylinderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#bfdbfe"/>
+                                        </linearGradient>
+                                        <linearGradient id="pillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#fdf4ff"/><stop offset="100%" stop-color="#f3e8ff"/>
+                                        </linearGradient>
+                                        <marker id="gArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#dc2626"/>
+                                        </marker>
+                                        <marker id="axisArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#334155"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Panel 1: Cylindrical Gaussian Surface (Line Charge) -->
+                                    <g transform="translate(30, 20)">
+                                        <rect x="0" y="0" width="330" height="220" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="165" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">1. Line Charge: Cylindrical Gaussian Surface</text>
+
+                                        <!-- Infinite Line -->
+                                        <line x1="165" y1="40" x2="165" y2="200" stroke="#dc2626" stroke-width="3"/>
+                                        <text x="175" y="55" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#dc2626">&lambda; (C/m)</text>
+
+                                        <!-- Coaxial Cylinder -->
+                                        <ellipse cx="165" cy="70" rx="65" ry="16" fill="url(#cylinderGrad)" stroke="#3b82f6" stroke-width="1.5"/>
+                                        <line x1="100" y1="70" x2="100" y2="160" stroke="#3b82f6" stroke-width="1.5"/>
+                                        <line x1="230" y1="70" x2="230" y2="160" stroke="#3b82f6" stroke-width="1.5"/>
+                                        <ellipse cx="165" cy="160" rx="65" ry="16" fill="url(#cylinderGrad)" stroke="#3b82f6" stroke-width="1.5"/>
+
+                                        <!-- Electric Field Vectors (Radial) -->
+                                        <line x1="230" y1="115" x2="290" y2="115" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArrow)"/>
+                                        <line x1="100" y1="115" x2="40" y2="115" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArrow)"/>
+                                        <text x="295" y="120" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#dc2626">E</text>
+
+                                        <!-- Formula Box -->
+                                        <rect x="75" y="180" width="180" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+                                        <text x="165" y="198" font-family="Inter, sans-serif" font-size="12" font-weight="900" fill="#1d4ed8" text-anchor="middle">E = &lambda; / (2&pi;&epsilon;₀r)</text>
+                                    </g>
+
+                                    <!-- Panel 2: Planar Gaussian Pillbox (Sheet of Charge) -->
+                                    <g transform="translate(390, 20)">
+                                        <rect x="0" y="0" width="340" height="220" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="170" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">2. Infinite Sheet: Gaussian Pillbox</text>
+
+                                        <!-- Infinite Plane Sheet -->
+                                        <polygon points="50,110 240,65 290,140 100,185" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" opacity="0.7"/>
+                                        <text x="75" y="130" font-family="Inter, sans-serif" font-size="12" font-weight="900" fill="#b45309">&sigma; (C/m²)</text>
+
+                                        <!-- Pillbox Cylinder passing through sheet -->
+                                        <line x1="170" y1="55" x2="170" y2="165" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="2,2"/>
+                                        <ellipse cx="170" cy="55" rx="35" ry="12" fill="url(#pillGrad)" stroke="#7c3aed" stroke-width="1.5"/>
+                                        <ellipse cx="170" cy="165" rx="35" ry="12" fill="url(#pillGrad)" stroke="#7c3aed" stroke-width="1.5"/>
+
+                                        <!-- Electric Field Normal Arrows -->
+                                        <line x1="170" y1="55" x2="170" y2="25" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArrow)"/>
+                                        <line x1="170" y1="165" x2="170" y2="195" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArrow)"/>
+                                        <text x="180" y="30" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#dc2626">E</text>
+                                        <text x="180" y="200" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#dc2626">E</text>
+
+                                        <!-- Formula Box -->
+                                        <rect x="80" y="180" width="180" height="28" rx="6" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1"/>
+                                        <text x="170" y="198" font-family="Inter, sans-serif" font-size="12" font-weight="900" fill="#7c3aed" text-anchor="middle">E = &sigma; / (2&epsilon;₀)</text>
+                                    </g>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 2.1:</strong> Gaussian surfaces exploiting symmetry: (Left) Cylindrical Gaussian surface for infinite line charge ($E \propto 1/r$). (Right) Cylindrical pillbox for infinite non-conducting sheet of charge ($E = \text{const}$).
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: 4 SYMMETRY APPLICATIONS ================= -->
+                    <section class="content-section" id="symmetry-applications">
+                        <h2 class="section-heading"><span class="section-number">2</span>The 4 Fundamental High-Symmetry Applications</h2>
+                        <div class="section-content">
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Charge Configuration</th>
+                                            <th>Gaussian Surface Chosen</th>
+                                            <th>Electric Field ($E$) Formula</th>
+                                            <th>$r$-Dependence</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Infinite Straight Line ($\lambda$)</strong></td>
+                                            <td>Coaxial cylinder of radius $r$, length $L$</td>
+                                            <td>$E = \frac{\lambda}{2\pi\varepsilon_0 r}$</td>
+                                            <td>$\mathbf{E \propto 1/r}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Infinite Sheet of Charge ($\sigma$)</strong></td>
+                                            <td>Cylindrical pillbox normal to sheet</td>
+                                            <td>$E = \frac{\sigma}{2\varepsilon_0}$</td>
+                                            <td><strong>Independent of $r$ ($E = \text{const}$)</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Surface of a Conductor ($\sigma$)</strong></td>
+                                            <td>Pillbox embedded in conductor surface</td>
+                                            <td>$E = \frac{\sigma}{\varepsilon_0}$</td>
+                                            <td>Normal to conductor surface</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Two Oppositely Charged Plates ($\pm\sigma$)</strong></td>
+                                            <td>Between plates</td>
+                                            <td>$E = \frac{\sigma}{\varepsilon_0}$ (Between); $E=0$ (Outside)</td>
+                                            <td>Uniform field inside capacitor</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Cube Flux Symmetry Quick-Fire Multipliers</h4>
+                                </div>
+                                <p>For a point charge $q$ placed at different locations related to a closed cube of side $a$:</p>
+                                <ul class="styled-list">
+                                    <li><strong>Charge at Center of Cube:</strong> Total flux $\Phi_{\text{total}} = \frac{q}{\varepsilon_0}$; Flux through <strong>1 face</strong> $= \frac{q}{6\varepsilon_0}$.</li>
+                                    <li><strong>Charge at Center of 1 Face:</strong> Total flux through cube $= \frac{q}{2\varepsilon_0}$ (shared by 2 cubes).</li>
+                                    <li><strong>Charge at Midpoint of 1 Edge:</strong> Total flux through cube $= \frac{q}{4\varepsilon_0}$ (shared by 4 cubes).</li>
+                                    <li><strong>Charge at 1 Corner (Vertex):</strong> Total flux through cube $= \frac{q}{8\varepsilon_0}$ (shared by 8 cubes).</li>
+                                    <li><strong>Flux through each of 3 adjacent faces sharing the vertex:</strong> $\mathbf{\Phi = 0}$ ($\mathbf{E} \parallel d\mathbf{A}$).</li>
+                                    <li><strong>Flux through each of 3 opposite faces:</strong> $\mathbf{\Phi = \frac{1}{3}\left(\frac{q}{8\varepsilon_0}\right) = \frac{q}{24\varepsilon_0}}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: SPHERICAL CHARGE PROFILES ================= -->
+                    <section class="content-section" id="sphere-profiles">
+                        <h2 class="section-heading"><span class="section-number">3</span>Spherical Charge Distributions Master Profile</h2>
+                        <div class="section-content">
+                            <p>
+                                A uniformly charged solid insulating sphere of radius $R$ and total charge $Q = \frac{4}{3}\pi R^3 \rho$ represents the most frequently tested TRB numerical setup:
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Region</th>
+                                            <th>Inside the Sphere ($r \le R$)</th>
+                                            <th>On Surface ($r = R$)</th>
+                                            <th>Outside the Sphere ($r > R$)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Electric Field ($E$)</strong></td>
+                                            <td>$\mathbf{E(r) = \frac{\rho r}{3\varepsilon_0} = \frac{Qr}{4\pi\varepsilon_0 R^3}}$ ($E \propto r$, Linear!)</td>
+                                            <td>$E_{\text{surface}} = \frac{Q}{4\pi\varepsilon_0 R^2}$</td>
+                                            <td>$E(r) = \frac{Q}{4\pi\varepsilon_0 r^2}$ ($E \propto 1/r^2$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Electric Potential ($V$)</strong></td>
+                                            <td>$\mathbf{V(r) = \frac{Q}{8\pi\varepsilon_0 R}\left(3 - \frac{r^2}{R^2}\right)}$ (Parabolic!)</td>
+                                            <td>$V_{\text{surface}} = \frac{Q}{4\pi\varepsilon_0 R}$</td>
+                                            <td>$V(r) = \frac{Q}{4\pi\varepsilon_0 r}$ ($V \propto 1/r$)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Center vs Surface Potential Ratio</h4>
+                                </div>
+                                <p>
+                                    At the exact center of a uniformly charged solid sphere ($r = 0$):
+                                    $$\boxed{V_{\text{center}} = \frac{3}{2} \left(\frac{Q}{4\pi\varepsilon_0 R}\right) = \mathbf{1.5 \times V_{\text{surface}}}}$$
+                                    (For a hollow conducting spherical shell, $V_{\text{center}} = V_{\text{surface}}$ identically).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: BOUNDARY CONDITIONS ================= -->
+                    <section class="content-section" id="boundary-conditions">
+                        <h2 class="section-heading"><span class="section-number">4</span>Electrostatic Boundary Conditions</h2>
+                        <div class="section-content">
+                            <p>
+                                Across any interface separating two media with free surface charge density $\sigma_f$:
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">Interface Jump Relations</h4>
+                                </div>
+                                <div class="equation">
+                                    $$\boxed{D_{2n} - D_{1n} = \sigma_f \implies \varepsilon_2 E_{2n} - \varepsilon_1 E_{1n} = \sigma_f}$$
+                                    $$\boxed{E_{2t} - E_{1t} = 0 \implies E_{2t} = E_{1t} \quad (\text{Tangential component is ALWAYS continuous})}$$
+                                    $$\boxed{V_2 - V_1 = 0 \implies V \text{ is ALWAYS continuous across any boundary}}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2019</span>
+                                    <span class="pyq-topic-tag">Solid Sphere Potential</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. The potential at the center of a uniformly charged solid non-conducting sphere of radius $R$ and total charge $Q$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Equal to potential at surface</div>
+                                        <div class="pyq-option-item correct">(B) $1.5$ times the potential at surface</div>
+                                        <div class="pyq-option-item">(C) $2.0$ times the potential at surface</div>
+                                        <div class="pyq-option-item">(D) Zero</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Integration Proof</span>
+                                            <p>$V(r) = \frac{Q(3R^2 - r^2)}{8\pi\varepsilon_0 R^3} \implies V(0) = \frac{3Q}{8\pi\varepsilon_0 R} = \frac{3}{2}V_{\text{surface}}$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                            <p>• $V_{\text{center}} = \frac{3}{2}V_{\text{surface}} = 1.5 V_{\text{surface}}$.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2015 / Engg TRB</span>
+                                    <span class="pyq-topic-tag">Cube Corner Flux</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. A point charge $q$ is placed at one of the 8 vertices of a cube. The electric flux passing through each of the three faces meeting at that vertex is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $q / (8\varepsilon_0)$</div>
+                                        <div class="pyq-option-item">(B) $q / (24\varepsilon_0)$</div>
+                                        <div class="pyq-option-item correct">(C) Zero</div>
+                                        <div class="pyq-option-item">(D) $q / (6\varepsilon_0)$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Geometric Analysis</span>
+                                            <p>On the 3 faces meeting at the charge vertex, the electric field vector $\mathbf{E}$ lies in the plane of the face ($\mathbf{E} \perp d\mathbf{A}$), so $\mathbf{E}\cdot d\mathbf{A} = 0$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Rule</span>
+                                            <p>• Adjacent meeting faces $\implies \Phi = 0$. (Opposite 3 faces $= q/24\varepsilon_0$).</p>
+                                            <p>• Option (C).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2006</span>
+                                    <span class="pyq-topic-tag">Differential Gauss Law</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. The differential form of Gauss's law for electrostatics in SI units is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) $\nabla \cdot \mathbf{E} = \rho / \varepsilon_0$</div>
+                                        <div class="pyq-option-item">(B) $\nabla \times \mathbf{E} = 0$</div>
+                                        <div class="pyq-option-item">(C) $\nabla \cdot \mathbf{D} = 0$</div>
+                                        <div class="pyq-option-item">(D) $\nabla \cdot \mathbf{B} = \rho$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Maxwell Eqn 1</span>
+                                            <p>Applying Gauss's divergence theorem to $\oint \mathbf{E}\cdot d\mathbf{A} = \frac{1}{\varepsilon_0}\int \rho dV$ gives $\int(\nabla\cdot\mathbf{E} - \rho/\varepsilon_0)dV = 0 \implies \nabla\cdot\mathbf{E} = \rho/\varepsilon_0$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Form</span>
+                                            <p>• $\nabla \cdot \mathbf{E} = \rho / \varepsilon_0$.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Direct Formula &amp; Flux Basics (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> An electric dipole of moment $\mathbf{p}$ is enclosed inside a closed spherical surface of radius $R$. The net electric flux emerging from the surface is:</p>
+                                            <p>(A) $p / \varepsilon_0$ &nbsp;&nbsp; (B) $2p / \varepsilon_0$ &nbsp;&nbsp; (C) Zero &nbsp;&nbsp; (D) $p / (4\pi\varepsilon_0 R^2)$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Zero</strong><br>Net enclosed charge $Q_{\text{enc}} = (+q) + (-q) = 0 \implies \Phi_{\text{net}} = 0$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> The electric field inside a uniformly charged solid insulating sphere of radius $R$ and total charge $Q$ at a distance $r$ ($r < R$) from the center varies as:</p>
+                                            <p>(A) $1/r^2$ &nbsp;&nbsp; (B) $1/r$ &nbsp;&nbsp; (C) $r$ &nbsp;&nbsp; (D) $r^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) $r$ (Linear dependence)</strong><br>$E_{\text{inside}} = \frac{Qr}{4\pi\varepsilon_0 R^3} \propto r$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> The electric field at a distance $r$ from an infinitely long straight wire having linear charge density $\lambda$ is proportional to:</p>
+                                            <p>(A) $1/r^2$ &nbsp;&nbsp; (B) $1/r$ &nbsp;&nbsp; (C) $r$ &nbsp;&nbsp; (D) Independent of $r$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $1/r$</strong><br>$E = \frac{\lambda}{2\pi\varepsilon_0 r} \propto 1/r$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> Across an interface between two dielectric media without free surface charge, which component of the electric field vector is strictly continuous?</p>
+                                            <p>(A) Normal component ($E_n$) &nbsp;&nbsp; (B) Tangential component ($E_t$) &nbsp;&nbsp; (C) Both normal and tangential &nbsp;&nbsp; (D) Neither</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Tangential component ($E_t$)</strong><br>$\oint \mathbf{E}\cdot d\mathbf{l} = 0 \implies E_{1t} = E_{2t}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> If the radius of a Gaussian sphere enclosing a point charge $q$ is doubled, the total electric flux through the sphere will:</p>
+                                            <p>(A) Be doubled &nbsp;&nbsp; (B) Be halved &nbsp;&nbsp; (C) Be quadrupled &nbsp;&nbsp; (D) Remain unchanged</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (D) Remain unchanged</strong><br>$\Phi = Q_{\text{enc}}/\varepsilon_0$, which depends only on enclosed charge, not on surface radius.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Spherical Field Numericals &amp; Cavity Fields (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 40s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> A spherical cavity of radius $a$ is scooped out from a uniformly charged solid sphere of volume charge density $\rho$. The electric field inside the cavity is:</p>
+                                            <p>(A) Zero everywhere &nbsp;&nbsp; (B) Uniform and non-zero &nbsp;&nbsp; (C) Radial and proportional to $r$ &nbsp;&nbsp; (D) Proportional to $1/r^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Uniform and non-zero</strong><br>By superposition: $\mathbf{E}_{\text{cavity}} = \mathbf{E}_{\text{total}} - \mathbf{E}_{\text{removed}} = \frac{\rho\mathbf{r}}{3\varepsilon_0} - \frac{\rho(\mathbf{r}-\mathbf{d})}{3\varepsilon_0} = \frac{\rho\mathbf{d}}{3\varepsilon_0} = \text{constant}$ (uniform vector pointing along displacement $\mathbf{d}$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> The volume charge density inside a sphere of radius $R$ is given by $\rho(r) = \rho_0 \left(1 - \frac{r}{R}\right)$. The radial electric field inside the sphere at distance $r$ is:</p>
+                                            <p>(A) $\frac{\rho_0}{\varepsilon_0}\left(\frac{r}{3} - \frac{r^2}{4R}\right)$ &nbsp;&nbsp; (B) $\frac{\rho_0 r}{3\varepsilon_0}$ &nbsp;&nbsp; (C) $\frac{\rho_0 r^2}{4\varepsilon_0 R}$ &nbsp;&nbsp; (D) $\frac{\rho_0 R}{\varepsilon_0}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{\rho_0}{\varepsilon_0}\left(\frac{r}{3} - \frac{r^2}{4R}\right)$</strong><br>$Q(r) = \int_0^r \rho_0(1-r'/R) 4\pi r'^2 dr' = 4\pi\rho_0\left(\frac{r^3}{3} - \frac{r^4}{4R}\right)$. Then $E = \frac{Q(r)}{4\pi\varepsilon_0 r^2} = \frac{\rho_0}{\varepsilon_0}\left(\frac{r}{3} - \frac{r^2}{4R}\right)$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> A charge $q$ is placed at the center of an open cylindrical vessel of radius $R$ and height $H$. The flux through the open top of the vessel is:</p>
+                                            <p>(A) $q / \varepsilon_0$ &nbsp;&nbsp; (B) $q / (2\varepsilon_0)$ &nbsp;&nbsp; (C) Zero &nbsp;&nbsp; (D) $q / (4\varepsilon_0)$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $q / (2\varepsilon_0)$</strong><br>The charge lies on the boundary dividing the upper and lower half-spaces. Flux through upper half space is half the total flux.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> In a region of space, the electric field is given by $\mathbf{E} = 4x\hat{\mathbf{i}} + 2y\hat{\mathbf{j}} - 3z\hat{\mathbf{k}}\text{ N/C}$. The volume charge density $\rho$ in this region is:</p>
+                                            <p>(A) $3\varepsilon_0\text{ C/m}^3$ &nbsp;&nbsp; (B) $9\varepsilon_0\text{ C/m}^3$ &nbsp;&nbsp; (C) $-3\varepsilon_0\text{ C/m}^3$ &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $3\varepsilon_0\text{ C/m}^3$</strong><br>$\nabla \cdot \mathbf{E} = \frac{\partial(4x)}{\partial x} + \frac{\partial(2y)}{\partial y} + \frac{\partial(-3z)}{\partial z} = 4 + 2 - 3 = 3$. Since $\nabla\cdot\mathbf{E} = \rho/\varepsilon_0 \implies \rho = 3\varepsilon_0\text{ C/m}^3$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> An uncharged conducting spherical shell has inner radius $a$ and outer radius $b$. A point charge $+q$ is placed at the center of the cavity. The surface charge density on the inner surface ($r=a$) and outer surface ($r=b$) are:</p>
+                                            <p>(A) $\sigma_a = -\frac{q}{4\pi a^2}, \quad \sigma_b = +\frac{q}{4\pi b^2}$<br>
+                                               (B) $\sigma_a = +\frac{q}{4\pi a^2}, \quad \sigma_b = -\frac{q}{4\pi b^2}$<br>
+                                               (C) $\sigma_a = 0, \quad \sigma_b = +\frac{q}{4\pi b^2}$<br>
+                                               (D) $\sigma_a = -\frac{q}{4\pi a^2}, \quad \sigma_b = 0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\sigma_a = -\frac{q}{4\pi a^2}, \quad \sigma_b = +\frac{q}{4\pi b^2}$</strong><br>By Gauss's law inside conductor ($E=0$), $-q$ is induced on inner wall and $+q$ appears on outer wall.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Advanced Assertion &amp; Dielectric Boundary Jump (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> The electric field just outside any isolated charged conductor in electrostatic equilibrium is everywhere perpendicular to its surface with magnitude $E = \sigma/\varepsilon_0$.<br>
+                                            <strong>Reason (R):</strong> If there were a tangential component of electric field on the conductor surface, surface charges would experience a force and move, violating electrostatic equilibrium.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> Gauss's law can be used to calculate the electric field intensity easily only for charge distributions with spherical, cylindrical, or planar symmetry.<br>
+                                            <strong>Reason (R):</strong> Gauss's law is mathematically valid only when the charge distribution possesses one of these three symmetries.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) A is true, but R is false.</strong><br>Gauss's law is universally valid for ALL charge distributions, but it is useful for extracting $E$ outside the integral only when symmetry makes $E$ constant over the Gaussian surface.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> An electric field in medium 1 ($\varepsilon_{r1} = 2$) makes an angle $\theta_1 = 30^\circ$ with the normal to a charge-free planar interface with medium 2 ($\varepsilon_{r2} = 6$). The angle $\theta_2$ made by the field in medium 2 with the normal is given by:</p>
+                                            <p>(A) $\tan\theta_2 = 3\tan 30^\circ$ &nbsp;&nbsp; (B) $\tan\theta_2 = \frac{1}{3}\tan 30^\circ$ &nbsp;&nbsp; (C) $\theta_2 = 30^\circ$ &nbsp;&nbsp; (D) $\tan\theta_2 = \sqrt{3}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\tan\theta_2 = \frac{\varepsilon_{r2}}{\varepsilon_{r1}}\tan\theta_1 = \frac{6}{2}\tan 30^\circ = 3\tan 30^\circ$</strong><br>From boundary conditions: $E_{1t} = E_{2t} \implies E_1\sin\theta_1 = E_2\sin\theta_2$ and $D_{1n} = D_{2n} \implies \varepsilon_1 E_1\cos\theta_1 = \varepsilon_2 E_2\cos\theta_2$. Dividing gives $\frac{\tan\theta_2}{\tan\theta_1} = \frac{\varepsilon_2}{\varepsilon_1}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> A point charge $q$ is placed at distance $d/2$ directly above the center of a flat square sheet of side $d$. The electric flux through the square sheet is:</p>
+                                            <p>(A) $q / \varepsilon_0$ &nbsp;&nbsp; (B) $q / (4\varepsilon_0)$ &nbsp;&nbsp; (C) $q / (6\varepsilon_0)$ &nbsp;&nbsp; (D) $q / (12\varepsilon_0)$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) $q / (6\varepsilon_0)$</strong><br>Construct a closed imaginary cube of side $d$ with the charge at its exact center. The square sheet is one of the 6 symmetrical faces of the cube, so $\Phi = \frac{1}{6}\left(\frac{q}{\varepsilon_0}\right) = \frac{q}{6\varepsilon_0}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> If the electric field in a spherical coordinate system is given by $\mathbf{E} = k r^2 \hat{\mathbf{r}}$, the total charge enclosed within a sphere of radius $R$ centered at the origin is:</p>
+                                            <p>(A) $4\pi\varepsilon_0 k R^4$ &nbsp;&nbsp; (B) $4\pi\varepsilon_0 k R^3$ &nbsp;&nbsp; (C) $\frac{4}{3}\pi\varepsilon_0 k R^3$ &nbsp;&nbsp; (D) $2\pi\varepsilon_0 k R^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $4\pi\varepsilon_0 k R^4$</strong><br>Using Gauss's law: $Q_{\text{enc}} = \varepsilon_0 \oint \mathbf{E}\cdot d\mathbf{A} = \varepsilon_0 (k R^2)(4\pi R^2) = 4\pi\varepsilon_0 k R^4$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">GAUSS'S LAW &amp; APPLICATIONS — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit III Electromagnetic Theory</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Configuration / Law</th>
+                                                <th>Formula / Mathematical Relation</th>
+                                                <th>TRB Exam Key Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Gauss Integral Form</strong></td>
+                                                <td>$\oint_S \mathbf{E}\cdot d\mathbf{A} = Q_{\text{enc}} / \varepsilon_0$</td>
+                                                <td>Valid for ANY closed Gaussian surface</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Gauss Differential Form</strong></td>
+                                                <td>$\nabla \cdot \mathbf{E} = \rho / \varepsilon_0 \iff \nabla \cdot \mathbf{D} = \rho_f$</td>
+                                                <td>Maxwell's 1st Equation</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Infinite Line Charge</strong></td>
+                                                <td>$E = \frac{\lambda}{2\pi\varepsilon_0 r}$</td>
+                                                <td>$E \propto 1/r$ (Cylindrical symmetry)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Infinite Planar Sheet</strong></td>
+                                                <td>$E = \frac{\sigma}{2\varepsilon_0}$</td>
+                                                <td>Independent of distance $r$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Conductor Surface</strong></td>
+                                                <td>$E = \frac{\sigma}{\varepsilon_0} \hat{\mathbf{n}}$</td>
+                                                <td>Perpendicular to conductor surface</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Solid Sphere (Inside, $r \le R$)</strong></td>
+                                                <td>$E = \frac{Qr}{4\pi\varepsilon_0 R^3} = \frac{\rho r}{3\varepsilon_0}$</td>
+                                                <td>$E \propto r$ (Linear increase from center)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Solid Sphere (Outside, $r > R$)</strong></td>
+                                                <td>$E = \frac{Q}{4\pi\varepsilon_0 r^2}$</td>
+                                                <td>$E \propto 1/r^2$ (Inverse square law)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Center Potential (Solid Sphere)</strong></td>
+                                                <td>$V_{\text{center}} = \frac{3}{2} V_{\text{surface}}$</td>
+                                                <td>$1.5\times$ surface potential</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Cube Corner Flux</strong></td>
+                                                <td>$\Phi_{\text{cube}} = \frac{q}{8\varepsilon_0}, \quad \Phi_{\text{face}} = \frac{q}{24\varepsilon_0}$</td>
+                                                <td>For opposite 3 faces; 0 for adjacent 3</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Boundary Conditions</strong></td>
+                                                <td>$E_{1t} = E_{2t}, \quad D_{2n} - D_{1n} = \sigma_f$</td>
+                                                <td>$E_t$ continuous; $D_n$ jumps by $\sigma_f$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit III Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="coulomb-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚡</span>
+                                <span class="sidebar-topic-name">Coulomb's Law</span>
+                            </a>
+                            <a href="gauss-law.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">🔵</span>
+                                <span class="sidebar-topic-name">Gauss Law &amp; Applications</span>
+                            </a>
+                            <a href="laplace-poisson.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">∇²</span>
+                                <span class="sidebar-topic-name">Laplace &amp; Poisson Eqns</span>
+                            </a>
+                            <a href="biot-savart-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🧲</span>
+                                <span class="sidebar-topic-name">Biot-Savart Law</span>
+                            </a>
+                            <a href="ampere-law.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Ampere's Law</span>
+                            </a>
+                            <a href="maxwell-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">📡</span>
+                                <span class="sidebar-topic-name">Maxwell's Equations</span>
+                            </a>
+                            <a href="electromagnetic-waves.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">〰️</span>
+                                <span class="sidebar-topic-name">Electromagnetic Waves</span>
+                            </a>
+                            <a href="poynting-theorem.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Poynting Theorem</span>
+                            </a>
+                            <a href="dielectrics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔷</span>
+                                <span class="sidebar-topic-name">Dielectrics</span>
+                            </a>
+                            <a href="antennas.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">📶</span>
+                                <span class="sidebar-topic-name">Antennas</span>
+                            </a>
+                            <a href="transmission-lines.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">〓</span>
+                                <span class="sidebar-topic-name">Transmission Lines</span>
+                            </a>
+                            <a href="wave-guides.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">▭</span>
+                                <span class="sidebar-topic-name">Wave Guides</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit III.</p>
+                        <a href="../quiz.html?unit=unit-3" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit III Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

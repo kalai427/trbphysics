@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Master p-n junction and Zener diodes for the PG-TRB Physics exam. Comprehensive notes, V-I characteristics, breakdown mechanics, Zener voltage regulation, derivations, formulas, solved examples, and practice questions.">
+    <meta name="keywords" content="Diodes, p-n junction, Zener diode, Zener breakdown, Avalanche breakdown, V-I characteristics, Line regulation, Load regulation, TRB Physics, exam preparation, Electronics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Diodes (p-n Junction & Zener) - TRB Physics Complete Study Guide">
+    <meta property="og:description" content="Master p-n junction and Zener diodes with detailed characteristics, Zener breakdown vs Avalanche breakdown, shunt regulators, line/load regulation, derivations, solved problems, and interactive MCQs.">
+    <meta property="og:type" content="article">
+
+    <title>Diodes (p-n Junction & Zener) - Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/diodes.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Diodes</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-diodes.svg" alt="p-n Junction & Zener Diodes — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">p-n Junction & Zener Diodes</h1>
+                        <p class="topic-intro">
+                            Master the physics, V-I characteristics, breakdown mechanics, and regulation properties of p-n junction and Zener diodes. 
+                            This module is specifically designed to cover high-probability conceptual questions and circuit numericals for the Tamil Nadu PG-TRB Physics Exam.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Syllabus</span>
+                            <span class="tag">High-Weightage Basics</span>
+                            <span class="tag">Formula-Dense & Numericals</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#pn-junction-physics">2.1 p-n Junction Semiconductor Physics</a></li>
+                                    <li><a href="#vi-characteristics">2.2 Input & Output (V-I) Characteristics of p-n Junction Diode</a></li>
+                                    <li><a href="#zener-breakdown">2.3 Zener Diode & Reverse Breakdown Mechanics</a></li>
+                                    <li><a href="#zener-regulator">2.4 Zener Shunt Regulator & Regulation Characteristics</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#derivation-depletion">4.1 Depletion Width & Barrier Potential</a></li>
+                                    <li><a href="#derivation-resistance">4.2 Dynamic Forward Resistance from Shockley Equation</a></li>
+                                    <li><a href="#derivation-zener-resistor">4.3 Zener Shunt Regulator Series Resistor Limits</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary & Mnemonics</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems & MCQs</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition & Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A **Diode** is a two-terminal semiconductor device that exhibits unidirectional current flow properties, acting as an electrical valve. It allows current to pass easily in one direction (Forward Bias) while presenting extremely high resistance to current flow in the opposite direction (Reverse Bias).
+                                </p>
+                            </div>
+                            <p>
+                                Modern diodes are built by joining p-type and n-type semiconductor regions within a single silicon or germanium crystal. The interface between these two regions is the **p-n junction**. 
+                                While standard p-n junction diodes are designed primarily for rectifying, switching, and wave-shaping, the **Zener Diode** is heavily doped to operate safely in the reverse-breakdown region, providing stable voltage references for voltage regulation.
+                            </p>
+                            <p>
+                                For the PG-TRB Physics exam, students must master both the qualitative semiconductor physics (depletion layers, carrier movements, barrier potentials, tunneling vs. impact ionization) and the quantitative design of Zener shunt regulators.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- CONCEPT 2.1: p-n JUNCTION SEMICONDUCTOR PHYSICS -->
+                            <div class="concept-block" id="pn-junction-physics">
+                                <h3 class="concept-title">2.1 p-n Junction Semiconductor Physics</h3>
+                                <p>
+                                    When a p-type semiconductor (rich in mobile positive holes and fixed negative acceptor ions) and an n-type semiconductor (rich in mobile negative free electrons and fixed positive donor ions) are joined together in a single crystal lattice, a **p-n junction** is established.
+                                </p>
+                                <p>
+                                    Immediately upon contact, carrier concentration gradients trigger a powerful **diffusion process**:
+                                    <br>&bull; Free electrons from the n-side diffuse across the junction into the p-side to recombine with holes.
+                                    <br>&bull; Holes from the p-side diffuse across the junction into the n-side to recombine with electrons.
+                                </p>
+                                <p>
+                                    As electrons leave the donor atoms on the n-side, they leave behind uncompensated **positive donor ions** ($\text{D}^+$) fixed in the crystal lattice. Similarly, holes leaving the acceptor atoms on the p-side leave behind fixed **negative acceptor ions** ($\text{A}^-$). 
+                                    This accumulation of fixed charges adjacent to the junction creates a region completely swept free of mobile charge carriers, known as the **Depletion Region** (or space-charge region).
+                                </p>
+                                
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">⚡</div>
+                                    <div class="info-content">
+                                        <strong>The Built-in Barrier Potential:</strong> The fixed space-charge layers establish an internal **built-in electric field** ($\mathbf{E}_0$) pointing from the positive donor ions (n-side) to the negative acceptor ions (p-side). This field opposes further diffusion of majority carriers and instead sweeps minority carriers across the junction (drift current). 
+                                        Eventually, a dynamic equilibrium is reached where:
+                                        $$\text{Diffusion Current} = \text{Drift Current}$$
+                                        The potential difference across this depletion region is the **Built-in Barrier Potential** ($V_0$ or $V_{bi}$). At room temperature ($300\ \text{K}$), $V_0 \approx 0.7\ \text{V}$ for Silicon and $V_0 \approx 0.3\ \text{V}$ for Germanium.
+                                    </div>
+                                </div>
+
+                                <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">Biasing Dynamics:</h4>
+                                <ul class="styled-list">
+                                    <li><strong>No Bias (Thermal Equilibrium):</strong> The depletion region width is stable, and the barrier height is $V_0$. No net current flows ($I = 0$).</li>
+                                    <li><strong>Forward Bias ($V > 0$):</strong> The positive terminal of the external source is connected to the p-side, and the negative terminal to the n-side. The external field opposes the built-in field, **narrowing the depletion region width**, reducing the barrier height to $V_0 - V_F$, and allowing majority carriers to diffuse easily. Current increases exponentially once the voltage exceeds the cut-in threshold.</li>
+                                    <li><strong>Reverse Bias ($V < 0$):</strong> The positive terminal of the external source is connected to the n-side, and the negative terminal to the p-side. The external field aids the built-in field, **widening the depletion region width**, increasing the barrier height to $V_0 + V_R$, and halting majority carrier diffusion. Only a tiny temperature-dependent minority carrier **reverse saturation current** ($I_0$) flows.</li>
+                                </ul>
+                            </div>
+
+                            <!-- CONCEPT 2.2: INPUT & OUTPUT CHARACTERISTICS (V-I) -->
+                            <div class="concept-block" id="vi-characteristics">
+                                <h3 class="concept-title">2.2 Input &amp; Output (V-I) Characteristics of p-n Junction Diode</h3>
+                                <p>
+                                    Because a diode is a two-terminal device, it does not possess separate input and output ports like a transistor. Hence, its **input and output characteristics** are represented by its fundamental **V-I (Voltage-Current) Characteristics** in the Forward and Reverse biasing configurations, or its dynamic behavior when driving a load in a circuit.
+                                </p>
+
+                                <!-- SVG 1: P-N JUNCTION & V-I CHARACTERISTICS DASHBOARD -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="340" viewBox="0 0 900 340" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-op)"/>
+                                        
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">p-n Junction Physical Structure and V-I Characteristics Dashboard</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Illustrating space-charge depletion layers under equilibrium alongside standard Forward/Reverse V-I curves.</text>
+
+                                        <!-- Panel A: Physical Junction under equilibrium -->
+                                        <g transform="translate(20, 65)">
+                                            <rect width="380" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="190" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">1. Physical p-n Junction (Equilibrium)</text>
+                                            
+                                            <!-- P region -->
+                                            <rect x="25" y="40" width="130" height="120" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4"/>
+                                            <text x="90" y="60" fill="#ef4444" font-family="'Outfit'" font-size="11" font-weight="bold" text-anchor="middle">p-Type Region</text>
+                                            <!-- Acceptor Ions / Holes -->
+                                            <circle cx="50" cy="90" r="10" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444"/>
+                                            <text x="50" y="93.5" fill="#ef4444" font-family="'Inter'" font-size="10" font-weight="bold" text-anchor="middle">-</text>
+                                            <circle cx="50" cy="80" r="3" fill="#f8fafc"/> <!-- hole -->
+                                            
+                                            <circle cx="110" cy="120" r="10" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444"/>
+                                            <text x="110" y="123.5" fill="#ef4444" font-family="'Inter'" font-size="10" font-weight="bold" text-anchor="middle">-</text>
+                                            <circle cx="110" cy="110" r="3" fill="#f8fafc"/>
+                                            
+                                            <!-- N region -->
+                                            <rect x="225" y="40" width="130" height="120" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4"/>
+                                            <text x="290" y="60" fill="#10b981" font-family="'Outfit'" font-size="11" font-weight="bold" text-anchor="middle">n-Type Region</text>
+                                            <!-- Donor Ions / Electrons -->
+                                            <circle cx="270" cy="90" r="10" fill="#10b981" fill-opacity="0.2" stroke="#10b981"/>
+                                            <text x="270" y="93.5" fill="#10b981" font-family="'Inter'" font-size="9" font-weight="bold" text-anchor="middle">+</text>
+                                            <circle cx="282" cy="98" r="3" fill="#3b82f6"/> <!-- electron -->
+                                            
+                                            <circle cx="330" cy="120" r="10" fill="#10b981" fill-opacity="0.2" stroke="#10b981"/>
+                                            <text x="330" y="123.5" fill="#10b981" font-family="'Inter'" font-size="9" font-weight="bold" text-anchor="middle">+</text>
+                                            <circle cx="342" cy="128" r="3" fill="#3b82f6"/>
+                                            
+                                            <!-- Depletion Region -->
+                                            <rect x="155" y="40" width="70" height="120" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="2"/>
+                                            <text x="190" y="180" fill="#f59e0b" font-family="'Outfit'" font-size="10.5" font-weight="bold" text-anchor="middle">Depletion Layer (W)</text>
+                                            
+                                            <!-- Fixed Ions in depletion layer -->
+                                            <circle cx="172" cy="80" r="8" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444"/>
+                                            <text x="172" y="83" fill="#ef4444" font-family="'Inter'" font-size="8" font-weight="bold" text-anchor="middle">-</text>
+                                            <circle cx="172" cy="115" r="8" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444"/>
+                                            <text x="172" y="118" fill="#ef4444" font-family="'Inter'" font-size="8" font-weight="bold" text-anchor="middle">-</text>
+                                            
+                                            <circle cx="208" cy="80" r="8" fill="#10b981" fill-opacity="0.3" stroke="#10b981"/>
+                                            <text x="208" y="83" fill="#10b981" font-family="'Inter'" font-size="8" font-weight="bold" text-anchor="middle">+</text>
+                                            <circle cx="208" cy="115" r="8" fill="#10b981" fill-opacity="0.3" stroke="#10b981"/>
+                                            <text x="208" y="118" fill="#10b981" font-family="'Inter'" font-size="8" font-weight="bold" text-anchor="middle">+</text>
+                                            
+                                            <!-- Built-in Electric Field Arrow -->
+                                            <line x1="215" y1="145" x2="165" y2="145" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-op)"/>
+                                            <text x="190" y="140" fill="#f59e0b" font-family="'Outfit'" font-size="8" text-anchor="middle">E-Field (E₀)</text>
+                                            
+                                            <!-- Circuit Bias Inset Labels -->
+                                            <text x="100" y="215" fill="#3b82f6" font-family="'Outfit'" font-size="9" font-weight="bold">Forward Bias: P to (+), N to (-)</text>
+                                            <text x="100" y="230" fill="#94a3b8" font-family="'Outfit'" font-size="9" font-weight="bold">Reverse Bias: P to (-), N to (+)</text>
+                                        </g>
+
+                                        <!-- Panel B: V-I Characteristic Curves -->
+                                        <g transform="translate(435, 65)">
+                                            <rect width="445" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="222" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">2. V-I Characteristics (Silicon vs Germanium)</text>
+                                            
+                                            <!-- Coordinate Axes -->
+                                            <!-- X Axis (Voltage) -->
+                                            <line x1="40" y1="150" x2="410" y2="150" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="415" y="154" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold">+V_F (V)</text>
+                                            <text x="15" y="154" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold">-V_R</text>
+                                            
+                                            <!-- Y Axis (Current) -->
+                                            <line x1="180" y1="30" x2="180" y2="235" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="180" y="25" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold" text-anchor="middle">+I_F (mA)</text>
+                                            <text x="180" y="244" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold" text-anchor="middle">-I_R (μA)</text>
+                                            
+                                            <!-- Grid tick marks / reference lines -->
+                                            <line x1="280" y1="35" x2="280" y2="155" stroke="#334155" stroke-width="1" stroke-dasharray="3"/> <!-- 0.7 V -->
+                                            <text x="280" y="163" fill="#94a3b8" font-family="'Inter'" font-size="8" text-anchor="middle">0.7 V</text>
+                                            
+                                            <line x1="230" y1="35" x2="230" y2="155" stroke="#334155" stroke-width="1" stroke-dasharray="3"/> <!-- 0.3 V -->
+                                            <text x="230" y="163" fill="#94a3b8" font-family="'Inter'" font-size="8" text-anchor="middle">0.3 V</text>
+                                            
+                                            <!-- Silicon Forward Curve (Blue) -->
+                                            <!-- Flat until 0.6, then steep shoot up at 0.7 -->
+                                            <path d="M 180,150 Q 250,149 270,140 T 290,50" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                                            <text x="310" y="70" fill="#3b82f6" font-family="'Outfit'" font-size="9.5" font-weight="bold">Silicon (Si)</text>
+                                            
+                                            <!-- Germanium Forward Curve (Yellow) -->
+                                            <!-- Flat until 0.2, then steep shoot up at 0.3 -->
+                                            <path d="M 180,150 Q 210,149 220,135 T 240,50" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                                            <text x="220" y="45" fill="#f59e0b" font-family="'Outfit'" font-size="9.5" font-weight="bold">Germanium (Ge)</text>
+                                            
+                                            <!-- Cut-in Knee Voltage label -->
+                                            <text x="295" y="130" fill="#3b82f6" font-family="'Inter'" font-size="8" font-weight="bold">Knee Voltage (V_k)</text>
+                                            
+                                            <!-- Reverse Saturation Current I_o -->
+                                            <!-- Tiny negative current -->
+                                            <path d="M 180,150 H 60 Q 50,153 50,220" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="80" y="178" fill="#ef4444" font-family="'Inter'" font-size="8.5" font-weight="bold">Leakage Current (I_o)</text>
+                                            <text x="35" y="225" fill="#ef4444" font-family="'Outfit'" font-size="9" font-weight="bold">Breakdown (V_BR)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">1. Forward V-I (Input/On-State) Characteristics:</h4>
+                                <p>
+                                    When forward biased, as voltage $V_F$ is initially raised from zero, current $I_F$ remains negligible. The electrical field has not yet overcome the internal space-charge barrier. 
+                                    The critical voltage threshold where the current begins to rise sharply is the **Cut-in Voltage** or **Knee Voltage** ($V_k$):
+                                    <br>&bull; **Silicon (Si):** $V_k \approx 0.5\ \text{V}$ to $0.6\ \text{V}$ (highly active conduction begins at $0.7\ \text{V}$).
+                                    <br>&bull; **Germanium (Ge):** $V_k \approx 0.2\ \text{V}$ to $0.25\ \text{V}$ (active conduction begins at $0.3\ \text{V}$).
+                                </p>
+                                <p>
+                                    Once $V_F > V_k$, the barrier is completely flattened, and the current rises **exponentially** in accordance with the Shockley diode relation. 
+                                    In this forward region, the diode presents a very small **dynamic forward resistance** ($r_f$), defined as:
+                                    $$r_f = \frac{\Delta V_f}{\Delta I_f}$$
+                                    For Silicon, $r_f$ drops to a few ohms at moderate operating currents.
+                                </p>
+
+                                <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">2. Reverse V-I (Off-State) Characteristics:</h4>
+                                <p>
+                                    When reverse biased ($V_R$), the depletion region widens, completely blocking majority carriers. A very small, constant current called the **reverse saturation current** ($I_0$) flows, carried strictly by minority carriers thermally generated in the bulk semiconductor.
+                                </p>
+                                <p>
+                                    *PG-TRB High-Yield Fact:* **$I_0$ is extremely temperature-sensitive!** It is mathematically independent of the reverse voltage, but **doubles for every $10^\circ\text{C}$ rise** in junction temperature for both Silicon and Germanium:
+                                    $$I_0(T_2) = I_0(T_1) \cdot 2^{\frac{T_2 - T_1}{10}}$$
+                                    Silicon diodes exhibit leakage currents in the nano-ampere range ($\text{nA}$), while Germanium diodes leak in the micro-ampere range ($\mu\text{A}$), making Silicon vastly superior for high-temperature applications.
+                                </p>
+                                <p>
+                                    If the reverse voltage is increased further, the electric field reaches a critical strength. At this point, the junction undergoes **Reverse Breakdown** ($V_{\text{BR}}$), causing current to cascade dramatically. In a standard rectifying diode, this breakdown is destructive due to localized thermal runaway, but in Zener diodes, it is carefully controlled and reversible.
+                                </p>
+                            </div>
+
+                            <!-- CONCEPT 2.3: ZENER DIODE & REVERSE BREAKDOWN PHYSICS -->
+                            <div class="concept-block" id="zener-breakdown">
+                                <h3 class="concept-title">2.3 Zener Diode &amp; Reverse Breakdown Mechanics</h3>
+                                <p>
+                                    A **Zener Diode** is a silicon p-n junction diode that has been heavily doped during fabrication to operate continuously and safely in its reverse breakdown region without damage. 
+                                    While standard diodes have moderate doping (1 donor/acceptor per $10^8$ silicon atoms), Zener diodes are heavily doped (up to **1 per $10^5$ atoms**).
+                                </p>
+                                <p>
+                                    This extreme doping level has a profound physical effect: **it makes the depletion region extremely thin** ($W \approx 10^{-8}\ \text{m}$ to $10^{-7}\ \text{m}$). 
+                                    Consequently, even a moderate reverse voltage of $5\ \text{V}$ applied across this micro-thin layer establishes a massive electric field:
+                                    $$E = \frac{V_R}{W} \approx \frac{5\ \text{V}}{10^{-8}\ \text{m}} = 5 \times 10^8\ \text{V/m}$$
+                                    This intense field initiates two distinct physical breakdown mechanisms: **Zener Breakdown** and **Avalanche Breakdown**.
+                                </p>
+
+                                <!-- SVG 2: ZENER DIODE & REVERSE BREAKDOWN CHARACTERISTICS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="340" viewBox="0 0 900 340" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-op)"/>
+                                        
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Zener Diode Symbol, Junction Physics & Breakdown Curves</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Contrasting Zener (field emission / tunneling) vs Avalanche (impact ionization) reverse breakdown characteristics.</text>
+
+                                        <!-- Panel A: Zener Symbol & Ultra-Thin Junction -->
+                                        <g transform="translate(20, 65)">
+                                            <rect width="400" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="200" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">1. Zener Diode Symbol & Structure</text>
+                                            
+                                            <!-- Circuit Symbol -->
+                                            <g transform="translate(50, 45)">
+                                                <!-- Anode line -->
+                                                <line x1="10" y1="40" x2="60" y2="40" stroke="#f8fafc" stroke-width="2"/>
+                                                <!-- Triangle -->
+                                                <path d="M 60,25 L 90,40 L 60,55 Z" fill="#10b981" stroke="#10b981" stroke-width="2"/>
+                                                <!-- Cathode (Z-shape bar) -->
+                                                <path d="M 90,20 L 98,20 L 90,40 L 90,60 L 82,60" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                                                <!-- Cathode line -->
+                                                <line x1="90" y1="40" x2="140" y2="40" stroke="#f8fafc" stroke-width="2"/>
+                                                
+                                                <text x="35" y="15" fill="#f8fafc" font-family="'Outfit'" font-size="9" text-anchor="middle">Anode (P)</text>
+                                                <text x="115" y="15" fill="#f8fafc" font-family="'Outfit'" font-size="9" text-anchor="middle">Cathode (N)</text>
+                                            </g>
+                                            
+                                            <!-- Ultra-Thin Depletion space illustration -->
+                                            <g transform="translate(30, 120)">
+                                                <rect width="340" height="70" rx="4" fill="#0f172a" stroke="#334155"/>
+                                                
+                                                <!-- Highly doped regions -->
+                                                <rect x="5" y="5" width="130" height="60" fill="#ef4444" fill-opacity="0.15"/>
+                                                <text x="70" y="22" fill="#ef4444" font-family="'Outfit'" font-size="9" font-weight="bold" text-anchor="middle">P⁺⁺ (Highly Doped)</text>
+                                                
+                                                <rect x="205" y="5" width="130" height="60" fill="#10b981" fill-opacity="0.15"/>
+                                                <text x="270" y="22" fill="#10b981" font-family="'Outfit'" font-size="9" font-weight="bold" text-anchor="middle">N⁺⁺ (Highly Doped)</text>
+                                                
+                                                <!-- Micro-thin depletion region -->
+                                                <rect x="135" y="5" width="70" height="60" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+                                                <text x="170" y="52" fill="#f59e0b" font-family="'Outfit'" font-size="8.5" font-weight="bold" text-anchor="middle">W ≈ 10⁻⁸ m</text>
+                                                <text x="170" y="28" fill="#f59e0b" font-family="'Inter'" font-size="7.5" font-weight="bold" text-anchor="middle">Tunneling</text>
+                                            </g>
+                                            
+                                            <text x="200" y="225" fill="#f59e0b" font-family="'Outfit'" font-size="9" font-weight="bold" text-anchor="middle">High field strength (~10⁷ V/m) ruptures bonds directly</text>
+                                        </g>
+
+                                        <!-- Panel B: Zoomed-in Reverse breakdown comparison -->
+                                        <g transform="translate(440, 65)">
+                                            <rect width="440" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="220" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">2. Zoomed Reverse Breakdown Curves</text>
+                                            
+                                            <!-- Graph Axes -->
+                                            <line x1="40" y1="40" x2="400" y2="40" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="20" y="44" fill="#64748b" font-family="'Outfit'" font-size="8.5" font-weight="bold">-V_R</text>
+                                            
+                                            <line x1="360" y1="20" x2="360" y2="235" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="360" y="244" fill="#64748b" font-family="'Outfit'" font-size="8.5" font-weight="bold" text-anchor="middle">-I_R (mA)</text>
+                                            
+                                            <!-- Zener Breakdown Curve (<6V) - Sharp Knee (Emerald) -->
+                                            <path d="M 360,40 Q 240,41 230,55 L 227,220" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                                            <text x="140" y="90" fill="#10b981" font-family="'Outfit'" font-size="9.5" font-weight="bold">Zener Breakdown (&lt; 6V)</text>
+                                            <text x="140" y="105" fill="#94a3b8" font-family="'Inter'" font-size="8">Sharp Knee | Tunneling | Temp Coeff: (-)</text>
+                                            
+                                            <!-- Avalanche Breakdown Curve (>6V) - Softer Knee (Blue) -->
+                                            <path d="M 360,40 Q 150,42 120,70 L 115,220" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="45" y="155" fill="#3b82f6" font-family="'Outfit'" font-size="9.5" font-weight="bold">Avalanche Breakdown (&gt; 6V)</text>
+                                            <text x="45" y="170" fill="#94a3b8" font-family="'Inter'" font-size="8">Soft Knee | Impact Ionization | Temp Coeff: (+)</text>
+                                            
+                                            <!-- Breakdown reference markers -->
+                                            <line x1="230" y1="40" x2="230" y2="55" stroke="#10b981" stroke-dasharray="2"/>
+                                            <text x="230" y="32" fill="#10b981" font-family="'Inter'" font-size="7.5" text-anchor="middle">V_Z (4V)</text>
+                                            
+                                            <line x1="120" y1="40" x2="120" y2="70" stroke="#3b82f6" stroke-dasharray="2"/>
+                                            <text x="120" y="32" fill="#3b82f6" font-family="'Inter'" font-size="7.5" text-anchor="middle">V_A (8V)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <div class="formula-table-wrapper" style="margin: 20px 0;">
+                                    <table class="formula-table" style="font-size: 13px;">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Zener Breakdown</th>
+                                                <th>Avalanche Breakdown</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Primary Physics</strong></td>
+                                                <td>**Field Emission (Tunneling):** Intense electric field directly tears valence electrons out of covalent bonds.</td>
+                                                <td>**Impact Ionization:** Thermally generated minority carriers gain high kinetic energy, colliding with and liberating lattice electrons.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Doping Level</strong></td>
+                                                <td>**Extremely Heavy:** Depletion width is ultra-thin ($10^{-8}\ \text{m}$).</td>
+                                                <td>**Light to Moderate:** Depletion width is relatively thick.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Breakdown Voltage</strong></td>
+                                                <td>Occurs at low reverse potentials: **$V_Z < 6\ \text{V}$** (typically $2\ \text{V}$ to $6\ \text{V}$).</td>
+                                                <td>Occurs at higher reverse potentials: **$V_Z > 6\ \text{V}$**.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Temperature Coefficient</strong></td>
+                                                <td>**Negative Coefficient ($\alpha < 0$):** As temperature increases, band gap energy decreases, making tunneling easier and **reducing $V_Z$**.</td>
+                                                <td>**Positive Coefficient ($\alpha > 0$):** As temperature increases, lattice vibrations increase. This increases carrier collisions, reducing mean free path, requiring **higher $V_Z$** to achieve breakdown.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>VI Curve Shape</strong></td>
+                                                <td>**Very Sharp:** Extremely steep current transition.</td>
+                                                <td>**Softer / Rounder Knee:** Gradual current slope before stabilizing.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">🎯</div>
+                                    <div class="info-content">
+                                        <strong>PG-TRB Exam Concept - The 6V Temperature Crossover:</strong> A highly valued question on the exam asks about the temperature stability of Zener diodes. Around **$6\ \text{V}$**, both breakdown mechanisms occur simultaneously and cancel each other out: the negative temperature coefficient of Zener breakdown balances the positive temperature coefficient of Avalanche breakdown. This yields a highly stable **zero-temperature-coefficient reference diode**, crucial for high-precision instrumentation!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.4: ZENER VOLTAGE REGULATOR & REGULATION CURVES -->
+                            <div class="concept-block" id="zener-regulator">
+                                <h3 class="concept-title">2.4 Zener Shunt Regulator &amp; Regulation Characteristics</h3>
+                                <p>
+                                    The primary application of a Zener diode is as a **shunt voltage regulator** to provide a constant DC output voltage across a load resistor, despite fluctuations in the input DC voltage or variations in the load current.
+                                </p>
+                                
+                                <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">The Shunt Regulator Circuit Architecture:</h4>
+                                <p>
+                                    To achieve regulation, the Zener diode is wired in **parallel (shunt)** with the load resistor ($R_L$) and biased in **reverse breakdown** ($V_{in} > V_Z$). 
+                                    A series resistor ($R_S$) is placed at the input to drop the excess voltage and limit the current to prevent the Zener from overheating.
+                                </p>
+
+                                <!-- SVG 3: ZENER VOLTAGE REGULATOR CHARACTERISTICS (LINE & LOAD) -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 900 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-op)"/>
+                                        
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Zener Regulator Performance &amp; Regulation Curves</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Visualizing Line Regulation (stabilizing varying inputs) and Load Regulation (stabilizing varying load demands).</text>
+
+                                        <!-- Panel A: Line Regulation Curve (V_out vs V_in) -->
+                                        <g transform="translate(20, 65)">
+                                            <rect width="400" height="235" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="200" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">1. Line Regulation (Load Resistor RL is Constant)</text>
+                                            
+                                            <!-- Grid / Coordinate system -->
+                                            <line x1="50" y1="190" x2="370" y2="190" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="375" y="194" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold">V_in (V)</text>
+                                            
+                                            <line x1="70" y1="35" x2="70" y2="200" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="70" y="28" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold" text-anchor="middle">V_out (V)</text>
+                                            
+                                            <!-- Unregulated ramp -->
+                                            <!-- Rises linearly until V_in = V_Z, then goes flat -->
+                                            <path d="M 70,190 L 190,100 H 360" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                            <text x="260" y="85" fill="#f59e0b" font-family="'Outfit'" font-size="10" font-weight="bold">Regulated Region: V_out = V_Z</text>
+                                            <text x="110" y="160" fill="#94a3b8" font-family="'Inter'" font-size="8.5" transform="rotate(-37, 110, 160)">Unregulated: V_out &lt; V_Z</text>
+                                            
+                                            <!-- Markers -->
+                                            <line x1="190" y1="190" x2="190" y2="100" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3"/>
+                                            <text x="190" y="202" fill="#3b82f6" font-family="'Inter'" font-size="8" text-anchor="middle">V_in = V_Z</text>
+                                            
+                                            <line x1="70" y1="100" x2="190" y2="100" stroke="#10b981" stroke-width="1" stroke-dasharray="3"/>
+                                            <text x="50" y="103" fill="#10b981" font-family="'Inter'" font-size="8" text-anchor="end">V_Z</text>
+                                        </g>
+
+                                        <!-- Panel B: Load Regulation Curve (V_out vs I_L) -->
+                                        <g transform="translate(460, 65)">
+                                            <rect width="410" height="235" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155"/>
+                                            <text x="205" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">2. Load Regulation (Input Voltage Vin is Constant)</text>
+                                            
+                                            <!-- Grid / Coordinate system -->
+                                            <line x1="50" y1="190" x2="380" y2="190" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="385" y="194" fill="#64748b" font-family="'Outfit'" font-size="9" font-weight="bold">I_L (mA)</text>
+                                            
+                                            <line x1="70" y1="35" x2="70" y2="200" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="70" y="28" fill="#64748b" font-family="'Outfit'" font-size="9" text-anchor="middle">V_out (V)</text>
+                                            
+                                            <!-- Flat regulation, then drop out -->
+                                            <!-- Flat until I_L_max, then drops down rapidly -->
+                                            <path d="M 70,80 H 290 Q 320,80 340,190" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                                            <text x="180" y="68" fill="#3b82f6" font-family="'Outfit'" font-size="10" font-weight="bold">Regulation Active: V_out = V_Z</text>
+                                            <text x="330" y="130" fill="#ef4444" font-family="'Outfit'" font-size="9" font-weight="bold">Regulation Lost</text>
+                                            
+                                            <!-- Markers -->
+                                            <line x1="290" y1="190" x2="290" y2="80" stroke="#ef4444" stroke-width="1" stroke-dasharray="3"/>
+                                            <text x="290" y="202" fill="#ef4444" font-family="'Inter'" font-size="8" text-anchor="middle">I_L,max</text>
+                                            
+                                            <line x1="70" y1="80" x2="290" y2="80" stroke="#10b981" stroke-width="1" stroke-dasharray="3"/>
+                                            <text x="50" y="83" fill="#10b981" font-family="'Inter'" font-size="8" text-anchor="end">V_Z</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">1. Line Regulation (Input Regulation):</h4>
+                                <p>
+                                    **Line Regulation** measures the regulator's ability to maintain a constant output voltage ($V_{out}$) when the input DC voltage ($V_{in}$) varies. 
+                                    As shown in **Panel 1**, if $V_{in}$ is below the Zener voltage ($V_{in} < V_Z$), the Zener diode remains in its "off" state (open-circuit), and the circuit acts as a simple resistive voltage divider. Output voltage rises linearly:
+                                    $$V_{out} = V_{in} \left(\frac{R_L}{R_S + R_L}\right)$$
+                                </p>
+                                <p>
+                                    Once $V_{in}$ exceeds the breakdown threshold ($V_{in} > V_Z$), the Zener conducts heavily, and its dynamic resistance drops near zero. 
+                                    The Zener clamps the parallel load to its Zener potential:
+                                    $$V_{out} = V_Z = \text{Constant}$$
+                                    Any further increase in $V_{in}$ simply drives more current through the Zener and increases the voltage drop across the series resistor $R_S$ ($V_{R_S} = V_{in} - V_Z$), leaving the output voltage perfectly flat.
+                                </p>
+
+                                <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">2. Load Regulation (Output Regulation):</h4>
+                                <p>
+                                    **Load Regulation** measures the regulator's ability to maintain a constant output voltage ($V_{out}$) when the load current ($I_L$) varies due to changes in the load resistance ($R_L$).
+                                </p>
+                                <p>
+                                    The total current entering the regulator is fixed by the series resistor: $I_S = (V_{in} - V_Z)/R_S$. 
+                                    This current divides between the Zener and the load:
+                                    $$I_S = I_Z + I_L \implies I_Z = I_S - I_L$$
+                                    As shown in **Panel 2**, if the load resistance $R_L$ is decreased, the load current $I_L$ increases. To keep the output voltage constant at $V_Z$, the Zener diode **sheds current**, drawing less current ($I_Z$) so that the excess can flow into the load.
+                                </p>
+                                <p>
+                                    If the load current is increased too much, the Zener current drops below its critical minimum holding current (the **Knee Current**, $I_{ZK}$). 
+                                    Once $I_Z < I_{ZK}$, the Zener exits breakdown, enters its off state, and **regulation is lost**. The output voltage drops rapidly as a simple resistive divider.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                The following formulas form the analytical backbone of p-n junction and Zener diode physics. These are highly testable in the PG-TRB Physics examination:
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Shockley Diode Equation</td>
+                                            <td class="formula-cell"><span class="formula">\(I = I_0 \left(e^{\frac{qV}{\eta k T}} - 1\right)\)</span></td>
+                                            <td>Computes current $I$ for a diode biased at voltage $V$. $\eta=1$ for Ge, $\eta=2$ for Si.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Thermal Voltage</td>
+                                            <td class="formula-cell"><span class="formula">\(V_T = \frac{kT}{q} = \frac{T}{11600}\ \text{V}\)</span></td>
+                                            <td>Value is $\approx 25.86\ \text{mV} \approx 26\ \text{mV}$ at room temperature ($T = 300\ \text{K}$).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Junction Temperature Dependency</td>
+                                            <td class="formula-cell"><span class="formula">\(I_0(T_2) = I_0(T_1) \cdot 2^{\frac{T_2 - T_1}{10}}\)</span></td>
+                                            <td>The reverse saturation leakage current doubles for every $10^\circ\text{C}$ rise.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Silicon Barrier Temperature Rate</td>
+                                            <td class="formula-cell"><span class="formula">\(\frac{dV_0}{dT} \approx -2.0\ \text{mV/}^\circ\text{C}\)</span></td>
+                                            <td>The built-in barrier potential decreases linearly as temperature increases.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Dynamic Forward Resistance</td>
+                                            <td class="formula-cell"><span class="formula">\(r_f = \frac{dV}{dI} \approx \frac{\eta V_T}{I}\)</span></td>
+                                            <td>Calculates dynamic AC resistance in forward bias. Inversely proportional to current $I$.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Maximum Zener Shunt Resistor</td>
+                                            <td class="formula-cell"><span class="formula">\(R_{S,\text{max}} = \frac{V_{in,\text{min}} - V_Z}{I_{L,\text{max}} + I_{ZK}}\)</span></td>
+                                            <td>Ensures Zener receives at least minimum knee current ($I_{ZK}$) under worst-case low input and high load.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Minimum Zener Shunt Resistor</td>
+                                            <td class="formula-cell"><span class="formula">\(R_{S,\text{min}} = \frac{V_{in,\text{max}} - V_Z}{I_{L,\text{min}} + I_{ZM}}\)</span></td>
+                                            <td>Prevents Zener current from exceeding maximum current limit ($I_{ZM}$) under high input and low load.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Exam Tip:</strong> Always double check whether the problem gives Silicon ($\eta = 2$) or Germanium ($\eta = 1$), as this factor changes the calculated dynamic resistance and forward voltage drop by a factor of 2!
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- DERIVATION 4.1: DEPLETION WIDTH & POTENTIAL -->
+                            <div class="derivation-box" id="derivation-depletion">
+                                <h4 class="derivation-title">Derivation 4.1: Relationship Between Depletion Width and Doping Concentrations</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Derive:</strong> The depletion region width $W$ as a function of donor ($N_d$) and acceptor ($N_a$) doping densities under 1D Poisson analysis.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Apply Poisson's Equation in 1D across the depletion space-charge region, where fixed charges are $\rho(x) = -q N_a$ on the p-side ($-x_p \le x < 0$) and $\rho(x) = +q N_d$ on the n-side ($0 < x \le x_n$):</p>
+                                        $$\frac{d^2 V}{dx^2} = -\frac{\rho(x)}{\epsilon_s}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Integrate the Poisson equation twice to determine the electric field and potential profiles. By matching boundary conditions at the edges of the depletion region ($E(-x_p) = 0$ and $E(x_n) = 0$), the charge neutrality condition yields:</p>
+                                        $$q N_a x_p = q N_d x_n \implies N_a x_p = N_d x_n$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Relate the built-in barrier potential ($V_0$) to the peak electric field at the junction interface ($x=0$), yielding the total potential drop:</p>
+                                        $$V_0 = \frac{q}{2\epsilon_s}\left(N_a x_p^2 + N_d x_n^2\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Define the total depletion width $W$ as the sum of the widths on both sides: $W = x_p + x_n$. Express $x_p$ and $x_n$ in terms of $W$ using the neutrality relation:</p>
+                                        $$x_p = W \left(\frac{N_d}{N_a + N_d}\right) \quad \text{and} \quad x_n = W \left(\frac{N_a}{N_a + N_d}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Substitute these expressions back into the potential equation from Step 3:</p>
+                                        $$V_0 = \frac{q W^2}{2\epsilon_s}\left[N_a \left(\frac{N_d}{N_a + N_d}\right)^2 + N_d \left(\frac{N_a}{N_a + N_d}\right)^2\right]$$
+                                        $$V_0 = \frac{q W^2}{2\epsilon_s}\left[\frac{N_a N_d^2 + N_d N_a^2}{(N_a + N_d)^2}\right] = \frac{q W^2}{2\epsilon_s} \left[\frac{N_a N_d (N_a + N_d)}{(N_a + N_d)^2}\right]$$
+                                        $$V_0 = \frac{q W^2}{2\epsilon_s} \left(\frac{N_a N_d}{N_a + N_d}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 6:</span>
+                                        <p>Solve for the depletion region width $W$:</p>
+                                        $$W = \sqrt{\frac{2\epsilon_s V_0}{q} \left(\frac{1}{N_a} + \frac{1}{N_d}\right)}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Resulting Physical Insight:</strong> The depletion width $W$ is **inversely proportional** to the square root of doping concentrations. Thus, heavily doped Zener diodes ($N_a, N_d \gg 10^{18}\ \text{cm}^{-3}$) naturally possess extremely narrow depletion regions, giving rise to high electric field strengths.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.2: DYNAMIC RESISTANCE -->
+                            <div class="derivation-box" id="derivation-resistance">
+                                <h4 class="derivation-title">Derivation 4.2: Dynamic Forward Resistance from Shockley Equation</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Prove:</strong> The dynamic forward AC resistance is $r_f \approx \frac{\eta V_T}{I}$.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Start with the fundamental Shockley Diode equation:</p>
+                                        $$I = I_0 \left(e^{\frac{V}{\eta V_T}} - 1\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Differentiate the current $I$ with respect to the applied forward voltage $V$:</p>
+                                        $$\frac{dI}{dV} = \frac{d}{dV}\left[I_0 \left(e^{\frac{V}{\eta V_T}} - 1\right)\right] = I_0 \cdot \frac{1}{\eta V_T} e^{\frac{V}{\eta V_T}}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Express the exponential term in terms of the current $I$ from the original equation: $I_0 e^{V/\eta V_T} = I + I_0$. Substitute this into the derivative:</p>
+                                        $$\frac{dI}{dV} = \frac{I + I_0}{\eta V_T}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>The dynamic resistance $r_f$ is defined as the reciprocal of conductance ($r_f = \frac{dV}{dI}$):</p>
+                                        $$r_f = \frac{dV}{dI} = \frac{\eta V_T}{I + I_0}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Under standard active forward bias, the forward current is orders of magnitude larger than the reverse leakage current ($I \gg I_0$). Therefore, we can safely neglect $I_0$ in the denominator:</p>
+                                        $$r_f \approx \frac{\eta V_T}{I}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The dynamic forward resistance of a diode is inversely proportional to the operating DC current. At $I = 26\ \text{mA}$ and room temperature ($V_T = 26\ \text{mV}$) for Germanium ($\eta=1$), $r_f \approx 1\ \Omega$.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.3: ZENER RESISTOR -->
+                            <div class="derivation-box" id="derivation-zener-resistor">
+                                <h4 class="derivation-title">Derivation 4.3: Series Resistance Boundaries for Zener Voltage Regulator</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>To Derive:</strong> The analytical equations for $R_{S,\text{min}}$ and $R_{S,\text{max}}$ to ensure voltage regulation across varying input voltage and load current boundaries.</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Write the node current equation at the output junction. The current through the series resistor ($I_S$) must split into Zener current ($I_Z$) and load current ($I_L$):</p>
+                                        $$I_S = I_Z + I_L \implies \frac{V_{in} - V_Z}{R_S} = I_Z + I_L$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p><strong>Constraint 1: Minimum Input Voltage ($V_{in,\text{min}}$) and Maximum Load Current ($I_{L,\text{max}}$).</strong> Under this worst-case scenario, the available supply current is at its lowest, yet the load demand is at its highest. To maintain regulation, the Zener must receive at least its minimum knee current ($I_{ZK}$):</p>
+                                        $$I_{S,\text{min}} = I_{ZK} + I_{L,\text{max}} \implies \frac{V_{in,\text{min}} - V_Z}{R_S} \ge I_{ZK} + I_{L,\text{max}}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Solve for the maximum allowable value of $R_S$ from Step 2. If $R_S$ exceeds this limit, the voltage drop across $R_S$ is too large, dropping the output below regulation:</p>
+                                        $$R_{S,\text{max}} = \frac{V_{in,\text{min}} - V_Z}{I_{L,\text{max}} + I_{ZK}}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p><strong>Constraint 2: Maximum Input Voltage ($V_{in,\text{max}}$) and Minimum Load Current ($I_{L,\text{min}}$).</strong> Under this scenario, the available supply current is at its highest, and the load draws very little. The excess current must pass through the Zener. To prevent the Zener from burning out, its current must not exceed the maximum current rating ($I_{ZM}$):</p>
+                                        $$I_{S,\text{max}} = I_{ZM} + I_{L,\text{min}} \implies \frac{V_{in,\text{max}} - V_Z}{R_S} \le I_{ZM} + I_{L,\text{min}}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Solve for the minimum allowable value of $R_S$ from Step 4. If $R_S$ is smaller than this limit, too much current will flow, destroying the Zener:</p>
+                                        $$R_{S,\text{min}} = \frac{V_{in,\text{max}} - V_Z}{I_{ZM} + I_{L,\text{min}}}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Resulting Design Boundary:</strong> For successful voltage regulation, the designer must select a series resistor $R_S$ within the strict window: **$R_{S,\text{min}} \le R_S \le R_{S,\text{max}}$**.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- EXAMPLE 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        A Silicon p-n junction diode ($\eta = 2$) has a reverse saturation leakage current $I_0 = 15\ \text{nA}$ at room temperature ($T = 300\ \text{K}$). Calculate the forward diode current $I$ when a forward bias voltage of $0.65\ \text{V}$ is applied across the junction.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Step 1: Identify given parameters:</strong></p>
+                                    <ul style="list-style: none; padding-left: 10px; margin-bottom: 10px;">
+                                        <li>&bull; Diode material: Silicon ($\eta = 2$)</li>
+                                        <li>&bull; Reverse saturation current: $I_0 = 15\ \text{nA} = 15 \times 10^{-9}\ \text{A}$</li>
+                                        <li>&bull; Applied forward voltage: $V = 0.65\ \text{V}$</li>
+                                        <li>&bull; Room temperature $T = 300\ \text{K}$, yielding a thermal voltage: $V_T \approx 25.86\ \text{mV} = 0.02586\ \text{V}$</li>
+                                    </ul>
+                                    <p><strong>Step 2: Apply the Shockley Diode equation:</strong></p>
+                                    $$I = I_0 \left(e^{\frac{V}{\eta V_T}} - 1\right)$$
+                                    <p><strong>Step 3: Substitute values and calculate the exponential argument:</strong></p>
+                                    $$\frac{V}{\eta V_T} = \frac{0.65}{2 \times 0.02586} = \frac{0.65}{0.05172} \approx 12.568$$
+                                    <p><strong>Step 4: Compute the exponential term and resulting current:</strong></p>
+                                    $$e^{12.568} \approx 287295$$
+                                    $$I = (15 \times 10^{-9}\ \text{A}) \times (287295 - 1) \approx 15 \times 10^{-9} \times 287294 \approx 4.31 \times 10^{-3}\ \text{A} = 4.31\ \text{mA}$$
+                                    <p class="example-answer"><strong>Answer:</strong> The forward diode current is **$4.31\ \text{mA}$**.</p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        Find the dynamic forward AC resistance ($r_f$) of a Germanium diode ($\eta = 1$) operating at room temperature ($300\ \text{K}$) under two different bias currents: (a) $I = 2\ \text{mA}$ and (b) $I = 20\ \text{mA}$.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Step 1: Identify given parameters:</strong></p>
+                                    <ul style="list-style: none; padding-left: 10px; margin-bottom: 10px;">
+                                        <li>&bull; Diode material: Germanium ($\eta = 1$)</li>
+                                        <li>&bull; Thermal Voltage at $300\ \text{K}$: $V_T = 26\ \text{mV} = 0.026\ \text{V}$</li>
+                                    </ul>
+                                    <p><strong>Step 2: Apply the dynamic resistance formula:</strong></p>
+                                    $$r_f \approx \frac{\eta V_T}{I}$$
+                                    
+                                    <p><strong>Step 3: Calculate for Case (a) $I = 2\ \text{mA} = 0.002\ \text{A}$:</strong></p>
+                                    $$r_f = \frac{1 \times 26\ \text{mV}}{2\ \text{mA}} = \frac{26 \times 10^{-3}}{2 \times 10^{-3}} = 13\ \Omega$$
+                                    
+                                    <p><strong>Step 4: Calculate for Case (b) $I = 20\ \text{mA} = 0.020\ \text{A}$:</strong></p>
+                                    $$r_f = \frac{1 \times 26\ \text{mV}}{20\ \text{mA}} = \frac{26 \times 10^{-3}}{20 \times 10^{-3}} = 1.3\ \Omega$$
+                                    
+                                    <p class="example-answer"><strong>Answer:</strong> The dynamic forward resistance is **$13\ \Omega$** at $2\ \text{mA}$ and drops to **$1.3\ \Omega$** at $20\ \text{mA}$.</p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 3 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        A Zener shunt regulator circuit is designed using a $6.2\ \text{V}$ Zener diode. The unregulated input DC voltage fluctuates between $12\ \text{V}$ and $18\ \text{V}$. The load current varies from $10\ \text{mA}$ to $50\ \text{mA}$. The Zener diode has a minimum knee current $I_{ZK} = 2\ \text{mA}$ and a maximum power dissipation rating $P_{ZM} = 1.24\ \text{W}$.
+                                        <br>**(a)** Determine the range of the series resistor $R_S$ for successful regulation.
+                                        <br>**(b)** Choose a suitable standard resistor value and calculate the maximum power dissipation in that resistor and in the Zener diode.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Step 1: Extract given parameters:</strong></p>
+                                    <p>$V_Z = 6.2\ \text{V}$, $V_{in,\text{min}} = 12\ \text{V}$, $V_{in,\text{max}} = 18\ \text{V}$, $I_{L,\text{min}} = 10\ \text{mA}$, $I_{L,\text{max}} = 50\ \text{mA}$, $I_{ZK} = 2\ \text{mA}$.</p>
+                                    
+                                    <p><strong>Step 2: Calculate maximum Zener current ($I_{ZM}$):</strong></p>
+                                    $$I_{ZM} = \frac{P_{ZM}}{V_Z} = \frac{1.24\ \text{W}}{6.2\ \text{V}} = 0.2\ \text{A} = 200\ \text{mA}$$
+                                    
+                                    <p><strong>Step 3: Calculate the maximum series resistance limit ($R_{S,\text{max}}$):</strong></p>
+                                    $$R_{S,\text{max}} = \frac{V_{in,\text{min}} - V_Z}{I_{L,\text{max}} + I_{ZK}} = \frac{12 - 6.2}{50\ \text{mA} + 2\ \text{mA}} = \frac{5.8\ \text{V}}{52 \times 10^{-3}\ \text{A}} \approx 111.5\ \Omega$$
+                                    
+                                    <p><strong>Step 4: Calculate the minimum series resistance limit ($R_{S,\text{min}}$):</strong></p>
+                                    $$R_{S,\text{min}} = \frac{V_{in,\text{max}} - V_Z}{I_{ZM} + I_{L,\text{min}}} = \frac{18 - 6.2}{200\ \text{mA} + 10\ \text{mA}} = \frac{11.8\ \text{V}}{210 \times 10^{-3}\ \text{A}} \approx 56.2\ \Omega$$
+                                    <p>Therefore, the permissible range for the series resistor is: **$56.2\ \Omega \le R_S \le 111.5\ \Omega$**.</p>
+                                    
+                                    <p><strong>Step 5: Select a standard resistor value and calculate power:</strong></p>
+                                    <p>Let's choose a standard value in the middle of this range, say **$R_S = 100\ \Omega$**. We now calculate worst-case power dissipation:</p>
+                                    
+                                    <p><strong>(i) Maximum resistor power dissipation ($P_{R_S,\text{max}}$):</strong> Occurs at maximum input voltage $V_{in,\text{max}} = 18\ \text{V}$:</p>
+                                    $$P_{R_S,\text{max}} = \frac{(V_{in,\text{max}} - V_Z)^2}{R_S} = \frac{(18 - 6.2)^2}{100} = \frac{(11.8)^2}{100} = \frac{139.24}{100} \approx 1.39\ \text{W}$$
+                                    <p>(A standard $2\ \text{W}$ resistor is required for physical reliability).</p>
+                                    
+                                    <p><strong>(ii) Maximum Zener power dissipation ($P_{Z,\text{max}}$):</strong> Occurs at maximum input voltage ($18\ \text{V}$) and minimum load current ($10\ \text{mA}$):</p>
+                                    $$I_{S,\text{max}} = \frac{V_{in,\text{max}} - V_Z}{R_S} = \frac{18 - 6.2}{100} = \frac{11.8\ \text{V}}{100\ \Omega} = 118\ \text{mA}$$
+                                    $$I_{Z,\text{max}} = I_{S,\text{max}} - I_{L,\text{min}} = 118\ \text{mA} - 10\ \text{mA} = 108\ \text{mA}$$
+                                    $$P_{Z,\text{max}} = V_Z \times I_{Z,\text{max}} = 6.2\ \text{V} \times 108\ \text{mA} = 6.2 \times 0.108 \approx 0.67\ \text{W}$$
+                                    <p>Since $0.67\ \text{W} < 1.24\ \text{W}$ (maximum Zener power rating), the design is exceptionally safe and reliable.</p>
+                                    
+                                    <p class="example-answer">
+                                        <strong>Answer Summary:</strong>
+                                        <br>&bull; permissible resistor range: **$56.2\ \Omega \le R_S \le 111.5\ \Omega$**.
+                                        <br>&bull; selected resistor: **$R_S = 100\ \Omega$**.
+                                        <br>&bull; Max Zener Power: **$0.67\ \text{W}$** (Safe). Max Resistor Power: **$1.39\ \text{W}$** (Requires $2\ \text{W}$ component).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Diodes are fundamental building blocks in almost every electronic circuit. Below are their primary implementations:
+                            </p>
+                            <ul class="styled-list">
+                                <li><strong>p-n Junction Diodes:</strong>
+                                    <br>&bull; **Rectification:** Converting AC to DC in half-wave, full-wave center-tapped, and bridge rectifiers.
+                                    <br>&bull; **Clipping Circuits:** Limiting positive or negative signal amplitudes to protect sensitive input gates.
+                                    <br>&bull; **Clamping Circuits (DC Restorers):** Adding a specific DC level to an AC waveform without changing its shape.
+                                    <br>&bull; **RF Demodulation:** Extracting audio signals from AM radio waves (envelope detector).
+                                </li>
+                                <li><strong>Zener Diodes:</strong>
+                                    <br>&bull; **Shunt Voltage Regulators:** Providing steady reference voltages for power supplies.
+                                    <br>&bull; **Voltage References:** Serving as stable analog standard potentials in comparator and DAC circuits.
+                                    <br>&bull; **Overvoltage Protection:** Clamping voltage spikes to protect delicate microprocessors from power surges.
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary &amp; Mnemonics
+                        </h2>
+                        <div class="section-content">
+                            
+                            <div class="info-box info-box-blue" style="margin-bottom: 20px;">
+                                <div class="info-icon">⚡</div>
+                                <div class="info-content">
+                                    <strong>Core Comparison: Rectifying Diode vs Zener Diode</strong>
+                                    <br>&bull; **Doping:** Rectifying is lightly/moderately doped; Zener is heavily doped ($1$ in $10^5$).
+                                    <br>&bull; **Depletion Width:** Rectifying has a wide depletion layer; Zener has a micro-thin depletion layer.
+                                    <br>&bull; **Operation:** Rectifying operates in Forward bias; Zener operates in Reverse breakdown.
+                                    <br>&bull; **Breakdown Nature:** Rectifying breakdown is thermal and destructive; Zener breakdown is electrical, controlled, and reversible.
+                                </div>
+                            </div>
+
+                            <h4 style="margin: 15px 0 8px 0; color: #f8fafc; font-family: 'Outfit', sans-serif;">Zener Temperature Mnemonic:</h4>
+                            <p>
+                                Remember the relationship between temperature and breakdown type:
+                                <br>&bull; **Z**ener breakdown has a **Negative** coefficient. (**Z-N** : "Zener is Negative")
+                                <br>&bull; **A**valanche breakdown has a **Positive** coefficient. (**A-P** : "Avalanche is Positive")
+                                <br>Therefore: Zener breakdown voltage **decreases** when heated, while Avalanche breakdown voltage **increases** when heated.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            FAQs
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+
+                                <details class="faq-item">
+                                    <summary class="faq-question">Why does Germanium have a lower cut-in voltage (0.3V) than Silicon (0.7V)?</summary>
+                                    <div class="faq-answer">
+                                        The built-in barrier potential ($V_0$) depends directly on the semiconductor's **energy band gap** ($E_g$). At room temperature, Germanium has a smaller band gap ($E_g \approx 0.67\ \text{eV}$) than Silicon ($E_g \approx 1.12\ \text{eV}$). Since less energy is required to liberate electrons in Germanium, its built-in potential barrier is smaller, resulting in a lower cut-in voltage.
+                                    </div>
+                                </details>
+
+                                <details class="faq-item">
+                                    <summary class="faq-question">What physically causes Zener breakdown, and how does tunneling occur?</summary>
+                                    <div class="faq-answer">
+                                        Zener breakdown is caused by **Quantum Mechanical Tunneling** (also known as field emission). Because of the extreme doping levels in a Zener diode, the depletion layer is incredibly narrow ($< 10\ \text{nm}$). When a reverse bias is applied, it creates an intense electric field ($> 10^7\ \text{V/m}$). This high field aligns the valence band of the p-side with the conduction band of the n-side, allowing valence electrons to tunnel directly through the thin potential barrier without having to climb over it.
+                                    </div>
+                                </details>
+
+                                <details class="faq-item">
+                                    <summary class="faq-question">Why does Avalanche breakdown have a positive temperature coefficient?</summary>
+                                    <div class="faq-answer">
+                                        Avalanche breakdown is driven by impact ionization, where minority carriers gain enough kinetic energy to knock out valence electrons. As temperature rises, lattice atoms vibrate more intensely. This causes the moving carriers to collide more frequently with the lattice, **decreasing their mean free path** (average distance traveled between collisions). Consequently, the carriers cannot accelerate as much between collisions, requiring a **higher reverse voltage** to impart the kinetic energy necessary for impact ionization, yielding a positive temperature coefficient.
+                                    </div>
+                                </details>
+
+                                <details class="faq-item">
+                                    <summary class="faq-question">What is the "loading effect" in voltage regulation, and how does a Zener regulator combat it?</summary>
+                                    <div class="faq-answer">
+                                        The loading effect occurs when connecting a load draws current from a source, causing its voltage to drop due to internal resistance. In a Zener shunt regulator, the Zener diode sits in parallel with the load. Because the Zener operates in breakdown, its dynamic resistance is near-zero. If the load draws more current, the Zener immediately shunts less current ($I_Z = I_S - I_L$), keeping the total current ($I_S$) through the series resistor constant. This ensures the voltage drop across the series resistor remains constant, clamping the output voltage at $V_Z$.
+                                    </div>
+                                </details>
+
+                            </div>
+                        </div>
+                    </section>
+
+                                        <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Diodes. Check your understanding and identify areas for improvement.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A silicon p–n junction has \(N_A = 10^{17}\,\text{cm}^{-3}\) and \(N_D = 10^{16}\,\text{cm}^{-3}\) at 300 K. Estimate the built-in potential \(V_0\).</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(V_0 = \frac{kT}{q}\ln\frac{N_A N_D}{n_i^2}\). With \(V_T \approx 0.026\) V, \(n_i \approx 1.5\times10^{10}\,\text{cm}^{-3}\): \(V_0 \approx 0.026 \ln(10^{33}/2.25\times10^{20}) \approx 0.026 \times 29.2 \approx 0.76\) V.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Distinguish between Zener breakdown and avalanche breakdown on the basis of mechanism and temperature coefficient.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Zener breakdown: heavy doping → narrow depletion region → field emission/tunneling; dominant below ~5 V; negative temperature coefficient. Avalanche: impact ionization of carriers accelerated by the field; dominant above ~7 V; positive temperature coefficient (mean free path decreases with temperature).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">In a Zener shunt regulator, \(V_S = 12\) V, \(R_S = 100\,\Omega\), \(V_Z = 6\) V. If the load draws 20 mA, what is the Zener current?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Series current \(I_S = (V_S - V_Z)/R_S = (12-6)/100 = 60\) mA. \(I_Z = I_S - I_L = 60 - 20 = 40\) mA.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] A diode has a reverse saturation current \(I_0 = 10\,\mu\text{A}\) at \(T = 300\) K. Using the Shockley equation \(I = I_0(e^{V/V_T}-1)\), find the forward current for \(V = 0.25\) V.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(V_T = kT/q \approx 0.026\) V. \(I = 10\,\mu\text{A}(e^{0.25/0.026}-1) = 10\,\mu\text{A}(e^{9.62}-1) \approx 10\,\mu\text{A} \times 1.5\times10^{4} \approx 150\) mA.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Forward bias: anode positive -> current flows easily</li>
+                                        <li>Reverse bias: anode negative -> very little current until breakdown</li>
+                                        <li>Shockley equation: I = Is(exp(V/VT) - 1) where VT = kT/q approx 26 mV at 300K</li>
+                                        <li>Zener diode: designed to operate in reverse breakdown region</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Diode characteristics and I-V curve</li>
+                                        <li>TRB 2020: Zener diode as voltage regulator</li>
+                                        <li>TRB 2018: Diode resistance calculation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Forward = easy, Reverse = hard</h4>
+                                    <p>Diode conducts easily forward, blocks reverse (until breakdown)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Zener voltage</h4>
+                                    <p>Zener diode maintains nearly constant voltage in reverse breakdown</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$I = I_s(e^{V/V_T} - 1)$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$V_T = \frac{kT}{q} \approx 26 \text{ mV at 300K}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="rectifiers.html" class="related-topic-card">
+                                <span class="related-icon">〜→</span>
+                                <span class="related-title">Rectifiers</span>
+                            </a>
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">🔀</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                            <a href="fet.html" class="related-topic-card">
+                                <span class="related-icon">⊣</span>
+                                <span class="related-title">Field Effect Transistors</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                
+                                <a href="diodes.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                            
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                            
+                                <a href="transistors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                            
+                                <a href="fet.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                            
+                                <a href="amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                            
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                            
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                            
+                                <a href="logic-gates.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                            
+                                <a href="digital-circuits.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                            
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

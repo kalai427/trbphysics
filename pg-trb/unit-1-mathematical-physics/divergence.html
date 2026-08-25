@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Divergence of Vector Fields &amp; Flux Conservation for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Solenoidal condition, Flux calculations, Continuity equation, Spherical and Cylindrical forms, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Divergence of Vector Field, Solenoidal Field, Gauss Divergence Theorem, Flux Integral, Continuity Equation, Spherical Polar Divergence, Cylindrical Divergence, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Divergence of Vector Fields &amp; Solenoidal Condition — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/divergence.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Divergence</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-divergence.svg" alt="Divergence banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Divergence of Vector Fields &amp; Solenoidal Conditions</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on vector divergence for PG TRB, CSIR-NET &amp; GATE Physics: physical interpretation of outward flux per unit volume, source vs sink criteria, solenoidal condition ($\nabla\cdot\mathbf{F} = 0$), radial field law $\nabla\cdot(r^n\mathbf{r}) = (n+3)r^n$, Dirac delta point source singularity, divergence in Spherical Polar &amp; Cylindrical coordinates, continuity equation, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 20 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Divergence Operator</span>
+                            <span class="tag">Solenoidal Condition</span>
+                            <span class="tag">Gauss Flux Law</span>
+                            <span class="tag">Dirac Delta Point Source</span>
+                            <span class="tag">Spherical Polar Divergence</span>
+                            <span class="tag">Cylindrical Divergence</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Mathematical Definition &amp; Flux Interpretation of $\nabla\cdot\mathbf{V}$</a></li>
+                            <li><a href="#section-2">2. Sources, Sinks &amp; The Solenoidal Field Condition</a></li>
+                            <li><a href="#section-3">3. Radial Power Divergence $\nabla\cdot(r^n\mathbf{r})$ &amp; Point Singularities</a></li>
+                            <li><a href="#section-4">4. Divergence in Orthogonal Curvilinear Systems (Spherical &amp; Cylindrical)</a></li>
+                            <li><a href="#section-5">5. Physical Conservation Laws (Continuity &amp; Maxwell's Equations)</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Divergence Identities</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: DEFINITION ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Mathematical Definition &amp; Flux Interpretation of $\nabla\cdot\mathbf{V}$</h2>
+                        <div class="section-content">
+                            <p>
+                                The <strong>Divergence</strong> of a continuously differentiable vector point function $\mathbf{V}(x, y, z) = V_x\hat{\mathbf{i}} + V_y\hat{\mathbf{j}} + V_z\hat{\mathbf{k}}$ is a scalar quantity defined as the dot product of the del operator with $\mathbf{V}$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cartesian Formula of Divergence</span>
+                                <div class="definition-text">
+                                    $$\boxed{\text{div}\,\mathbf{V} = \nabla\cdot\mathbf{V} = \left(\hat{\mathbf{i}}\frac{\partial}{\partial x} + \hat{\mathbf{j}}\frac{\partial}{\partial y} + \hat{\mathbf{k}}\frac{\partial}{\partial z}\right)\cdot(V_x\hat{\mathbf{i}} + V_y\hat{\mathbf{j}} + V_z\hat{\mathbf{k}}) = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Coordinate-Free Integral Definition (Flux Density)</h3>
+                                <p>
+                                    Physically, $\nabla\cdot\mathbf{V}$ at any point $P$ represents the <strong>net outward flux</strong> of the vector field $\mathbf{V}$ per unit volume enclosed by an infinitesimal closed surface $\Delta S$ as the volume $\Delta V \to 0$:
+                                </p>
+                                $$\boxed{\nabla\cdot\mathbf{V} = \lim_{\Delta V \to 0} \frac{1}{\Delta V} \oiint_{\Delta S} \mathbf{V}\cdot\hat{\mathbf{n}}\,dS}$$
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.2 Divergence in General Orthogonal Curvilinear Coordinates $(u_1, u_2, u_3)$</h3>
+                                <p>
+                                    Using metric scale factors $h_1, h_2, h_3$ ($dV = h_1 h_2 h_3 du_1 du_2 du_3$):
+                                    $$\boxed{\nabla\cdot\mathbf{A} = \frac{1}{h_1 h_2 h_3}\left[ \frac{\partial}{\partial u_1}(h_2 h_3 A_1) + \frac{\partial}{\partial u_2}(h_1 h_3 A_2) + \frac{\partial}{\partial u_3}(h_1 h_2 A_3) \right]}$$
+                                </p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Spherical Polar $(r, \theta, \phi)$:</strong>
+                                        $$\boxed{\nabla\cdot\mathbf{A} = \frac{1}{r^2}\frac{\partial}{\partial r}(r^2 A_r) + \frac{1}{r\sin\theta}\frac{\partial}{\partial \theta}(\sin\theta A_\theta) + \frac{1}{r\sin\theta}\frac{\partial A_\phi}{\partial \phi}}$$
+                                    </li>
+                                    <li><strong>Cylindrical Polar $(\rho, \phi, z)$:</strong>
+                                        $$\boxed{\nabla\cdot\mathbf{A} = \frac{1}{\rho}\frac{\partial}{\partial \rho}(\rho A_\rho) + \frac{1}{\rho}\frac{\partial A_\phi}{\partial \phi} + \frac{\partial A_z}{\partial z}}$$
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: SOLENOIDAL FIELDS ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Sources, Sinks, Solenoidal Fields &amp; Continuity Equations</h2>
+                        <div class="section-content">
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Divergence Value $\nabla\cdot\mathbf{V}$</th>
+                                            <th>Physical Behavior</th>
+                                            <th>Flux Characteristics</th>
+                                            <th>Standard Physics Examples</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>$\nabla\cdot\mathbf{V} &gt; 0$ (Positive)</strong></td>
+                                            <td><strong>Source Field</strong></td>
+                                            <td>Net outward flux; field lines originate at point</td>
+                                            <td>Positive electric charge ($\nabla\cdot\mathbf{E} = \rho/\epsilon_0 &gt; 0$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>$\nabla\cdot\mathbf{V} &lt; 0$ (Negative)</strong></td>
+                                            <td><strong>Sink Field</strong></td>
+                                            <td>Net inward flux; field lines terminate at point</td>
+                                            <td>Negative electric charge ($\rho &lt; 0$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>$\nabla\cdot\mathbf{V} = 0$ (Zero)</strong></td>
+                                            <td><strong>Solenoidal Field</strong> (Incompressible)</td>
+                                            <td>Flux in equals flux out; continuous closed loops; NO isolated poles</td>
+                                            <td>Magnetic field $\mathbf{B}$ ($\nabla\cdot\mathbf{B} = 0$); Incompressible fluid velocity ($\nabla\cdot\mathbf{v} = 0$)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">The 4 Master Physical Continuity Equations (Local Conservation Laws)</h4>
+                                </div>
+                                <p>In physics, every fundamental conservation law takes the canonical continuity form $\frac{\partial \rho}{\partial t} + \nabla\cdot\mathbf{J} = \text{Sources}$:</p>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>Fluid Dynamics Mass Conservation:</strong>
+                                        $$\boxed{\frac{\partial \rho_m}{\partial t} + \nabla\cdot(\rho_m\mathbf{v}) = 0 \quad (\text{For incompressible fluid } \rho_m = \text{const} \implies \nabla\cdot\mathbf{v} = 0)}$$
+                                    </li>
+                                    <li><strong>Electrodynamics Charge Conservation:</strong>
+                                        $$\boxed{\frac{\partial \rho_e}{\partial t} + \nabla\cdot\mathbf{J} = 0 \quad (\text{Direct consequence of Maxwell-Ampère law } \nabla\cdot(\nabla\times\mathbf{B}) = 0)}$$
+                                    </li>
+                                    <li><strong>Poynting Electromagnetic Energy Conservation:</strong>
+                                        $$\boxed{\frac{\partial u_{\text{EM}}}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E} \quad \left( u_{\text{EM}} = \frac{1}{2}\epsilon_0 E^2 + \frac{B^2}{2\mu_0}, \quad \mathbf{S} = \frac{1}{\mu_0}\mathbf{E}\times\mathbf{B} \right)}$$
+                                    </li>
+                                    <li><strong>Quantum Mechanics Probability Current Conservation:</strong>
+                                        $$\boxed{\frac{\partial P}{\partial t} + \nabla\cdot\mathbf{J}_{\text{prob}} = 0 \quad \text{where } P = |\psi|^2, \quad \mathbf{J}_{\text{prob}} = \frac{\hbar}{2mi}(\psi^*\nabla\psi - \psi\nabla\psi^*)}$$
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <div class="golden-rule-box" style="margin-top: 15px;">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">The Solenoidal Theorem (Vector Potential Existence)</h4>
+                                </div>
+                                <p>
+                                    A vector field $\mathbf{B}$ is <strong>solenoidal</strong> if and only if $\nabla\cdot\mathbf{B} = 0$.
+                                    <br>• By vector calculus identity $\nabla\cdot(\nabla\times\mathbf{A}) = 0$, a field is solenoidal <strong>if and only if</strong> it can be expressed as the curl of a magnetic vector potential:
+                                    $$\boxed{\nabla\cdot\mathbf{B} = 0 \iff \mathbf{B} = \nabla\times\mathbf{A}}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: RADIAL POWER ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Radial Power Divergence $\nabla\cdot(r^n\mathbf{r})$ &amp; Point Singularities</h2>
+                        <div class="section-content">
+                            <p>
+                                For the 3D position vector $\mathbf{r} = x\hat{\mathbf{i}} + y\hat{\mathbf{j}} + z\hat{\mathbf{k}}$ with magnitude $r = \sqrt{x^2+y^2+z^2}$:
+                            </p>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Radial Power Formula</h4>
+                                </div>
+                                <p>
+                                    For any real power $n$:
+                                    $$\boxed{\nabla\cdot(r^n \mathbf{r}) = (n + 3)r^n}$$
+                                    <br>• <strong>Position Vector ($n = 0$):</strong> $\nabla\cdot\mathbf{r} = (0 + 3)r^0 = \mathbf{3}$.
+                                    <br>• <strong>Linear Radial Field ($n = 1$):</strong> $\nabla\cdot(r\mathbf{r}) = (1 + 3)r = \mathbf{4r}$.
+                                    <br>• <strong>Inverse Linear Field ($n = -1$):</strong> $\nabla\cdot\left(\frac{\mathbf{r}}{r}\right) = \nabla\cdot\hat{\mathbf{r}} = (-1 + 3)r^{-1} = \mathbf{\frac{2}{r}}$.
+                                    <br>• <strong>Inverse Cube / Inverse Square Unit Vector ($n = -3$):</strong>
+                                    $$\nabla\cdot\left(\frac{\mathbf{r}}{r^3}\right) = \nabla\cdot\left(\frac{\hat{\mathbf{r}}}{r^2}\right) = (-3 + 3)r^{-3} = \mathbf{0} \qquad (r \neq 0)$$
+                                    <br>• <em>Crucial Exam Takeaway:</em> The vector $r^n\mathbf{r}$ is solenoidal <strong>only for $n = -3$</strong>!
+                                </p>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.1 The Dirac Delta Singularity at Origin ($r = 0$)</h3>
+                                <p>
+                                    While $\nabla\cdot\left(\frac{\hat{\mathbf{r}}}{r^2}\right) = 0$ everywhere for $r \neq 0$, the total flux through any closed sphere surrounding the origin is non-zero:
+                                    $$\oiint_S \frac{\hat{\mathbf{r}}}{r^2}\cdot\hat{\mathbf{n}}\,dS = \oiint_S \frac{1}{R^2} R^2\sin\theta\,d\theta\,d\phi = 4\pi$$
+                                    Therefore, by Gauss's theorem, the rigorous distribution identity is:
+                                    $$\boxed{\nabla\cdot\left(\frac{\hat{\mathbf{r}}}{r^2}\right) = 4\pi\delta^3(\mathbf{r}) \qquad \text{and} \qquad \nabla^2\left(\frac{1}{r}\right) = -4\pi\delta^3(\mathbf{r})}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: CURVILINEAR DIVERGENCE ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Divergence in Orthogonal Curvilinear Systems</h2>
+                        <div class="section-content">
+                            <p>
+                                In general orthogonal coordinates $(u_1, u_2, u_3)$ with scale factors $h_1, h_2, h_3$:
+                                $$\nabla\cdot\mathbf{A} = \frac{1}{h_1 h_2 h_3}\left[ \frac{\partial}{\partial u_1}(h_2 h_3 A_1) + \frac{\partial}{\partial u_2}(h_1 h_3 A_2) + \frac{\partial}{\partial u_3}(h_1 h_2 A_3) \right]$$
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Curvilinear Divergence Formulas</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Spherical Polar Coordinates $(r, \theta, \phi)$ ($h_r = 1, h_\theta = r, h_\phi = r\sin\theta$):</strong></p>
+                                    $$\boxed{\nabla\cdot\mathbf{A} = \frac{1}{r^2}\frac{\partial}{\partial r}(r^2 A_r) + \frac{1}{r\sin\theta}\frac{\partial}{\partial\theta}(\sin\theta A_\theta) + \frac{1}{r\sin\theta}\frac{\partial A_\phi}{\partial\phi}}$$
+                                    <p style="margin-top: 10px;"><strong>2. Cylindrical Polar Coordinates $(\rho, \phi, z)$ ($h_\rho = 1, h_\phi = \rho, h_z = 1$):</strong></p>
+                                    $$\boxed{\nabla\cdot\mathbf{A} = \frac{1}{\rho}\frac{\partial}{\partial\rho}(\rho A_\rho) + \frac{1}{\rho}\frac{\partial A_\phi}{\partial\phi} + \frac{\partial A_z}{\partial z}}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: CONSERVATION LAWS ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Physical Conservation Laws</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">5.1 Continuity Equation in Fluid Dynamics &amp; Electrodynamics</h3>
+                                <p>Conservation of electric charge / fluid mass states that the rate of decrease of charge in a volume equals the outward current flux:</p>
+                                $$\boxed{\nabla\cdot\mathbf{J} + \frac{\partial\rho}{\partial t} = 0}$$
+                                <p>For steady currents ($\frac{\partial\rho}{\partial t} = 0$), the current density is solenoidal: $\nabla\cdot\mathbf{J} = 0$.</p>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">5.2 Maxwell's Divergence Equations</h3>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Gauss's Law for Electricity:</strong> $\boxed{\nabla\cdot\mathbf{E} = \frac{\rho}{\epsilon_0}}$ (Electric charges are sources and sinks of $\mathbf{E}$).</li>
+                                    <li><strong>Gauss's Law for Magnetism:</strong> $\boxed{\nabla\cdot\mathbf{B} = 0}$ (No isolated magnetic monopoles exist in nature).</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 6)</span>
+                                    <span class="example-level level-medium">Solenoidal Condition for Radial Vector</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the value of the integer $n$ for which the vector field $\mathbf{V} = r^n\mathbf{r}$ is solenoidal ($r \neq 0$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> A vector field is solenoidal if $\nabla\cdot\mathbf{V} = 0$.</p>
+                                    <p><strong>Step 2:</strong> Use identity $\nabla\cdot(\phi\mathbf{A}) = (\nabla\phi)\cdot\mathbf{A} + \phi(\nabla\cdot\mathbf{A})$ with $\phi = r^n$ and $\mathbf{A} = \mathbf{r}$:</p>
+                                    $$\nabla\cdot(r^n\mathbf{r}) = [\nabla(r^n)]\cdot\mathbf{r} + r^n(\nabla\cdot\mathbf{r})$$
+                                    <p><strong>Step 3:</strong> Substitute $\nabla(r^n) = n r^{n-2}\mathbf{r}$ and $\nabla\cdot\mathbf{r} = 3$:</p>
+                                    $$\nabla\cdot(r^n\mathbf{r}) = (n r^{n-2}\mathbf{r})\cdot\mathbf{r} + 3r^n = n r^{n-2}(r^2) + 3r^n = n r^n + 3r^n = (n + 3)r^n$$
+                                    <p><strong>Step 4:</strong> Set $(n + 3)r^n = 0 \implies n + 3 = 0 \implies n = -3$.</p>
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{n = -3}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 17)</span>
+                                    <span class="example-level level-hard">Flux through Region with Constant Divergence</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>For the vector field $\mathbf{V} = x z^2\hat{\mathbf{i}} - y z^2\hat{\mathbf{j}} + z(x^2 - y^2)\hat{\mathbf{k}}$, calculate the volume integral of the divergence over the region defined by $-a \le x \le a, \;-b \le y \le b, \;0 \le z \le c$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Calculate $\nabla\cdot\mathbf{V}$:</p>
+                                    $$\nabla\cdot\mathbf{V} = \frac{\partial(x z^2)}{\partial x} + \frac{\partial(-y z^2)}{\partial y} + \frac{\partial[z(x^2 - y^2)]}{\partial z} = z^2 - z^2 + (x^2 - y^2) = x^2 - y^2$$
+                                    <p><strong>Step 2:</strong> Set up the triple volume integral:</p>
+                                    $$\iiint_V (\nabla\cdot\mathbf{V})\,dV = \int_{-a}^a dx \int_{-b}^b dy \int_0^c dz\,(x^2 - y^2)$$
+                                    <p><strong>Step 3:</strong> Separate integrals:</p>
+                                    $$= \left( \int_0^c dz \right) \left[ \int_{-a}^a x^2 dx \int_{-b}^b dy - \int_{-a}^a dx \int_{-b}^b y^2 dy \right]$$
+                                    $$= c \left[ \left(\frac{2a^3}{3}\right)(2b) - (2a)\left(\frac{2b^3}{3}\right) \right] = c \left( \frac{4a^3 b}{3} - \frac{4a b^3}{3} \right) = \frac{4}{3}abc(a^2 - b^2)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\frac{4}{3}abc(a^2 - b^2)$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 20 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Divergence of Position Vector</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The divergence of the 3D position vector $\mathbf{r} = x\hat{\mathbf{i}} + y\hat{\mathbf{j}} + z\hat{\mathbf{k}}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3$</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $1$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{r}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$\nabla\cdot\mathbf{r} = \frac{\partial x}{\partial x} + \frac{\partial y}{\partial y} + \frac{\partial z}{\partial z} = 1 + 1 + 1 = 3$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\nabla\cdot\mathbf{r} = 3$ in 3D. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Solenoidal Condition Parameter</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The vector field $r^n\mathbf{r}$ will be solenoidal for $r \neq 0$ when $n$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-3$</div>
+                                            <div class="pyq-option-item">(B) $3$</div>
+                                            <div class="pyq-option-item">(C) $2$</div>
+                                            <div class="pyq-option-item">(D) $-2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\nabla\cdot(r^n\mathbf{r}) = (n + 3)r^n = 0 \implies n = -3$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Memory Hack</span>
+                                                <p>• $n + 3 = 0 \implies n = -3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Divergence of Curl Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. For any twice continuously differentiable vector field $\mathbf{A}$, the divergence of its curl $\nabla\cdot(\nabla\times\mathbf{A})$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ identically</div>
+                                            <div class="pyq-option-item">(B) $\nabla^2\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(C) $\nabla(\nabla\cdot\mathbf{A})$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Mixed Partials</span>
+                                                <p>$\partial_x(\partial_y A_z - \partial_z A_y) + \partial_y(\partial_z A_x - \partial_x A_z) + \partial_z(\partial_x A_y - \partial_y A_x) = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Universal Identity</span>
+                                                <p>• Div of curl is identically 0. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Solenoidal Linear Field Check</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The vector field $\mathbf{F} = (x + 3y)\hat{\mathbf{i}} + (y - 2z)\hat{\mathbf{j}} + (x + \alpha z)\hat{\mathbf{k}}$ is solenoidal when $\alpha$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-2$</div>
+                                            <div class="pyq-option-item">(B) $2$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Calculation</span>
+                                                <p>$\nabla\cdot\mathbf{F} = \frac{\partial(x+3y)}{\partial x} + \frac{\partial(y-2z)}{\partial y} + \frac{\partial(x+\alpha z)}{\partial z} = 1 + 1 + \alpha = 2 + \alpha = 0 \implies \alpha = -2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                                <p>• $1 + 1 + \alpha = 0 \implies \alpha = -2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Spherical Radial Divergence</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. If $\mathbf{A} = r^2\hat{\mathbf{r}}$ in spherical polar coordinates, its divergence $\nabla\cdot\mathbf{A}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $4r$</div>
+                                            <div class="pyq-option-item">(B) $2r$</div>
+                                            <div class="pyq-option-item">(C) $3r^2$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Spherical Formula</span>
+                                                <p>$\nabla\cdot\mathbf{A} = \frac{1}{r^2}\frac{\partial}{\partial r}(r^2 A_r) = \frac{1}{r^2}\frac{\partial}{\partial r}(r^4) = \frac{1}{r^2}(4r^3) = 4r$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Radial Shortcut</span>
+                                                <p>• $\frac{1}{r^2}\frac{d}{dr}(r^4) = 4r$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Flux of Position Vector Through Sphere</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The total outward flux of the vector field $\mathbf{F} = \mathbf{r}$ through a sphere of radius $R$ centered at the origin is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $4\pi R^3$</div>
+                                            <div class="pyq-option-item">(B) $\frac{4}{3}\pi R^3$</div>
+                                            <div class="pyq-option-item">(C) $12\pi R^2$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Gauss Theorem</span>
+                                                <p>$\oiint_S \mathbf{r}\cdot\hat{\mathbf{n}} dS = \iiint_V (\nabla\cdot\mathbf{r}) dV = 3 \iiint_V dV = 3\left(\frac{4}{3}\pi R^3\right) = 4\pi R^3$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $3 \times \text{Volume} = 3\left(\frac{4}{3}\pi R^3\right) = 4\pi R^3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cylindrical Field Divergence</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. In cylindrical coordinates $(\rho, \phi, z)$, if $\mathbf{F} = \rho^2\hat{\boldsymbol{\rho}} + z\hat{\mathbf{k}}$, then $\nabla\cdot\mathbf{F}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3\rho + 1$</div>
+                                            <div class="pyq-option-item">(B) $2\rho + 1$</div>
+                                            <div class="pyq-option-item">(C) $\rho^2 + z$</div>
+                                            <div class="pyq-option-item">(D) $3\rho$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Cylindrical Formula</span>
+                                                <p>$\nabla\cdot\mathbf{F} = \frac{1}{\rho}\frac{\partial}{\partial\rho}(\rho\cdot\rho^2) + \frac{\partial z}{\partial z} = \frac{1}{\rho}(3\rho^2) + 1 = 3\rho + 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                                <p>• $\frac{1}{\rho}\frac{d}{d\rho}(\rho^3) + 1 = 3\rho + 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Divergence of Cross Product</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The divergence identity $\nabla\cdot(\mathbf{A}\times\mathbf{B})$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{B}\cdot(\nabla\times\mathbf{A}) - \mathbf{A}\cdot(\nabla\times\mathbf{B})$</div>
+                                            <div class="pyq-option-item">(B) $\mathbf{A}\cdot(\nabla\times\mathbf{B}) - \mathbf{B}\cdot(\nabla\times\mathbf{A})$</div>
+                                            <div class="pyq-option-item">(C) $(\nabla\cdot\mathbf{A})\mathbf{B} - (\nabla\cdot\mathbf{B})\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{0}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Index Notation</span>
+                                                <p>$\partial_i(\epsilon_{ijk}A_j B_k) = \epsilon_{ijk}(\partial_i A_j)B_k + \epsilon_{ijk}A_j(\partial_i B_k) = B_k(\nabla\times\mathbf{A})_k - A_j(\nabla\times\mathbf{B})_j$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard Identity</span>
+                                                <p>• $\mathbf{B}\cdot(\nabla\times\mathbf{A}) - \mathbf{A}\cdot(\nabla\times\mathbf{B})$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Flux across Cube Boundary</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The total outward flux of $\mathbf{A} = 4xz\hat{\mathbf{i}} - y^2\hat{\mathbf{j}} + yz\hat{\mathbf{k}}$ over the entire surface of a unit cube ($0 \le x, y, z \le 1$) is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{3}{2}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{5}{2}$</div>
+                                            <div class="pyq-option-item">(C) $6$</div>
+                                            <div class="pyq-option-item">(D) $\frac{9}{2}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Gauss Theorem</span>
+                                                <p>$\nabla\cdot\mathbf{A} = 4z - 2y + y = 4z - y$. Integral $= \int_0^1 dx \int_0^1 dy \int_0^1 dz\,(4z - y) = 1 \cdot \left[ 4\left(\frac{1}{2}\right)(1) - (1)\left(\frac{1}{2}\right) \right] = 2 - \frac{1}{2} = \frac{3}{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Volume Average</span>
+                                                <p>• $\langle 4z - y \rangle = 4(1/2) - 1/2 = 3/2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Laplacian of 1/r</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The value of $\nabla^2\left(\frac{1}{r}\right)$ for $r \neq 0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$</div>
+                                            <div class="pyq-option-item">(B) $-\frac{1}{r^2}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{2}{r^3}$</div>
+                                            <div class="pyq-option-item">(D) $-4\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Laplacian Formula</span>
+                                                <p>$\nabla^2(r^n) = n(n+1)r^{n-2}$. For $n = -1 \implies (-1)(-1+1)r^{-3} = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Harmonic Function</span>
+                                                <p>• $1/r$ is harmonic for $r \neq 0 \implies 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Dirac Delta Divergence</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The divergence $\nabla\cdot\left(\frac{\hat{\mathbf{r}}}{r^2}\right)$ evaluated over all space including the origin is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $4\pi\delta^3(\mathbf{r})$</div>
+                                            <div class="pyq-option-item">(B) $0$ everywhere</div>
+                                            <div class="pyq-option-item">(C) $\frac{4\pi}{3}\delta^3(\mathbf{r})$</div>
+                                            <div class="pyq-option-item">(D) $\infty$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Gauss Flux Law</span>
+                                                <p>The integral over any sphere containing origin is $\oint \frac{\hat{\mathbf{r}}}{r^2}\cdot\hat{\mathbf{n}}dS = 4\pi \implies \nabla\cdot\left(\frac{\hat{\mathbf{r}}}{r^2}\right) = 4\pi\delta^3(\mathbf{r})$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Universal Dirac Identity</span>
+                                                <p>• Point charge flux density $\implies 4\pi\delta^3(\mathbf{r})$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Flux of Radial Field r^2 r</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The flux of the vector field $\mathbf{V} = r^2\mathbf{r}$ through the surface $S$ of a sphere of radius $a$ centered at the origin is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $4\pi a^5$</div>
+                                            <div class="pyq-option-item">(B) $\frac{4}{5}\pi a^5$</div>
+                                            <div class="pyq-option-item">(C) $\frac{4}{3}\pi a^5$</div>
+                                            <div class="pyq-option-item">(D) $12\pi a^4$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Theorem</span>
+                                                <p>$\nabla\cdot(r^2\mathbf{r}) = (2+3)r^2 = 5r^2$. Flux $= \iiint 5r^2 dV = 5 \int_0^a r^2(4\pi r^2 dr) = 20\pi \left(\frac{a^5}{5}\right) = 4\pi a^5$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Surface Flux</span>
+                                                <p>• On surface $r=a$: $\mathbf{V}\cdot\hat{\mathbf{n}} = a^3 \implies a^3(4\pi a^2) = 4\pi a^5$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Divergence of Angular Velocity Field</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. If $\boldsymbol{\omega}$ is a constant angular velocity vector, the divergence of the linear velocity field $\mathbf{v} = \boldsymbol{\omega} \times \mathbf{r}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (Rigid body velocity field is incompressible)</div>
+                                            <div class="pyq-option-item">(B) $2\boldsymbol{\omega}$</div>
+                                            <div class="pyq-option-item">(C) $\boldsymbol{\omega}$</div>
+                                            <div class="pyq-option-item">(D) $3\omega$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Identity Expansion</span>
+                                                <p>$\nabla\cdot(\boldsymbol{\omega}\times\mathbf{r}) = \mathbf{r}\cdot(\nabla\times\boldsymbol{\omega}) - \boldsymbol{\omega}\cdot(\nabla\times\mathbf{r}) = \mathbf{r}\cdot\mathbf{0} - \boldsymbol{\omega}\cdot\mathbf{0} = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Incompressible Rotation</span>
+                                                <p>• Pure rotation has zero divergence $\implies 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Divergence of Gradient of Potential</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The divergence of the gradient of $\phi = 2x^3 y^2 z^4$ is the Laplacian $\nabla^2\phi$. At point $(1, 1, 1)$, its value is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $40$</div>
+                                            <div class="pyq-option-item">(B) $20$</div>
+                                            <div class="pyq-option-item">(C) $28$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Second Partials</span>
+                                                <p>$\partial_{xx}\phi = 12x y^2 z^4 \to 12$. $\partial_{yy}\phi = 4x^3 z^4 \to 4$. $\partial_{zz}\phi = 24x^3 y^2 z^2 \to 24$. Sum $= 12 + 4 + 24 = 40$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Arithmetic</span>
+                                                <p>• $12 + 4 + 24 = 40$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Flux of Parabolic Cylinder</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The flux of $\mathbf{F} = x y\hat{\mathbf{i}} + (y^2 + e^{x z})\hat{\mathbf{j}} + \sin(x y)\hat{\mathbf{k}}$ through the boundary surface of parabolic cylinder $z = 1 - x^2$ and planes $y = 0, y = 2, z = 0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $8$</div>
+                                            <div class="pyq-option-item">(B) $4$</div>
+                                            <div class="pyq-option-item">(C) $2$</div>
+                                            <div class="pyq-option-item">(D) $16$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Divergence Theorem</span>
+                                                <p>$\nabla\cdot\mathbf{F} = y + 2y + 0 = 3y$. Flux $= \int_{-1}^1 dx \int_0^2 dy \int_0^{1-x^2} dz\,(3y) = \int_{-1}^1 (1-x^2) dx \left[ \frac{3y^2}{2} \right]_0^2 = \left(2 - \frac{2}{3}\right)(6) = \frac{4}{3}(6) = 8$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Integration</span>
+                                                <p>• $(4/3) \times 6 = 8$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Divergence Identities</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of $\nabla\cdot(r^n\mathbf{r}) = (n+3)r^n$ in Cartesian Coordinates</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Write $\mathbf{V} = r^n\mathbf{r} = r^n(x\hat{\mathbf{i}} + y\hat{\mathbf{j}} + z\hat{\mathbf{k}}) = (r^n x)\hat{\mathbf{i}} + (r^n y)\hat{\mathbf{j}} + (r^n z)\hat{\mathbf{k}}$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Compute the $x$-component derivative using product rule and $\frac{\partial r}{\partial x} = \frac{x}{r}$:</p>
+                                        $$\frac{\partial(r^n x)}{\partial x} = r^n(1) + x\left( n r^{n-1}\frac{\partial r}{\partial x} \right) = r^n + n x r^{n-1}\left(\frac{x}{r}\right) = r^n + n r^{n-2} x^2$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>By coordinate symmetry, the $y$ and $z$ derivatives are:</p>
+                                        $$\frac{\partial(r^n y)}{\partial y} = r^n + n r^{n-2} y^2, \qquad \frac{\partial(r^n z)}{\partial z} = r^n + n r^{n-2} z^2$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Sum all three partial derivatives:</p>
+                                        $$\nabla\cdot(r^n\mathbf{r}) = 3r^n + n r^{n-2}(x^2 + y^2 + z^2) = 3r^n + n r^{n-2}(r^2) = 3r^n + n r^n = (n + 3)r^n$$
+                                        $$\boxed{\nabla\cdot(r^n\mathbf{r}) = (n + 3)r^n}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">General Proof of Divergence in Spherical Polar Coordinates</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Derive the formula for divergence $\nabla\cdot\mathbf{A}$ in spherical polar coordinates $(r, \theta, \phi)$ using the infinitesimal box flux method.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Consider an infinitesimal volume element with edges $dr, r d\theta, r\sin\theta d\phi$ and volume $dV = r^2\sin\theta dr d\theta d\phi$.</p>
+                                    <p><strong>Step 2:</strong> Net flux through radial faces ($r$ and $r+dr$):</p>
+                                    $$d\Phi_r = \frac{\partial}{\partial r}[A_r (r d\theta)(r\sin\theta d\phi)] dr = \frac{\partial}{\partial r}(r^2 A_r)\sin\theta dr d\theta d\phi$$
+                                    <p><strong>Step 3:</strong> Net flux through polar faces ($\theta$ and $\theta+d\theta$):</p>
+                                    $$d\Phi_\theta = \frac{\partial}{\partial\theta}[A_\theta (dr)(r\sin\theta d\phi)] d\theta = r\frac{\partial}{\partial\theta}(\sin\theta A_\theta) dr d\theta d\phi$$
+                                    <p><strong>Step 4:</strong> Net flux through azimuthal faces ($\phi$ and $\phi+d\phi$):</p>
+                                    $$d\Phi_\phi = \frac{\partial}{\partial\phi}[A_\phi (dr)(r d\theta)] d\phi = r\frac{\partial A_\phi}{\partial\phi} dr d\theta d\phi$$
+                                    <p><strong>Step 5:</strong> Divide total flux by $dV = r^2\sin\theta dr d\theta d\phi$:</p>
+                                    $$\nabla\cdot\mathbf{A} = \frac{d\Phi_r + d\Phi_\theta + d\Phi_\phi}{dV} = \frac{1}{r^2}\frac{\partial(r^2 A_r)}{\partial r} + \frac{1}{r\sin\theta}\frac{\partial(\sin\theta A_\theta)}{\partial\theta} + \frac{1}{r\sin\theta}\frac{\partial A_\phi}{\partial\phi}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\nabla\cdot\mathbf{A} = \frac{1}{r^2}\frac{\partial(r^2 A_r)}{\partial r} + \frac{1}{r\sin\theta}\frac{\partial(\sin\theta A_\theta)}{\partial\theta} + \frac{1}{r\sin\theta}\frac{\partial A_\phi}{\partial\phi}$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🌊 Flux Density &amp; Sources/Sinks</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Definition:</strong> $\nabla\cdot\mathbf{V} = \lim_{\Delta V \to 0}\frac{1}{\Delta V}\oiint \mathbf{V}\cdot\hat{\mathbf{n}}dS$.
+                                            <br>• $\nabla\cdot\mathbf{V} > 0 \implies$ Net source (expansion).
+                                            <br>• $\nabla\cdot\mathbf{V} < 0 \implies$ Net sink (compression).
+                                            <br>• $\nabla\cdot\mathbf{V} = 0 \implies$ Incompressible / Solenoidal.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🔄 Solenoidal Field Theorem</div>
+                                        <div class="rev-key-item-body">
+                                            • $\nabla\cdot\mathbf{B} = 0 \iff \mathbf{B} = \nabla\times\mathbf{A}$ (Vector potential exists).
+                                            <br>• Divergence of any curl is identically zero: $\nabla\cdot(\nabla\times\mathbf{A}) \equiv 0$.
+                                            <br>• Magnetic flux lines always form closed loops (no magnetic monopoles).
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Radial Power &amp; Dirac Delta</div>
+                                        <div class="rev-key-item-body">
+                                            • Master Rule: $\boxed{\nabla\cdot(r^n\mathbf{r}) = (n + 3)r^n}$.
+                                            <br>• For $n = -3$: $\nabla\cdot(\mathbf{r}/r^3) = 0$ ($r \neq 0$), but at origin contains a singularity: $4\pi\delta^3(\mathbf{r})$.
+                                            <br>• Continuity Law: $\frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{J} = 0$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "PLUS THREE POWER" Rule &amp; "SOLENOIDAL LOOP"</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Radial Power Divergence</div>
+                                        <div class="rev-mnemonic-formula">$\nabla\cdot(r^n\mathbf{r}) = (n + 3)r^n$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Add 3 to the power, keep the power!"</strong> ($n = 0 \to 3$, $n = 1 \to 4r$, $n = -3 \to 0$).
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Solenoidal Character</div>
+                                        <div class="rev-mnemonic-formula">$\text{Divergence Zero} \implies \text{No Poles, Closed Loops!}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Solenoid has NO Source, NO Sink — only Loops!"</strong> $\implies \nabla\cdot\mathbf{B} = 0$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>Do NOT confuse $\nabla\cdot\mathbf{r} = 3$ with $\nabla r = \hat{\mathbf{r}} = \mathbf{r}/r$. Divergence is a scalar, Gradient is a vector!</li>
+                                        <li>For Coulomb field $\mathbf{E} = \frac{q}{4\pi\epsilon_0 r^2}\hat{\mathbf{r}}$, $\nabla\cdot\mathbf{E} = 0$ everywhere EXCEPT at the origin where $\nabla\cdot\mathbf{E} = \frac{q}{\epsilon_0}\delta^3(\mathbf{r})$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Divergence of Vector Fields</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Canonical Divergence Formulas</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Cartesian:</strong> $\nabla\cdot\mathbf{V} = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$
+                                            <br>• <strong>Spherical:</strong> $\nabla\cdot\mathbf{A} = \frac{1}{r^2}\frac{\partial(r^2 A_r)}{\partial r} + \frac{1}{r\sin\theta}\frac{\partial(\sin\theta A_\theta)}{\partial\theta} + \frac{1}{r\sin\theta}\frac{\partial A_\phi}{\partial\phi}$
+                                            <br>• <strong>Cylindrical:</strong> $\nabla\cdot\mathbf{A} = \frac{1}{\rho}\frac{\partial(\rho A_\rho)}{\partial\rho} + \frac{1}{\rho}\frac{\partial A_\phi}{\partial\phi} + \frac{\partial A_z}{\partial z}$
+                                            <br>• <strong>Solenoidal Condition:</strong> $\nabla\cdot\mathbf{V} = 0$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Radial Power Laws &amp; Singularities</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\nabla\cdot\mathbf{r} = 3$
+                                            <br>• $\nabla\cdot(r\mathbf{r}) = 4r$
+                                            <br>• $\nabla\cdot(r^2\mathbf{r}) = 5r^2$
+                                            <br>• $\nabla\cdot\left(\frac{\mathbf{r}}{r}\right) = \nabla\cdot\hat{\mathbf{r}} = \frac{2}{r}$
+                                            <br>• $\nabla\cdot\left(\frac{\mathbf{r}}{r^3}\right) = \nabla\cdot\left(\frac{\hat{\mathbf{r}}}{r^2}\right) = 4\pi\delta^3(\mathbf{r})$
+                                            <br>• $\nabla^2(1/r) = -4\pi\delta^3(\mathbf{r})$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Master Continuity Equations</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Fluid Mass:</strong> $\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{v}) = 0$
+                                            <br>• <strong>Electric Charge:</strong> $\frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{J} = 0$
+                                            <br>• <strong>Poynting Energy:</strong> $\frac{\partial u_{\text{EM}}}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$
+                                            <br>• <strong>Quantum Prob:</strong> $\frac{\partial P}{\partial t} + \nabla\cdot\mathbf{J}_{\text{prob}} = 0$
+                                            <br>• $\nabla\cdot(\phi\mathbf{A}) = (\nabla\phi)\cdot\mathbf{A} + \phi(\nabla\cdot\mathbf{A})$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="gradient.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Gradient</span>
+                        </a>
+                        <a href="curl.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Curl of Vector Fields ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

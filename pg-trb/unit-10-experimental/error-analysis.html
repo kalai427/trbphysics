@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Systematic and random errors, precision and accuracy, error propagation, least squares fitting, significant figures, and statistical methods for analysing experimental data.">
+    <meta name="keywords" content="Error Analysis, TRB Physics, systematic error, random error, error propagation, significant figures, least squares, PG TRB Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Error Analysis - Unit X: Experimental Physics | TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Error Analysis with systematic and random errors, error propagation, least squares fitting, and statistical methods for experimental data.">
+    <meta property="og:type" content="article">
+
+    <title>Error Analysis - Unit X: Experimental Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-10-experimental/error-analysis.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit X: Experimental Physics</a></li>
+                <li class="current" aria-current="page">Error Analysis</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-error-analysis.svg" alt="Error Analysis in Experimental Physics — Unit X: Experimental Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Experimental Physics</span>
+                            <span class="topic-reading-time">📖 22 min read</span>
+                        </div>
+                        <h1 class="topic-title">Error Analysis in Experimental Physics</h1>
+                        <p class="topic-intro">
+                            Systematic and random errors, precision and accuracy, error propagation, least squares fitting, significant figures, and statistical methods for analysing experimental data.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Types of Errors</a></li>
+                            <li><a href="#key-concepts">2. Statistical Analysis &amp; Error Propagation</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#mean-std">2.1 Mean and Standard Deviation</a></li>
+                                    <li><a href="#propagation">2.2 Error Propagation</a></li>
+                                    <li><a href="#sig-figs">2.3 Significant Figures</a></li>
+                                    <li><a href="#gaussian">2.4 Gaussian Distribution</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Key Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation – Error Propagation Formula</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Types of Errors
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Measurement error</strong> (uncertainty) is the difference between a measured value and the true value of a physical quantity. No physical measurement is exact — understanding the type of error is essential for assessing the reliability of experimental results.
+                                </p>
+                            </div>
+                            <p><strong>Systematic Errors:</strong> Errors that affect all measurements in the same way — consistently too high or too low. Sources: instrument calibration errors (zero error in vernier caliper), parallax error, environmental factors (temperature drift), flawed experimental design. Systematic errors cannot be reduced by taking more readings. They must be identified and corrected or estimated. They affect <strong>accuracy</strong> (closeness to true value).</p>
+                            <p><strong>Random Errors:</strong> Errors that vary unpredictably from measurement to measurement. Sources: thermal noise, vibrations, slight variations in technique, reading fluctuations. Random errors can be reduced by taking many measurements and averaging. They affect <strong>precision</strong> (reproducibility of measurements). The standard deviation quantifies random error spread.</p>
+                            <p><strong>Accuracy vs Precision:</strong> Accurate but not precise — measurements scattered around the true value. Precise but not accurate — measurements clustered together but away from true value. Both accurate and precise — clustered around the true value (ideal). Accuracy is limited by systematic errors; precision by random errors.</p>
+                            <p><strong>Least Count Error:</strong> The minimum value that can be read on an instrument — it is the smallest systematic/random error of the instrument. For a metre ruler: 1 mm; for a vernier caliper: 0.1 mm; for a micrometer screw gauge: 0.01 mm.</p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>TRB Focus:</strong> The classic trap — "Can taking more readings eliminate the zero error of a meter scale?" Answer: NO. Zero error is systematic and must be corrected independently.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Statistical Analysis &amp; Error Propagation
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="mean-std">
+                                <h3 class="concept-title">2.1 Mean and Standard Deviation</h3>
+                                <p>For $n$ repeated measurements $x_1, x_2, \ldots, x_n$:</p>
+                                <div class="equation">$$\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i \quad\text{(best estimate)}$$</div>
+                                <div class="equation">$$s = \sqrt{\frac{\sum_{i=1}^n(x_i-\bar{x})^2}{n-1}} \quad\text{(sample standard deviation)}$$</div>
+                                <p>The <strong>standard error of the mean</strong> (SEM) = $s/\sqrt{n}$ — the uncertainty in the mean decreases as $\sqrt{n}$ with more measurements. The result is quoted as $\bar{x} \pm s/\sqrt{n}$.</p>
+                            </div>
+
+                            <div class="concept-block" id="propagation">
+                                <h3 class="concept-title">2.2 Error Propagation</h3>
+                                <p>If a quantity $Z$ is calculated from measured quantities with errors: $Z = f(x, y, \ldots)$, then the absolute error in $Z$:</p>
+                                <div class="equation">$$\delta Z = \sqrt{\left(\frac{\partial f}{\partial x}\delta x\right)^2 + \left(\frac{\partial f}{\partial y}\delta y\right)^2 + \cdots}$$</div>
+                                <p>(Quadrature addition assumes errors are random and independent.) For simple operations:</p>
+                                <p>Addition/subtraction $Z = x \pm y$: $\delta Z = \sqrt{(\delta x)^2 + (\delta y)^2}$</p>
+                                <p>Multiplication/division $Z = xy$ or $Z=x/y$: $\frac{\delta Z}{Z} = \sqrt{\left(\frac{\delta x}{x}\right)^2 + \left(\frac{\delta y}{y}\right)^2}$</p>
+                                <p>Power law $Z = x^n$: $\frac{\delta Z}{Z} = n\frac{\delta x}{x}$</p>
+                            </div>
+
+                            <div class="concept-block" id="sig-figs">
+                                <h3 class="concept-title">2.3 Significant Figures</h3>
+                                <p>The number of significant figures in a result reflects the precision of the measurement. Rules: (1) Non-zero digits are always significant. (2) Zeros between non-zero digits are significant. (3) Leading zeros are not significant. (4) Trailing zeros after decimal point are significant. In calculations: the result should not have more significant figures than the least precise input. When quoting results: 1–2 significant figures in the error, and the result rounded to match.</p>
+                            </div>
+
+                            <div class="concept-block" id="gaussian">
+                                <h3 class="concept-title">2.4 Gaussian Distribution</h3>
+                                <p>Random errors follow a <strong>Gaussian (normal) distribution</strong>:</p>
+                                <div class="equation">$$P(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$$</div>
+                                <p>where $\mu$ is the true mean and $\sigma$ is the standard deviation. The probability that a measurement falls within $\mu\pm\sigma$ is 68.3%; within $\mu\pm2\sigma$: 95.4%; within $\mu\pm3\sigma$: 99.7% (3-sigma rule).</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Key Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Quantity</th>
+                                            <th>Formula</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Absolute error</td><td class="formula-cell">$\delta x = |x_{measured} - x_{true}|$</td><td>Always positive</td></tr>
+                                        <tr><td>2</td><td>Relative error</td><td class="formula-cell">$\delta x/x$</td><td>Dimensionless</td></tr>
+                                        <tr><td>3</td><td>Percentage error</td><td class="formula-cell">$(\delta x/x)\times100\%$</td><td>Most commonly quoted</td></tr>
+                                        <tr><td>4</td><td>Mean</td><td class="formula-cell">$\bar{x} = \frac{1}{n}\sum x_i$</td><td>Best estimate</td></tr>
+                                        <tr><td>5</td><td>Standard deviation</td><td class="formula-cell">$s = \sqrt{\frac{\sum(x_i-\bar{x})^2}{n-1}}$</td><td>Spread of data</td></tr>
+                                        <tr><td>6</td><td>Standard error (SEM)</td><td class="formula-cell">$\sigma_{\bar{x}} = s/\sqrt{n}$</td><td>Uncertainty in mean</td></tr>
+                                        <tr><td>7</td><td>Sum/difference</td><td class="formula-cell">$\delta Z = \sqrt{(\delta x)^2+(\delta y)^2}$</td><td>Quadrature addition</td></tr>
+                                        <tr><td>8</td><td>Product/quotient</td><td class="formula-cell">$\delta Z/Z = \sqrt{(\delta x/x)^2+(\delta y/y)^2}$</td><td>Fractional errors add</td></tr>
+                                        <tr><td>9</td><td>Power law</td><td class="formula-cell">$\delta Z/Z = |n|\,\delta x/x$</td><td>For $Z=x^n$</td></tr>
+                                        <tr><td>10</td><td>Chi-squared</td><td class="formula-cell">$\chi^2 = \sum_i(O_i-E_i)^2/E_i$</td><td>Goodness of fit</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Remember:</strong> For the product/quotient rule, fractional errors add in quadrature — never simply add the percentages for independent random errors.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivation – Error Propagation Formula
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Uncertainties in $Z = f(x, y)$</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Goal:</strong> Find the uncertainty in $Z = f(x, y)$ given uncertainties $\delta x$ and $\delta y$ in $x$ and $y$.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>For small errors, the deviation in $Z$ from a first-order Taylor expansion:</p>
+                                        <div class="equation">$$\delta Z \approx \frac{\partial f}{\partial x}\delta x + \frac{\partial f}{\partial y}\delta y$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>If errors are random and independent, positive and negative fluctuations partially cancel. The RMS (root-mean-square) deviation of $Z$ is obtained by adding the contributions in quadrature:</p>
+                                        <div class="equation">$$\sigma_Z^2 = \left(\frac{\partial f}{\partial x}\right)^2\sigma_x^2 + \left(\frac{\partial f}{\partial y}\right)^2\sigma_y^2$$</div>
+                                        <div class="equation">$$\boxed{\sigma_Z = \sqrt{\left(\frac{\partial f}{\partial x}\right)^2\sigma_x^2 + \left(\frac{\partial f}{\partial y}\right)^2\sigma_y^2}}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>For multiplication $Z = xy$: $\partial f/\partial x = y$, $\partial f/\partial y = x$:</p>
+                                        <div class="equation">$$\sigma_Z = \sqrt{y^2\sigma_x^2 + x^2\sigma_y^2} = xy\sqrt{(\sigma_x/x)^2+(\sigma_y/y)^2} = Z\sqrt{(\sigma_x/x)^2+(\sigma_y/y)^2}$$</div>
+                                        <p>This confirms: fractional error in a product = quadrature sum of fractional errors in the factors.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The length of a rod is measured 5 times: 10.2, 10.4, 10.1, 10.3, 10.0 cm. Find the mean, standard deviation, and the result with its uncertainty.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Mean: $\bar{x} = (10.2+10.4+10.1+10.3+10.0)/5 = 51.0/5 = 10.2$ cm</p>
+                                    <div class="calculation-steps">
+                                        <p>Deviations: $0.0, +0.2, -0.1, +0.1, -0.2$; squared: $0, 0.04, 0.01, 0.01, 0.04$; sum $= 0.10$</p>
+                                        <p>$s = \sqrt{0.10/(5-1)} = \sqrt{0.025} = 0.158$ cm</p>
+                                        <p>SEM $= s/\sqrt{n} = 0.158/\sqrt{5} = 0.071$ cm</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $L = (10.20 \pm 0.07)$ cm</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The resistance is calculated from $R = V/I$ where $V = (10.0 \pm 0.1)$ V and $I = (2.00 \pm 0.02)$ A. Find $R$ and its percentage error.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>$R = V/I = 10.0/2.00 = 5.00\,\Omega$</p>
+                                    <div class="calculation-steps">
+                                        <p>Fractional error: $\frac{\delta R}{R} = \sqrt{\left(\frac{\delta V}{V}\right)^2+\left(\frac{\delta I}{I}\right)^2} = \sqrt{\left(\frac{0.1}{10.0}\right)^2+\left(\frac{0.02}{2.00}\right)^2}$</p>
+                                        <p>$= \sqrt{(0.01)^2+(0.01)^2} = \sqrt{2}\times0.01 = 0.01414$</p>
+                                        <p>Percentage error $= 1.414\%$; $\delta R = 0.01414\times5.00 = 0.071\,\Omega$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $R = (5.00 \pm 0.07)\,\Omega$</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The period of a simple pendulum $T = 2\pi\sqrt{L/g}$ is measured. Given $L = (1.000 \pm 0.002)$ m and $T = (2.006 \pm 0.004)$ s (mean of 20 oscillations, so $\sigma_T = 0.004$ s for period). Find $g$ and its uncertainty.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>$g = 4\pi^2 L/T^2 = 4\pi^2\times1.000/(2.006)^2 = 39.478/4.024 = 9.810$ m/s²</p>
+                                    <div class="calculation-steps">
+                                        <p>Error in $g$: Since $g \propto L/T^2$:</p>
+                                        <p>$\frac{\delta g}{g} = \sqrt{\left(\frac{\delta L}{L}\right)^2+\left(\frac{2\delta T}{T}\right)^2} = \sqrt{\left(\frac{0.002}{1.000}\right)^2+\left(\frac{2\times0.004}{2.006}\right)^2}$</p>
+                                        <p>$= \sqrt{(0.002)^2+(0.003988)^2} = \sqrt{4\times10^{-6}+1.59\times10^{-5}} = \sqrt{1.99\times10^{-5}} = 0.00446$</p>
+                                        <p>$\delta g = 0.00446\times9.810 = 0.044$ m/s²</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $g = (9.81 \pm 0.04)$ m/s² — consistent with accepted value 9.81 m/s² ✓</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">📈</div>
+                                    <h4>Least Squares Fitting</h4>
+                                    <p>When measuring a linear relationship $y = mx + c$, the best-fit line minimizes $\sum(y_i - mx_i - c)^2$. The slope and intercept are: $m = (\sum x_iy_i - n\bar{x}\bar{y})/(\sum x_i^2 - n\bar{x}^2)$; $c = \bar{y} - m\bar{x}$. Uncertainty in slope and intercept are calculated from residuals. Used in all experimental physics to extract physical constants from data.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">☢️</div>
+                                    <h4>Nuclear Counting Statistics</h4>
+                                    <p>Radioactive decay follows Poisson statistics. If $N$ counts are detected, the uncertainty is $\sqrt{N}$: $\pm\sqrt{N}$. To achieve 1% precision, need $N = 10^4$ counts; for 0.1%: $N = 10^6$. In gamma-ray spectroscopy, peak area uncertainty limits the precision of activity measurements — longer counting times improve statistics.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🎯</div>
+                                    <h4>Calibration &amp; Systematic Error Correction</h4>
+                                    <p>Systematic errors are corrected using calibration curves. A thermocouple is calibrated against a platinum resistance thermometer at known temperatures; the offset and gain errors are then applied to all measurements. Zero error in instruments (vernier caliper, ammeter offset) are measured and subtracted from readings.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">✅</div>
+                                    <h4>Chi-Squared Test &amp; Goodness of Fit</h4>
+                                    <p>$\chi^2/\nu$ (reduced chi-squared, $\nu$ = degrees of freedom) tests how well a model fits data. $\chi^2/\nu \approx 1$: good fit. $\chi^2/\nu \gg 1$: model doesn't fit (or errors underestimated). $\chi^2/\nu \ll 1$: errors overestimated. Used in particle physics (fitting invariant mass peaks), spectroscopy, and cosmology.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Systematic vs Random:</strong> Systematic errors are constant, affect accuracy, must be corrected. Random errors fluctuate, affect precision, reduced by averaging.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Standard Deviation:</strong> $s=\sqrt{\sum(x_i-\bar{x})^2/(n-1)}$; SEM $=s/\sqrt{n}$; result quoted as $\bar{x}\pm\text{SEM}$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Error Propagation:</strong> $\delta Z=\sqrt{(\partial f/\partial x\,\delta x)^2+\cdots}$; addition: absolute errors add; product: fractional errors add in quadrature.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Power Law:</strong> $Z=x^n$: $\delta Z/Z=|n|\delta x/x$. The power amplifies the fractional error by $|n|$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Gaussian Distribution:</strong> 68% within $1\sigma$; 95% within $2\sigma$; 99.7% within $3\sigma$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Significant Figures:</strong> Error: 1–2 sig figs. Result: rounded to match error. Never report more precision than the measurement allows.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Powers amplify errors:</strong> For $Z=x^n$, the fractional error is multiplied by $|n|$ — the exponent becomes the coefficient. In the pendulum formula $g\propto L/T^2$, the timing error is doubled (coefficient 2 from $T^2$), which is why timing 20 oscillations is crucial.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why do we divide by $(n-1)$ and not $n$ in the standard deviation formula?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Dividing by $(n-1)$ gives the <strong>sample standard deviation</strong>, which is an unbiased estimator of the population standard deviation $\sigma$. The $-1$ accounts for using $\bar{x}$ (which is estimated from the same data) instead of the true mean $\mu$. When $\mu$ is known, divide by $n$. This is called "Bessel's correction." For large $n$ the difference is negligible; for small samples (n=2, 3), it matters significantly.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why do errors add in quadrature for independent random errors?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>For independent errors, positive and negative fluctuations are equally likely — they partially cancel on average. The maximum possible error (worst case) would be $|\delta x| + |\delta y|$ (linear addition), but for random errors the expected total error is $\sqrt{(\delta x)^2+(\delta y)^2}$ (quadrature). This is because the variance of the sum of independent random variables equals the sum of their variances: $\text{Var}(Z) = \text{Var}(x) + \text{Var}(y)$, hence $\sigma_Z = \sqrt{\sigma_x^2+\sigma_y^2}$.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "Which error is reduced by repeating measurements?"</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Only <strong>random errors</strong> are reduced by repeating measurements (SEM $\propto 1/\sqrt{n}$). <strong>Systematic errors</strong> are NOT reduced by more measurements — they affect every measurement the same way. A classic exam question: "Can taking more readings eliminate the zero error of a meter scale?" Answer: NO. Zero error is systematic and must be identified and corrected independently.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is "propagation of errors" in the context of $g = 4\pi^2L/T^2$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$g$ depends on $L$ (power 1) and $T$ (power $-2$). The fractional error: $\delta g/g = \sqrt{(\delta L/L)^2+(2\delta T/T)^2}$. The factor 2 in front of $\delta T/T$ (from the $T^2$ dependence) means errors in time measurement are amplified twice relative to length errors. This is why in a pendulum experiment, measuring the period of many oscillations (say 20) is crucial — it divides the timing error by 20, making $\delta T$ small.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Error Analysis. Covers error propagation, significant figures, and statistical methods.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-10" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">The density of a sphere is calculated from $\rho = 6M/(\pi d^3)$. If mass $M$ has 1% error and diameter $d$ has 2% error, find the percentage error in $\rho$.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\delta\rho/\rho = \sqrt{(\delta M/M)^2+(3\delta d/d)^2} = \sqrt{(0.01)^2+(3\times0.02)^2} = \sqrt{0.0001+0.0036} = \sqrt{0.0037} = 6.1\%$</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A radioactive source gives 900 counts in 10 minutes. Find the count rate and its percentage uncertainty.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Count rate $= 90$ counts/min. Uncertainty in $N=900$: $\sqrt{900}=30$. Percentage uncertainty $= 30/900\times100 = 3.33\%$. Count rate $= (90\pm3)$ counts/min.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] The error in $Z = A^2B/C^3$ if $A, B, C$ each have 2% error is: (a) 2% (b) 6% (c) 9% (d) 4%</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Fractional error: $\delta Z/Z = \sqrt{(2\delta A/A)^2+(\delta B/B)^2+(3\delta C/C)^2} = \sqrt{(4\%)^2+(2\%)^2+(6\%)^2} = \sqrt{16+4+36} = \sqrt{56} \approx 7.5\%$. Using simple (linear) addition: $2(2\%)+1(2\%)+3(2\%) = 4+2+6 = 12\%$. For TRB-style problems, remember quadrature gives $\approx 7.5\%$ and linear addition gives 12%.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A voltmeter reads $V = (12.4 \pm 0.1)$ V and an ammeter reads $I = (3.00 \pm 0.05)$ A. Find the power $P = VI$ with its absolute and percentage error.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$P=12.4\times3.00=37.2$ W. $\delta P/P=\sqrt{(0.1/12.4)^2+(0.05/3.00)^2}=\sqrt{(0.00806)^2+(0.01667)^2}=1.85\%$. $\delta P=0.0185\times37.2=0.69$ W. $P=(37.2\pm0.7)$ W.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The time for 20 complete oscillations of a pendulum is measured as 40.2 s. The least count of the stopwatch is 0.2 s. Find the percentage error in the time period.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Time for 20 oscillations: $t = 40.2$ s; $\delta t = 0.2$ s. Time period: $T = 40.2/20 = 2.01$ s; $\delta T = 0.2/20 = 0.01$ s. Percentage error $= (0.01/2.01)\times100 = 0.50\%$. (Timing 20 oscillations reduces the percentage error in $T$ by a factor of 20.)</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Absolute error: Delta a = measured value - true value</li>
+                                        <li>Relative error: Delta a / a</li>
+                                        <li>Percentage error: (Delta a / a) x 100%</li>
+                                        <li>Error propagation: for z = xy, (Delta z/z)^2 = (Delta x/x)^2 + (Delta y/y)^2</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Error calculation in experiments</li>
+                                        <li>TRB 2020: Error propagation formulas</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Add errors in quadrature</h4>
+                                    <p>For independent errors, add them in quadrature (square root of sum of squares), not linearly</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Relative errors add</h4>
+                                    <p>For multiplication/division, relative errors add in quadrature</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\frac{\Delta z}{z} = \sqrt{\left(\frac{\Delta x}{x}\right)^2 + \left(\frac{\Delta y}{y}\right)^2}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            <a href="measurement-techniques.html" class="related-topic-card">
+                                <span class="related-icon">📏</span>
+                                <span class="related-title">Measurement Techniques</span>
+                            </a>
+                            <a href="radiation-detectors.html" class="related-topic-card">
+                                <span class="related-icon">☢️</span>
+                                <span class="related-title">Radiation Detectors</span>
+                            </a>
+                            <a href="hall-effect.html" class="related-topic-card">
+                                <span class="related-icon">🧲</span>
+                                <span class="related-title">Hall Effect</span>
+                            </a>
+                            <a href="e-m-experiment.html" class="related-topic-card">
+                                <span class="related-icon">⚡</span>
+                                <span class="related-title">e/m Experiment</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="error-analysis.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">±</span>
+                                    <span class="sidebar-topic-name">Error Analysis</span>
+                                </a>
+                                <a href="measurement-techniques.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📏</span>
+                                    <span class="sidebar-topic-name">Measurement Techniques</span>
+                                </a>
+                                <a href="hall-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧲</span>
+                                    <span class="sidebar-topic-name">Hall Effect</span>
+                                </a>
+                                <a href="e-m-experiment.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">e/m Experiment</span>
+                                </a>
+                                <a href="radiation-detectors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">☢️</span>
+                                    <span class="sidebar-topic-name">Radiation Detectors</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

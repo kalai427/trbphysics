@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Transistor biasing, small-signal models, CE/CB/CC configurations, voltage and current gain, frequency response, and feedback amplifiers — essential for PG TRB Electronics.">
+    <meta name="keywords" content="Amplifiers, BJT, Common Emitter, Common Base, Common Collector, Feedback, TRB Physics, PG TRB Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Transistor Amplifiers - Unit IX: Electronics | TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Transistor Amplifiers with biasing, small-signal models, CE/CB/CC configurations, voltage and current gain, and feedback amplifiers.">
+    <meta property="og:type" content="article">
+
+    <title>Transistor Amplifiers - Unit IX: Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/amplifiers.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Transistor Amplifiers</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-amplifiers.svg" alt="Transistor Amplifiers — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Transistor Amplifiers</h1>
+                        <p class="topic-intro">
+                            Transistor biasing, small-signal models, CE/CB/CC configurations, voltage and current gain, frequency response, and feedback amplifiers — essential for PG TRB Electronics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. BJT Amplifier — Basics &amp; Biasing</a></li>
+                            <li><a href="#key-concepts">2. CE, CB, CC Configurations</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#ce">2.1 Common Emitter (CE)</a></li>
+                                    <li><a href="#cb">2.2 Common Base (CB)</a></li>
+                                    <li><a href="#cc">2.3 Common Collector (CC) — Emitter Follower</a></li>
+                                    <li><a href="#feedback">2.4 Feedback Amplifiers</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Key Formulas</a></li>
+                            <li><a href="#derivations">4. Voltage Gain of Common Emitter Amplifier</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            BJT Amplifier — Basics &amp; Biasing
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>transistor amplifier</strong> uses a bipolar junction transistor (BJT) or FET to increase the amplitude of a weak input signal. The transistor must be biased in the <strong>active region</strong> (for BJT: emitter junction forward-biased, collector junction reverse-biased) to work as a linear amplifier.
+                                </p>
+                            </div>
+                            <p><strong>DC Biasing:</strong> The operating point (Q-point) is set by the DC bias network to place the transistor in the active region mid-way between saturation and cutoff. The most stable bias scheme is the <strong>voltage divider bias</strong>: two resistors $R_1$, $R_2$ form a voltage divider from $V_{CC}$ to set base voltage $V_B = V_{CC} R_2/(R_1+R_2)$. Then $V_E = V_B - 0.7$ V, $I_E = V_E/R_E$, and $I_C \approx I_E$ (for large $\beta$).</p>
+                            <p>The DC load line connects $(V_{CC}, 0)$ on the voltage axis to $(0, V_{CC}/R_C)$ on the current axis. The Q-point lies at the intersection of the load line with the transistor's $I_C$–$V_{CE}$ characteristic curve for the given $I_B$.</p>
+                            <p><strong>Small-signal model:</strong> For AC analysis, the transistor is replaced by its hybrid-$\pi$ or $h$-parameter model. The key parameter is $g_m = I_C/V_T$ (transconductance, $V_T = kT/e = 26$ mV at room temperature), which links small-signal base-emitter voltage $v_{be}$ to collector current: $i_c = g_m v_{be}$.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            CE, CB, and CC Configurations
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="ce">
+                                <h3 class="concept-title">2.1 Common Emitter (CE)</h3>
+                                <p>Emitter is the common terminal between input (base) and output (collector). Characteristics: <strong>high voltage gain</strong> ($A_V = -g_m R_C$, negative = 180° phase inversion), moderate current gain ($\beta = I_C/I_B$, typically 50–300), moderate input impedance ($r_\pi = \beta/g_m$), high output impedance ($R_C$). Most widely used configuration for voltage amplification.</p>
+                            </div>
+
+                            <div class="concept-block" id="cb">
+                                <h3 class="concept-title">2.2 Common Base (CB)</h3>
+                                <p>Base is the common terminal. Input at emitter, output at collector. Characteristics: voltage gain $\approx g_m R_C$ (positive, no phase inversion), current gain $\alpha = I_C/I_E < 1$ (typically 0.95–0.99), very low input impedance ($1/g_m \approx 26$ Ω at $I_C=1$ mA), high output impedance. Used in high-frequency applications (less Miller effect).</p>
+                            </div>
+
+                            <div class="concept-block" id="cc">
+                                <h3 class="concept-title">2.3 Common Collector (CC) — Emitter Follower</h3>
+                                <p>Collector is the common terminal. Input at base, output at emitter. Characteristics: voltage gain $\approx 1$ (but $< 1$, no phase inversion), current gain $\approx \beta+1$ (high), very high input impedance ($r_\pi + (\beta+1)R_E$), very low output impedance ($r_e = 1/g_m$). Used as a buffer — impedance transformer between a high-impedance source and a low-impedance load.</p>
+                            </div>
+
+                            <div class="concept-block" id="feedback">
+                                <h3 class="concept-title">2.4 Feedback Amplifiers</h3>
+                                <p>Negative feedback reduces gain by factor $(1+A\beta_f)$ but improves bandwidth (gain-bandwidth product constant), reduces distortion, stabilizes gain, and modifies input/output impedance. For voltage-series feedback: $A_f = A/(1+A\beta_f)$; input impedance increases; output impedance decreases. This is the basis of the operational amplifier with feedback.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Key Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>#</th><th>Quantity</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Transconductance</td><td class="formula-cell">$g_m = I_C/V_T$</td><td>$V_T=26$ mV at 300K</td></tr>
+                                        <tr><td>2</td><td>Input resistance</td><td class="formula-cell">$r_\pi = \beta/g_m = \beta V_T/I_C$</td><td>CE small-signal model</td></tr>
+                                        <tr><td>3</td><td>CE Voltage gain</td><td class="formula-cell">$A_V = -g_m(R_C \| R_L)$</td><td>Negative: 180° phase shift</td></tr>
+                                        <tr><td>4</td><td>CE Current gain</td><td class="formula-cell">$A_I = -\beta$</td><td>Large signal: $h_{fe}$</td></tr>
+                                        <tr><td>5</td><td>CB Current gain</td><td class="formula-cell">$\alpha = \beta/(\beta+1)$</td><td>Always $< 1$</td></tr>
+                                        <tr><td>6</td><td>CC Voltage gain</td><td class="formula-cell">$A_V = (\beta+1)R_E/[r_\pi+(\beta+1)R_E] \approx 1$</td><td>Emitter follower</td></tr>
+                                        <tr><td>7</td><td>Power gain (CE)</td><td class="formula-cell">$A_P = A_V \cdot A_I = g_m^2 r_\pi R_C = \beta g_m R_C$</td><td>dB: $10\log_{10}A_P$</td></tr>
+                                        <tr><td>8</td><td>Feedback gain</td><td class="formula-cell">$A_f = A/(1+A\beta_f)$</td><td>$\beta_f$ = feedback factor</td></tr>
+                                        <tr><td>9</td><td>Unity gain bandwidth</td><td class="formula-cell">$f_T = g_m/(2\pi C_\pi)$</td><td>Transition frequency</td></tr>
+                                        <tr><td>10</td><td>Voltage divider bias</td><td class="formula-cell">$V_B = V_{CC}R_2/(R_1+R_2)$</td><td>Stable Q-point setting</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Voltage Gain of Common Emitter Amplifier
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $A_V = -g_m(R_C\|R_L)$</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Circuit:</span>
+                                        <p>BJT in CE configuration with collector resistor $R_C$, bypass capacitor on $R_E$ (so $R_E$ is shorted for AC), and load $R_L$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p><strong>Small-signal equivalent:</strong> Replace BJT with hybrid-$\pi$ model: $v_{be}$ across $r_\pi$, controlled current source $g_m v_{be}$ from collector to emitter.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p><strong>Input side:</strong> $v_{in} = v_{be}$ (assuming $R_S \ll r_\pi$, input resistance large)</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p><strong>Output side:</strong> $v_{out} = -g_m v_{be}(R_C \| R_L)$</p>
+                                        <p>(Negative because current $g_m v_{be}$ flows into collector node, causing a voltage drop across $R_C \| R_L$ referenced to $V_{CC}$; AC component is inverted.)</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p><strong>Voltage gain:</strong></p>
+                                        <div class="equation">$$A_V = \frac{v_{out}}{v_{in}} = \frac{-g_m v_{be}(R_C\|R_L)}{v_{be}} = -g_m(R_C\|R_L)$$</div>
+                                        <p>For $I_C = 1$ mA: $g_m = 1/26 \approx 38.5$ mA/V. With $R_C = R_L = 2.2$ kΩ: $R_C\|R_L = 1.1$ kΩ:</p>
+                                        <div class="equation">$$A_V = -38.5\times10^{-3}\times1100 = -42.4$$</div>
+                                        <p>Gain magnitude = 42.4, phase inversion. In dB: $20\log_{10}(42.4) = 32.5$ dB.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A CE amplifier has $I_C = 2$ mA, $R_C = 3.3$ kΩ (no load). Find $g_m$, $r_\pi$ (given $\beta=100$), and voltage gain magnitude.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>$g_m = I_C/V_T = 2\times10^{-3}/0.026 = 76.9$ mA/V</p>
+                                    <p>$r_\pi = \beta/g_m = 100/76.9\times10^{-3} = 1.3$ kΩ</p>
+                                    <p>$|A_V| = g_m R_C = 76.9\times10^{-3}\times3300 = 253.8 \approx 254$</p>
+                                    <p class="example-answer"><strong>Answer:</strong> $g_m = 76.9$ mA/V, $r_\pi = 1.3$ kΩ, $|A_V| \approx 254$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An amplifier has open-loop gain $A = 1000$ and feedback factor $\beta_f = 0.04$. Find (a) closed-loop gain, (b) percentage gain reduction, (c) if $A$ drops to 800, find new $A_f$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>(a) $A_f = A/(1+A\beta_f) = 1000/(1+1000\times0.04) = 1000/41 = 24.4$</p>
+                                    <p>(b) Gain reduction $= (1000-24.4)/1000\times100 = 97.6\%$ — negative feedback drastically reduces gain.</p>
+                                    <p>(c) $A_f' = 800/(1+800\times0.04) = 800/33 = 24.2$</p>
+                                    <p class="example-answer"><strong>Answer:</strong> Gain change: $(24.4-24.2)/24.4\times100 = 0.8\%$ vs $20\%$ change in $A$ — gain is stabilized by feedback!</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Design voltage-divider bias for $V_{CC} = 12$ V, $I_C = 2$ mA, $V_{CE} = 6$ V, $\beta = 100$, $V_{BE} = 0.7$ V. Choose $R_E = 1$ kΩ. Find $R_1$ and $R_2$ for stable biasing.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>$V_E = I_E R_E \approx I_C R_E = 2\times10^{-3}\times1000 = 2$ V</p>
+                                    <p>$V_B = V_E + V_{BE} = 2+0.7 = 2.7$ V</p>
+                                    <p>$R_C = (V_{CC}-V_{CE}-V_E)/I_C = (12-6-2)/0.002 = 2$ kΩ</p>
+                                    <p>For stability, bleeder current $I_2 \geq 10 I_B = 10\times I_C/\beta = 10\times0.02 = 0.2$ mA. Use $I_2 = 0.5$ mA.</p>
+                                    <p>$R_2 = V_B/I_2 = 2.7/0.5\times10^{-3} = 5.4$ kΩ (use 5.6 kΩ standard)</p>
+                                    <p>$R_1 = (V_{CC}-V_B)/I_2 = (12-2.7)/0.5\times10^{-3} = 18.6$ kΩ (use 18 kΩ)</p>
+                                    <p class="example-answer"><strong>Answer:</strong> $R_1 \approx 18$ kΩ, $R_2 \approx 5.6$ kΩ (standard values).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔊</div>
+                                    <h4>Audio Amplifiers</h4>
+                                    <p>Multi-stage CE amplifiers amplify microphone signals (mV level) to drive loudspeakers (watts). Class A amplifiers (Q-point at midpoint of load line) provide low distortion; Class B push-pull eliminates quiescent power dissipation; Class AB is the most common (small forward bias to eliminate crossover distortion).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📡</div>
+                                    <h4>RF Amplifiers</h4>
+                                    <p>Common-base and cascode (CE-CB stacked) configurations are used at radio frequencies to minimize the Miller effect (capacitive feedback from collector to base). LNAs (Low-Noise Amplifiers) in cell phones, GPS receivers, and radar systems use carefully biased transistor stages.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔺</div>
+                                    <h4>Operational Amplifiers</h4>
+                                    <p>The op-amp (e.g., LM741) is a high-gain differential amplifier ($A_{OL} \sim 10^5$) with negative feedback defining the closed-loop gain. Applications: inverting amplifier ($A_f = -R_f/R_{in}$), non-inverting ($A_f = 1+R_f/R_1$), summing amplifier, integrator, differentiator, comparator.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">❤️</div>
+                                    <h4>Instrumentation Amplifiers</h4>
+                                    <p>Three op-amp configurations with very high CMRR (Common-Mode Rejection Ratio $> 100$ dB) used in medical equipment (ECG, EEG), strain gauges, thermocouples — amplifying tiny differential signals (μV level) in the presence of large common-mode noise.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>CE Amplifier:</strong> $A_V = -g_m R_C$; 180° phase inversion; high gain; most common voltage amplifier.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>CB Amplifier:</strong> $A_V = +g_m R_C$; no phase inversion; $\alpha < 1$; low $Z_{in}$; best for HF.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>CC (Emitter Follower):</strong> $A_V \approx 1$; high $Z_{in}$; low $Z_{out}$; current amplifier; impedance buffer.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Transconductance:</strong> $g_m = I_C/V_T$; key small-signal parameter; increases linearly with bias current.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Negative Feedback:</strong> $A_f = A/(1+A\beta_f)$; stabilizes gain; widens bandwidth; reduces distortion.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Biasing:</strong> Voltage-divider bias: most stable; sets Q-point; bleeder current $\gg I_B$ for stability.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>CE = voltage, CC = current, CB = high frequency.</strong> The common terminal is the grounded electrode: Common <em>Emitter</em> amplifies voltage, Common <em>Collector</em> (follower) amplifies current, Common <em>Base</em> has the lowest input impedance and least Miller effect — hence RF.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does a CE amplifier have a 180° phase shift?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In the CE configuration, when input base voltage $v_{be}$ increases, collector current $i_c = g_m v_{be}$ increases. This increased current through $R_C$ creates a larger voltage drop, so output voltage $v_{CE} = V_{CC} - i_c R_C$ decreases. Hence when input goes positive, output goes negative — 180° phase inversion. This is captured by the negative sign in $A_V = -g_m R_C$.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the Miller effect and why does it limit high-frequency performance?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The Miller effect is the apparent multiplication of the base-collector capacitance $C_{\mu}$ by the voltage gain: effective input capacitance $= C_{\mu}(1+|A_V|)$. For $A_V = -100$ and $C_{\mu} = 5$ pF, effective $C_{in} = 505$ pF! This large capacitance, combined with source resistance, creates a low-pass pole that limits bandwidth. Common-base avoids Miller effect (no capacitive feedback); cascode also minimizes it.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "The emitter bypass capacitor in a CE amplifier..."</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The emitter resistor $R_E$ provides DC stability (negative feedback on DC) but reduces AC gain (negative feedback on AC too). A large bypass capacitor $C_E$ short-circuits $R_E$ for AC signals, recovering the full gain $A_V = -g_m R_C$ (without $R_E$). Without $C_E$: $A_V = -g_m R_C/(1+g_m R_E)$, which is much smaller but more stable. Exams often ask what happens to gain when $C_E$ is removed — it decreases significantly.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What determines the bandwidth of an amplifier?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>At low frequencies: coupling and bypass capacitors cause gain rolloff (lower cutoff frequency $f_L$). At high frequencies: transistor's internal capacitances ($C_\pi$, $C_\mu$) and parasitic capacitances cause gain rolloff (upper cutoff $f_H$). Bandwidth = $f_H - f_L \approx f_H$. Gain-bandwidth product (GBW) = $A_{mid} \times BW$ is approximately constant for a given transistor (unity-gain bandwidth $f_T$). Negative feedback trades gain for bandwidth while keeping GBW constant.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Transistor Amplifiers. Covers biasing, amplifier configurations, and feedback.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A transistor has $\beta = 150$ and $I_C = 3$ mA. Find $g_m$, $r_\pi$, and $r_e = 1/g_m$.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$g_m = 3/26 = 115.4$ mA/V; $r_\pi = 150/0.1154 = 1300\,\Omega = 1.3$ kΩ; $r_e = 1/g_m = 8.67\,\Omega$</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A CE amplifier has $R_C = 5.6$ kΩ, $R_L = 10$ kΩ, $g_m = 50$ mA/V. Find the voltage gain.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$R_C\|R_L = 5.6\times10/(5.6+10) = 3.59$ kΩ; $A_V = -g_m(R_C\|R_L) = -0.05\times3590 = -179.5$</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] The configuration used for impedance matching (high input impedance to low output impedance) is: (a) Common Emitter (b) Common Base (c) Common Collector (d) Differential Amplifier</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(c) Common Collector (Emitter Follower)</strong>. It has the highest input impedance and lowest output impedance of the three configurations, making it ideal as a buffer/impedance transformer. Voltage gain $\approx 1$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">An amplifier has $A = 10^4$, $\beta_f = 0.05$. Find $A_f$. If the bandwidth without feedback is 10 kHz, what is the bandwidth with feedback?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$A_f = 10^4/(1+10^4\times0.05) = 10^4/501 \approx 19.96 \approx 20$. New BW $= BW_0(1+A\beta_f) = 10\text{ kHz}\times501 = 5.01$ MHz. GBW preserved: $10^4\times10=20\times5\times10^5$... ✓</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Which parameter is the same in all three BJT configurations for the same transistor at the same bias point? (a) Voltage gain (b) Input impedance (c) $g_m$ (d) Output impedance</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(c) $g_m = I_C/V_T$</strong>. The transconductance depends only on the collector current and temperature, not on the configuration. All gain formulas involve $g_m$; the configuration determines which resistors it multiplies and the sign.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Common emitter: high voltage and current gain, 180 degree phase shift</li>
+                                        <li>Common collector (emitter follower): voltage gain approx 1, high input impedance</li>
+                                        <li>Common base: high voltage gain, low input impedance, no phase shift</li>
+                                        <li>Bandwidth x gain = constant (gain-bandwidth product)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Compare CE, CB, CC configurations</li>
+                                        <li>TRB 2020: Voltage gain and input/output impedance</li>
+                                        <li>TRB 2018: Frequency response of amplifiers</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>CE = 180 degree shift</h4>
+                                    <p>Common emitter inverts the signal (180 degree phase shift)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>CC = buffer</h4>
+                                    <p>Common collector is a voltage buffer: same voltage out, but can drive more current</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$A_v = -\frac{R_C}{r_e} \text{ (CE amplifier)}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">🔀</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                            <a href="operational-amplifiers.html" class="related-topic-card">
+                                <span class="related-icon">▷</span>
+                                <span class="related-title">Operational Amplifiers</span>
+                            </a>
+                            <a href="oscillators.html" class="related-topic-card">
+                                <span class="related-icon">∿</span>
+                                <span class="related-title">Oscillators</span>
+                            </a>
+                            <a href="fet.html" class="related-topic-card">
+                                <span class="related-icon">⊣</span>
+                                <span class="related-title">Field Effect Transistors</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="diodes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                                <a href="transistors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                                <a href="fet.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                                <a href="amplifiers.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                                <a href="logic-gates.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                                <a href="digital-circuits.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

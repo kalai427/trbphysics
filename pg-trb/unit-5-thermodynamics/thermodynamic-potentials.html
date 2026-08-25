@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Internal energy, Enthalpy, Helmholtz free energy, Gibbs free energy — the four potentials, Maxwell's thermodynamic relations, and their applications to phase transitions and chemical equilibrium.">
+    <meta name="keywords" content="Thermodynamic Potentials, Maxwell Relations, Gibbs Free Energy, Helmholtz Free Energy, Clausius-Clapeyron, TRB Physics, PG TRB Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Thermodynamic Potentials - Unit V: Thermodynamics | TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Thermodynamic Potentials with internal energy, enthalpy, Helmholtz and Gibbs free energy, Maxwell's relations, and applications to phase transitions.">
+    <meta property="og:type" content="article">
+
+    <title>Thermodynamic Potentials - Thermodynamics & Statistical Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-5-thermodynamics/thermodynamic-potentials.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit V: Thermodynamics &amp; Statistical Mechanics</a></li>
+                <li class="current" aria-current="page">Thermodynamic Potentials</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-thermodynamic-potentials.svg" alt="Thermodynamic Potentials — Unit V: Thermodynamics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Thermodynamics &amp; Statistical Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Thermodynamic Potentials</h1>
+                        <p class="topic-intro">
+                            Internal energy $U$, Enthalpy $H$, Helmholtz free energy $F$, Gibbs free energy $G$ — the four potentials, Maxwell's thermodynamic relations, and their applications to phase transitions and chemical equilibrium.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. The Four Thermodynamic Potentials</a></li>
+                            <li><a href="#key-concepts">2. Maxwell's Relations &amp; Natural Variables</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#maxwell-relations">2.1 Maxwell's Four Thermodynamic Relations</a></li>
+                                    <li><a href="#gibbs-helmholtz">2.2 Gibbs-Helmholtz Equation</a></li>
+                                    <li><a href="#chemical-potential">2.3 Chemical Potential</a></li>
+                                    <li><a href="#clausius-clapeyron">2.4 Clausius-Clapeyron Equation</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Key Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation — Maxwell's Relations via Legendre Transforms</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            The Four Thermodynamic Potentials
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Thermodynamic potentials</strong> are state functions that serve as "driving forces" toward equilibrium under specific constraints. Each is minimized (or maximized for entropy) at equilibrium in the corresponding conditions.
+                                </p>
+                            </div>
+                            <p><strong>1. Internal Energy $U$:</strong> Total energy content of the system. From the 1st and 2nd laws: $dU = TdS - PdV$. Minimized at equilibrium for constant $S$ and $V$. Natural variables: $(S, V)$.</p>
+                            <p><strong>2. Enthalpy $H = U + PV$:</strong> Useful for constant-pressure processes. $dH = TdS + VdP$. For a reversible constant-pressure process, $\Delta H = Q_P$ = heat absorbed. Natural variables: $(S, P)$. Used extensively in chemistry.</p>
+                            <p><strong>3. Helmholtz Free Energy $F = U - TS$:</strong> The maximum work extractable from a system at constant temperature and volume: $W_{max} = -\Delta F$. $dF = -SdT - PdV$. Minimized at equilibrium at constant $T, V$. Natural variables: $(T, V)$.</p>
+                            <p><strong>4. Gibbs Free Energy $G = H - TS = U + PV - TS$:</strong> The most practically important potential — governs phase transitions and chemical reactions at constant $T, P$. $dG = -SdT + VdP$. Minimized at equilibrium at constant $T, P$. $\Delta G < 0$: spontaneous; $\Delta G = 0$: equilibrium. Natural variables: $(T, P)$.</p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Memory Aid:</strong> The mnemonic <em>"Good Physicists Have Studied Under Very Tense Professors"</em> helps remember: $G, P, H, S, U, V, T, P$ — but more systematically, the thermodynamic square relates all four.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Maxwell's Relations &amp; Natural Variables
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="maxwell-relations">
+                                <h3 class="concept-title">2.1 Maxwell's Four Thermodynamic Relations</h3>
+                                <p>Each thermodynamic potential, when written as an exact differential, gives cross-derivative equalities (since mixed partials are equal for state functions). The four Maxwell relations are:</p>
+                                <div class="equation">$$\left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V \quad \text{(from } dU\text{)}$$</div>
+                                <div class="equation">$$\left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P \quad \text{(from } dH\text{)}$$</div>
+                                <div class="equation">$$\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V \quad \text{(from } dF\text{)}$$</div>
+                                <div class="equation">$$\left(\frac{\partial S}{\partial P}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_P \quad \text{(from } dG\text{)}$$</div>
+                                <p>The last two are the most useful: they relate the unmeasurable entropy derivatives to measurable quantities (pressure, volume, temperature).</p>
+                            </div>
+
+                            <div class="concept-block" id="gibbs-helmholtz">
+                                <h3 class="concept-title">2.2 Gibbs-Helmholtz Equation</h3>
+                                <p>From $G = H - TS$ and $S = -(\partial G/\partial T)_P$:</p>
+                                <div class="equation">$$\left(\frac{\partial(G/T)}{\partial T}\right)_P = -\frac{H}{T^2}$$</div>
+                                <p>This is the <strong>Gibbs-Helmholtz equation</strong>, relating the temperature dependence of $G$ to enthalpy $H$ — used to calculate $\Delta G$ at one temperature from $\Delta G$ at another.</p>
+                            </div>
+
+                            <div class="concept-block" id="chemical-potential">
+                                <h3 class="concept-title">2.3 Chemical Potential</h3>
+                                <p>For open systems (variable particle number $N$), Gibbs free energy generalizes: $dG = -SdT + VdP + \mu\,dN$, where $\mu = (\partial G/\partial N)_{T,P}$ is the <strong>chemical potential</strong>. At equilibrium between phases, $\mu_1 = \mu_2$. This underlies the Clausius-Clapeyron equation for phase boundaries.</p>
+                            </div>
+
+                            <div class="concept-block" id="clausius-clapeyron">
+                                <h3 class="concept-title">2.4 Clausius-Clapeyron Equation</h3>
+                                <p>The slope of the phase coexistence curve in the P-T diagram:</p>
+                                <div class="equation">$$\frac{dP}{dT} = \frac{L}{T\Delta V} = \frac{\Delta S}{\Delta V}$$</div>
+                                <p>where $L$ is the latent heat and $\Delta V$ is the volume change. For liquid→vapor, $\Delta V \approx RT/P$ (ideal gas), giving $dP/dT = LP/(RT^2)$, integrating to $P = P_0 e^{-L/RT}$.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Key Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>#</th><th>Potential</th><th>Definition</th><th>Differential</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Internal Energy $U$</td><td>—</td><td class="formula-cell">$dU = TdS - PdV$</td></tr>
+                                        <tr><td>2</td><td>Enthalpy $H$</td><td>$H = U+PV$</td><td class="formula-cell">$dH = TdS + VdP$</td></tr>
+                                        <tr><td>3</td><td>Helmholtz $F$</td><td>$F = U-TS$</td><td class="formula-cell">$dF = -SdT - PdV$</td></tr>
+                                        <tr><td>4</td><td>Gibbs $G$</td><td>$G = H-TS$</td><td class="formula-cell">$dG = -SdT + VdP$</td></tr>
+                                        <tr><td>5</td><td>Maxwell (from $F$)</td><td colspan="2" class="formula-cell">$(\partial S/\partial V)_T = (\partial P/\partial T)_V$</td></tr>
+                                        <tr><td>6</td><td>Maxwell (from $G$)</td><td colspan="2" class="formula-cell">$(\partial S/\partial P)_T = -(\partial V/\partial T)_P$</td></tr>
+                                        <tr><td>7</td><td>Gibbs-Helmholtz</td><td colspan="2" class="formula-cell">$[\partial(G/T)/\partial T]_P = -H/T^2$</td></tr>
+                                        <tr><td>8</td><td>Clausius-Clapeyron</td><td colspan="2" class="formula-cell">$dP/dT = L/(T\Delta V)$</td></tr>
+                                        <tr><td>9</td><td>TdS equations</td><td colspan="2" class="formula-cell">$TdS = C_V dT + T(\partial P/\partial T)_V dV$</td></tr>
+                                        <tr><td>10</td><td>$C_P - C_V$</td><td colspan="2" class="formula-cell">$C_P - C_V = -T[(\partial P/\partial V)_T]^{-1}[(\partial P/\partial T)_V]^2\cdot V$</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivation — Maxwell's Relations via Legendre Transforms
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Maxwell's Relation from $F = U - TS$</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p><strong>Starting point:</strong> Combined 1st and 2nd laws: $dU = TdS - PdV$. This means $U = U(S,V)$ with:</p>
+                                        <div class="equation">$$T = \left(\frac{\partial U}{\partial S}\right)_V, \qquad -P = \left(\frac{\partial U}{\partial V}\right)_S$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p><strong>Legendre transform to get $H$:</strong> Change variable from $V$ to $P$ by $H = U + PV$:</p>
+                                        <div class="equation">$$dH = dU + PdV + VdP = TdS - PdV + PdV + VdP = TdS + VdP$$</div>
+                                        <p>So $H = H(S,P)$ with $T = (\partial H/\partial S)_P$ and $V = (\partial H/\partial P)_S$. Cross-derivative: $(\partial T/\partial P)_S = (\partial V/\partial S)_P$ ✓</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p><strong>Legendre transform to get $F$:</strong> Change variable from $S$ to $T$ by $F = U - TS$:</p>
+                                        <div class="equation">$$dF = dU - TdS - SdT = -SdT - PdV$$</div>
+                                        <p>Cross-derivative equality $\partial^2 F/\partial T\partial V = \partial^2 F/\partial V\partial T$ gives:</p>
+                                        <div class="equation">$$\boxed{\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>This is the most useful Maxwell relation — it converts the entropy-volume derivative (hard to measure) into the pressure-temperature derivative (from the equation of state, easy to measure). For an ideal gas: $(\partial P/\partial T)_V = nR/V$, so $(\partial S/\partial V)_T = nR/V$ ✓</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>For an ideal gas, show that the internal energy $U$ depends only on temperature (Joule's law: $(\partial U/\partial V)_T = 0$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>From the first TdS equation: $dU = TdS - PdV$, so at constant $T$:</p>
+                                    <div class="equation">$$\left(\frac{\partial U}{\partial V}\right)_T = T\left(\frac{\partial S}{\partial V}\right)_T - P$$</div>
+                                    <p>Using Maxwell's relation (from $dF$): $(\partial S/\partial V)_T = (\partial P/\partial T)_V$. For ideal gas, $P = nRT/V$, so $(\partial P/\partial T)_V = nR/V = P/T$.</p>
+                                    <div class="equation">$$\left(\frac{\partial U}{\partial V}\right)_T = T\cdot\frac{P}{T} - P = P - P = 0 \quad \checkmark$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> This elegant proof uses Maxwell's relation to derive Joule's law from just the ideal gas equation of state — no experiment needed.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Derive $C_P - C_V = TV\alpha^2/\kappa_T$ where $\alpha = (1/V)(\partial V/\partial T)_P$ is the expansivity and $\kappa_T = -(1/V)(\partial V/\partial P)_T$ is the isothermal compressibility.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Start with $C_P - C_V = -T\frac{[(\partial P/\partial T)_V]^2}{(\partial P/\partial V)_T}$</p>
+                                    <p>Using triple product rule: $(\partial P/\partial T)_V = -(\partial V/\partial T)_P / (\partial V/\partial P)_T = \alpha V / (\kappa_T V) = \alpha/\kappa_T$</p>
+                                    <p>Also $(\partial P/\partial V)_T = -1/(V\kappa_T)$. Substituting:</p>
+                                    <div class="equation">$$C_P - C_V = -T\frac{(\alpha/\kappa_T)^2}{-1/(V\kappa_T)} = \frac{TV\alpha^2}{\kappa_T}$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> For ideal gas: $\alpha = 1/T$, $\kappa_T = 1/P$, so $C_P - C_V = TV(1/T)^2/(1/P) = PV/T = nR$ ✓</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>For a van der Waals gas $(P+a/V^2)(V-b) = RT$ (1 mole), find $(\partial U/\partial V)_T$ and hence the change in internal energy when it expands isothermally from $V_1$ to $V_2$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>From Maxwell's relation: $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$</p>
+                                    <p>From vdW equation: $P = RT/(V-b) - a/V^2$, so $(\partial P/\partial T)_V = R/(V-b)$</p>
+                                    <div class="equation">$$\left(\frac{\partial U}{\partial V}\right)_T = \frac{RT}{V-b} - P = \frac{RT}{V-b} - \frac{RT}{V-b} + \frac{a}{V^2} = \frac{a}{V^2}$$</div>
+                                    <p>Integrating for isothermal expansion:</p>
+                                    <div class="equation">$$\Delta U = \int_{V_1}^{V_2}\frac{a}{V^2}dV = a\left(\frac{1}{V_1} - \frac{1}{V_2}\right)$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> For $V_2 > V_1$: $\Delta U > 0$ — the gas absorbs energy from surroundings to overcome intermolecular attraction (the $a/V^2$ term). For an ideal gas ($a=0$), $\Delta U = 0$ in isothermal expansion ✓</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🧊</div>
+                                    <h4>Phase Transitions (Clausius-Clapeyron)</h4>
+                                    <p>The Clausius-Clapeyron equation $dP/dT = L/(T\Delta V)$ explains why water's melting point decreases with pressure (ice has larger volume → $\Delta V < 0$ → $dP/dT < 0$) but the boiling point increases with pressure ($\Delta V > 0$). This is why a pressure cooker raises the boiling point of water.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚗️</div>
+                                    <h4>Chemical Reactions &amp; Equilibrium</h4>
+                                    <p>$\Delta G = \Delta H - T\Delta S$: reactions are spontaneous when $\Delta G < 0$. At the melting point, $\Delta G = 0$ for solid→liquid, giving $T_m = \Delta H_{fus}/\Delta S_{fus}$. The equilibrium constant $K_{eq}$ relates to $\Delta G^\circ = -RT\ln K_{eq}$.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🩹</div>
+                                    <h4>Rubber Elasticity (Entropic Elasticity)</h4>
+                                    <p>For rubber, stretching reduces entropy (chains align). Helmholtz free energy analysis shows $F = U - TS$ increases primarily through $-T\Delta S$ (not $\Delta U$). This explains why rubber stiffens when heated (unlike metals) — a purely thermodynamic prediction.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧊❄️</div>
+                                    <h4>Refrigeration — Joule-Thomson Effect</h4>
+                                    <p>In throttling (Joule-Thomson): $H$ is constant. $(\partial T/\partial P)_H = (1/C_P)[T(\partial V/\partial T)_P - V]$. For ideal gas: $\mu_{JT}=0$. For real gases below the inversion temperature, $\mu_{JT}>0$ (cooling on expansion) — basis of all refrigeration and gas liquefaction.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>$U$ — Internal Energy:</strong> Natural vars $(S,V)$; $dU=TdS-PdV$; minimized at const $S,V$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>$H$ — Enthalpy:</strong> $H=U+PV$; $dH=TdS+VdP$; $\Delta H = Q_P$; minimized at const $S,P$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>$F$ — Helmholtz:</strong> $F=U-TS$; $dF=-SdT-PdV$; max work = $-\Delta F$; minimized at const $T,V$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>$G$ — Gibbs:</strong> $G=H-TS$; $dG=-SdT+VdP$; controls reactions/phases at const $T,P$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Maxwell's Relations:</strong> Four cross-derivative equalities; most useful: $(\partial S/\partial V)_T = (\partial P/\partial T)_V$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Phase Transitions:</strong> Clausius-Clapeyron: $dP/dT=L/T\Delta V$; at coexistence $\mu_1=\mu_2$, $G_1=G_2$.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Potentials in order:</strong> $U \to H \to F \to G$ adds $PV$ then subtracts $TS$ step by step. The Gibbs free energy $G = U + PV - TS = H - TS$ combines both. Differential formulas follow the pattern: $TdS$ always comes first, and the "outside" variable term ($PdV$ or $VdP$, $SdT$ or $TdS$) alternates sign.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What does "natural variables" mean and why does it matter?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Natural variables are the independent variables for which the thermodynamic potential gives all thermodynamic information by simple differentiation. $G(T,P)$ is the most useful in practice because $T$ and $P$ are the easiest to control experimentally. If you express $G$ in other variables (say $G(T,V)$), you cannot recover all thermodynamic properties without additional information.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between $\Delta H$ and $\Delta U$ for a reaction?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$\Delta H = \Delta U + \Delta(PV) = \Delta U + P\Delta V$ for constant pressure. For reactions involving gases, $\Delta(PV) = \Delta n_{gas}RT$ where $\Delta n_{gas}$ is the change in moles of gas. $\Delta H$ is measured by calorimetry at constant pressure (bomb calorimeter gives $\Delta U$ at constant volume).</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "Gibbs free energy of a pure substance at equilibrium is zero"</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>FALSE. At phase equilibrium (e.g., ice and water at 0°C, 1 atm), the Gibbs free energies of the two phases are EQUAL ($G_{solid} = G_{liquid}$), not zero. $\Delta G = G_{products} - G_{reactants} = 0$ at equilibrium — it is the change that is zero, not the absolute value. The absolute value of $G$ is not physically meaningful; only differences matter.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the Joule-Thomson coefficient zero for an ideal gas?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$\mu_{JT} = (\partial T/\partial P)_H = (V/C_P)(T\alpha - 1)$ where $\alpha=(1/V)(\partial V/\partial T)_P$. For an ideal gas, $T\alpha = T\cdot(1/T) = 1$, so $\mu_{JT}=0$. Real gases cool below their inversion temperature because $T\alpha < 1$ (intermolecular attractions reduce $\alpha$ below the ideal value $1/T$).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Thermodynamic Potentials. Covers the four potentials, Maxwell's relations, and Gibbs-Helmholtz equation.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-5" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">For a thermodynamic process: $\Delta U = 500$ J, $\Delta(PV) = 200$ J. Find $\Delta H$.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\Delta H = \Delta U + \Delta(PV) = 500+200 = \mathbf{700\text{ J}}$</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Show using a Maxwell relation that for a photon gas with $P = U/(3V)$, entropy $S \propto V^{1/3}$ at constant $T$ is incorrect. (Hint: use $(\partial S/\partial V)_T = (\partial P/\partial T)_V$)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>For radiation: $P = aT^4/3$ (independent of $V$), so $(\partial P/\partial T)_V = 4aT^3/3 = (\partial S/\partial V)_T$. Integrating: $S = (4aT^3/3)V$, not $V^{1/3}$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] The work done in an isothermal reversible process at constant temperature $T$ equals: (a) $-\Delta U$ (b) $-\Delta H$ (c) $-\Delta F$ (d) $-\Delta G$</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(c) $-\Delta F$</strong>. The Helmholtz free energy $F = U - TS$; at constant $T$: $W_{max} = -\Delta F$. (Gibbs gives $-\Delta G$ for non-expansion work at constant $T, P$.)</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Water boils at 100°C at 1 atm. Latent heat $L = 2.26\times10^6$ J/kg, $\Delta V \approx 1.67$ m³/kg. Find $dP/dT$ in Pa/K.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$dP/dT = L/(T\Delta V) = 2.26\times10^6/(373\times1.67) = 3623$ Pa/K $\approx 0.036$ atm/K. (Boiling point rises ~0.5°C per 100 mbar increase in pressure.)</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For which condition is Gibbs free energy the correct criterion for spontaneity? (a) Constant $S, V$ (b) Constant $S, P$ (c) Constant $T, V$ (d) Constant $T, P$</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(d) Constant $T, P$</strong> — the conditions of most chemical and biological reactions (open containers, constant atmospheric pressure). $G$ decreases spontaneously toward minimum at equilibrium under these conditions.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Internal energy: U = U(S,V). Enthalpy: H = U + PV</li>
+                                        <li>Helmholtz free energy: F = U - TS. Gibbs free energy: G = H - TS</li>
+                                        <li>Maxwell relations connect partial derivatives of different potentials</li>
+                                        <li>Gibbs free energy determines spontaneity at constant T and P: dG <= 0</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2021: Write all four thermodynamic potentials</li>
+                                        <li>TRB 2019: Derive Maxwell relations</li>
+                                        <li>TRB 2017: Gibbs free energy and phase transitions</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Four potentials</h4>
+                                    <p>U(S,V), H(S,P), F(T,V), G(T,P) - each is natural function of different variables</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Maxwell relations</h4>
+                                    <p>Use the thermodynamic square mnemonic to remember all four relations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$H = U + PV$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$F = U - TS$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$G = H - TS$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            <a href="laws-of-thermodynamics.html" class="related-topic-card">
+                                <span class="related-icon">🌡️</span>
+                                <span class="related-title">Laws of Thermodynamics</span>
+                            </a>
+                            <a href="entropy.html" class="related-topic-card">
+                                <span class="related-icon">S</span>
+                                <span class="related-title">Entropy</span>
+                            </a>
+                            <a href="carnot-cycle.html" class="related-topic-card">
+                                <span class="related-icon">🔄</span>
+                                <span class="related-title">Carnot Cycle</span>
+                            </a>
+                            <a href="maxwell-distribution.html" class="related-topic-card">
+                                <span class="related-icon">f(v)</span>
+                                <span class="related-title">Maxwell Distribution</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="laws-of-thermodynamics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌡️</span>
+                                    <span class="sidebar-topic-name">Laws of Thermodynamics</span>
+                                </a>
+                                <a href="thermodynamic-potentials.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">Thermodynamic Potentials</span>
+                                </a>
+                                <a href="carnot-cycle.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Carnot Cycle</span>
+                                </a>
+                                <a href="entropy.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">S</span>
+                                    <span class="sidebar-topic-name">Entropy</span>
+                                </a>
+                                <a href="maxwell-distribution.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📈</span>
+                                    <span class="sidebar-topic-name">Maxwell Distribution</span>
+                                </a>
+                                <a href="bose-einstein-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔵</span>
+                                    <span class="sidebar-topic-name">Bose-Einstein Statistics</span>
+                                </a>
+                                <a href="fermi-dirac-statistics.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔴</span>
+                                    <span class="sidebar-topic-name">Fermi-Dirac Statistics</span>
+                                </a>
+                                <a href="kinetic-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💨</span>
+                                    <span class="sidebar-topic-name">Kinetic Theory of Gases</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

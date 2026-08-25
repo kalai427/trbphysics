@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Sequential logic circuits — SR, JK, D and T flip-flops; ripple and synchronous counters; shift registers; and the distinction between combinational and sequential logic.">
+    <meta name="keywords" content="Digital Circuits, Flip-Flops, Counters, Shift Registers, SR JK D T, Sequential Logic, TRB Physics, PG TRB Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Digital Circuits: Flip-Flops, Counters &amp; Registers - Unit IX: Electronics | TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Digital Circuits with SR, JK, D and T flip-flops, ripple and synchronous counters, shift registers, and sequential logic concepts.">
+    <meta property="og:type" content="article">
+
+    <title>Digital Circuits: Flip-Flops, Counters &amp; Registers</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/digital-circuits.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Digital Circuits</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-digital-circuits.svg" alt="Digital Circuits: Flip-Flops, Counters & Registers — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 22 min read</span>
+                        </div>
+                        <h1 class="topic-title">Digital Circuits: Flip-Flops, Counters &amp; Registers</h1>
+                        <p class="topic-intro">
+                            Sequential logic circuits — SR, JK, D and T flip-flops; ripple and synchronous counters; shift registers; and the distinction between combinational and sequential logic.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Flip-Flops — SR, D, JK, T</a></li>
+                            <li><a href="#key-concepts">2. Counters &amp; Shift Registers</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#ripple">2.1 Ripple Counter (Asynchronous)</a></li>
+                                    <li><a href="#synchronous">2.2 Synchronous Counter</a></li>
+                                    <li><a href="#shift">2.3 Shift Registers</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Truth Tables &amp; State Equations</a></li>
+                            <li><a href="#derivations">4. JK to D and T Flip-Flop Conversion</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Flip-Flops — SR, D, JK, T
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>flip-flop</strong> is a bistable multivibrator — a circuit with two stable states (0 and 1) that can store one bit of information. It is the basic building block of sequential (memory) logic circuits. Unlike combinational logic (output depends only on present input), sequential logic output depends on both present input and the previous state.
+                                </p>
+                            </div>
+                            <p><strong>SR (Set-Reset) Flip-Flop:</strong> Two inputs S (Set: makes $Q=1$) and R (Reset: makes $Q=0$). Truth table: $SR=00$: no change; $SR=01$: $Q=0$; $SR=10$: $Q=1$; $SR=11$: forbidden (indeterminate state). Can be built from cross-coupled NAND or NOR gates. Basic latch — not clocked.</p>
+                            <p><strong>D (Data) Flip-Flop:</strong> Single input D. At each clock edge, $Q$ follows D: $Q_{n+1} = D$. Eliminates the forbidden state of SR. Used as a data register — stores whatever is on D when clocked. Also called "D latch" or "D type".</p>
+                            <p><strong>JK Flip-Flop:</strong> Enhanced SR with J(=S) and K(=R) inputs. The forbidden $JK=11$ state now causes <strong>toggling</strong> ($Q_{n+1} = \overline{Q_n}$). Truth table: $JK=00$: no change; $JK=01$: Reset; $JK=10$: Set; $JK=11$: Toggle. The most versatile flip-flop — can implement all others.</p>
+                            <p><strong>T (Toggle) Flip-Flop:</strong> Single input T. $T=0$: no change; $T=1$: toggle. $Q_{n+1} = T\oplus Q_n$. Naturally formed from a JK with $J=K=T$. Used in counters — each T=1 divides the clock frequency by 2.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Counters &amp; Shift Registers
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="ripple">
+                                <h3 class="concept-title">2.1 Ripple Counter (Asynchronous)</h3>
+                                <p>A chain of T flip-flops (or JK with $J=K=1$) where the output $Q$ of each stage clocks the next. The $n$-th flip-flop divides the clock by $2^n$. An $n$-bit ripple counter counts from 0 to $2^n-1$ and then resets. Because each stage must wait for the previous one to settle, there is a propagation delay that accumulates — limiting operating speed. A 4-bit ripple counter (MOD-16) counts 0→15→0.</p>
+                                <p><strong>Modulus-$N$ counter:</strong> Counter modified to reset after $N$ counts (not necessarily $2^n$). Using NAND gate feedback: when count reaches $N$, the NAND gate output goes low and resets all flip-flops. Decade counter (MOD-10): BCD counter, resets at count 10 (1010 in binary), used in digital clocks, frequency meters.</p>
+                            </div>
+
+                            <div class="concept-block" id="synchronous">
+                                <h3 class="concept-title">2.2 Synchronous Counter</h3>
+                                <p>All flip-flops are triggered by the same clock simultaneously. No cumulative propagation delay. Faster and more reliable than ripple counters. The JK inputs of each stage are controlled by AND gates that decode when the stage should toggle. E.g., in a 4-bit synchronous counter: $J_0=K_0=1$ always; $J_1=K_1=Q_0$; $J_2=K_2=Q_0Q_1$; $J_3=K_3=Q_0Q_1Q_2$.</p>
+                            </div>
+
+                            <div class="concept-block" id="shift">
+                                <h3 class="concept-title">2.3 Shift Registers</h3>
+                                <p>A chain of D flip-flops where the output of each feeds the input of the next, all clocked simultaneously. Data shifts one position right (or left) with each clock pulse. Types:</p>
+                                <p><strong>SISO</strong> (Serial In, Serial Out): Data enters one bit at a time, exits one bit at a time — delay line.</p>
+                                <p><strong>SIPO</strong> (Serial In, Parallel Out): Data converted from serial to parallel — used in SPI communication.</p>
+                                <p><strong>PISO</strong> (Parallel In, Serial Out): Parallel data loaded simultaneously, then shifted out serially — used in serial transmission.</p>
+                                <p><strong>PIPO</strong> (Parallel In, Parallel Out): Parallel storage register — all bits load and output simultaneously.</p>
+                                <p><strong>Ring counter:</strong> Shift register with feedback from last to first stage; recirculates a single 1 bit — used for timing/sequencing.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Truth Tables &amp; State Equations
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>FF Type</th><th>Inputs</th><th>State Equation $Q_{n+1}$</th><th>Special States</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>SR</td><td>S, R</td><td class="formula-cell">$S + \bar{R}Q_n$</td><td>$SR=11$: forbidden</td></tr>
+                                        <tr><td>D</td><td>D</td><td class="formula-cell">$D$</td><td>No forbidden state</td></tr>
+                                        <tr><td>JK</td><td>J, K</td><td class="formula-cell">$J\bar{Q}_n + \bar{K}Q_n$</td><td>$JK=11$: toggle</td></tr>
+                                        <tr><td>T</td><td>T</td><td class="formula-cell">$T\oplus Q_n$</td><td>$T=1$: toggle; $T=0$: hold</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>Counter</th><th>Modulus</th><th>Bits</th><th>Max Count</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Binary ripple ($n$-bit)</td><td>$2^n$</td><td>$n$</td><td>$2^n-1$</td></tr>
+                                        <tr><td>BCD / Decade</td><td>10</td><td>4</td><td>9 (resets at 10)</td></tr>
+                                        <tr><td>Ring counter ($n$-bit)</td><td>$n$</td><td>$n$</td><td>$n$ states (one-hot)</td></tr>
+                                        <tr><td>Johnson counter ($n$-bit)</td><td>$2n$</td><td>$n$</td><td>$2n$ states</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            JK to D and T Flip-Flop Conversion
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: JK to D and T Conversions</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">JK to D:</span>
+                                        <p>We want $Q_{n+1} = D$ using a JK whose equation is $Q_{n+1} = J\bar{Q}_n + \bar{K}Q_n$.</p>
+                                        <p>Compare: for $D=1$, $Q_{n+1}=1$ means J must set ($J=1$) when $Q_n=0$ and hold ($K=0$) when $Q_n=1$. For $D=0$, $Q_{n+1}=0$ means J=0 when $Q_n=0$ and K=1 when $Q_n=1$.</p>
+                                        <p>In all cases: <strong>$J = D$, $K = \bar{D}$</strong>.</p>
+                                        <div class="equation">$$Q_{n+1} = J\bar{Q}_n + \bar{K}Q_n = D\bar{Q}_n + DQ_n = D(\bar{Q}_n+Q_n) = D \quad \checkmark$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">JK to T:</span>
+                                        <p>We want $Q_{n+1} = T\oplus Q_n$.</p>
+                                        <p>Expanding: $T\oplus Q_n = T\bar{Q}_n + \bar{T}Q_n$. Compare with JK: $J\bar{Q}_n + \bar{K}Q_n$.</p>
+                                        <p>So: <strong>$J = T$, $K = T$</strong> (i.e., $J = K = T$).</p>
+                                        <div class="equation">$$Q_{n+1} = T\bar{Q}_n + \bar{T}Q_n = T\oplus Q_n \quad \checkmark$$</div>
+                                        <p>When $T=1$: $J=K=1$ → toggle (JK property). When $T=0$: $J=K=0$ → no change ✓. This is exactly the T flip-flop behavior.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A 4-bit ripple counter uses JK flip-flops (all $J=K=1$). Starting from 0000, trace the outputs $Q_3Q_2Q_1Q_0$ for the first 5 clock pulses and find the count frequency at $Q_3$ if the input clock is 1 MHz.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Each JK with $J=K=1$ toggles on every falling edge. The outputs:</p>
+                                    <p>Pulse 0: 0000 → Pulse 1: 0001 → Pulse 2: 0010 → Pulse 3: 0011 → Pulse 4: 0100 → Pulse 5: 0101</p>
+                                    <p>$Q_0$ toggles every pulse (÷2); $Q_1$ toggles every 2 pulses (÷4); $Q_2$ every 4 (÷8); $Q_3$ every 8 (÷16).</p>
+                                    <p class="example-answer"><strong>Answer:</strong> Frequency at $Q_3$ = $1\text{ MHz}/16 = 62.5$ kHz</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Design a MOD-6 counter using T flip-flops. List the states and identify when to reset.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>A MOD-6 counter counts 000→001→010→011→100→101→000 (resets at state 110 = decimal 6).</p>
+                                    <p>Need 3 flip-flops ($2^3=8 > 6$). States 110 and 111 must be skipped.</p>
+                                    <p>Reset condition: $Q_2Q_1 = 11$ (binary 6 = $Q_2Q_1Q_0 = 110$; we detect $Q_2=1, Q_1=1$ and clear all). A NAND gate: $\overline{Q_2Q_1} \rightarrow CLR$ (active-low clear of all FFs).</p>
+                                    <p class="example-answer"><strong>Answer:</strong> Sequence verified: 0→1→2→3→4→5→(briefly 6 then)→0 ✓</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A 3-bit Johnson counter starts in state 000. List all 6 states in sequence. Show it has MOD-$2n = 6$ behavior with only 3 flip-flops.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Johnson counter: each stage shifts normally, but the inverted output of the last stage ($\bar{Q}_2$) feeds the first stage's D input.</p>
+                                    <p>$D_0 = \bar{Q}_2$; $D_1 = Q_0$; $D_2 = Q_1$</p>
+                                    <p>State sequence ($Q_2Q_1Q_0$):</p>
+                                    <p>Clock 0: 000 → $D_0=\bar{0}=1$, Clock 1: 001 → $D_0=1$, Clock 2: 011 → $D_0=1$, Clock 3: 111 → $D_0=\bar{1}=0$, Clock 4: 110 → $D_0=0$, Clock 5: 100 → $D_0=0$, Clock 6: 000 ✓</p>
+                                    <p class="example-answer"><strong>Answer:</strong> States: 000→001→011→111→110→100→000: 6 unique states ✓. Compare ring counter: same 3 FFs give only 3 states (one-hot). Johnson doubles it to 6 = $2\times3$. Decode: straightforward 2-input gates per state (no multi-input decoder needed).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🕐</div>
+                                    <h4>Digital Clocks and Frequency Dividers</h4>
+                                    <p>Cascaded decade (MOD-10) BCD counters divide 1 Hz (from crystal oscillator) into seconds, minutes, hours. The 7-segment LED display decodes the BCD output via a BCD-to-seven-segment decoder IC. Ripple counters are used when speed is not critical (cost saving).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Microprocessor Registers</h4>
+                                    <p>The CPU's internal registers (general-purpose, program counter, stack pointer) are PIPO shift registers made of D flip-flops. The program counter increments by 1 each instruction cycle using a binary counter. Accumulator registers perform arithmetic with ALU outputs stored in flip-flops.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📶</div>
+                                    <h4>Serial Communication (UART, SPI)</h4>
+                                    <p>PISO shift registers convert parallel processor data to serial bits for UART transmission. SIPO registers at the receiver reconstruct parallel data from incoming serial bit stream. SPI (Serial Peripheral Interface) uses shift registers for 8-bit data transfer between microcontrollers and sensors.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📻</div>
+                                    <h4>Frequency Synthesis (PLL)</h4>
+                                    <p>Phase-Locked Loops (PLL) use programmable counters in the feedback path to generate precise frequencies: $f_{out} = N \times f_{ref}$ (where N is the programmable divider ratio). Used in radio receivers (tuning), clock generation in processors (PCIe, DDR4 memory), and spread-spectrum communication.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>SR Flip-Flop:</strong> Set/Reset; forbidden state $SR=11$; $Q_{n+1}=S+\bar{R}Q_n$; basic latch.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>JK Flip-Flop:</strong> Like SR but $JK=11$ toggles; $Q_{n+1}=J\bar{Q}+\bar{K}Q$; most versatile; converts to D or T.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>D Flip-Flop:</strong> $Q_{n+1}=D$; data register; no forbidden state; $J=D$, $K=\bar{D}$ in JK implementation.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Counters:</strong> Ripple (async, propagation delay); Synchronous (all FFs clocked together, fast); MOD-$N$ (reset at $N$).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Shift Registers:</strong> SISO/SIPO/PISO/PIPO; data shifted on each clock; Ring (÷$n$); Johnson (÷$2n$).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Key formulas:</strong> $n$ FFs → MOD-$2^n$ binary counter. T=1 divides frequency by 2. Johnson MOD-$2n$.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Flip-flop naming:</strong> S-R = Set-Reset; D = Data (follows D); J-K = the versatile one (inventors Jack Kilby &amp; ... it toggles on 11); T = Toggle. The JK "universal" rule: to build any other flip-flop from JK, wire $J=X, K=\bar{X}$ for D, and $J=K=T$ for T.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between a latch and a flip-flop?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>A <strong>latch</strong> is level-triggered — it responds to input whenever the enable input (or clock) is at a certain level (HIGH or LOW). A <strong>flip-flop</strong> is edge-triggered — it responds only at a specific transition (rising or falling edge) of the clock. Flip-flops are more predictable in synchronous systems and are preferred because the output changes at precisely defined moments, preventing race conditions.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the JK flip-flop considered "universal"?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The JK flip-flop can implement all other flip-flop types: (1) SR: use $J=S$, $K=R$ (with forbidden state); (2) D: use $J=D$, $K=\bar{D}$; (3) T: use $J=K=T$. No other single flip-flop can implement all three. The JK is also versatile because $JK=11$ (toggle) is useful in counter design, unlike the forbidden $SR=11$ state.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "Number of states in a 4-bit Johnson counter vs a 4-bit ring counter"</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>4-bit ring counter: MOD-4 (only 4 states — one-hot coding: 1000, 0100, 0010, 0001). 4-bit Johnson counter: MOD-8 (8 states — double the ring counter). Many students confuse the two. The Johnson (twisted ring) counter inverts feedback, doubling the state count. Both use 4 flip-flops but Johnson gives twice as many usable states with simple 2-input decoders per state.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the setup time and hold time of a flip-flop?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Setup time ($t_{su}$): minimum time the data (D) input must be stable BEFORE the clock edge for reliable capture. Hold time ($t_h$): minimum time D must remain stable AFTER the clock edge. Violating either causes metastability — the flip-flop output oscillates between 0 and 1 before settling randomly. In high-speed digital design, timing analysis ensures $t_{su}$ and $t_h$ are satisfied for all flip-flops across all process/voltage/temperature corners.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Digital Circuits. Covers flip-flops, counters, shift registers, and sequential logic.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A JK flip-flop has $Q_n=0$, $J=1$, $K=0$. What is $Q_{n+1}$?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$Q_{n+1} = J\bar{Q}_n + \bar{K}Q_n = 1\times1 + 1\times0 = 1$. ($J=1, K=0$ → Set → $Q_{n+1}=1$)</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">How many flip-flops are needed for a MOD-100 counter? What is the minimum number of unused states?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Need $2^n \geq 100$: $2^6=64 < 100$, $2^7=128 > 100$. So $n=7$ flip-flops. Unused states $= 128-100 = 28$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] A T flip-flop with clock frequency 1 MHz has $T=1$ continuously. The output frequency $Q$ is: (a) 1 MHz (b) 2 MHz (c) 500 kHz (d) 250 kHz</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(c) 500 kHz</strong>. With $T=1$, the flip-flop toggles on every clock edge. Toggle = divide by 2. $Q$ frequency = $1\text{ MHz}/2 = 500$ kHz.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A 3-bit shift register initially contains 101. After 3 clock pulses with serial input 110 (MSB first), what does it contain?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Serial input shifts in from left: Initial: 101. Input bits: 1, 1, 0 (MSB first). Pulse 1: shift right, new bit=1 enters left → 110. Pulse 2: new bit=1 → 111. Pulse 3: new bit=0 → 011. Result: 011.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] The forbidden state in an SR flip-flop built from NOR gates occurs when: (a) $S=0, R=0$ (b) $S=1, R=0$ (c) $S=0, R=1$ (d) $S=1, R=1$</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(d) $S=1, R=1$</strong>. Both NOR gates try to force their outputs to 0 simultaneously, making $Q=\bar{Q}=0$ — violating the complementary condition and creating an indeterminate state after inputs return to 00.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Flip-flop: stores 1 bit of information</li>
+                                        <li>SR flip-flop: Set-Reset (can be unstable if S=R=1)</li>
+                                        <li>JK flip-flop: improved SR (no invalid state)</li>
+                                        <li>Counter: cascaded flip-flops that count in binary</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: SR and JK flip-flop truth tables</li>
+                                        <li>TRB 2020: Design a 3-bit counter</li>
+                                        <li>TRB 2018: Shift register operation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>SR = 2 inputs, JK = 3 states</h4>
+                                    <p>SR has Set and Reset. JK adds 'toggle' state when J=K=1</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Counter = flip-flops in series</h4>
+                                    <p>Each flip-flop divides frequency by 2. N flip-flops = 2^N states</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="logic-gates.html" class="related-topic-card">
+                                <span class="related-icon">⊕</span>
+                                <span class="related-title">Logic Gates</span>
+                            </a>
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">🔀</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                            <a href="amplifiers.html" class="related-topic-card">
+                                <span class="related-icon">📢</span>
+                                <span class="related-title">Amplifiers</span>
+                            </a>
+                            <a href="communication-systems.html" class="related-topic-card">
+                                <span class="related-icon">📡</span>
+                                <span class="related-title">Communication Systems</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="diodes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                                <a href="transistors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                                <a href="fet.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                                <a href="amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                                <a href="logic-gates.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                                <a href="digital-circuits.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

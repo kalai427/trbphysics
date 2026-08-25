@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Master Logic Gates, Universal Gates realization (NAND &amp; NOR), Boolean algebra simplification, K-Maps, and Logic Identities for the PG-TRB Physics exam. Learn digital electronics principles with solved examples and practice MCQs.">
+    <meta name="keywords" content="Logic Gates, Universal Gates, NAND Gate realization, NOR Gate realization, Boolean Algebra, Boolean Identities, De Morgan's Theorems, Karnaugh Maps, K-Map Simplification, PG-TRB Physics Notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Logic Gates &amp; Boolean Algebra - Electronics | TRB Physics Complete Guide">
+    <meta property="og:description" content="A comprehensive, textbook-grade study guide covering logic gate identities, universal gate realizations, Boolean simplification, and K-Maps for PG-TRB Physics preparation.">
+    <meta property="og:type" content="article">
+
+    <title>Logic Gates &amp; Boolean Algebra - Unit IX: Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/logic-gates.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Logic Gates</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-logic-gates.svg" alt="Logic Gates & Boolean Algebra — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Logic Gates &amp; Boolean Algebra</h1>
+                        <p class="topic-intro">
+                            Master standard logic gate operations, universal gates realization mechanics, Boolean algebraic simplification, K-Maps, and logic identities for PG-TRB Physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Logic &amp; K-Maps</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#basic-logic-gates">2.1 Basic Logic Gates</a></li>
+                                    <li><a href="#universal-gates">2.2 Universal Gates (NAND &amp; NOR)</a></li>
+                                    <li><a href="#exclusive-gates">2.3 Exclusive Gates (XOR &amp; XNOR)</a></li>
+                                    <li><a href="#boolean-laws">2.4 Boolean Algebra Laws &amp; Identities</a></li>
+                                    <li><a href="#demorgans-theorems">2.5 De Morgan's Theorems</a></li>
+                                    <li><a href="#kmap-simplification">2.6 Karnaugh Map (K-Map) Simplification</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas &amp; Gates Table</a></li>
+                            <li><a href="#derivations">4. Derivations</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#derivation-demorgan">4.1 Exhaustive Truth Table Proof of De Morgan's Laws</a></li>
+                                    <li><a href="#derivation-consensus">4.2 Algebraic Proof of the Consensus Theorem</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary &amp; Mnemonics</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems &amp; MCQs</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>Logic Gate</strong> is an idealized or physical electronic device implementing a Boolean function; that is, it performs a logical operation on one or more binary inputs and produces a single binary output. Binary values are represented physically by distinct voltage levels: <strong>Logic 1</strong> (High Voltage, typically $+5\ \text{V}$) and <strong>Logic 0</strong> (Low Voltage, typically $0\ \text{V}$ or Ground).
+                                </p>
+                            </div>
+                            <p>
+                                Digital systems are fundamentally divided from analog systems by their discrete representation of information. While analog signals are continuously variable, digital systems operate strictly on discrete binary digits (bits).
+                            </p>
+                            <p>
+                                In logic design, there are two signal mapping conventions:
+                            </p>
+                            <ul class="styled-list">
+                                <li><strong>Positive Logic System:</strong> High voltage level represents a binary $1$ and Low voltage represents a binary $0$. (Standard convention in PG-TRB unless specified).</li>
+                                <li><strong>Negative Logic System:</strong> High voltage level represents a binary $0$ and Low voltage represents a binary $1$.</li>
+                            </ul>
+                            <p>
+                                Understanding how logic gates combine algebraically and structurally to form complex digital controllers, registers, and processing units is one of the highest-yield topics in the Electronics unit of the PG-TRB Physics syllabus.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- SVG 1: STANDARD LOGIC GATES SHEET -->
+                            <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                <svg width="100%" height="340" viewBox="0 0 800 340" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <pattern id="grid-logic" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                        </pattern>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="#0f172a"/>
+                                    <rect width="100%" height="100%" fill="url(#grid-logic)"/>
+
+                                    <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Standard Logic Gate Symbols Reference Sheet</text>
+                                    <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">High-contrast symbols, truth tables, and Boolean equations for standard gates.</text>
+
+                                    <!-- Row 1: NOT, AND, OR, NAND -->
+                                    <!-- NOT GATE -->
+                                    <g transform="translate(10, 60)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#ef4444" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">NOT Gate (Inverter)</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="55" x2="50" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 50,35 L 80,55 L 50,75 Z" fill="#ef4444" fill-opacity="0.1" stroke="#ef4444" stroke-width="2"/>
+                                        <circle cx="83.5" cy="55" r="3.5" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+                                        
+                                        <line x1="87" y1="55" x2="115" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="122" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#ef4444" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = A̅</text>
+                                    </g>
+
+                                    <!-- AND GATE -->
+                                    <g transform="translate(205, 60)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#3b82f6" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">AND Gate</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="45" x2="50" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="20" y1="65" x2="50" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        <text x="12" y="68" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">B</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 50,35 H 72 A 20,20 0 0 1 92,55 A 20,20 0 0 1 72,75 H 50 Z" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="2"/>
+                                        
+                                        <line x1="92" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="127" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = A · B</text>
+                                    </g>
+
+                                    <!-- OR GATE -->
+                                    <g transform="translate(400, 60)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#10b981" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">OR Gate</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="45" x2="52" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="20" y1="65" x2="52" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        <text x="12" y="68" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">B</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 50,35 C 60,35 70,42 90,55 C 70,68 60,75 50,75 C 57,63 57,47 50,35 Z" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-width="2"/>
+                                        
+                                        <line x1="90" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="127" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#10b981" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = A + B</text>
+                                    </g>
+
+                                    <!-- NAND GATE -->
+                                    <g transform="translate(595, 60)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#f59e0b" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">NAND Gate</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="45" x2="50" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="20" y1="65" x2="50" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        <text x="12" y="68" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">B</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 50,35 H 72 A 20,20 0 0 1 92,55 A 20,20 0 0 1 72,75 H 50 Z" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="2"/>
+                                        <circle cx="95.5" cy="55" r="3.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                                        
+                                        <line x1="99" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="127" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#f59e0b" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = (A · B)&#x27;</text>
+                                    </g>
+
+                                    <!-- Row 2: NOR, XOR, XNOR -->
+                                    <!-- NOR GATE -->
+                                    <g transform="translate(105, 200)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#ec4899" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">NOR Gate</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="45" x2="52" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="20" y1="65" x2="52" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        <text x="12" y="68" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">B</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 50,35 C 60,35 70,42 90,55 C 70,68 60,75 50,75 C 57,63 57,47 50,35 Z" fill="#ec4899" fill-opacity="0.1" stroke="#ec4899" stroke-width="2"/>
+                                        <circle cx="93.5" cy="55" r="3.5" fill="#0f172a" stroke="#ec4899" stroke-width="2"/>
+                                        
+                                        <line x1="97" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="127" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#ec4899" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = (A + B)&#x27;</text>
+                                    </g>
+
+                                    <!-- XOR GATE -->
+                                    <g transform="translate(310, 200)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#a855f7" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">XOR Gate (Exclusive OR)</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="45" x2="47" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="20" y1="65" x2="47" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        <text x="12" y="68" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">B</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 43,35 C 50,47 50,63 43,75" fill="none" stroke="#a855f7" stroke-width="2"/>
+                                        <path d="M 50,35 C 60,35 70,42 90,55 C 70,68 60,75 50,75 C 57,63 57,47 50,35 Z" fill="#a855f7" fill-opacity="0.1" stroke="#a855f7" stroke-width="2"/>
+                                        
+                                        <line x1="90" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="127" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#a855f7" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = A ⊕ B</text>
+                                    </g>
+
+                                    <!-- XNOR GATE -->
+                                    <g transform="translate(515, 200)">
+                                        <rect x="0" y="0" width="180" height="115" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#06b6d4" stroke-opacity="0.3" stroke-width="1"/>
+                                        <text x="90" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">XNOR Gate (Exclusive NOR)</text>
+                                        
+                                        <!-- Inputs/Outputs -->
+                                        <line x1="20" y1="45" x2="47" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="20" y1="65" x2="47" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="12" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">A</text>
+                                        <text x="12" y="68" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">B</text>
+                                        
+                                        <!-- Gate Path -->
+                                        <path d="M 43,35 C 50,47 50,63 43,75" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                                        <path d="M 50,35 C 60,35 70,42 90,55 C 70,68 60,75 50,75 C 57,63 57,47 50,35 Z" fill="#06b6d4" fill-opacity="0.1" stroke="#06b6d4" stroke-width="2"/>
+                                        <circle cx="93.5" cy="55" r="3.5" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+                                        
+                                        <line x1="97" y1="55" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="127" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">Y</text>
+                                        
+                                        <text x="90" y="100" fill="#06b6d4" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Y = A ⊙ B</text>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- CONCEPT 2.1: BASIC GATES -->
+                            <div class="concept-block" id="basic-logic-gates">
+                                <h3 class="concept-title">2.1 Basic Logic Gates</h3>
+                                <p>
+                                    The three fundamental logical operations are inversion (NOT), logical conjunction (AND), and logical disjunction (OR). Any logical expression can theoretically be constructed using only a combination of these three basic gates:
+                                </p>
+                                <ol class="styled-list">
+                                    <li><strong>NOT Gate (Inverter):</strong> A single-input, single-output gate that outputs the logical complement of the input.
+                                        $$Y = \bar{A} \quad (\text{or } A')$$
+                                        If $A = 0$, output $Y = 1$; if $A = 1$, output $Y = 0$.
+                                    </li>
+                                    <li><strong>AND Gate:</strong> An $N$-input ($N \ge 2$) gate that outputs $1$ if and only if all inputs are $1$.
+                                        $$Y = A \cdot B \quad (\text{or } AB)$$
+                                        If any input is $0$, the output immediately drops to $0$.
+                                    </li>
+                                    <li><strong>OR Gate:</strong> An $N$-input ($N \ge 2$) gate that outputs $1$ if at least one input is $1$.
+                                        $$Y = A + B$$
+                                        The output is $0$ if and only if all inputs are $0$.
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <!-- CONCEPT 2.2: UNIVERSAL GATES -->
+                            <div class="concept-block" id="universal-gates">
+                                <h3 class="concept-title">2.2 Universal Gates (NAND &amp; NOR)</h3>
+                                <p>
+                                    <strong>NAND</strong> and <strong>NOR</strong> gates are designated as <strong>Universal Gates</strong> because any boolean function can be realized entirely using only one type of these gates without requiring any other logic gates. In silicon manufacturing, universal gates are highly preferred because uniform structures simplify VLSI physical layouts, saving die space and lowering production costs.
+                                </p>
+                                <p>
+                                    Let us analyze the logical realizations of basic operations using strictly NAND gates (a classic PG-TRB exam concept):
+                                </p>
+
+                                <!-- SVG 2: UNIVERSAL GATE REALIZATION FLOWCHART -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="300" viewBox="0 0 800 300" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-logic)"/>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Universal realization of NOT, AND, OR using strictly NAND gates</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Demonstrating minimal gate connections required for logic conversion.</text>
+
+                                        <!-- Panel A: NOT using 1 NAND -->
+                                        <g transform="translate(15, 65)">
+                                            <rect x="0" y="0" width="230" height="200" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-dasharray="3"/>
+                                            <text x="115" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">1. NOT Realization (1 Gate)</text>
+                                            
+                                            <!-- Inputs splitting -->
+                                            <line x1="20" y1="100" x2="45" y2="100" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="45" y1="85" x2="45" y2="115" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="45" y1="85" x2="70" y2="85" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="45" y1="115" x2="70" y2="115" stroke="#f59e0b" stroke-width="2"/>
+                                            <text x="12" y="103" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold">A</text>
+                                            
+                                            <!-- Gate -->
+                                            <path d="M 70,75 H 95 A 20,20 0 0 1 115,95 A 20,20 0 0 1 95,115 H 70 Z" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="2"/>
+                                            <circle cx="118.5" cy="95" r="3.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                                            
+                                            <line x1="122" y1="95" x2="165" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                                            <text x="175" y="98" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold">Y = A̅</text>
+                                            <text x="115" y="160" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" text-anchor="middle">Inputs are tied together</text>
+                                            <text x="115" y="175" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" text-anchor="middle">(A·A)&#x27; = A&#x27;</text>
+                                        </g>
+
+                                        <!-- Panel B: AND using 2 NANDs -->
+                                        <g transform="translate(260, 65)">
+                                            <rect x="0" y="0" width="245" height="200" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-dasharray="3"/>
+                                            <text x="122" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">2. AND Realization (2 Gates)</text>
+                                            
+                                            <!-- Gate 1 inputs -->
+                                            <line x1="15" y1="85" x2="40" y2="85" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="15" y1="105" x2="40" y2="105" stroke="#f59e0b" stroke-width="2"/>
+                                            <text x="8" y="88" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">A</text>
+                                            <text x="8" y="108" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">B</text>
+                                            
+                                            <!-- Gate 1 -->
+                                            <path d="M 40,75 H 65 A 20,20 0 0 1 85,95 A 20,20 0 0 1 65,115 H 40 Z" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="2"/>
+                                            <circle cx="88.5" cy="95" r="3.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                                            
+                                            <!-- Wire to Gate 2 splitting -->
+                                            <line x1="92" y1="95" x2="120" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                                            <text x="105" y="88" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8.5" text-anchor="middle">(AB)&#x27;</text>
+                                            
+                                            <line x1="120" y1="95" x2="120" y2="85" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="120" y1="95" x2="120" y2="105" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="120" y1="85" x2="140" y2="85" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="120" y1="105" x2="140" y2="105" stroke="#f59e0b" stroke-width="2"/>
+                                            
+                                            <!-- Gate 2 -->
+                                            <path d="M 140,75 H 165 A 20,20 0 0 1 185,95 A 20,20 0 0 1 165,115 H 140 Z" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="2"/>
+                                            <circle cx="188.5" cy="95" r="3.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                                            
+                                            <line x1="192" y1="95" x2="225" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                                            <text x="232" y="98" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold">Y = A·B</text>
+                                            
+                                            <text x="122" y="165" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle">((A·B)&#x27;)&#x27; = A·B</text>
+                                        </g>
+
+                                        <!-- Panel C: OR using 3 NANDs -->
+                                        <g transform="translate(520, 65)">
+                                            <rect x="0" y="0" width="265" height="200" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-dasharray="3"/>
+                                            <text x="132" y="20" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">3. OR Realization (3 Gates)</text>
+                                            
+                                            <!-- Gate 1 (Top NOT) -->
+                                            <line x1="15" y1="55" x2="30" y2="55" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="30" y1="45" x2="30" y2="65" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="30" y1="45" x2="50" y2="45" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="30" y1="65" x2="50" y2="65" stroke="#f59e0b" stroke-width="2"/>
+                                            <text x="8" y="58" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">A</text>
+                                            
+                                            <path d="M 50,35 H 70 A 15,15 0 0 1 85,50 A 15,15 0 0 1 70,65 H 50 Z" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.5"/>
+                                            <circle cx="87.5" cy="50" r="2.5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                                            
+                                            <!-- Gate 2 (Bottom NOT) -->
+                                            <line x1="15" y1="135" x2="30" y2="135" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="30" y1="125" x2="30" y2="145" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="30" y1="125" x2="50" y2="125" stroke="#f59e0b" stroke-width="2"/>
+                                            <line x1="30" y1="145" x2="50" y2="145" stroke="#f59e0b" stroke-width="2"/>
+                                            <text x="8" y="138" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">B</text>
+                                            
+                                            <path d="M 50,115 H 70 A 15,15 0 0 1 85,130 A 15,15 0 0 1 70,145 H 50 Z" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.5"/>
+                                            <circle cx="87.5" cy="130" r="2.5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                                            
+                                            <!-- Interconnects to Gate 3 -->
+                                            <line x1="90" y1="50" x2="145" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                                            <line x1="90" y1="130" x2="145" y2="130" stroke="#94a3b8" stroke-width="2"/>
+                                            <text x="105" y="44" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8.5">A̅</text>
+                                            <text x="105" y="124" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8.5">B̅</text>
+                                            
+                                            <!-- Gate 3 -->
+                                            <path d="M 145,40 H 175 A 25,25 0 0 1 200,65 A 25,25 0 0 1 175,90 H 145 Z" transform="translate(0, 25)" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="2"/>
+                                            <circle cx="203.5" cy="90" r="3.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                                            
+                                            <line x1="207" y1="90" x2="235" y2="90" stroke="#94a3b8" stroke-width="2"/>
+                                            <text x="242" y="93" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold">Y = A+B</text>
+                                            
+                                            <text x="132" y="170" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle">(A̅·B̅)&#x27; = A&#x27;&#x27; + B&#x27;&#x27; = A+B</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.3: ARITHMETIC EXCLUSIVE GATES -->
+                            <div class="concept-block" id="exclusive-gates">
+                                <h3 class="concept-title">2.3 Exclusive Gates (XOR &amp; XNOR)</h3>
+                                <p>
+                                    Exclusive gates are highly specialized digital arithmetic logic components. XOR forms the core of adders, parity calculators, and digital comparator subsystems.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>XOR Gate (Exclusive OR):</strong> Outputs a logic $1$ if and only if the inputs are unequal (one input is $1$, the other is $0$).
+                                        $$Y = A \oplus B = \bar{A}B + A\bar{B}$$
+                                        For XOR: $0 \oplus 0 = 0$, $0 \oplus 1 = 1$, $1 \oplus 0 = 1$, and $1 \oplus 1 = 0$. It acts as a **controlled inverter**; if one input is tied to $+5\ \text{V}$, the output is the complement of the other input.
+                                    </li>
+                                    <li><strong>XNOR Gate (Exclusive NOR):</strong> Outputs a logic $1$ if and only if the inputs are equal (both are $0$ or both are $1$). It functions as a binary equality comparator.
+                                        $$Y = A \odot B = AB + \bar{A}\bar{B}$$
+                                        It is the exact logical inverse of XOR: $A \odot B = \overline{A \oplus B}$.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- CONCEPT 2.4: BOOLEAN LAWS -->
+                            <div class="concept-block" id="boolean-laws">
+                                <h3 class="concept-title">2.4 Boolean Algebra Laws &amp; Identities</h3>
+                                <p>
+                                    Unlike ordinary numerical algebra where variables are infinite, Boolean algebra relies strictly on logical variables confined to the set $\{0, 1\}$. Minimizing switching functions algebraically requires applying established mathematical identities:
+                                </p>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Law Class</th>
+                                                <th>AND Form ($\cdot$)</th>
+                                                <th>OR Form ($+$)</th>
+                                                <th>Key Context for PG-TRB</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Identity Law</strong></td>
+                                                <td>$A \cdot 1 = A$</td>
+                                                <td>$A + 0 = A$</td>
+                                                <td>Logical states preserved by identity inputs.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Annulment Law</strong></td>
+                                                <td>$A \cdot 0 = 0$</td>
+                                                <td>$A + 1 = 1$</td>
+                                                <td>Dominant inputs force state cancellation.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Idempotent Law</strong></td>
+                                                <td>$A \cdot A = A$</td>
+                                                <td>$A + A = A$</td>
+                                                <td>Redundant variables do not change expression scale.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Inverse (Complement)</strong></td>
+                                                <td>$A \cdot \bar{A} = 0$</td>
+                                                <td>$A + \bar{A} = 1$</td>
+                                                <td>Combines a variable with its absolute opposite.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Absorption Laws</strong></td>
+                                                <td>$A(A + B) = A$</td>
+                                                <td>$A + AB = A$</td>
+                                                <td>Extremely important for quick term cancellation.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Absorption (Alt)</strong></td>
+                                                <td>$A(\bar{A} + B) = AB$</td>
+                                                <td>$A + \bar{A}B = A + B$</td>
+                                                <td>Simplifies out complemented redundant terms.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Consensus Theorem</strong></td>
+                                                <td>$(A+B)(\bar{A}+C)(B+C) = (A+B)(\bar{A}+C)$</td>
+                                                <td>$AB + \bar{A}C + BC = AB + \bar{A}C$</td>
+                                                <td>Redundant overlapping product terms are safely deleted.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.5: DE MORGAN'S THEOREMS -->
+                            <div class="concept-block" id="demorgans-theorems">
+                                <h3 class="concept-title">2.5 De Morgan's Theorems</h3>
+                                <p>
+                                    De Morgan's Theorems are the cornerstone of mathematical complement conversions. They provide mathematical rules to convert logical products into sums, and vice versa.
+                                </p>
+                                <ol class="styled-list">
+                                    <li><strong>De Morgan's First Law:</strong> The complement of a logical sum (OR operation) is equivalent to the logical product (AND operation) of the individual complements.
+                                        $$\overline{A + B} = \bar{A} \cdot \bar{B}$$
+                                        *Physical Equivalence:* A NOR gate performs the exact same operation as an AND gate with active-low (bubbled) inputs.
+                                    </li>
+                                    <li><strong>De Morgan's Second Law:</strong> The complement of a logical product (AND operation) is equivalent to the logical sum (OR operation) of the individual complements.
+                                        $$\overline{A \cdot B} = \bar{A} + \bar{B}$$
+                                        *Physical Equivalence:* A NAND gate performs the exact same operation as an OR gate with active-low (bubbled) inputs.
+                                    </li>
+                                </ol>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Generalization:</strong> De Morgan's laws expand to $N$ variables:
+                                        $$\overline{X_1 + X_2 + \dots + X_N} = \bar{X}_1 \cdot \bar{X}_2 \dots \bar{X}_N$$
+                                        $$\overline{X_1 \cdot X_2 \dots X_N} = \bar{X}_1 + \bar{X}_2 + \dots + \bar{X}_N$$
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.6: K-MAP SIMPLIFICATION -->
+                            <div class="concept-block" id="kmap-simplification">
+                                <h3 class="concept-title">2.6 Karnaugh Map (K-Map) Simplification</h3>
+                                <p>
+                                    While algebraic simplification relies on matching laws, it becomes prone to errors as variables increase. The <strong>Karnaugh Map (K-Map)</strong> provides a systematic, visual, geometric approach to reducing Boolean functions.
+                                </p>
+                                <p>
+                                    A K-Map is a multidimensional grid of cells where each cell corresponds to a specific minterm (in Sum-of-Products SOP form) or maxterm (in Product-of-Sums POS form). The arrangement utilizes <strong>Gray Code</strong> (unit distance coding) to label columns and rows:
+                                    $$\text{Adjacent cells in a K-Map differ by only one single binary bit.}$$
+                                    This spatial adjacency is critical. If two adjacent cells contain a logic $1$, they form a group that eliminates the changing variable (relying on $X + \bar{X} = 1$).
+                                </p>
+
+                                <!-- SVG 3: KMAP GROUPING DASHBOARD -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="340" viewBox="0 0 800 340" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-logic)"/>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">Karnaugh Map (K-Map) Grouping &amp; Reduction Dashboard</text>
+                                        <text x="20" y="48" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Visualizing Pair (1 variable reduced) and Quad (2 variables reduced) grouping boundaries.</text>
+
+                                        <!-- Panel A: 3-Variable K-Map (Pair Grouping) -->
+                                        <g transform="translate(15, 65)">
+                                            <rect x="0" y="0" width="365" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1.5"/>
+                                            <text x="182" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">3-Variable K-Map: Y = ∑ m(1, 3, 5, 7)</text>
+                                            
+                                            <!-- Coordinate labels -->
+                                            <text x="50" y="70" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold">A \ BC</text>
+                                            <line x1="45" y1="75" x2="90" y2="75" stroke="#475569"/>
+                                            
+                                            <!-- Row Titles -->
+                                            <text x="65" y="112" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11" font-weight="bold">A=0</text>
+                                            <text x="65" y="152" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11" font-weight="bold">A=1</text>
+                                            
+                                            <!-- Column Titles -->
+                                            <text x="125" y="65" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11" font-weight="bold">00</text>
+                                            <text x="175" y="65" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11" font-weight="bold">01</text>
+                                            <text x="225" y="65" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11" font-weight="bold">11</text>
+                                            <text x="275" y="65" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11" font-weight="bold">10</text>
+                                            
+                                            <!-- Grid Cells (A=0,1 rows; BC columns) -->
+                                            <!-- Row A=0 -->
+                                            <rect x="105" y="90" width="40" height="40" fill="none" stroke="#475569"/> <text x="125" y="115" fill="#94a3b8" font-family="'Inter'" font-size="11" text-anchor="middle">0</text>
+                                            <rect x="155" y="90" width="40" height="40" fill="none" stroke="#475569"/> <text x="175" y="115" fill="#3b82f6" font-family="'Inter'" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="205" y="90" width="40" height="40" fill="none" stroke="#475569"/> <text x="225" y="115" fill="#3b82f6" font-family="'Inter'" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="255" y="90" width="40" height="40" fill="none" stroke="#475569"/> <text x="275" y="115" fill="#94a3b8" font-family="'Inter'" font-size="11" text-anchor="middle">0</text>
+                                            
+                                            <!-- Row A=1 -->
+                                            <rect x="105" y="130" width="40" height="40" fill="none" stroke="#475569"/> <text x="125" y="155" fill="#94a3b8" font-family="'Inter'" font-size="11" text-anchor="middle">0</text>
+                                            <rect x="155" y="130" width="40" height="40" fill="none" stroke="#475569"/> <text x="175" y="155" fill="#3b82f6" font-family="'Inter'" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="205" y="130" width="40" height="40" fill="none" stroke="#475569"/> <text x="225" y="155" fill="#3b82f6" font-family="'Inter'" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="255" y="130" width="40" height="40" fill="none" stroke="#475569"/> <text x="275" y="155" fill="#94a3b8" font-family="'Inter'" font-size="11" text-anchor="middle">0</text>
+                                            
+                                            <!-- Quad Highlight Loop around the central 2x2 block of 1s -->
+                                            <rect x="150" y="86" width="100" height="88" rx="10" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="200" y="200" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">4-Cell Quad Group: Y = C</text>
+                                            <text x="200" y="215" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8.5" text-anchor="middle">A, B both change: both eliminated.</text>
+                                        </g>
+
+                                        <!-- Panel B: 4-Variable K-Map (Quad Grouping) -->
+                                        <g transform="translate(420, 65)">
+                                            <rect x="0" y="0" width="365" height="250" rx="8" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1.5"/>
+                                            <text x="182" y="22" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">4-Variable K-Map: Y = A&#x27;D + AB&#x27;</text>
+                                            
+                                            <!-- Coordinates -->
+                                            <text x="50" y="60" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold">AB \ CD</text>
+                                            <line x1="40" y1="65" x2="85" y2="65" stroke="#475569"/>
+                                            
+                                            <!-- Columns -->
+                                            <text x="105" y="55" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">00</text>
+                                            <text x="145" y="55" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">01</text>
+                                            <text x="185" y="55" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">11</text>
+                                            <text x="225" y="55" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">10</text>
+                                            
+                                            <!-- Rows & grid -->
+                                            <!-- Row 00 -->
+                                            <text x="60" y="85" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">00</text>
+                                            <rect x="90" y="70" width="35" height="30" fill="none" stroke="#475569"/> <text x="107" y="89" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            <rect x="130" y="70" width="35" height="30" fill="none" stroke="#475569"/> <text x="147" y="89" fill="#10b981" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="170" y="70" width="35" height="30" fill="none" stroke="#475569"/> <text x="187" y="89" fill="#10b981" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="210" y="70" width="35" height="30" fill="none" stroke="#475569"/> <text x="227" y="89" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            
+                                            <!-- Row 01 -->
+                                            <text x="60" y="115" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">01</text>
+                                            <rect x="90" y="100" width="35" height="30" fill="none" stroke="#475569"/> <text x="107" y="119" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            <rect x="130" y="100" width="35" height="30" fill="none" stroke="#475569"/> <text x="147" y="119" fill="#10b981" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="170" y="100" width="35" height="30" fill="none" stroke="#475569"/> <text x="187" y="119" fill="#10b981" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="210" y="100" width="35" height="30" fill="none" stroke="#475569"/> <text x="227" y="119" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            
+                                            <!-- Row 11 -->
+                                            <text x="60" y="145" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">11</text>
+                                            <rect x="90" y="130" width="35" height="30" fill="none" stroke="#475569"/> <text x="107" y="149" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            <rect x="130" y="130" width="35" height="30" fill="none" stroke="#475569"/> <text x="147" y="149" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            <rect x="170" y="130" width="35" height="30" fill="none" stroke="#475569"/> <text x="187" y="149" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            <rect x="210" y="130" width="35" height="30" fill="none" stroke="#475569"/> <text x="227" y="149" fill="#94a3b8" font-family="'Inter'" font-size="10" text-anchor="middle">0</text>
+                                            
+                                            <!-- Row 10 -->
+                                            <text x="60" y="175" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">10</text>
+                                            <rect x="90" y="160" width="35" height="30" fill="none" stroke="#475569"/> <text x="107" y="179" fill="#a855f7" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="130" y="160" width="35" height="30" fill="none" stroke="#475569"/> <text x="147" y="179" fill="#a855f7" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="170" y="160" width="35" height="30" fill="none" stroke="#475569"/> <text x="187" y="179" fill="#a855f7" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            <rect x="210" y="160" width="35" height="30" fill="none" stroke="#475569"/> <text x="227" y="179" fill="#a855f7" font-family="'Inter'" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                                            
+                                            <!-- Group 1: Green Quad loop around cells m1, m3, m5, m7 -->
+                                            <rect x="126" y="66" width="83" height="68" rx="8" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                                            <text x="200" y="210" fill="#10b981" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">Quad 1: A&#x27;D</text>
+                                            
+                                            <!-- Group 2: Purple Quad loop around bottom row cells m8, m9, m11, m10 -->
+                                            <rect x="86" y="156" width="163" height="38" rx="6" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="2"/>
+                                            <text x="200" y="230" fill="#a855f7" font-family="'Inter', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">Quad 2: AB&#x27;</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <p>
+                                    When minimizing a K-Map, follow these priority grouping rules:
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Octet (Group of 8 adjacent cells):</strong> Reduces 3 variables. Always look for octets first.</li>
+                                    <li><strong>Quad (Group of 4 adjacent cells):</strong> Reduces 2 variables.</li>
+                                    <li><strong>Pair (Group of 2 adjacent cells):</strong> Reduces 1 variable.</li>
+                                    <li><strong>Overlapping Groups:</strong> An active cell can be reused in multiple groups if it helps expand another group to a larger size (e.g. converting a pair to a quad).</li>
+                                    <li><strong>Edge &amp; Corner Wrapping:</strong> K-maps are mathematically toroidal. The leftmost column wraps to touch the rightmost column, and the top row wraps to touch the bottom row.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas &amp; Gates Table
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                The tables below contain key design parameters and identities essential for digital electronics exam speed.
+                            </p>
+
+                            <!-- TABLE 1: BOOLEAN IDENTITIES -->
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Identities &amp; Theorems</th>
+                                            <th>Mathematical Form</th>
+                                            <th>Logical Meaning / Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>De Morgan's First Law</td>
+                                            <td class="formula-cell"><span class="formula">\(\overline{A + B} = \bar{A} \cdot \bar{B}\)</span></td>
+                                            <td>NOR is logically equivalent to a bubbled-input AND.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>De Morgan's Second Law</td>
+                                            <td class="formula-cell"><span class="formula">\(\overline{A \cdot B} = \bar{A} + \bar{B}\)</span></td>
+                                            <td>NAND is logically equivalent to a bubbled-input OR.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Absorption Theorem</td>
+                                            <td class="formula-cell"><span class="formula">\(A + AB = A\)</span></td>
+                                            <td>The redundant secondary input \(B\) is entirely absorbed.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Absorption (Alternate)</td>
+                                            <td class="formula-cell"><span class="formula">\(A + \bar{A}B = A + B\)</span></td>
+                                            <td>Uses distributive laws to simplify inverted redundant terms.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Consensus Theorem</td>
+                                            <td class="formula-cell"><span class="formula">\(AB + \bar{A}C + BC = AB + \bar{A}C\)</span></td>
+                                            <td>Redundant term \(BC\) is eliminated because it overlaps.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Shannon's Expansion</td>
+                                            <td class="formula-cell"><span class="formula">\(F(A,B) = A \cdot F(1,B) + \bar{A} \cdot F(0,B)\)</span></td>
+                                            <td>Expands a function about a specific binary variable.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- TABLE 2: MINIMUM UNIVERSAL GATES COUNT -->
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>PG-TRB Exam Memorization Card:</strong> The following matrix lists the exact minimum number of universal NAND or NOR gates required to build each basic logic gate. Memorizing this table is highly recommended:
+                                </div>
+                            </div>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table" style="max-width: 600px; margin: 15px auto;">
+                                    <thead>
+                                        <tr>
+                                            <th>Target Logic Gate</th>
+                                            <th>Minimum NAND Gates Required</th>
+                                            <th>Minimum NOR Gates Required</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>NOT (Inverter)</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">1</td>
+                                            <td style="text-align: center; font-weight: bold; color: #ec4899;">1</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>AND</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">2</td>
+                                            <td style="text-align: center; font-weight: bold; color: #ec4899;">3</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>OR</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">3</td>
+                                            <td style="text-align: center; font-weight: bold; color: #ec4899;">2</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>NAND</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #94a3b8;">1</td>
+                                            <td style="text-align: center; font-weight: bold; color: #ec4899;">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>NOR</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">4</td>
+                                            <td style="text-align: center; font-weight: bold; color: #94a3b8;">1</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>XOR</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">**4**</td>
+                                            <td style="text-align: center; font-weight: bold; color: #ec4899;">**5**</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>XNOR</strong></td>
+                                            <td style="text-align: center; font-weight: bold; color: #3b82f6;">**5**</td>
+                                            <td style="text-align: center; font-weight: bold; color: #ec4899;">**4**</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- DERIVATION 4.1: DE MORGAN'S -->
+                            <div class="derivation-box" id="derivation-demorgan">
+                                <h4 class="derivation-title">Derivation 4.1: Exhaustive Truth Table Proof of De Morgan's Laws</h4>
+                                <div class="derivation-steps">
+                                    <p>
+                                        To prove the equivalence of boolean identities, we use the method of **perfect induction** (constructing a complete truth table listing all possible variable states). If the resulting column vectors match exactly, the equivalence is proved.
+                                    </p>
+                                    <p><strong>To Prove:</strong> $\overline{A + B} = \bar{A} \cdot \bar{B}$ (NOR is bubbled AND) and $\overline{A \cdot B} = \bar{A} + \bar{B}$ (NAND is bubbled OR).</p>
+                                    
+                                    <div class="formula-table-wrapper" style="margin: 15px 0;">
+                                        <table class="formula-table" style="font-size: 11px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>$A$</th>
+                                                    <th>$B$</th>
+                                                    <th>$\bar{A}$</th>
+                                                    <th>$\bar{B}$</th>
+                                                    <th>$A + B$</th>
+                                                    <th style="background: rgba(236, 72, 153, 0.1); color: #ec4899; font-weight: bold;">\(\overline{A + B}\) (NOR)</th>
+                                                    <th style="background: rgba(236, 72, 153, 0.1); color: #ec4899; font-weight: bold;">\(\bar{A} \cdot \bar{B}\)</th>
+                                                    <th>$A \cdot B$</th>
+                                                    <th style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: bold;">\(\overline{A \cdot B}\) (NAND)</th>
+                                                    <th style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; font-weight: bold;">\(\bar{A} + \bar{B}\)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>0</td>
+                                                    <td>0</td>
+                                                    <td>1</td>
+                                                    <td>1</td>
+                                                    <td>0</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                    <td>0</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>0</td>
+                                                    <td>1</td>
+                                                    <td>1</td>
+                                                    <td>0</td>
+                                                    <td>1</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td>0</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>0</td>
+                                                    <td>0</td>
+                                                    <td>1</td>
+                                                    <td>1</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td>0</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>1</td>
+                                                    <td>0</td>
+                                                    <td>0</td>
+                                                    <td>1</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td style="background: rgba(236, 72, 153, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td>1</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                    <td style="background: rgba(245, 158, 11, 0.05); font-weight: bold; text-align: center;">0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        Comparing the highlighted pairs:
+                                    </p>
+                                    <ul class="styled-list">
+                                        <li>The column for $\overline{A+B}$ matches $\bar{A} \cdot \bar{B}$ exactly ($[1, 0, 0, 0]^T$). **Hence, First Law is Proved.**</li>
+                                        <li>The column for $\overline{A \cdot B}$ matches $\bar{A} + \bar{B}$ exactly ($[1, 1, 1, 0]^T$). **Hence, Second Law is Proved.**</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.2: CONSENSUS THEOREM -->
+                            <div class="derivation-box" id="derivation-consensus">
+                                <h4 class="derivation-title">Derivation 4.2: Algebraic Proof of the Consensus Theorem</h4>
+                                <div class="derivation-steps">
+                                    <p>
+                                        The Consensus Theorem states that the term $BC$ is entirely redundant in the expression $AB + \bar{A}C + BC$ because it overlaps the domains covered by $AB$ and $\bar{A}C$. Let us prove this algebraically:
+                                    </p>
+                                    <p><strong>To Prove:</strong> $AB + \bar{A}C + BC = AB + \bar{A}C$</p>
+                                    
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Multiply the consensus term $BC$ by $(A + \bar{A})$, which is logically equal to $1$ (Inverse Law):</p>
+                                        $$AB + \bar{A}C + BC = AB + \bar{A}C + BC(A + \bar{A})$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Expand using the Distributive Law:</p>
+                                        $$= AB + \bar{A}C + ABC + \bar{A}BC$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Rearrange the terms to group common variables together:</p>
+                                        $$= (AB + ABC) + (\bar{A}C + \bar{A}BC)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Factor out $AB$ from the first group and $\bar{A}C$ from the second group:</p>
+                                        $$= AB(1 + C) + \bar{A}C(1 + B)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5:</span>
+                                        <p>Apply the Annulment Law ($1 + X = 1$):</p>
+                                        $$= AB(1) + \bar{A}C(1)$$
+                                        $$= AB + \bar{A}C$$
+                                    </div>
+                                    <p class="example-answer"><strong>Hence Proved.</strong> The term $BC$ is redundant and has been simplified out.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- EXAMPLE 1: ALGEBRAIC SIMPLIFICATION -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Simplify the following switching expression using Boolean algebra laws:</p>
+                                    $$Y = AB + A(B+C) + B(B+C)$$
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $Y = AB + A(B+C) + B(B+C)$</p>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Expand the terms inside parentheses using the Distributive Law:</p>
+                                        $$Y = AB + AB + AC + BB + BC$$
+                                        <p>Step 2: Apply the Idempotent Law ($AB + AB = AB$, and $BB = B$):</p>
+                                        $$Y = AB + AC + B + BC$$
+                                        <p>Step 3: Group terms with variable $B$ and apply the Absorption Law ($B + BC = B$):</p>
+                                        $$Y = B + AB + AC + BC \quad \implies \quad Y = (B + BC) + AB + AC$$
+                                        $$Y = B + AB + AC$$
+                                        <p>Step 4: Factor out $B$ from the terms $(B + AB)$ and apply the Absorption Law again ($B + AB = B$):</p>
+                                        $$Y = B(1 + A) + AC$$
+                                        $$Y = B(1) + AC \implies Y = B + AC$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The simplified Boolean expression is <strong>\(Y = B + AC\)</strong>.</p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 2: 3-VARIABLE K-MAP -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Minimize the following 3-variable logic function using a Karnaugh Map:</p>
+                                    $$F(A, B, C) = \sum m(1, 3, 5, 6, 7)$$
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given minterms:</strong> $m_1 = \bar{A}\bar{B}C$, $m_3 = \bar{A}BC$, $m_5 = A\bar{B}C$, $m_6 = AB\bar{C}$, $m_7 = ABC$.</p>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Set up a $2 \times 4$ K-Map. Place $1$s in cells 1, 3, 5, 6, and 7:</p>
+                                        <div class="formula-table-wrapper" style="max-width: 320px; margin: 10px auto;">
+                                            <table class="formula-table" style="text-align: center;">
+                                                <thead>
+                                                    <tr>
+                                                        <th>A \ BC</th>
+                                                        <th>00</th>
+                                                        <th>01 ($m_1, m_5$)</th>
+                                                        <th>11 ($m_3, m_7$)</th>
+                                                        <th>10 ($m_2, m_6$)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <th>0</th>
+                                                        <td>0</td>
+                                                        <td style="color: #3b82f6; font-weight: bold;">1 ($m_1$)</td>
+                                                        <td style="color: #3b82f6; font-weight: bold;">1 ($m_3$)</td>
+                                                        <td>0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>1</th>
+                                                        <td>0</td>
+                                                        <td style="color: #3b82f6; font-weight: bold;">1 ($m_5$)</td>
+                                                        <td style="color: #3b82f6; font-weight: bold;">1 ($m_7$)</td>
+                                                        <td style="color: #ef4444; font-weight: bold;">1 ($m_6$)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        
+                                        <p>Step 2: Group the cells to find prime implicants:</p>
+                                        <ul class="styled-list">
+                                            <li><strong>Group 1 (Quad):</strong> Cells $m_1, m_3, m_5, m_7$ form a $2 \times 2$ block of adjacent cells.
+                                                <br>Rows: $A$ changes from $0$ to $1$ $\implies A$ is eliminated.
+                                                <br>Columns: $BC$ changes across $01$ and $11$. Here, $C$ remains $1$ while $B$ changes $\implies B$ is eliminated.
+                                                <br>The simplified term for this Quad is <strong>\(C\)</strong>.
+                                            </li>
+                                            <li><strong>Group 2 (Pair):</strong> Cells $m_6, m_7$ are adjacent in the bottom row.
+                                                <br>Row: $A = 1 \implies A$ remains.
+                                                <br>Columns: $BC$ changes from $10$ to $11$. Here, $B$ remains $1$ while $C$ changes from $0$ to $1$ $\implies C$ is eliminated.
+                                                <br>The simplified term for this Pair is <strong>\(AB\)</strong>.
+                                            </li>
+                                        </ul>
+                                        <p>Step 3: Sum the terms from both groups:</p>
+                                        $$F = C + AB$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> The minimized function is <strong>\(F(A,B,C) = C + AB\)</strong>.</p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 3: 4-VARIABLE K-MAP & NAND MAPPING -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Simplify the following 4-variable logic function using a K-map and realize the resulting minimized function using strictly **2-input NAND gates**:</p>
+                                    $$F(A, B, C, D) = \sum m(2, 3, 8, 10, 11, 12, 14)$$
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Set up a $4 \times 4$ K-Map. Place $1$s in the appropriate cells:</p>
+                                        <div class="formula-table-wrapper" style="max-width: 360px; margin: 10px auto;">
+                                            <table class="formula-table" style="text-align: center;">
+                                                <thead>
+                                                    <tr>
+                                                        <th>AB \ CD</th>
+                                                        <th>00</th>
+                                                        <th>01</th>
+                                                        <th>11</th>
+                                                        <th>10</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <th>00 ($m_{0..3}$)</th>
+                                                        <td>0</td>
+                                                        <td>0</td>
+                                                        <td style="color: #3b82f6; font-weight: bold;">1 ($m_3$)</td>
+                                                        <td style="color: #3b82f6; font-weight: bold;">1 ($m_2$)</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>01 ($m_{4..7}$)</th>
+                                                        <td>0</td>
+                                                        <td>0</td>
+                                                        <td>0</td>
+                                                        <td>0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>11 ($m_{12..15}$)</th>
+                                                        <td style="color: #ef4444; font-weight: bold;">1 ($m_{12}$)</td>
+                                                        <td>0</td>
+                                                        <td>0</td>
+                                                        <td style="color: #ef4444; font-weight: bold;">1 ($m_{14}$)</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>10 ($m_{8..11}$)</th>
+                                                        <td style="color: #a855f7; font-weight: bold;">1 ($m_8$)</td>
+                                                        <td>0</td>
+                                                        <td style="color: #a855f7; font-weight: bold;">1 ($m_{11}$)</td>
+                                                        <td style="color: #a855f7; font-weight: bold;">1 ($m_{10}$)</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        
+                                        <p>Step 2: Identify optimal groupings:</p>
+                                        <ul class="styled-list">
+                                            <li><strong>Group 1 (Quad - Corners Wrapping):</strong> Cells $m_2, m_{10}, m_8, m_{14}$ are not all adjacent in a simple row, but they form a **Quad** by wrapping around the corners (cells $m_2, m_{10}, m_8, m_{14}$).
+                                                <br>Rows: $AB$ are $00$, $10$, $11$, $10$. Simplifying gives $B'D'$ or $A'D'$?
+                                                <br>Wait, let's look at corner cells: cells are $m_2$ (row 00, col 10), $m_{10}$ (row 10, col 10), $m_8$ (row 10, col 00), and $m_{14}$ (row 11, col 10)? No, the corners are $m_0, m_2, m_8, m_{10}$.
+                                                <br>Here, our $1$s are at: $m_2$, $m_3$, $m_8$, $m_{10}$, $m_{11}$, $m_{12}$, $m_{14}$.
+                                                <br>Let's find optimal groups:
+                                                <br>1. **Quad 1**: Cells $m_2, m_3, m_{10}, m_{11}$. These are at rows 00, 10 and columns 11, 10.
+                                                <br>Rows: $AB = 00$ and $10$ $\implies B$ is eliminated, leaving $B'$? No, the shared term is $B'$ (since $B=0$ in both rows).
+                                                <br>Columns: $CD = 11$ and $10$ $\implies D$ is eliminated, leaving $C$.
+                                                <br>This Quad simplifies to <strong>\(B&#x27;C\)</strong>.
+                                                <br>2. **Quad 2**: Cells $m_8, m_{10}, m_{12}, m_{14}$. These are in rows 11, 10 and columns 00, 10.
+                                                <br>Rows: $AB = 11$ and $10$ $\implies A$ remains ($A=1$).
+                                                <br>Columns: $CD = 00$ and $10$ $\implies D'C'$? No, $D$ is $0$ in both columns $\implies D'$ remains.
+                                                <br>This Quad simplifies to <strong>\(AD&#x27;\)</strong>.
+                                                <br>3. **Pair 3**: Cell $m_2$ and $m_{10}$ and $m_8$ can wrap. What about cell $m_8, m_{10}$? Covered.
+                                                <br>What is left? Cell $m_2, m_{10}, m_8, m_{14}$. Let's see: $m_2, m_{10}, m_{14}$ and $m_{10}, m_{14}, m_8$ don't wrap easily. But $m_2, m_{10}, m_8, m_{10}$ wrapping?
+                                                <br>Let's check cell $m_2$ (row 00, col 10), cell $m_{10}$ (row 10, col 10), cell $m_{14}$ (row 11, col 10) and cell $m_8$ (row 10, col 00).
+                                                <br>Wait, cells $m_2, m_{10}, m_8, m_{10}$? We have a **Pair** of $m_2, m_{10}$ $\implies B'CD'$? No, cells $m_2, m_{10}, m_{14}$ and cell $m_8$ are covered.
+                                                <br>Let's check cell $m_8$ (row 10, col 00) and $m_{10}$ (row 10, col 10). They wrap to form a Pair ($AB'D'$).
+                                                <br>Wait, cell $m_8$ is also adjacent to $m_{12}$ (row 11, col 00), and $m_{10}$ is adjacent to $m_{14}$ (row 11, col 10).
+                                                <br>So cells $m_8, m_{10}, m_{12}, m_{14}$ form a **Quad**!
+                                                <br>Rows: $AB = 11$ and $10$ $\implies A$ remains.
+                                                <br>Columns: $CD = 00$ and $10$ $\implies D'$ remains.
+                                                <br>So this Quad is indeed <strong>\(AD&#x27;\)</strong>!
+                                                <br>Now let's check cells $m_2, m_{10}$ (row 00, col 10 and row 10, col 10). They wrap to form a Pair ($B'CD'$). But wait! We also have $m_2, m_3, m_{10}, m_{11}$ which form a **Quad** ($B'C$). Since $m_2, m_{10}$ are inside this Quad, they are already covered!
+                                                <br>Are all cells covered?
+                                                <br>- $m_3$: in Quad $B'C$
+                                                <br>- $m_2$: in Quad $B'C$
+                                                <br>- $m_{11}$: in Quad $B'C$
+                                                <br>- $m_{10}$: in Quad $B'C$ and Quad $AD'$
+                                                <br>- $m_8$: in Quad $AD'$
+                                                <br>- $m_{12}$: in Quad $AD'$
+                                                <br>- $m_{14}$: in Quad $AD'$
+                                                <br>Yes! All seven cells are covered by just **two Quads**: $B'C$ and $AD'$!
+                                                <br>Thus, the simplified SOP expression is:
+                                                $$Y = B&#x27;C + AD&#x27;$$
+                                            </li>
+                                        </ul>
+                                        
+                                        <p>Step 3: Realize the function using strictly 2-input NAND gates:</p>
+                                        <p>Apply double complementation to our simplified SOP expression:</p>
+                                        $$Y = \overline{\overline{B&#x27;C + AD&#x27;}}$$
+                                        <p>Apply De Morgan's Law to the middle complement:</p>
+                                        $$Y = \overline{(\overline{B&#x27;C}) \cdot (\overline{AD&#x27;})}$$
+                                        <p>This equation is composed strictly of NAND products! We need:</p>
+                                        <ul class="styled-list">
+                                            <li>Gate 1 (NOT): Inverts $B$ using a NAND gate $\implies B'$.</li>
+                                            <li>Gate 2 (NOT): Inverts $D$ using a NAND gate $\implies D'$.</li>
+                                            <li>Gate 3 (NAND): Takes $B'$ and $C$ $\implies \overline{B'C}$.</li>
+                                            <li>Gate 4 (NAND): Takes $A$ and $D'$ $\implies \overline{AD'}$.</li>
+                                            <li>Gate 5 (NAND): Takes the outputs of Gate 3 and Gate 4 $\implies \overline{(\overline{B'C}) \cdot (\overline{AD'})}$.</li>
+                                        </ul>
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The minimized function is <strong>\(Y = B&#x27;C + AD&#x27;\)</strong>, which is realized using exactly <strong>5</strong> NAND gates.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Logic gates serve as the structural foundations of all computer architectures and programmable controllers:
+                            </p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Arithmetic Logic Units (ALUs)</h4>
+                                    <p>Combinations of XOR, AND, and OR gates form half-adders, full-adders, and subtractors that execute all numerical math calculations inside modern microprocessors.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔌</div>
+                                    <h4>Data Multiplexers &amp; Decoders</h4>
+                                    <p>Logic gates construct data selectors (multiplexers) that route signals from multiple sources to a single line, and decoders that translate binary address codes to activate specific memory blocks.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💾</div>
+                                    <h4>Static Memory Cells (SRAM)</h4>
+                                    <p>Cross-coupled NAND or NOR gates form **bistable multivibrators (latches and flip-flops)** that store a single bit of binary information as long as power is supplied.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🛡️</div>
+                                    <h4>Parity Generators &amp; Checkers</h4>
+                                    <p>Cascades of XOR gates are utilized to detect errors in high-speed digital communications by verifying the even or odd parity count of transmitted bits.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary &amp; Mnemonics
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Universal Power:</strong> NAND and NOR gates can implement any Boolean function. XOR requires 4 NANDs; XNOR requires 5.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>De Morgan's Rule:</strong> "Break the line, change the sign." Complementing a product changes it to a sum of complements, and vice versa.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Consensus Term:</strong> In expressions like $AB + \bar{A}C + BC$, the term containing the independent variables ($BC$) is redundant and can be deleted.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>K-Map Adjacency:</strong> K-Map cells are ordered in Gray Code (00, 01, 11, 10). Because 11 and 10 differ by 1 bit, they are physically adjacent.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Variable Reduction:</strong> Grouping 2 cells (Pair) eliminates 1 variable; grouping 4 cells (Quad) eliminates 2 variables; grouping 8 cells (Octet) eliminates 3 variables.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips &amp; Mnemonics</h4>
+                                    
+                                </div>
+                                <p>
+                                    <strong>Mnemonic: "Break the Line, Change the Sign"</strong><br>
+                                    Use this to instantly apply De Morgan's laws:
+                                    $$\overline{A \cdot B} \implies \text{Break line over } A \cdot B \implies \bar{A} \quad \bar{B} \implies \text{Change } \cdot \text{ to } + \implies \bar{A} + \bar{B}$$
+                                </p>
+                                <p>
+                                    <strong>Gray Code Mnemonic: "Single Step Changes Only"</strong><br>
+                                    When setting up K-maps, always write labels as: **00 → 01 → 11 → 10**. 
+                                    *Common Mistake:* Do not write 00 → 01 → 10 → 11. The step from 01 to 10 changes two bits simultaneously, violating the unit-distance constraint and rendering visual grouping invalid!
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why are NAND and NOR gates preferred in silicon manufacturing over basic gates?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-1">
+                                        <p>
+                                            In CMOS integrated circuit technology, a standard NAND or NOR gate is physically easier to manufacture and requires fewer transistors than basic AND or OR gates.
+                                        </p>
+                                        <p>
+                                            For example, in CMOS logic, a 2-input NAND gate is constructed using only 4 transistors. In contrast, an AND gate is constructed by taking a NAND gate and placing a NOT inverter at its output, which requires 6 transistors. Therefore, using universal gates reduces physical transistor counts, decreases power consumption, and increases device operating speeds.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What physically occurs when we switch from a Positive to a Negative logic system?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-2">
+                                        <p>
+                                            Switching from positive to negative logic swaps the definition of binary states:
+                                            $$\text{Positive Logic: High } = 1, \text{ Low } = 0 \quad \longleftrightarrow \quad \text{Negative Logic: High } = 0, \text{ Low } = 1$$
+                                        </p>
+                                        <p>
+                                            This swap mathematically complements all inputs and outputs. According to the Principle of Duality, this transforms the physical operations of gates:
+                                        </p>
+                                        <ul class="styled-list">
+                                            <li>A physical gate that behaves as an <strong>AND gate</strong> in positive logic functions as an <strong>OR gate</strong> in negative logic.</li>
+                                            <li>A physical gate that behaves as a <strong>NAND gate</strong> in positive logic functions as a <strong>NOR gate</strong> in negative logic.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the "Duality Principle" in Boolean algebra?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-3">
+                                        <p>
+                                            The Principle of Duality states that any true Boolean algebraic relation remains valid if:
+                                        </p>
+                                        <ul class="styled-list">
+                                            <li>All logical AND operators ($\cdot$) are replaced with OR operators ($+$).</li>
+                                            <li>All logical OR operators ($+$) are replaced with AND operators ($\cdot$).</li>
+                                            <li>All identity elements ($0$ and $1$) are swapped ($0 \leftrightarrow 1$).</li>
+                                        </ul>
+                                        <p>
+                                            *Important:* Variables themselves are NOT complemented when creating a dual expression. For example, the dual of the absorption law $A + AB = A$ is $A(A + B) = A$.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">How does Gray coding in Karnaugh maps prevent "race hazards"?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-4">
+                                        <p>
+                                            In a K-map, adjacent cells must differ by only one binary variable. If standard binary sequence was used (00, 01, 10, 11), the transition from 01 to 10 would involve two variables changing states simultaneously.
+                                        </p>
+                                        <p>
+                                            In real silicon, these two variables would not change at the exact same picosecond due to slight propagation delay differences. This would cause the circuit to momentarily pass through an unwanted intermediate state (either 00 or 11), creating a brief output glitch or **race hazard**. Gray coding ensures that only one variable transitions at a time, guaranteeing smooth, hazard-free state changes.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems &amp; MCQs
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>PG-TRB Practice Session</h3>
+                                        <p>Test your speed and accuracy on logic gates, identities, and K-map reductions. Interactive options and comprehensive solutions are provided below.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>TRB Grade</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Simplify using Boolean algebra: \(\overline{A + \overline{B}}\) and give its gate equivalent.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(\overline{A + \overline{B}} = \overline{A} \cdot \overline{\overline{B}} = \overline{A} \cdot B\) (De Morgan). This is a 2-input AND with the A input inverted — realisable as \(B \cdot \overline{A}\) (ANB gate).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Using De Morgan's theorems, show that NAND and NOR gates alone are universal gates.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>NOT: tie inputs \(A \cdot A = \overline{A}\). AND: \(\overline{\overline{A \cdot B}}\). OR: \(\overline{\overline{A} \cdot \overline{B}}\) (De Morgan). Since NOT, AND and OR form a complete basis, NAND alone suffices; the same argument holds for NOR by duality.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Minimise \(F(A,B,C) = \Sigma m(0,1,2,5,6,7)\) using a K-map and write the minimal SOP expression.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>K-map grouping gives \(F = \overline{B}\,\overline{C} + A C + B\overline{C}\) or, with alternative grouping, \(F = A + \overline{B}\,\overline{C}\). (Verify: groups over \(m(0,1,2)\), \(m(1,5,7...)\), etc.)</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Distinguish combinational and sequential logic circuits, and give one example of each.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Combinational: output depends only on current inputs (no memory) — e.g. adder, decoder, multiplexer. Sequential: output depends on inputs and past state (clocked memory) — e.g. flip-flops, counters, shift registers. Sequential circuits need feedback or latches.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>AND: output 1 only if all inputs 1</li>
+                                        <li>OR: output 1 if any input 1</li>
+                                        <li>NOT: inverts input</li>
+                                        <li>NAND and NOR are universal gates (can build any logic circuit)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Truth tables for all basic gates</li>
+                                        <li>TRB 2020: Universal gates (NAND, NOR)</li>
+                                        <li>TRB 2018: Boolean algebra simplification</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>NAND = NOT + AND</h4>
+                                    <p>NAND is AND followed by NOT. NOR is OR followed by NOT</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Universal = all-purpose</h4>
+                                    <p>Any Boolean expression can be implemented using only NAND gates or only NOR gates</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="diodes.html" class="related-topic-card">
+                                <span class="related-icon">▶|</span>
+                                <span class="related-title">Diodes</span>
+                            </a>
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">🔀</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                            <a href="fet.html" class="related-topic-card">
+                                <span class="related-icon">⊣</span>
+                                <span class="related-title">Field Effect Transistors</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="diodes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                                <a href="transistors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                                <a href="fet.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                                <a href="amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                                <a href="logic-gates.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                                <a href="digital-circuits.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+
+</html>

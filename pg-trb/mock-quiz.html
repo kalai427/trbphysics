@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description"
+        content="Practice Mock Quiz for PG TRB Physics - Test your knowledge with 10 important questions covering all units.">
+    <title>Mock Quiz - PG TRB Physics | Practice Test</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/mock-quiz.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=5">
+    <link rel="stylesheet" href="../css/components.css?v=8">
+    <link rel="stylesheet" href="../css/trb-section.css?v=3">
+    <link rel="stylesheet" href="../css/search.css">
+    <style>
+        /* Quiz Specific Styles */
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--space-8);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: var(--space-10);
+            padding: var(--space-8);
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border-radius: var(--radius-2xl);
+            color: white;
+        }
+
+        .quiz-header h1 {
+            font-size: 2rem;
+            margin-bottom: var(--space-3);
+        }
+
+        .quiz-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-8);
+            margin-top: var(--space-6);
+        }
+
+        .quiz-stat {
+            text-align: center;
+        }
+
+        .quiz-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .quiz-stat-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .quiz-progress {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: var(--space-4) var(--space-6);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--neutral-200);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed, #6366f1);
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: var(--neutral-700);
+            min-width: 60px;
+        }
+
+        .question-card {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--neutral-200);
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            color: white;
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--neutral-900);
+            margin-bottom: var(--space-6);
+            line-height: 1.6;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-4) var(--space-5);
+            border: 2px solid var(--neutral-200);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            border-color: #7c3aed;
+            background: rgba(124, 58, 237, 0.05);
+        }
+
+        .option-item.selected {
+            border-color: #7c3aed;
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        .option-item.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option-item.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--neutral-100);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            color: var(--neutral-600);
+            margin-right: var(--space-4);
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-letter {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .option-item.correct .option-letter {
+            background: #10b981;
+            color: white;
+        }
+
+        .option-item.wrong .option-letter {
+            background: #ef4444;
+            color: white;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            color: var(--neutral-700);
+        }
+
+        .explanation {
+            margin-top: var(--space-6);
+            padding: var(--space-5);
+            background: #f0f7ff;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid #3b82f6;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-title {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: var(--space-2);
+        }
+
+        .explanation-text {
+            color: var(--neutral-600);
+            line-height: 1.7;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-6);
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--neutral-200);
+        }
+
+        .btn-quiz {
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-prev {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-prev:hover {
+            background: var(--neutral-200);
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            color: white;
+        }
+
+        .btn-next:hover,
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-check {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-check:hover {
+            background: #059669;
+        }
+
+        /* Results Screen */
+        .quiz-results {
+            text-align: center;
+            padding: var(--space-12);
+            background: #fff;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+            display: none;
+        }
+
+        .quiz-results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-4);
+        }
+
+        .results-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--neutral-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-message {
+            font-size: 1.125rem;
+            color: var(--neutral-600);
+            margin: var(--space-4) 0 var(--space-8);
+        }
+
+        .results-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-8);
+            margin-bottom: var(--space-8);
+        }
+
+        .breakdown-item {
+            text-align: center;
+        }
+
+        .breakdown-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .breakdown-label {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+        }
+
+        .correct-value {
+            color: #10b981;
+        }
+
+        .wrong-value {
+            color: #ef4444;
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+        }
+
+        /* Page Header */
+        .quiz-page-header {
+            padding: calc(100px + var(--space-8)) 0 var(--space-8);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb a {
+            color: #7c3aed;
+        }
+
+        .breadcrumb span {
+            color: var(--neutral-400);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-container {
+                padding: var(--space-4);
+            }
+
+            .quiz-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .quiz-stats {
+                gap: var(--space-4);
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .quiz-actions {
+                flex-direction: column;
+                gap: var(--space-3);
+            }
+
+            .btn-quiz {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../js/darkmode.js"></script>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="index.html" class="active">TRB Physics</a></li>
+                    <li><a href="../resources.html">Resources</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="quiz-page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="index.html">PG TRB Physics</a>
+                <span>/</span>
+                <span>Mock Quiz</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section">
+        <div class="quiz-container">
+            <!-- Quiz Header -->
+            <div class="quiz-header">
+                <h1>🎯 PG TRB Physics Mock Quiz</h1>
+                <p>Test your knowledge with 10 important questions from the TRB syllabus</p>
+                <div class="quiz-stats">
+                    <div class="quiz-stat">
+                        <div class="quiz-stat-value">10</div>
+                        <div class="quiz-stat-label">Questions</div>
+                    </div>
+                    <div class="quiz-stat">
+                        <div class="quiz-stat-value">15</div>
+                        <div class="quiz-stat-label">Minutes</div>
+                    </div>
+                    <div class="quiz-stat">
+                        <div class="quiz-stat-value">+1</div>
+                        <div class="quiz-stat-label">Per Answer</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="quiz-progress">
+                <span class="progress-text">Question <span id="current-q">1</span>/10</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Questions -->
+            <div id="quiz-questions">
+                <!-- Question 1 -->
+                <div class="question-card active" data-question="1">
+                    <span class="question-number">Question 1 of 10</span>
+                    <p class="question-text">The eigenvalues of the matrix [3, 1; 1, 3] are:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">2 and 4</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">1 and 5</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">3 and 3</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">0 and 6</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="a">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">For matrix [3,1;1,3], the characteristic equation is (3-λ)² - 1 = 0,
+                            giving λ² - 6λ + 8 = 0. Solving: λ = 4 and λ = 2.</p>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-card" data-question="2">
+                    <span class="question-number">Question 2 of 10</span>
+                    <p class="question-text">The Lagrangian of a system is given by L = ½m(ẋ² + ẏ²) - ½k(x² + y²). The
+                        system represents:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Simple pendulum</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Two-dimensional harmonic oscillator</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Free particle</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">Particle in gravitational field</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="b">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">The Lagrangian shows kinetic energy ½m(ẋ² + ẏ²) and potential energy
+                            ½k(x² + y²), which is the form of a 2D isotropic harmonic oscillator.</p>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-card" data-question="3">
+                    <span class="question-number">Question 3 of 10</span>
+                    <p class="question-text">Maxwell's equation ∇ × E = -∂B/∂t represents:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Gauss's law for electricity</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Gauss's law for magnetism</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Faraday's law of electromagnetic induction</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">Ampere-Maxwell law</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="c">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">This is Faraday's law in differential form, stating that a changing
+                            magnetic field induces an electric field with circulation around the changing flux.</p>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-card" data-question="4">
+                    <span class="question-number">Question 4 of 10</span>
+                    <p class="question-text">For a particle in a one-dimensional infinite potential well of width L, the
+                        energy of the ground state is:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Zero</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">h²/(8mL²)</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">h²/(2mL²)</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">π²ℏ²/(2mL²)</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="b">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">The ground state energy (n=1) is E₁ = n²h²/(8mL²) = h²/(8mL²). This
+                            is equivalent to π²ℏ²/(2mL²) since ℏ = h/2π.</p>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-card" data-question="5">
+                    <span class="question-number">Question 5 of 10</span>
+                    <p class="question-text">The entropy change in a reversible isothermal expansion of an ideal gas is:
+                    </p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Zero</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">nR ln(V₂/V₁)</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">nCᵥ ln(T₂/T₁)</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">nCₚ ln(T₂/T₁)</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="b">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">For isothermal process, ΔS = Q/T. Since Q = nRT ln(V₂/V₁) for ideal
+                            gas isothermal expansion, ΔS = nR ln(V₂/V₁).</p>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-card" data-question="6">
+                    <span class="question-number">Question 6 of 10</span>
+                    <p class="question-text">The fine structure in atomic spectra is due to:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Nuclear spin</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Electron-electron interaction</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Spin-orbit coupling</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">External magnetic field</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="c">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">Fine structure arises from spin-orbit coupling - the interaction
+                            between the electron's spin magnetic moment and the magnetic field created by its orbital
+                            motion around the nucleus.</p>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-card" data-question="7">
+                    <span class="question-number">Question 7 of 10</span>
+                    <p class="question-text">The number of Bravais lattices in three dimensions is:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">7</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">14</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">32</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">230</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="b">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">There are 14 Bravais lattices in 3D, classified into 7 crystal
+                            systems. They represent all possible distinct ways to arrange points periodically in space.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-card" data-question="8">
+                    <span class="question-number">Question 8 of 10</span>
+                    <p class="question-text">The semi-empirical mass formula for binding energy includes all EXCEPT:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Volume term</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Surface tension term</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Gravitational term</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">Coulomb term</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="c">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">The semi-empirical mass formula includes volume, surface, Coulomb,
+                            asymmetry, and pairing terms. Gravitational effects are negligible at nuclear scales.</p>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-card" data-question="9">
+                    <span class="question-number">Question 9 of 10</span>
+                    <p class="question-text">In a common emitter transistor amplifier, the phase difference between
+                        input and output voltage is:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">0°</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">90°</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">180°</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">270°</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="c">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">In common emitter configuration, when input voltage increases, base
+                            current increases, collector current increases, and voltage drop across collector resistor
+                            increases, causing output voltage to decrease - hence 180° phase shift.</p>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-card" data-question="10">
+                    <span class="question-number">Question 10 of 10</span>
+                    <p class="question-text">The divergence of the curl of any vector field is:</p>
+                    <div class="options-list">
+                        <div class="option-item" data-option="a">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Always positive</span>
+                        </div>
+                        <div class="option-item" data-option="b">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Always negative</span>
+                        </div>
+                        <div class="option-item" data-option="c">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Zero</span>
+                        </div>
+                        <div class="option-item" data-option="d">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">Undefined</span>
+                        </div>
+                    </div>
+                    <div class="explanation" data-correct="c">
+                        <div class="explanation-title">📘 Explanation</div>
+                        <p class="explanation-text">∇ · (∇ × A) = 0 for any vector field A. This is a fundamental vector
+                            identity stating that the divergence of a curl is always zero, meaning curl produces a
+                            solenoidal field.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="quiz-actions" id="quiz-nav">
+                <button class="btn-quiz btn-prev" id="btn-prev" disabled>← Previous</button>
+                <button class="btn-quiz btn-check" id="btn-check">Check Answer</button>
+                <button class="btn-quiz btn-next" id="btn-next">Next →</button>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="quiz-results" id="quiz-results">
+                <div class="results-icon">🏆</div>
+                <h2 class="results-title">Quiz Completed!</h2>
+                <div class="results-score"><span id="final-score">0</span>/10</div>
+                <p class="results-message" id="results-message">Great effort! Keep practicing to improve.</p>
+                <div class="results-breakdown">
+                    <div class="breakdown-item">
+                        <div class="breakdown-value correct-value" id="correct-count">0</div>
+                        <div class="breakdown-label">Correct</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-value wrong-value" id="wrong-count">0</div>
+                        <div class="breakdown-label">Wrong</div>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <a href="mock-quiz.html" class="btn btn-primary">Try Again</a>
+                    <a href="index.html" class="btn btn-outline">Back to Topics</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz Logic
+        const questions = document.querySelectorAll('.question-card');
+        const progressFill = document.getElementById('progress-fill');
+        const currentQText = document.getElementById('current-q');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnCheck = document.getElementById('btn-check');
+        const quizNav = document.getElementById('quiz-nav');
+        const quizResults = document.getElementById('quiz-results');
+
+        let currentQuestion = 1;
+        let score = 0;
+        let answers = {};
+        let checked = {};
+
+        // Correct answers
+        const correctAnswers = {
+            1: 'a', 2: 'b', 3: 'c', 4: 'b', 5: 'b',
+            6: 'c', 7: 'b', 8: 'c', 9: 'c', 10: 'c'
+        };
+
+        // Update display
+        function updateDisplay() {
+            questions.forEach((q, index) => {
+                q.classList.toggle('active', index + 1 === currentQuestion);
+            });
+
+            currentQText.textContent = currentQuestion;
+            progressFill.style.width = `${(currentQuestion / 10) * 100}%`;
+
+            btnPrev.disabled = currentQuestion === 1;
+            btnNext.textContent = currentQuestion === 10 ? 'Finish' : 'Next →';
+            btnCheck.style.display = checked[currentQuestion] ? 'none' : 'block';
+
+            // Restore selected state
+            if (answers[currentQuestion]) {
+                const currentCard = document.querySelector(`.question-card[data-question="${currentQuestion}"]`);
+                const option = currentCard.querySelector(`[data-option="${answers[currentQuestion]}"]`);
+                if (option && !checked[currentQuestion]) {
+                    option.classList.add('selected');
+                }
+            }
+        }
+
+        // Option selection
+        document.querySelectorAll('.option-item').forEach(option => {
+            option.addEventListener('click', function () {
+                if (checked[currentQuestion]) return;
+
+                const card = this.closest('.question-card');
+                card.querySelectorAll('.option-item').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                answers[currentQuestion] = this.dataset.option;
+            });
+        });
+
+        // Check answer
+        btnCheck.addEventListener('click', function () {
+            if (!answers[currentQuestion]) {
+                alert('Please select an answer first!');
+                return;
+            }
+
+            checked[currentQuestion] = true;
+            const card = document.querySelector(`.question-card[data-question="${currentQuestion}"]`);
+            const correct = correctAnswers[currentQuestion];
+            const selected = answers[currentQuestion];
+
+            card.querySelectorAll('.option-item').forEach(opt => {
+                if (opt.dataset.option === correct) {
+                    opt.classList.add('correct');
+                } else if (opt.dataset.option === selected && selected !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (selected === correct) {
+                score++;
+            }
+
+            card.querySelector('.explanation').classList.add('show');
+            btnCheck.style.display = 'none';
+        });
+
+        // Navigation
+        btnPrev.addEventListener('click', function () {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateDisplay();
+            }
+        });
+
+        btnNext.addEventListener('click', function () {
+            if (currentQuestion < 10) {
+                currentQuestion++;
+                updateDisplay();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            quizNav.style.display = 'none';
+            document.getElementById('quiz-questions').style.display = 'none';
+            document.querySelector('.quiz-progress').style.display = 'none';
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = score;
+            document.getElementById('wrong-count').textContent = 10 - score;
+
+            let message = '';
+            if (score === 10) message = '🎉 Perfect Score! Outstanding performance!';
+            else if (score >= 8) message = '👏 Excellent! You have strong fundamentals!';
+            else if (score >= 6) message = '👍 Good job! Keep practicing!';
+            else if (score >= 4) message = '📚 Fair attempt. Review the topics again.';
+            else message = '💪 Keep studying! Practice makes perfect.';
+
+            document.getElementById('results-message').textContent = message;
+            quizResults.classList.add('show');
+        }
+
+        // Initialize
+        updateDisplay();
+    </script>
+    <script src="../js/search.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Relativistic Quantum Mechanics for PG TRB Physics — Klein-Gordon equation, Dirac equation, Dirac matrices, antiparticles, spin as a relativistic consequence, and the Dirac sea.">
+    <meta name="keywords" content="Dirac equation, Klein-Gordon, relativistic quantum mechanics, antiparticles, positron, Dirac matrices, TRB Physics, negative energy">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Relativistic QM - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/relativistic-qm.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Relativistic QM</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-relativistic-qm.svg" alt="Relativistic Quantum Mechanics — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 22 min read</span>
+                        </div>
+                        <h1 class="topic-title">Relativistic Quantum Mechanics</h1>
+                        <p class="topic-intro">
+                            Combining special relativity with quantum mechanics leads to two fundamental equations: the Klein-Gordon equation for spin-0 bosons and the Dirac equation for spin-$\frac{1}{2}$ fermions. The Dirac equation predicts spin naturally, gives the correct magnetic moment, predicts antiparticles (positrons, discovered 1932), and provides the fine-structure spectrum of hydrogen without perturbation theory.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Historical Significance</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Klein-Gordon Equation</a></li>
+                                    <li><a href="#concept-2">2.2 Dirac Equation</a></li>
+                                    <li><a href="#concept-3">2.3 Antiparticles and Dirac Sea</a></li>
+                                    <li><a href="#concept-4">2.4 Predictions of the Dirac Equation</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation of Dirac Equation</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Motivation</div>
+                                <p class="definition-text">
+                                    The Schrödinger equation $i\hbar\partial\psi/\partial t = (-\hbar^2/2m)\nabla^2\psi + V\psi$ uses the non-relativistic energy $E = p^2/2m$. The relativistic dispersion relation is:
+                                    $$E^2 = p^2c^2 + m^2c^4 \quad \text{(Einstein's relation)}$$
+                                    Substituting quantum operators $E\to i\hbar\partial/\partial t$, $\mathbf{p}\to-i\hbar\nabla$ gives the <strong>Klein-Gordon equation</strong>. Dirac sought a first-order-in-time relativistic equation — the <strong>Dirac equation</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Klein-Gordon Equation (1926)</h3>
+                                <p>From $E^2 = p^2c^2 + m^2c^4$ with operator substitution:
+                                $$\left(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}\right)\psi = \frac{m^2c^2}{\hbar^2}\psi$$
+                                or in covariant notation: $(\Box + \mu^2)\psi = 0$ where $\mu = mc/\hbar$ and $\Box = \partial_\mu\partial^\mu$.</p>
+                                <p><strong>Problems with KG equation:</strong></p>
+                                <ul class="styled-list">
+                                    <li>Second order in time → probability density $\rho \propto i(\psi^*\partial\psi/\partial t - \psi\partial\psi^*/\partial t)$ can be negative (not a probability!)</li>
+                                    <li>Admits negative energy solutions $E = -\sqrt{p^2c^2+m^2c^4}$</li>
+                                    <li>Not suitable for spin-$\frac{1}{2}$ fermions</li>
+                                    <li>KG is correct for spin-0 particles (pions, Higgs boson)</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Dirac Equation (1928)</h3>
+                                <p>Dirac sought an equation <em>linear</em> in both $\partial/\partial t$ and $\nabla$, such that its square gives KG:
+                                $$i\hbar\frac{\partial\psi}{\partial t} = \left(c\boldsymbol{\alpha}\cdot\hat{\mathbf{p}} + \beta mc^2\right)\psi = \hat{H}_D\psi$$
+                                In covariant form: $(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$</p>
+                                <p><strong>Dirac matrices (Dirac-Pauli representation):</strong>
+                                $$\boldsymbol{\alpha} = \begin{pmatrix}\mathbf{0}&\boldsymbol{\sigma}\\\boldsymbol{\sigma}&\mathbf{0}\end{pmatrix}, \quad \beta = \begin{pmatrix}I&0\\0&-I\end{pmatrix}$$
+                                where $\boldsymbol{\sigma}$ are Pauli matrices and $I$ is the $2\times2$ identity.</p>
+                                <p><strong>Requirements for consistency ($\hat{H}_D^2 = (p^2c^2+m^2c^4)$):</strong>
+                                $$\{\alpha_i,\alpha_j\} = 2\delta_{ij}, \quad \{\alpha_i,\beta\} = 0, \quad \alpha_i^2 = \beta^2 = I$$
+                                These anticommutation relations require $4\times4$ matrices — the wave function $\psi$ is a 4-component spinor (Dirac spinor / bispinor).</p>
+                                <p><strong>Free particle solutions:</strong> 4 solutions — 2 positive energy (particle, spin up/down) + 2 negative energy (antiparticle, spin up/down).</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Antiparticles and the Dirac Sea</h3>
+                                <p><strong>Dirac's sea interpretation (1930):</strong> All negative energy states are already filled (Fermi sea). A "hole" in the negative-energy sea behaves like a positive-energy particle with opposite charge — the <strong>positron</strong>. Pair production = creating an electron + "hole" simultaneously.</p>
+                                <p><strong>Positron discovered by Anderson (1932)</strong> in cosmic ray cloud chamber — 4 years after Dirac's prediction.</p>
+                                <p><strong>Modern interpretation (QFT):</strong> Negative energy solutions → antiparticles propagating forward in time (Feynman-Stückelberg). Dirac equation is the equation for a quantum field, not a single particle wave function.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Predictions of the Dirac Equation</h3>
+                                <ul class="styled-list">
+                                    <li><strong>Spin-$\frac{1}{2}$ is automatic:</strong> The 4-component structure implies two-component spin; no need to postulate spin separately</li>
+                                    <li><strong>Correct magnetic moment:</strong> $g_s = 2$ emerges naturally (Schrödinger equation gives $g=1$; only Dirac gives $g=2$ exactly)</li>
+                                    <li><strong>Fine structure:</strong> Dirac hydrogen gives exact energy levels including spin-orbit and relativistic corrections: $E_{nj} = m_ec^2\left[1+\left(\frac{\alpha Z}{n-(j+\frac{1}{2})+\sqrt{(j+\frac{1}{2})^2-\alpha^2Z^2}}\right)^2\right]^{-1/2}$</li>
+                                    <li><strong>Zitterbewegung:</strong> Rapid oscillatory motion of Dirac electron at $c$ due to interference between positive and negative energy components; amplitude $\sim\hbar/m_ec$ (Compton wavelength)</li>
+                                    <li><strong>Antiparticle prediction:</strong> Every particle has an antiparticle with same mass, opposite charge</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Relativistic dispersion</td><td class="formula-cell"><span class="formula">$E^2 = p^2c^2 + m^2c^4$</span></td><td>Basis of both KG and Dirac</td></tr>
+                                        <tr><td>2</td><td>Klein-Gordon equation</td><td class="formula-cell"><span class="formula">$(\Box + \mu^2)\psi = 0$</span></td><td>$\mu = mc/\hbar$; spin-0 particles</td></tr>
+                                        <tr><td>3</td><td>Dirac equation</td><td class="formula-cell"><span class="formula">$(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$</span></td><td>4-component bispinor $\psi$</td></tr>
+                                        <tr><td>4</td><td>Dirac Hamiltonian</td><td class="formula-cell"><span class="formula">$\hat{H}_D = c\boldsymbol{\alpha}\cdot\hat{\mathbf{p}} + \beta mc^2$</span></td><td>4×4 matrix operator</td></tr>
+                                        <tr><td>5</td><td>Anticommutation (Dirac)</td><td class="formula-cell"><span class="formula">$\{\alpha_i,\alpha_j\}=2\delta_{ij}$, $\alpha_i^2=\beta^2=I$</span></td><td>Needed for Lorentz covariance</td></tr>
+                                        <tr><td>6</td><td>Gamma matrices</td><td class="formula-cell"><span class="formula">$\{\gamma^\mu,\gamma^\nu\} = 2g^{\mu\nu}$</span></td><td>Clifford algebra; $\gamma^0=\beta$, $\gamma^i=\beta\alpha^i$</td></tr>
+                                        <tr><td>7</td><td>$g_s$ from Dirac</td><td class="formula-cell"><span class="formula">$g_s = 2$ (exact at tree level)</span></td><td>QED gives $g_s = 2.002319...$</td></tr>
+                                        <tr><td>8</td><td>Compton wavelength</td><td class="formula-cell"><span class="formula">$\lambda_C = h/mc$</span></td><td>Scale of Zitterbewegung; $\lambda_C^e = 2.43\times10^{-12}$ m</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>KG vs Dirac (TRB comparison):</strong><br>
+                                    KG: 2nd order in $t$, spin-0, negative probability density problem, used for pions/Higgs.<br>
+                                    Dirac: 1st order in $t$, spin-$\frac{1}{2}$, positive-definite probability density, used for electrons/quarks.<br>
+                                    Both admit negative energy solutions → antiparticles.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Derivation of Dirac Equation</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Dirac's Strategy: Factoring the Klein-Gordon operator</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — Try to factor $E^2/c^2 - p^2 - m^2c^2 = 0$ linearly:</span>
+                                        <div class="equation">$$E^2/c^2 - p^2 - m^2c^2 = \left(\frac{E}{c}\beta + \boldsymbol{\alpha}\cdot\mathbf{p} + \beta mc\right)\left(\frac{E}{c} - \boldsymbol{\alpha}\cdot\mathbf{p} - \beta mc\right) = 0$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Expanding the product and requiring it equals $E^2/c^2 - p^2 - m^2c^2$:</span>
+                                        <p>Cross-terms must vanish and diagonal terms must reproduce $p_i^2$ and $m^2c^2$. This requires:</p>
+                                        <div class="equation">$$\alpha_i\alpha_j + \alpha_j\alpha_i = 2\delta_{ij}, \quad \alpha_i\beta+\beta\alpha_i = 0, \quad \alpha_i^2 = \beta^2 = 1$$</div>
+                                        <p>These CANNOT be satisfied by numbers — they require matrices. The minimum dimension satisfying these anticommutation relations is $4\times4$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Write the linear equation (Dirac equation):</span>
+                                        <div class="equation">$$\left(\frac{E}{c} - \boldsymbol{\alpha}\cdot\mathbf{p} - \beta mc\right)\psi = 0 \implies \boxed{i\hbar\frac{\partial\psi}{\partial t} = (c\boldsymbol{\alpha}\cdot\hat{\mathbf{p}} + \beta mc^2)\psi}$$</div>
+                                        <p>The wave function $\psi$ must be a 4-component column vector (Dirac spinor).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The relativistic energy of an electron moving at speed $v = 0.8c$ is $E = \gamma m_ec^2$. Find $\gamma$, $E$, $p$, and verify $E^2 = p^2c^2 + m_e^2c^4$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>$\gamma = 1/\sqrt{1-v^2/c^2} = 1/\sqrt{1-0.64} = 1/0.6 = 5/3$</p>
+                                        <p>$E = \gamma m_ec^2 = \frac{5}{3}(0.511\text{ MeV}) = 0.852\text{ MeV}$</p>
+                                        <p>$p = \gamma m_e v = \frac{5}{3}\times0.511\times0.8 = 0.682\text{ MeV}/c$</p>
+                                        <p>Check: $p^2c^2 + m_e^2c^4 = (0.682)^2 + (0.511)^2 = 0.465 + 0.261 = 0.726\text{ MeV}^2$</p>
+                                        <p>$E^2 = (0.852)^2 = 0.726\text{ MeV}^2$ ✓</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\gamma = 5/3$; $E = 0.852$ MeV; $p = 0.682$ MeV/c. Verified $E^2 = p^2c^2 + m^2c^4$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A positron of kinetic energy $K = 0.5$ MeV annihilates with a stationary electron. Find the total energy of the two photons produced.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Rest energy of each particle: $m_ec^2 = 0.511$ MeV</p>
+                                        <p>Total energy of positron: $E_+ = K + m_ec^2 = 0.5 + 0.511 = 1.011$ MeV</p>
+                                        <p>Electron at rest: $E_- = m_ec^2 = 0.511$ MeV</p>
+                                        <p>Total energy = $E_+ + E_- = 1.011 + 0.511 = 1.522$ MeV</p>
+                                        <p>This equals the total photon energy: $E_{\gamma_1} + E_{\gamma_2} = 1.522$ MeV</p>
+                                        <p>(Each photon has energy $\approx 0.761$ MeV in the CM frame, but not equal in lab frame due to momentum conservation)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Total photon energy = 1.522 MeV (by conservation of energy). The pair creates two photons; rest-mass energy ($2 \times 0.511 = 1.022$ MeV) + kinetic energy ($0.5$ MeV) converts to photon energy.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Show that the Dirac equation for a free particle at rest ($\mathbf{p}=0$) gives four solutions. Identify each and give their energies.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>At $\mathbf{p}=0$: $\hat{H}_D\psi = \beta mc^2\psi$ where $\beta = \text{diag}(1,1,-1,-1)$.</p>
+                                        <p>Equation: $i\hbar\partial\psi/\partial t = \beta mc^2\psi$. Try $\psi = u e^{-iEt/\hbar}$:</p>
+                                        <p>$\beta mc^2 u = Eu$. Eigenvalues of $\beta$: $+1$ (twice), $-1$ (twice).</p>
+                                        <p>$E = +mc^2$: two eigenvectors $u_1 = \binom{1}{0}{0}{0}$, $u_2 = \binom{0}{1}{0}{0}$ — spin up and spin down electron</p>
+                                        <p>$E = -mc^2$: two eigenvectors $u_3 = \binom{0}{0}{1}{0}$, $u_4 = \binom{0}{0}{0}{1}$ — spin up and spin down positron (negative energy)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Four solutions: two with $E=+mc^2$ (electron spin-up, spin-down) and two with $E=-mc^2$ (positron spin-up, spin-down). The 4-component Dirac spinor encodes particle/antiparticle × spin — all from one equation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">⚕️</div>
+                                    <h4>PET Scanning (Positron Emission Tomography)</h4>
+                                    <p>A radioactive tracer emits positrons. Each positron annihilates with a tissue electron, producing two back-to-back 511 keV photons. Coincidence detection maps the tracer distribution — direct application of Dirac's antiparticle prediction in medical imaging.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Quantum Electrodynamics (QED)</h4>
+                                    <p>The Dirac equation is the starting point for QED — the most precisely tested theory in physics. QED predicts the electron $g$-factor to be $g = 2.00231930...$, in perfect agreement with experiment to 12 decimal places (a triumph of relativistic QM + quantum field theory).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌌</div>
+                                    <h4>Antimatter in Cosmology</h4>
+                                    <p>The Big Bang produced equal amounts of matter and antimatter (both solutions of Dirac equation). The matter-antimatter asymmetry (baryogenesis) — why matter dominates — is one of the great open questions in physics; CP violation is a key ingredient.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💎</div>
+                                    <h4>Graphene &amp; Dirac Materials</h4>
+                                    <p>Electrons in graphene obey the 2D massless Dirac equation (linear band dispersion $E=\hbar v_F k$, $v_F = c/300$). Klein tunneling, anomalous quantum Hall effect, and pseudo-relativistic physics emerge. Topological insulators also host Dirac surface states.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>KG equation: $(\Box + m^2c^2/\hbar^2)\psi = 0$; spin-0; negative probability density problem</span></li>
+                                    <li><span class="check-icon">✓</span><span>Dirac equation: $(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$; 4-component spinor; first-order in both $t$ and space</span></li>
+                                    <li><span class="check-icon">✓</span><span>Predicts: spin-$\frac{1}{2}$ automatically, $g_s=2$, fine structure, antiparticles (positrons)</span></li>
+                                    <li><span class="check-icon">✓</span><span>4 solutions at rest: electron ↑↓ ($E=+mc^2$) + positron ↑↓ ($E=-mc^2$)</span></li>
+                                    <li><span class="check-icon">✓</span><span>Positron discovered 1932 (Anderson) — 4 years after Dirac's 1928 prediction</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>KG = 2nd order problem;</strong> Dirac = 1st order solution. "Dirac squared KG."</p>
+                                <p><strong>Four components of Dirac:</strong> "(e↑, e↓, e⁺↑, e⁺↓) — particles, antiparticles, both spins."</p>
+                                <p><strong>Dirac's triumph:</strong> "One equation predicted spin, $g=2$, fine structure, antimatter — nothing Schrödinger could do."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why can't we just use the Klein-Gordon equation for electrons?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The KG equation has three fundamental problems for electrons: (1) The probability density $\rho = i(\psi^*\partial_t\psi - \psi\partial_t\psi^*)$ can be negative (unphysical for probability). (2) It is second-order in time, so initial conditions require specifying both $\psi$ and $\partial\psi/\partial t$, making the probabilistic interpretation ambiguous. (3) It naturally describes spin-0 particles; electrons are spin-$\frac{1}{2}$ and the KG equation cannot accommodate spin without adding it by hand. The Dirac equation solves all three: first order in time, positive-definite probability density for particles (in the field theory sense), and spin emerges automatically.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is Zitterbewegung and can it be observed?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Zitterbewegung ("trembling motion" in German) is a rapid oscillatory motion of the Dirac electron at speed $c$, with frequency $\omega = 2mc^2/\hbar \approx 1.6\times10^{21}$ rad/s and amplitude $\lambda_C/2 \approx 1.2\times10^{-12}$ m. It arises from interference between positive and negative energy components in a wave packet. For a free electron it is too fast ($10^{21}$ Hz) and too small ($10^{-12}$ m) to observe directly. However, it has been simulated using trapped ions and ultracold atoms in optical lattices, where the mathematics is analogous. In graphene the effective "speed of light" is $v_F \approx c/300$, bringing the Zitterbewegung amplitude into observable ranges.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">How does the Dirac equation predict $g_s = 2$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>When the Dirac equation is coupled to an electromagnetic field by the minimal substitution $\hat{p} \to \hat{p} - eA/c$, expanding to non-relativistic order gives the Pauli equation: $i\hbar\partial\psi/\partial t = [(-i\hbar\nabla - eA/c)^2/2m + eV - (e\hbar/2m_ec)\boldsymbol{\sigma}\cdot\mathbf{B}]\psi$. The last term $-(e\hbar/2m_ec)\boldsymbol{\sigma}\cdot\mathbf{B}$ is the spin-magnetic moment coupling. Comparing with $-\boldsymbol{\mu}_s\cdot\mathbf{B}$ where $\boldsymbol{\mu}_s = g_s(e/2m_ec)\hat{S}$ and $\hat{S} = (\hbar/2)\boldsymbol{\sigma}$: $g_s = 2$ drops out automatically. This was Dirac's most stunning result — classical orbital motion gives $g_l = 1$; Dirac gives $g_s = 2$ without any additional input.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why do we need 4×4 matrices in the Dirac equation?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The anticommutation relations $\{\alpha_i,\alpha_j\}=2\delta_{ij}$, $\{\alpha_i,\beta\}=0$, $\alpha_i^2=\beta^2=I$ cannot be satisfied by $1\times1$ (numbers) or $2\times2$ matrices — for $2\times2$ we only have three anticommuting traceless matrices (Pauli matrices $\sigma_{x,y,z}$), but we need four ($\alpha_x, \alpha_y, \alpha_z, \beta$). The minimum dimension is $4\times4$. This is why the Dirac wave function has 4 components — not by choice but by mathematical necessity. The 4 components correspond to (particle, antiparticle) × (spin up, spin down).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Relativistic QM.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">What is the minimum photon energy needed to create an electron-positron pair in the presence of a nucleus (pair production threshold)?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>The threshold requires creating at rest: $E_\text{min} = 2m_ec^2 = 2\times0.511 = 1.022$ MeV. (In free space, momentum can't be conserved with one photon, but near a nucleus the nucleus recoils and provides momentum.) In a photon-photon collision: $E_1 E_2 \geq (m_ec^2)^2 = 0.261$ MeV² for each photon directed head-on.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Show that $[\hat{\alpha}_x, \hat{H}_D] \neq 0$ and interpret this — why is the velocity component not a constant of motion?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$[\alpha_x, H_D] = [\alpha_x, c\alpha_jp_j+\beta mc^2] = c(\alpha_x\alpha_x p_x - \alpha_x\alpha_x p_x) + c[\alpha_x,\alpha_y]p_y + c[\alpha_x,\alpha_z]p_z + [\alpha_x,\beta]mc^2 \neq 0$ due to Dirac matrix algebra. The non-commutativity leads to Zitterbewegung.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Compute the Compton wavelength of the electron and compare with its classical radius $r_e = e^2/4\pi\epsilon_0 m_ec^2 = \alpha\lambda_C/2\pi$. What is their ratio?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\lambda_C = h/m_ec = 2.426\times10^{-12}$ m; $r_e = \alpha\lambda_C/2\pi = (1/137)\times2.426\times10^{-12}/2\pi = 2.82\times10^{-15}$ m. Ratio: $\lambda_C/r_e = 2\pi/\alpha = 2\pi\times137 \approx 861$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">In the Dirac-Pauli representation, verify that $\alpha_x = \begin{pmatrix}0&\sigma_x\\\sigma_x&0\end{pmatrix}$ and $\beta = \begin{pmatrix}I&0\\0&-I\end{pmatrix}$ satisfy $\{\alpha_x,\beta\}=0$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\alpha_x\beta = \begin{pmatrix}0&\sigma_x\\\sigma_x&0\end{pmatrix}\begin{pmatrix}I&0\\0&-I\end{pmatrix} = \begin{pmatrix}0&-\sigma_x\\\sigma_x&0\end{pmatrix}$; $\beta\alpha_x = \begin{pmatrix}0&\sigma_x\\-\sigma_x&0\end{pmatrix}$. Sum $= 0$ ✓.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A proton with kinetic energy $K = 1$ GeV ($m_pc^2 = 938.3$ MeV) collides with a stationary proton. Find the total CM energy and the threshold for producing an extra proton-antiproton pair ($\bar{p}p$).</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$E_\text{total lab} = K + 2m_pc^2 = 1000 + 938.3 = 1938.3$ MeV; $\sqrt{s} = \sqrt{2m_pc^2(E_\text{total}+m_pc^2)} = \sqrt{2\times938.3\times2876.6} \approx 2321$ MeV. Threshold for $\bar{p}p$ pair: need $\sqrt{s} \geq 4m_pc^2 = 3753$ MeV, requiring $K \geq 6m_pc^2 = 5.63$ GeV.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Klein-Gordon: relativistic wave equation for spin-0 particles</li>
+                                        <li>Dirac equation: relativistic wave equation for spin-1/2 particles</li>
+                                        <li>Negative energy solutions -> positrons (Dirac sea interpretation)</li>
+                                        <li>Fine structure includes relativistic correction + spin-orbit + Darwin term</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2020: Klein-Gordon equation from relativistic energy-momentum relation</li>
+                                        <li>TRB 2018: Dirac equation and its significance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>E^2 = p^2 c^2 + m^2 c^4</h4>
+                                    <p>Start from this relativistic energy-momentum relation -> Klein-Gordon equation</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Negative energy</h4>
+                                    <p>Don't worry about negative energy solutions physically - they correspond to antiparticles</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\left(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}\right)\psi = \frac{m^2c^2}{\hbar^2}\psi$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="spin-stern-gerlach.html" class="related-topic-card">
+                                <span class="related-icon">↑↓</span>
+                                <span class="related-title">Spin &amp; Stern-Gerlach</span>
+                            </a>
+                            <a href="scattering-theory.html" class="related-topic-card">
+                                <span class="related-icon">💥</span>
+                                <span class="related-title">Scattering Theory</span>
+                            </a>
+                            <a href="perturbation-theory.html" class="related-topic-card">
+                                <span class="related-icon">δ</span>
+                                <span class="related-title">Perturbation Theory</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

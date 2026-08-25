@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Learn Energy Band Theory for TRB Physics exam preparation. Comprehensive notes on energy bands, conductors, insulators, semiconductors, Brillouin Zones, and E-k diagrams.">
+    <meta name="keywords" content="Energy Band Theory, Brillouin Zones, E-k diagram, TRB Physics, Physics notes, exam preparation, Conductor, Insulator, Semiconductor">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Energy Band Theory - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Energy Band Theory with detailed explanations, Brillouin Zones, E-k diagrams, and practice questions.">
+    <meta property="og:type" content="article">
+
+    <title>Energy Band Theory - Solid State Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-7-solid-state/energy-band-theory.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit VII: Solid State Physics</a></li>
+                <li class="current" aria-current="page">Energy Band Theory</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-energy-band-theory.svg" alt="Energy Band Theory — Unit VII: Solid State Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VII: Solid State Physics</span>
+                            <span class="topic-reading-time">📖 29 min read</span>
+                        </div>
+                        <h1 class="topic-title">Energy Band Theory</h1>
+                        <p class="topic-intro">
+                            Energy Band Theory explains the quantum mechanical behavior of electrons in solids. By understanding how discrete atomic energy levels broaden into bands when atoms form a lattice, we can classify materials, and understand phenomena like Brillouin zones, E-k diagrams, and effective mass.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Concept</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Foundational</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Formation of Energy Bands</a></li>
+                            <li><a href="#classification">2. Classification of Solids</a></li>
+                            <li><a href="#ek-diagram">3. E-k Diagrams &amp; Brillouin Zones</a></li>
+                            <li><a href="#effective-mass">4. Effective Mass &amp; Holes</a></li>
+                            <li><a href="#density-of-states">5. Density of States</a></li>
+                            <li><a href="#formulas">6. Important Formulas</a></li>
+                            <li><a href="#examples">7. Solved Examples</a></li>
+                            <li><a href="#summary">8. Quick Summary</a></li>
+                            <li><a href="#faqs">9. Frequently Asked Questions</a></li>
+                            <li><a href="#practice">10. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span> Formation of Energy Bands</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Energy band theory</strong> describes the allowed energy states of electrons in a solid. When \(N\) atoms come together to form a crystal, the overlap of atomic wavefunctions splits each discrete atomic level into a band of \(N\) closely spaced levels (Pauli exclusion). The resulting <strong>valence band</strong> (highest filled band), <strong>conduction band</strong> (next empty/partially filled band) and the <strong>forbidden energy gap</strong> \(E_g\) between them determine whether a material is a conductor, semiconductor or insulator.
+                                </p>
+                            </div>
+                            <p>
+                                In an isolated atom, electrons occupy discrete energy levels. However, when $N$ atoms form a solid crystal lattice, their outermost wavefunctions overlap. Due to the Pauli Exclusion Principle, the discrete levels split into $N$ closely spaced sublevels, forming an <strong>Energy Band</strong>.
+                            </p>
+                            
+                            <ul class="styled-list">
+                                <li><strong>Valence Band (VB):</strong> The highest band completely or partially filled at $0 \text{ K}$.</li>
+                                <li><strong>Conduction Band (CB):</strong> The next higher band, either empty or partially filled, responsible for conductivity.</li>
+                                <li><strong>Forbidden Energy Gap ($E_g$):</strong> The energy range between VB and CB where no electron states exist.</li>
+                            </ul>
+
+                            <!-- SVG: Band Formation -->
+                            <div style="text-align:center;margin:1.5rem 0">
+                            <svg viewBox="0 0 500 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569" /></marker></defs>
+                                <line x1="50" y1="240" x2="450" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                                <line x1="50" y1="240" x2="50" y2="30" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                                <text x="440" y="260" font-family="Inter" font-size="12" fill="#475569">Interatomic Distance (r)</text>
+                                <text x="20" y="140" font-family="Inter" font-size="12" fill="#475569" transform="rotate(-90 20,140)">Energy (E)</text>
+                                
+                                <!-- Discrete levels -->
+                                <line x1="380" y1="180" x2="440" y2="180" stroke="#3b82f6" stroke-width="2"/>
+                                <text x="445" y="184" font-family="Inter" font-size="11" fill="#3b82f6">3s</text>
+                                <line x1="380" y1="80" x2="440" y2="80" stroke="#ef4444" stroke-width="2"/>
+                                <text x="445" y="84" font-family="Inter" font-size="11" fill="#ef4444">3p</text>
+                                
+                                <!-- Bands -->
+                                <path d="M 120 120 Q 250 120 380 180" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+                                <path d="M 120 220 Q 250 220 380 180" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+                                <path d="M 120 120 L 120 220" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+                                <path d="M 120 120 Q 250 120 380 180 L 380 180 Q 250 220 120 220 Z" fill="#3b82f6" fill-opacity="0.2"/>
+                                
+                                <path d="M 120 40 Q 250 40 380 80" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                                <path d="M 120 100 Q 250 100 380 80" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                                <path d="M 120 40 L 120 100" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                                <path d="M 120 40 Q 250 40 380 80 L 380 80 Q 250 100 120 100 Z" fill="#ef4444" fill-opacity="0.2"/>
+
+                                <line x1="150" y1="240" x2="150" y2="30" stroke="#10b981" stroke-width="2" stroke-dasharray="5,5"/>
+                                <text x="145" y="260" font-family="Inter" font-size="12" fill="#10b981" font-weight="bold">r₀</text>
+                                
+                                <text x="70" y="75" font-family="Inter" font-size="12" fill="#ef4444" font-weight="bold">CB</text>
+                                <text x="70" y="170" font-family="Inter" font-size="12" fill="#3b82f6" font-weight="bold">VB</text>
+
+                                <path d="M 170 102 L 170 122" fill="none" stroke="#f59e0b" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                                <text x="180" y="116" font-family="Inter" font-size="12" fill="#f59e0b" font-weight="bold">E_g (Gap)</text>
+                            </svg>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="classification">
+                        <h2 class="section-heading"><span class="section-number">2</span> Classification of Solids</h2>
+                        <div class="section-content">
+                            <p>Based on the magnitude of $E_g$, solids are classified into:</p>
+                            <ul class="styled-list">
+                                <li><strong>Insulators:</strong> Large energy gap ($E_g > 3 \text{ eV}$). Example: Diamond ($E_g = 5.5 \text{ eV}$). Thermal energy at RT cannot bridge the gap.</li>
+                                <li><strong>Semiconductors:</strong> Small energy gap ($E_g \approx 1 \text{ eV}$). Example: Si ($1.1 \text{ eV}$), Ge ($0.67 \text{ eV}$). Conductivity increases with temperature.</li>
+                                <li><strong>Conductors:</strong> Conduction and Valence bands overlap ($E_g = 0$). Example: Cu, Ag. Free electrons are abundant.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="ek-diagram">
+                        <h2 class="section-heading"><span class="section-number">3</span> E-k Diagrams &amp; Brillouin Zones</h2>
+                        <div class="section-content">
+                            <p>
+                                To understand how the energy bands arise mathematically, we study the relationship between an electron's Energy ($E$) and its wave vector ($k = 2\pi/\lambda$). 
+                            </p>
+                            <p>
+                                For a completely <strong>free electron</strong>, the energy is continuous:
+                            </p>
+                            <div class="equation">$$ E = \frac{p^2}{2m} = \frac{\hbar^2 k^2}{2m} $$</div>
+                            <p>
+                                This plots as a continuous parabola. However, in a crystal lattice, the electron moves in a <strong>periodic potential</strong> created by the atomic cores. According to the Kronig-Penney model and Bloch's Theorem, the electron wave undergoes <strong>Bragg reflection</strong> when the wave vector satisfies the condition:
+                            </p>
+                            <div class="equation">$$ k = \pm \frac{n\pi}{a} \quad (\text{where } n = 1, 2, 3...) $$</div>
+                            <p>
+                                At these critical $k$ values, the electron waves form standing waves instead of traveling waves. The two possible standing waves (one with electron density peaks at the ions, one between the ions) have different potential energies. This energy difference is the <strong>forbidden energy gap</strong> ($E_g$).
+                            </p>
+
+                            <div class="concept-block" id="standing-waves-gap">
+                                <h3 class="concept-title">3.1 Standing Waves &amp; the Energy Gap</h3>
+                                <p>
+                                    At the Brillouin zone boundaries (\(k = \pm n\pi/a\)), the forward and Bragg-reflected electron waves superpose into <strong>standing waves</strong>. Two distinct standing wave solutions exist: \(\psi_{(+)}\) accumulates electron charge on the positive ion cores (lower potential energy) and \(\psi_{(-)}\) concentrates charge midway between ions (higher potential energy). The energy difference between these two states at the zone boundary is precisely the <strong>band gap</strong> \(E_g\). Hence gaps arise from the <em>periodic potential</em> of the lattice — a purely quantum (wave) effect with no classical analogue.
+                                </p>
+                            </div>
+
+                            <h4>The Brillouin Zones</h4>
+                            <p>
+                                A <strong>Brillouin zone (BZ)</strong> is a Wigner-Seitz primitive cell in the reciprocal lattice (k-space). The boundaries of the zones correspond exactly to the $k$ values where Bragg reflection occurs.
+                            </p>
+                            <ul class="styled-list">
+                                <li><strong>First Brillouin Zone:</strong> The region from $k = -\frac{\pi}{a}$ to $k = +\frac{\pi}{a}$.</li>
+                                <li><strong>Second Brillouin Zone:</strong> Consists of two parts: from $-\frac{2\pi}{a}$ to $-\frac{\pi}{a}$ and from $+\frac{\pi}{a}$ to $+\frac{2\pi}{a}$.</li>
+                            </ul>
+
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Reduced Zone Scheme:</strong> Because the crystal momentum $\hbar k$ is only conserved up to a reciprocal lattice vector $G = 2n\pi/a$, any band structure in higher Brillouin zones can be "folded back" into the First Brillouin Zone. This creates a highly compact E-k diagram called the <em>Reduced Zone Scheme</em>.
+                                </div>
+                            </div>
+
+                            <!-- SVG: E-k Diagram and Brillouin Zones -->
+                            <div style="text-align:center;margin:2rem 0">
+                            <svg viewBox="0 0 700 350" width="100%" height="350" xmlns="http://www.w3.org/2000/svg" style="background:#f8faff;border-radius:12px;border:1px solid #e0e7ff">
+                                <defs>
+                                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569" /></marker>
+                                </defs>
+                                
+                                <!-- Axes -->
+                                <line x1="350" y1="320" x2="350" y2="20" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                                <line x1="50" y1="300" x2="650" y2="300" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                                
+                                <text x="360" y="30" font-family="Inter" font-size="14" fill="#475569">Energy (E)</text>
+                                <text x="640" y="325" font-family="Inter" font-size="14" fill="#475569">Wave vector (k)</text>
+
+                                <!-- Free Electron Parabola (Dashed) -->
+                                <path d="M 100 50 Q 350 400 600 50" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,6"/>
+                                <text x="500" y="80" font-family="Inter" font-size="12" fill="#94a3b8" transform="rotate(-30 500,80)">Free Electron Parabola</text>
+
+                                <!-- Brillouin Zone Boundaries (Vertical dashed lines) -->
+                                <line x1="200" y1="30" x2="200" y2="310" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                <line x1="500" y1="30" x2="500" y2="310" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                <text x="195" y="320" font-family="Inter" font-size="12" fill="#10b981" font-weight="bold">-π/a</text>
+                                <text x="495" y="320" font-family="Inter" font-size="12" fill="#10b981" font-weight="bold">+π/a</text>
+
+                                <line x1="50" y1="30" x2="50" y2="310" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                <line x1="650" y1="30" x2="650" y2="310" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                <text x="40" y="320" font-family="Inter" font-size="12" fill="#f59e0b" font-weight="bold">-2π/a</text>
+                                <text x="640" y="320" font-family="Inter" font-size="12" fill="#f59e0b" font-weight="bold">+2π/a</text>
+
+                                <!-- 1st Band -->
+                                <path d="M 200 230 Q 350 320 500 230" fill="none" stroke="#2563eb" stroke-width="3"/>
+                                <!-- 2nd Band (Extended) -->
+                                <path d="M 200 170 Q 150 150 50 40" fill="none" stroke="#ef4444" stroke-width="3"/>
+                                <path d="M 500 170 Q 550 150 650 40" fill="none" stroke="#ef4444" stroke-width="3"/>
+                                
+                                <!-- Reduced Zone Scheme overlay (folding 2nd band back into 1st BZ) -->
+                                <path d="M 200 170 Q 250 150 350 40" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,3"/>
+                                <path d="M 500 170 Q 450 150 350 40" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,3"/>
+
+                                <!-- Energy Gaps Indicators -->
+                                <path d="M 200 173 L 200 227" fill="none" stroke="#f43f5e" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                                <text x="210" y="205" font-family="Inter" font-size="12" fill="#f43f5e" font-weight="bold">Gap (E_g)</text>
+
+                                <path d="M 500 173 L 500 227" fill="none" stroke="#f43f5e" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+                                <!-- BZ Labels at bottom -->
+                                <rect x="200" y="330" width="300" height="15" fill="#10b981" fill-opacity="0.2"/>
+                                <text x="350" y="342" text-anchor="middle" font-family="Inter" font-size="11" fill="#10b981" font-weight="bold">1st Brillouin Zone</text>
+
+                                <rect x="50" y="330" width="150" height="15" fill="#f59e0b" fill-opacity="0.2"/>
+                                <rect x="500" y="330" width="150" height="15" fill="#f59e0b" fill-opacity="0.2"/>
+                                <text x="125" y="342" text-anchor="middle" font-family="Inter" font-size="11" fill="#f59e0b">2nd BZ</text>
+                                <text x="575" y="342" text-anchor="middle" font-family="Inter" font-size="11" fill="#f59e0b">2nd BZ</text>
+                                
+                                <text x="550" y="210" font-family="Inter" font-size="11" fill="#2563eb" font-weight="bold">1st Band</text>
+                                <text x="600" y="110" font-family="Inter" font-size="11" fill="#ef4444" font-weight="bold">2nd Band</text>
+
+                            </svg>
+                            <p style="font-size:0.9em;color:#64748b;margin-top:0.5rem"><em>Fig 3: Extended E-k diagram showing the free electron parabola breaking into bands at Brillouin zone boundaries. The dashed red lines represent the Reduced Zone Scheme.</em></p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="effective-mass">
+                        <h2 class="section-heading"><span class="section-number">4</span> Effective Mass &amp; Holes</h2>
+                        <div class="section-content">
+                            <p>
+                                An electron moving in a periodic potential responds to external forces differently than a free electron in a vacuum. To treat it using classical equations ($F = ma$), we introduce the <strong>effective mass ($m^*$)</strong>, which depends on the curvature of the E-k band.
+                            </p>
+                            <div class="equation">
+                                $$ m^* = \hbar^2 \left( \frac{d^2E}{dk^2} \right)^{-1} $$
+                            </div>
+                            <ul class="styled-list">
+                                <li><strong>Near the bottom of a band ($k=0$):</strong> The curve is concave up ($\frac{d^2E}{dk^2} > 0$), so $m^*$ is positive. The electron behaves relatively normally.</li>
+                                <li><strong>Near the top of a band ($k = \pm \pi/a$):</strong> The curve is concave down ($\frac{d^2E}{dk^2} < 0$), so $m^*$ is <strong>negative</strong>. A missing negatively-charged electron with a negative effective mass behaves exactly like a positively-charged particle with positive mass—this is defined as a <strong>Hole</strong>.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="density-of-states">
+                        <h2 class="section-heading"><span class="section-number">5</span> Density of States</h2>
+                        <div class="section-content">
+                            <p>
+                                The <strong>Density of States (DOS)</strong>, $Z(E)dE$, represents the number of available quantum states per unit volume in the energy interval $E$ to $E + dE$.
+                            </p>
+                            <div class="equation">
+                                $$ Z(E) dE = \frac{4\pi}{h^3} (2m^*)^{3/2} \sqrt{E} \, dE $$
+                            </div>
+                            <p>In 3D bulk materials, the DOS is proportional to $\sqrt{E}$. (In 2D quantum wells it is constant, and in 1D quantum wires it is $\propto 1/\sqrt{E}$).</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">6</span> Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Free Electron Energy</td>
+                                            <td class="formula-cell"><span class="formula">$E = \frac{\hbar^2 k^2}{2m}$</span></td>
+                                            <td>Energy dispersion for a free electron.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Brillouin Zone Boundaries</td>
+                                            <td class="formula-cell"><span class="formula">$k = \pm \frac{n\pi}{a}$</span></td>
+                                            <td>Condition for Bragg reflection where energy gaps occur.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Effective Mass</td>
+                                            <td class="formula-cell"><span class="formula">$m^* = \hbar^2 \left( \frac{d^2E}{dk^2} \right)^{-1}$</span></td>
+                                            <td>Accounts for lattice interactions via band curvature.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Density of States (3D)</td>
+                                            <td class="formula-cell"><span class="formula">$Z(E) \propto \sqrt{E}$</span></td>
+                                            <td>Available states per unit volume.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">7</span> Solved Examples</h2>
+                        <div class="section-content">
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An electron in a 1D lattice has an energy band given by $E(k) = E_0 - A \cos(ka)$. Calculate the effective mass $m^*$ at the center of the Brillouin zone ($k=0$) and at the zone boundary ($k = \pi/a$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Formula Used:</strong> $m^* = \hbar^2 \left( \frac{d^2E}{dk^2} \right)^{-1}$</p>
+                                    <div class="calculation-steps">
+                                        <p>First derivative: $\frac{dE}{dk} = A a \sin(ka)$</p>
+                                        <p>Second derivative: $\frac{d^2E}{dk^2} = A a^2 \cos(ka)$</p>
+                                        <p><strong>At $k=0$ (Zone Center):</strong><br> $\cos(0) = 1 \implies \frac{d^2E}{dk^2} = A a^2$.<br> $m^* = \frac{\hbar^2}{A a^2}$ (Positive mass, electron-like).</p>
+                                        <p><strong>At $k=\pi/a$ (Zone Boundary):</strong><br> $\cos(\pi) = -1 \implies \frac{d^2E}{dk^2} = -A a^2$.<br> $m^* = -\frac{\hbar^2}{A a^2}$ (Negative mass, hole-like).</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> At $k=0$, $m^* = \frac{\hbar^2}{A a^2}$. At $k=\pi/a$, $m^* = -\frac{\hbar^2}{A a^2}$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">8</span> Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span> <strong>Brillouin Zones:</strong> Wigner-Seitz cells in reciprocal space. Boundaries are at $k = \pm n\pi/a$.</li>
+                                    <li><span class="check-icon">✓</span> <strong>Energy Gaps:</strong> Occur exactly at the Brillouin zone boundaries due to Bragg reflection forming standing waves.</li>
+                                    <li><span class="check-icon">✓</span> <strong>Effective Mass:</strong> Depends on band curvature. It is positive at the bottom of a band and negative at the top.</li>
+                                    <li><span class="check-icon">✓</span> <strong>Holes:</strong> Formed when electrons are missing near the top of the valence band where $m^*$ is negative.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">9</span> Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does an energy gap appear only at the Brillouin zone boundaries?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>At $k = \pm n\pi/a$ the Bragg condition $n\lambda = 2a\sin\theta$ is satisfied, so the travelling electron waves are reflected and form standing waves. The two standing wave solutions concentrate electron density either on the ions or between them, giving two distinct energies. Away from these $k$ values no standing waves form, so the energy remains continuous — the gap is a direct consequence of Bragg reflection in the periodic potential.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between a hole and a positron?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>A hole is a <em>many-body quasi-particle</em> describing a missing electron near the top of the valence band; it has positive charge $+e$, positive effective mass and a kinetic energy equal to that of the missing electron. A positron is a genuine fundamental particle (antimatter electron, rest mass $m_e = 0.511$ MeV/c²). Holes exist only in band structures; positrons exist as real particles even in vacuum.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "The Fermi level in an intrinsic semiconductor lies exactly at the middle of the band gap. Why?"</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>For an intrinsic semiconductor, $n = p = n_i$ requires the electron and hole Fermi–Dirac occupations to be symmetric. Solving $n = p$ with equal effective masses ($m_e^* = m_h^*$) puts $E_F$ exactly at mid-gap. If $m_h^* > m_e^*$, $E_F$ shifts slightly toward the conduction band. TRB often tests that $E_F$ at $T = 0$ lies mid-gap for intrinsic material and shifts with doping and temperature.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is diamond transparent and an insulator while graphite (both carbon) conducts?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Diamond has $sp^3$ bonding with a huge band gap ($E_g = 5.5$ eV) — no electrons can be thermally excited, and visible photons (~1.8–3.1 eV) lack the energy to cross the gap, so diamond is transparent and insulating. Graphite has $sp^2$ bonding with one free $p_z$ electron per atom forming delocalised π-bands that overlap — the resulting partially filled bands give metallic-like conductivity along the planes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">10</span> Practice Problems</h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Energy Band Theory. Covers band formation, Brillouin zones, E-k diagrams, and effective mass.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-7" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>TRB Level Questions</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">In an E-k diagram, what happens at $k = \pm \pi/a$?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Bragg reflection occurs, forming standing waves and causing a discontinuity in energy (the forbidden gap).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">What is the significance of the Reduced Zone Scheme?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>It maps all energy bands from higher Brillouin zones back into the First Brillouin Zone by subtracting a reciprocal lattice vector $G$, making band structures easier to analyze.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Energy bands: allowed energy ranges for electrons in periodic potential</li>
+                                        <li>Band gap: forbidden energy range between valence and conduction bands</li>
+                                        <li>Insulator: large band gap (>3 eV). Semiconductor: small gap (~1 eV). Metal: no gap.</li>
+                                        <li>Effective mass: m* = hbar^2/(d^2E/dk^2)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Explain energy bands in solids</li>
+                                        <li>TRB 2020: Difference between metals, semiconductors, insulators</li>
+                                        <li>TRB 2018: Effective mass concept</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Band gap determines conductivity</h4>
+                                    <p>Small gap = semiconductor, large gap = insulator, no gap = metal</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Effective mass</h4>
+                                    <p>Electrons in crystals behave as if they have different mass - this accounts for periodic potential</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$m^* = \frac{\hbar^2}{d^2E/dk^2}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit VII</h3>
+                        <div class="related-topics-grid">
+                            <a href="kronig-penney-model.html" class="related-topic-card">
+                                <span class="related-icon">〜</span>
+                                <span class="related-title">Kronig-Penney Model</span>
+                            </a>
+                            <a href="semiconductors.html" class="related-topic-card">
+                                <span class="related-icon">💻</span>
+                                <span class="related-title">Semiconductors</span>
+                            </a>
+                            <a href="superconductivity.html" class="related-topic-card">
+                                <span class="related-icon">❄️</span>
+                                <span class="related-title">Superconductivity</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="crystal-lattices.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔷</span>
+                                    <span class="sidebar-topic-name">Crystal Lattices</span>
+                                </a>
+                                <a href="energy-band-theory.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">📊</span>
+                                    <span class="sidebar-topic-name">Energy Band Theory</span>
+                                </a>
+                                <a href="semiconductors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💻</span>
+                                    <span class="sidebar-topic-name">Semiconductors</span>
+                                </a>
+                                <a href="superconductivity.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">❄️</span>
+                                    <span class="sidebar-topic-name">Superconductivity</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

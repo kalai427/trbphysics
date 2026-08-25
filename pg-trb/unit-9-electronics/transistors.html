@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Master Bipolar Junction Transistors (BJTs) for the PG-TRB Physics exam. Learn NPN carrier dynamics, CB, CE, and CC configurations, current gain relationships, and leakage currents.">
+    <meta name="keywords" content="BJT, Transistors, NPN Transistors, CB Configuration, CE Configuration, CC Configuration, Current Gain, alpha beta gamma, Emitter Follower, Leakage Current, PG-TRB Physics Notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Transistors - Unit IX: Electronics | TRB Physics Complete Guide">
+    <meta property="og:description" content="A comprehensive, textbook-grade study module covering NPN BJT configurations, parameters, and linear operational derivations for the PG-TRB Physics exam.">
+    <meta property="og:type" content="article">
+
+    <title>Transistors - Unit IX: Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/transistors.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Transistors</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-transistors.svg" alt="Bipolar Junction Transistors (BJTs) — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Bipolar Junction Transistors (BJTs)</h1>
+                        <p class="topic-intro">
+                            Explore the physics, configurations, and parameter relations of Bipolar Junction Transistors. Understand carrier flow inside NPN devices, and master the comparative characteristics of Common Base, Common Emitter, and Common Collector amplifier configurations.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#npn-carrier-dynamics">2.1 NPN Transistor Carrier Dynamics</a></li>
+                                    <li><a href="#cb-configuration">2.2 Common Base (CB) Configuration</a></li>
+                                    <li><a href="#ce-configuration">2.3 Common Emitter (CE) Configuration</a></li>
+                                    <li><a href="#cc-configuration">2.4 Common Collector (CC) Configuration</a></li>
+                                    <li><a href="#transistor-parameters">2.5 Key Transistor Parameters</a></li>
+                                    <li><a href="#gain-relationships">2.6 Gain &amp; Leakage Relations</a></li>
+                                    <li><a href="#comparison-matrix">2.7 Configurations Comparison Matrix</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#derivation-gain">4.1 Derivation of Current Gain Relationships</a></li>
+                                    <li><a href="#derivation-leakage">4.2 Leakage Current Link (ICEO vs. ICBO)</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary &amp; Mnemonics</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems &amp; MCQs</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>Bipolar Junction Transistor (BJT)</strong> is a three-terminal, active semiconductor device consisting of two back-to-back p-n junctions formed by layering three regions of alternating doping type. It is a current-controlled device where a small current at one terminal controls a much larger current flowing between the other two terminals.
+                                </p>
+                            </div>
+                            <p>
+                                The BJT is termed "bipolar" because its operation involves both types of charge carriers: **electrons** and **holes**. The three physical regions are the **Emitter**, **Base**, and **Collector**:
+                            </p>
+                            <ul class="styled-list">
+                                <li><strong>Emitter (E):</strong> Heavily doped to inject a maximum number of majority carriers into the base. It is of medium physical size.</li>
+                                <li><strong>Base (B):</strong> Extremely thin and lightly doped. This minimizes carrier recombination, allowing most injected carriers to pass through to the collector.</li>
+                                <li><strong>Collector (C):</strong> Moderately doped to collect the carriers. It is physically the largest region to facilitate the dissipation of heat generated by carrier collection.</li>
+                            </ul>
+                            <p>
+                                Depending on the biasing voltages applied to the Emitter-Base (EB) junction and the Collector-Base (CB) junction, a BJT operates in four distinct operational regions:
+                            </p>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Operating Region</th>
+                                            <th>EB Junction Bias</th>
+                                            <th>CB Junction Bias</th>
+                                            <th>Practical Application</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Active Region</strong></td>
+                                            <td>Forward Bias</td>
+                                            <td>Reverse Bias</td>
+                                            <td>Linear Voltage/Current Amplification</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Saturation Region</strong></td>
+                                            <td>Forward Bias</td>
+                                            <td>Forward Bias</td>
+                                            <td>Closed Switch (Fully ON / Logic '1')</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cut-off Region</strong></td>
+                                            <td>Reverse Bias</td>
+                                            <td>Reverse Bias</td>
+                                            <td>Open Switch (Fully OFF / Logic '0')</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Reverse Active</strong></td>
+                                            <td>Reverse Bias</td>
+                                            <td>Forward Bias</td>
+                                            <td>Inefficient operation (rarely used)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- CONCEPT 2.1: NPN CARRIER DYNAMICS -->
+                            <div class="concept-block" id="npn-carrier-dynamics">
+                                <h3 class="concept-title">2.1 NPN Transistor Carrier Dynamics</h3>
+                                <p>
+                                    In an NPN transistor, the Emitter and Collector are $n$-type materials (majority carriers are electrons) and the Base is a $p$-type material (majority carriers are holes).
+                                </p>
+                                <p>
+                                    When biased in the **Active Region**, the forward-biased Emitter-Base junction reduces the depletion barrier, causing electrons to diffuse from the Emitter into the Base. Since the Base is extremely thin and lightly doped:
+                                    $$\text{Only a tiny fraction (1% to 2%) of injected electrons recombine with holes in the Base, flowing out as Base current } (I_B).$$
+                                    The remaining 98% to 99% of electrons diffuse to the boundary of the Collector-Base junction. The strong reverse bias at the CB junction creates a powerful electric field that swept these electrons across the depletion region into the Collector, forming the Collector current ($I_C$).
+                                </p>
+                                <p>
+                                    According to Kirchhoff's Current Law, the total current entering the transistor must equal the current leaving it. For NPN:
+                                    $$I_E = I_B + I_C$$
+                                </p>
+
+                                <!-- SVG 1: NPN STRUCTURE & CARRIER FLOW -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                            </pattern>
+                                            <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                                            </marker>
+                                            <marker id="arrow-orange" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+                                            </marker>
+                                            <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+                                            </marker>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid)"/>
+
+                                        <!-- Transistor Layers -->
+                                        <!-- Emitter Block -->
+                                        <rect x="150" y="80" width="140" height="140" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="2"/>
+                                        <text x="200" y="115" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="14" font-weight="bold">EMITTER (n)</text>
+                                        <text x="175" y="205" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10.5">Heavily Doped</text>
+
+                                        <!-- Base Block (Thin) -->
+                                        <rect x="290" y="80" width="50" height="140" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+                                        <text x="295" y="115" fill="#f59e0b" font-family="'Outfit', sans-serif" font-size="14" font-weight="bold">BASE (p)</text>
+                                        <text x="293" y="205" fill="#f59e0b" font-family="'Inter', sans-serif" font-size="9">Thin / Lightly</text>
+
+                                        <!-- Collector Block (Large) -->
+                                        <rect x="340" y="80" width="220" height="140" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="2"/>
+                                        <text x="400" y="115" fill="#10b981" font-family="'Outfit', sans-serif" font-size="14" font-weight="bold">COLLECTOR (n)</text>
+                                        <text x="410" y="205" fill="#10b981" font-family="'Inter', sans-serif" font-size="10.5">Moderately Doped</text>
+
+                                        <!-- Electron Flows (Negative carriers) -->
+                                        <line x1="180" y1="150" x2="280" y2="150" stroke="#3b82f6" stroke-width="6" marker-end="url(#arrow-blue)"/>
+                                        <text x="180" y="140" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">Injected Electrons</text>
+
+                                        <!-- Base Recombination Current (1-2%) -->
+                                        <line x1="315" y1="150" x2="315" y2="260" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrow-orange)"/>
+                                        <text x="325" y="250" fill="#f59e0b" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">IB (Base Current)</text>
+
+                                        <!-- Swept into Collector (98-99%) -->
+                                        <path d="M 315 150 Q 360 150 480 150" fill="none" stroke="#10b981" stroke-width="5" marker-end="url(#arrow-green)"/>
+                                        <text x="375" y="140" fill="#10b981" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">Collected Electrons</text>
+
+                                        <!-- Current Terminals -->
+                                        <!-- Emitter Terminal -->
+                                        <line x1="150" y1="150" x2="80" y2="150" stroke="#f8fafc" stroke-width="2"/>
+                                        <line x1="80" y1="150" x2="80" y2="250" stroke="#f8fafc" stroke-width="2"/>
+                                        <text x="40" y="245" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">IE (Leaves)</text>
+                                        <path d="M 80 190 L 80 210" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+                                        <!-- Collector Terminal -->
+                                        <line x1="560" y1="150" x2="630" y2="150" stroke="#f8fafc" stroke-width="2"/>
+                                        <line x1="630" y1="150" x2="630" y2="250" stroke="#f8fafc" stroke-width="2"/>
+                                        <text x="640" y="245" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold">IC (Enters)</text>
+                                        <path d="M 630 210 L 630 190" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">NPN Transistor Physical Structure &amp; Carrier Flow</text>
+                                        <text x="20" y="50" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">EB is forward biased, injecting electrons from Emitter to Base. CB is reverse biased, sweeping electrons into Collector.</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.2: CB CONFIGURATION -->
+                            <div class="concept-block" id="cb-configuration">
+                                <h3 class="concept-title">2.2 Common Base (CB) Configuration</h3>
+                                <p>
+                                    In the **Common Base** configuration, the Base terminal is grounded and common to both the input (Emitter-Base) and output (Collector-Base) circuits.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Input Characteristics:</strong> Plot of Emitter current ($I_E$) vs. emitter-base voltage ($V_{EB}$) at a constant collector-base voltage ($V_{CB}$). Since the EB junction is forward-biased, it behaves like a forward-biased diode. A tiny increase in $V_{EB}$ leads to a large increase in $I_E$, which means the input dynamic resistance ($r_i$) is **very low** ($\approx 20\ \Omega$ to $100\ \Omega$). As $V_{CB}$ increases, the curves shift slightly to the left due to base-width modulation (Early Effect).</li>
+                                    <li><strong>Output Characteristics:</strong> Plot of Collector current ($I_C$) vs. collector-base voltage ($V_{CB}$) at a constant $I_E$. Once $V_{CB}$ is slightly positive, the curves are almost completely flat, showing that $I_C$ is nearly independent of $V_{CB}$ and depends entirely on the input current $I_E$. This results in an **extremely high output dynamic resistance** ($r_o \approx 1\ \text{M}\Omega$).</li>
+                                    <li><strong>Current Gain (\(\alpha\)):</strong> The current gain in CB mode is the ratio of collector current to emitter current. It is mathematically defined as:
+                                        $$\alpha_{\text{DC}} = \frac{I_C}{I_E}, \quad \alpha_{\text{AC}} = \left(\frac{\Delta I_C}{\Delta I_E}\right)_{V_{CB}=\text{constant}}$$
+                                        Because a small fraction of the injected carriers is lost in the base due to recombination, the collector current is always slightly less than the emitter current ($I_C < I_E$). Hence, the current gain **\(\alpha\) is always less than unity**, typically ranging between **0.95 and 0.99**.
+                                    </li>
+                                </ul>
+
+                                <!-- SVG CB CHARACTERISTICS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <pattern id="grid-cb" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-cb)"/>
+
+                                        <!-- Left Graph: Input Characteristics (IE vs VEB) -->
+                                        <g transform="translate(10, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="70" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">IE (mA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VEB (Volts)</text>
+
+                                            <!-- Curves (IE vs VEB for VCB = 0V and 10V) -->
+                                            <!-- VCB = 0V -->
+                                            <path d="M 70 260 L 160 260 Q 200 260 210 200 T 230 70" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="235" y="80" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="9">VCB = 0V</text>
+
+                                            <!-- VCB = 10V (Early effect: shifts left) -->
+                                            <path d="M 70 260 L 140 260 Q 180 260 190 200 T 210 70" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="170" y="85" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">VCB = 10V</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">CB Input Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Dynamic input resistance ri is very low</text>
+                                        </g>
+
+                                        <!-- Right Graph: Output Characteristics (IC vs VCB) -->
+                                        <g transform="translate(420, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="40" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">IC (mA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VCB (Volts)</text>
+
+                                            <!-- Active, Saturation zones -->
+                                            <rect x="40" y="60" width="30" height="200" fill="#3b82f6" fill-opacity="0.06"/>
+                                            <rect x="70" y="60" width="260" height="200" fill="#10b981" fill-opacity="0.04"/>
+
+                                            <!-- Curves for IE = 1, 2, 3, 4 mA -->
+                                            <!-- IE = 4mA -->
+                                            <path d="M 50 260 C 60 200, 68 85, 70 80 H 310" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="315" y="85" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">IE = 4 mA</text>
+
+                                            <!-- IE = 2mA -->
+                                            <path d="M 55 260 C 62 220, 68 165, 70 160 H 310" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="315" y="165" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">IE = 2 mA</text>
+
+                                            <!-- IE = 0 (Cut-off) -->
+                                            <line x1="60" y1="255" x2="310" y2="255" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="315" y="258" fill="#ef4444" font-family="'Inter', sans-serif" font-size="9">IE = 0 (Cut-off)</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">CB Output Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Extremely flat active region curves (ro is high)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.3: CE CONFIGURATION -->
+                            <div class="concept-block" id="ce-configuration">
+                                <h3 class="concept-title">2.3 Common Emitter (CE) Configuration</h3>
+                                <p>
+                                    In the **Common Emitter** configuration, the Emitter is common to both the input (Base-Emitter) and output (Collector-Emitter) circuits. This is the **most widely used configuration** in practical amplifiers.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Input Characteristics:</strong> Plot of Base current ($I_B$) vs. base-emitter voltage ($V_{BE}$) at a constant collector-emitter voltage ($V_{CE}$). The curve is similar to a forward-biased diode but requires a threshold voltage of $\approx 0.7\text{ V}$ for Silicon. Dynamic input resistance ($r_i$) is **moderate** ($\approx 1\ \text{k}\Omega$ to $2\ \text{k}\Omega$). Increasing $V_{CE}$ shifts the curve slightly to the right because the larger collector depletion region narrows the effective base width, reducing base recombination current.</li>
+                                    <li><strong>Output Characteristics:</strong> Plot of Collector current ($I_C$) vs. collector-emitter voltage ($V_{CE}$) at a constant $I_B$. The output resistance ($r_o$) is **moderately high** ($\approx 50\ \text{k}\Omega$), visible by the slight upward slope of the active region plateaus caused by base-width modulation (Early Effect).</li>
+                                    <li><strong>Current Gain (\(\beta\)):</strong> The current gain in CE mode is the ratio of collector current to base current. It is mathematically defined as:
+                                        $$\beta_{\text{DC}} = \frac{I_C}{I_B}, \quad \beta_{\text{AC}} = \left(\frac{\Delta I_C}{\Delta I_B}\right)_{V_{CE}=\text{constant}}$$
+                                        Since $I_B$ is very small, **\(\beta\) is extremely large**, typically ranging between **20 and 500**. This makes the CE configuration ideal for both current and voltage amplification.
+                                    </li>
+                                </ul>
+
+                                <!-- SVG CE CHARACTERISTICS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <pattern id="grid-ce" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-ce)"/>
+
+                                        <!-- Left Graph: CE Input Characteristics (IB vs VBE) -->
+                                        <g transform="translate(10, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="70" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">IB (µA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VBE (Volts)</text>
+
+                                            <!-- Silicon threshold around 0.6V - 0.7V -->
+                                            <!-- VCE = 1V -->
+                                            <path d="M 70 260 L 180 260 Q 220 260 230 200 T 250 70" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="255" y="80" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="9">VCE = 1V</text>
+
+                                            <!-- VCE = 10V (shifts right due to base narrowing) -->
+                                            <path d="M 70 260 L 200 260 Q 240 260 250 200 T 270 70" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="240" y="110" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">VCE = 10V</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">CE Input Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Moderate ri (~1 kΩ to 2 kΩ)</text>
+                                        </g>
+
+                                        <!-- Right Graph: CE Output Characteristics (IC vs VCE) -->
+                                        <g transform="translate(420, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="70" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">IC (mA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VCE (Volts)</text>
+
+                                            <!-- Saturation overlay -->
+                                            <rect x="70" y="60" width="30" height="200" fill="#3b82f6" fill-opacity="0.08"/>
+                                            <rect x="100" y="60" width="230" height="200" fill="#10b981" fill-opacity="0.04"/>
+
+                                            <!-- Curves (IC vs VCE for IB = 10, 20, 30, 40 uA) -->
+                                            <!-- IB = 40 uA -->
+                                            <path d="M 70 260 Q 95 100 110 85 H 310" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="312" y="90" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">IB = 40 µA</text>
+
+                                            <!-- IB = 20 uA -->
+                                            <path d="M 70 260 Q 95 170 110 155 H 310" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="312" y="160" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">IB = 20 µA</text>
+
+                                            <!-- IB = 0 (Cut-off) -->
+                                            <line x1="70" y1="255" x2="310" y2="255" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="312" y="258" fill="#ef4444" font-family="'Inter', sans-serif" font-size="9">IB = 0 (Cut-off)</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">CE Output Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Has a slight slope due to Early Effect</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- SVG 2: BIASING CONFIGURATIONS -->
+                            <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                <svg width="100%" height="280" viewBox="0 0 800 280" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <pattern id="grid-bias" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                        </pattern>
+                                        <marker id="arrow-bias" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                                        </marker>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="#0f172a"/>
+                                    <rect width="100%" height="100%" fill="url(#grid-bias)"/>
+
+                                    <!-- Panel 1: Common Base (CB) -->
+                                    <g transform="translate(30, 20)">
+                                        <rect width="210" height="200" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Common Base (CB)</text>
+                                        <!-- Transistor CB Symbol -->
+                                        <!-- Base (Vertical) -->
+                                        <line x1="105" y1="120" x2="105" y2="150" stroke="#3b82f6" stroke-width="4"/>
+                                        <line x1="90" y1="120" x2="120" y2="120" stroke="#3b82f6" stroke-width="4"/>
+                                        <!-- Emitter -->
+                                        <line x1="75" y1="90" x2="95" y2="110" stroke="#f8fafc" stroke-width="2"/>
+                                        <!-- Collector -->
+                                        <line x1="135" y1="90" x2="115" y2="110" stroke="#f8fafc" stroke-width="2"/>
+                                        <!-- Ground symbol for Base -->
+                                        <line x1="105" y1="150" x2="105" y2="170" stroke="#475569" stroke-width="2"/>
+                                        <line x1="95" y1="170" x2="115" y2="170" stroke="#475569" stroke-width="3"/>
+                                        <line x1="100" y1="175" x2="110" y2="175" stroke="#475569" stroke-width="2"/>
+                                        <!-- Labels -->
+                                        <text x="50" y="90" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">E</text>
+                                        <text x="150" y="90" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">C</text>
+                                        <text x="115" y="145" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">B</text>
+                                        <text x="65" y="190" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">Gain α &lt; 1</text>
+                                    </g>
+
+                                    <!-- Panel 2: Common Emitter (CE) -->
+                                    <g transform="translate(280, 20)">
+                                        <rect width="210" height="200" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Common Emitter (CE)</text>
+                                        <!-- Transistor CE Symbol -->
+                                        <!-- Base (Vertical) -->
+                                        <line x1="90" y1="120" x2="105" y2="120" stroke="#f59e0b" stroke-width="4"/>
+                                        <line x1="105" y1="105" x2="105" y2="135" stroke="#f59e0b" stroke-width="4"/>
+                                        <!-- Emitter -->
+                                        <line x1="105" y1="130" x2="125" y2="150" stroke="#f8fafc" stroke-width="2"/>
+                                        <!-- Collector -->
+                                        <line x1="105" y1="110" x2="125" y2="90" stroke="#f8fafc" stroke-width="2"/>
+                                        <!-- Ground symbol for Emitter -->
+                                        <line x1="125" y1="150" x2="125" y2="170" stroke="#475569" stroke-width="2"/>
+                                        <line x1="115" y1="170" x2="135" y2="170" stroke="#475569" stroke-width="3"/>
+                                        <line x1="120" y1="175" x2="130" y2="175" stroke="#475569" stroke-width="2"/>
+                                        <!-- Labels -->
+                                        <text x="75" y="125" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">B</text>
+                                        <text x="135" y="90" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">C</text>
+                                        <text x="135" y="150" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">E</text>
+                                        <text x="60" y="190" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">Gain β = 20-500</text>
+                                    </g>
+
+                                    <!-- Panel 3: Common Collector (CC) -->
+                                    <g transform="translate(530, 20)">
+                                        <rect width="210" height="200" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Common Collector (CC)</text>
+                                        <!-- Transistor CC Symbol -->
+                                        <!-- Base (Vertical) -->
+                                        <line x1="90" y1="120" x2="105" y2="120" stroke="#10b981" stroke-width="4"/>
+                                        <line x1="105" y1="105" x2="105" y2="135" stroke="#10b981" stroke-width="4"/>
+                                        <!-- Emitter -->
+                                        <line x1="105" y1="130" x2="125" y2="150" stroke="#f8fafc" stroke-width="2"/>
+                                        <!-- Collector -->
+                                        <line x1="105" y1="110" x2="125" y2="90" stroke="#f8fafc" stroke-width="2"/>
+                                        <!-- Ground symbol for Collector -->
+                                        <line x1="125" y1="90" x2="125" y2="70" stroke="#475569" stroke-width="2"/>
+                                        <line x1="115" y1="70" x2="135" y2="70" stroke="#475569" stroke-width="3"/>
+                                        <line x1="120" y1="65" x2="130" y2="65" stroke="#475569" stroke-width="2"/>
+                                        <!-- Labels -->
+                                        <text x="75" y="125" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">B</text>
+                                        <text x="135" y="95" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">C</text>
+                                        <text x="135" y="150" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="11">E</text>
+                                        <text x="60" y="190" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">Voltage Gain ≈ 1</text>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- CONCEPT 2.4: CC CONFIGURATION -->
+                            <div class="concept-block" id="cc-configuration">
+                                <h3 class="concept-title">2.4 Common Collector (CC) Configuration (Emitter Follower)</h3>
+                                <p>
+                                    In the **Common Collector** configuration, the Collector terminal is common to the input (Base-Collector) and output (Emitter-Collector) circuits.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>Input Characteristics:</strong> Plot of Base current ($I_B$) vs. collector-base voltage ($V_{BC}$) for different values of collector-emitter voltage ($V_{EC}$). The input impedance is **extremely high** ($\approx 500\ \text{k}\Omega$) because any increase in input voltage is opposed by the voltage drop across the emitter load resistor, limiting base current flow.</li>
+                                    <li><strong>Output Characteristics:</strong> Plot of Emitter current ($I_E$) vs. emitter-collector voltage ($V_{EC}$) for different values of $I_B$. The curves are highly similar to CE characteristics, but they represent emitter current $I_E$ as output instead of collector current $I_C$. Output resistance ($r_o$) is **extremely low** ($\approx 50\ \Omega$), which is ideal for driving heavy loads.</li>
+                                    <li><strong>Voltage Gain ($A_v$):</strong> **Slightly less than unity** ($A_v \approx 1$). The output voltage at the emitter track is in-phase and almost identical in amplitude to the input base voltage. For this reason, the configuration is widely known as the **Emitter Follower**.</li>
+                                    <li><strong>Current Gain (\(\gamma\)):</strong> The current gain in CC mode is the ratio of emitter current to base current. It is mathematically defined as:
+                                        $$\gamma_{\text{DC}} = \frac{I_E}{I_B}, \quad \gamma_{\text{AC}} = \left(\frac{\Delta I_E}{\Delta I_B}\right)_{V_{EC}=\text{constant}}$$
+                                        Since $I_E = I_B + I_C$, we can substitute $I_C = \beta I_B$, giving $I_E = (\beta + 1)I_B$. Thus, the current gain **\(\gamma\) is the highest among all BJT configurations**:
+                                        $$\gamma = \beta + 1 = \frac{1}{1 - \alpha}$$
+                                    </li>
+                                </ul>
+
+                                <!-- SVG CC CHARACTERISTICS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <pattern id="grid-cc" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-cc)"/>
+
+                                        <!-- Left Graph: CC Input Characteristics (IB vs VBC) -->
+                                        <g transform="translate(10, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="70" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">IB (µA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VBC (Volts)</text>
+
+                                            <!-- VEC = 2V -->
+                                            <path d="M 70 200 Q 150 180 200 120 T 260 70" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="265" y="80" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="9">VEC = 2V</text>
+
+                                            <!-- VEC = 6V -->
+                                            <path d="M 70 230 Q 180 210 230 150 T 290 90" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="295" y="100" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">VEC = 6V</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">CC Input Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Extremely high input impedance (ri is very high)</text>
+                                        </g>
+
+                                        <!-- Right Graph: CC Output Characteristics (IE vs VEC) -->
+                                        <g transform="translate(420, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="70" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">IE (mA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VEC (Volts)</text>
+
+                                            <rect x="70" y="60" width="30" height="200" fill="#3b82f6" fill-opacity="0.08"/>
+                                            <rect x="100" y="60" width="230" height="200" fill="#10b981" fill-opacity="0.04"/>
+
+                                            <!-- Curves (IE vs VEC for IB = 10, 20, 30, 40 uA) -->
+                                            <!-- IB = 40 uA -->
+                                            <path d="M 70 260 Q 95 90 110 75 H 310" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="312" y="80" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">IB = 40 µA</text>
+
+                                            <!-- IB = 20 uA -->
+                                            <path d="M 70 260 Q 95 160 110 145 H 310" fill="none" stroke="#10b981" stroke-width="2"/>
+                                            <text x="312" y="150" fill="#10b981" font-family="'Inter', sans-serif" font-size="9">IB = 20 µA</text>
+
+                                            <!-- IB = 0 (Cut-off) -->
+                                            <line x1="70" y1="255" x2="310" y2="255" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="312" y="258" fill="#ef4444" font-family="'Inter', sans-serif" font-size="9">IB = 0 (Cut-off)</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">CC Output Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Extremely low output resistance (ro is low)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.5: TRANSISTOR PARAMETERS -->
+                            <div class="concept-block" id="transistor-parameters">
+                                <h3 class="concept-title">2.5 Key Transistor Parameters</h3>
+                                <p>
+                                    When analyzing small AC signals, the transistor is treated as a dynamic active network. Key AC parameters are defined dynamically:
+                                </p>
+                                <ol class="styled-list">
+                                    <li><strong>Dynamic Input Resistance ($r_i$):</strong> The ratio of change in input voltage to the corresponding change in input current:
+                                        $$r_i = \left(\frac{\Delta V_{\text{in}}}{\Delta I_{\text{in}}}\right)_{V_{\text{out}}=\text{const}}$$
+                                    </li>
+                                    <li><strong>Dynamic Output Resistance ($r_o$):</strong> The ratio of change in output voltage to the change in output current:
+                                        $$r_o = \left(\frac{\Delta V_{\text{out}}}{\Delta I_{\text{out}}}\right)_{I_{\text{in}}=\text{const}}$$
+                                    </li>
+                                    <li><strong>Transconductance ($g_m$):</strong> In Common Emitter, it measures the output current variation relative to the input voltage variation:
+                                        $$g_m = \left(\frac{\Delta I_C}{\Delta V_{BE}}\right)_{V_{CE}=\text{const}} = \frac{I_{C,\text{DC}}}{V_T} \quad (\text{where } V_T \approx 26\text{ mV at room temp})$$
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <!-- CONCEPT 2.6: GAIN RELATIONSHIPS -->
+                            <div class="concept-block" id="gain-relationships">
+                                <h3 class="concept-title">2.6 Gain &amp; Leakage Relations</h3>
+                                <p>
+                                    The current gains ($\alpha, \beta, \gamma$) are mathematically linked through Kirchhoff's Current Law. Proving these relations is essential for TRB numerical problems:
+                                    $$\beta = \frac{\alpha}{1 - \alpha}, \quad \alpha = \frac{\beta}{1 + \beta}, \quad \gamma = \beta + 1 = \frac{1}{1 - \alpha}$$
+                                </p>
+                                <p>
+                                    Furthermore, transistors exhibit temperature-sensitive **leakage currents** (minority carrier thermal leakage currents):
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>$I_{CBO}$ (Collector-to-Base leakage with Emitter open):</strong> The reverse saturation leakage current of the reverse-biased collector-base junction. Very small (nanoamps for Silicon, microamps for Germanium).</li>
+                                    <li><strong>$I_{CEO}$ (Collector-to-Emitter leakage with Base open):</strong> The leakage current flowing when base current is zero. Because any base-bound leakage is magnified by the transistor's gain, it is much larger:
+                                        $$I_{CEO} = (\beta + 1)I_{CBO}$$
+                                    </li>
+                                </ul>
+
+                            </div>
+
+                            <!-- CONCEPT 2.7: COMPARISON MATRIX -->
+                            <div class="concept-block" id="comparison-matrix">
+                                <h3 class="concept-title">2.7 Configurations Comparison Matrix</h3>
+                                <p>
+                                    Below is the detailed comparative matrix differentiating the three basic transistor configurations:
+                                </p>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter / Feature</th>
+                                                <th>Common Base (CB)</th>
+                                                <th>Common Emitter (CE)</th>
+                                                <th>Common Collector (CC)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Input Resistance ($r_i$)</strong></td>
+                                                <td>Very Low ($\approx 20\ \Omega$ to $100\ \Omega$)</td>
+                                                <td>Low/Moderate ($\approx 1\ \text{k}\Omega$ to $2\ \text{k}\Omega$)</td>
+                                                <td>Very High ($\approx 500\ \text{k}\Omega$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Output Resistance ($r_o$)</strong></td>
+                                                <td>Extremely High ($\approx 1\ \text{M}\Omega$)</td>
+                                                <td>Moderately High ($\approx 50\ \text{k}\Omega$)</td>
+                                                <td>Very Low ($\approx 50\ \Omega$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Current Gain ($A_i$)</strong></td>
+                                                <td>Less than unity ($\alpha \approx 0.98$)</td>
+                                                <td>High ($\beta \approx 100$)</td>
+                                                <td>High ($\gamma = \beta+1 \approx 101$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Voltage Gain ($A_v$)</strong></td>
+                                                <td>High</td>
+                                                <td>High</td>
+                                                <td>Near Unity ($A_v \approx 1$)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Power Gain ($A_p$)</strong></td>
+                                                <td>Moderate</td>
+                                                <td>**Highest** (Peak performance)</td>
+                                                <td>Low</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Phase Shift (Input/Output)</strong></td>
+                                                <td>$0^\circ$ (In-phase)</td>
+                                                <td>$180^\circ$ (Phase Reversal)</td>
+                                                <td>$0^\circ$ (In-phase)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Primary Application</strong></td>
+                                                <td>High-frequency amplification</td>
+                                                <td>Audio/General voltage amplification</td>
+                                                <td>Impedance matching (Emitter Follower)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                The following table summarizes the key mathematical relationships for NPN transistors, critical for scoring high marks in the TRB numerical sections.
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Transistor Current Equation</td>
+                                            <td class="formula-cell"><span class="formula">\(I_E = I_B + I_C\)</span></td>
+                                            <td>Fundamental current balance based on Kirchhoff's current conservation.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Common Base Current Gain</td>
+                                            <td class="formula-cell"><span class="formula">\(\alpha = \frac{I_C}{I_E}\)</span></td>
+                                            <td>Current amplification factor in CB configuration (\(\alpha &lt; 1\)).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Common Emitter Current Gain</td>
+                                            <td class="formula-cell"><span class="formula">\(\beta = \frac{I_C}{I_B}\)</span></td>
+                                            <td>Current amplification factor in CE configuration (\(\beta \gg 1\)).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Common Collector Current Gain</td>
+                                            <td class="formula-cell"><span class="formula">\(\gamma = \frac{I_E}{I_B} = \beta + 1\)</span></td>
+                                            <td>Current amplification factor in CC configuration.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Relationship: \(\beta\) in terms of \(\alpha\)</td>
+                                            <td class="formula-cell"><span class="formula">\(\beta = \frac{\alpha}{1 - \alpha}\)</span></td>
+                                            <td>Converts CB current gain to CE current gain. Shows \(\beta \to \infty\) as \(\alpha \to 1\).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Relationship: \(\alpha\) in terms of \(\beta\)</td>
+                                            <td class="formula-cell"><span class="formula">\(\alpha = \frac{\beta}{1 + \beta}\)</span></td>
+                                            <td>Converts CE current gain to CB current gain.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Leakage Current Relationship</td>
+                                            <td class="formula-cell"><span class="formula">\(I_{CEO} = (\beta + 1)I_{CBO}\)</span></td>
+                                            <td>Relates collector-to-emitter leakage (base open) to collector-to-base leakage (emitter open).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Total Collector Current</td>
+                                            <td class="formula-cell"><span class="formula">\(I_C = \beta I_B + (\beta + 1)I_{CBO}\)</span></td>
+                                            <td>Total collector current taking reverse leakage currents into account.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- DERIVATION 4.1 -->
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">4.1 Derivation of Current Gain Relationships (\(\alpha\), \(\beta\), \(\gamma\))</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Goal:</strong> Mathematically establish the equations relating current gains $\alpha$, $\beta$, and $\gamma$.</p>
+                                    <p><strong>Proof:</strong></p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Start with current conservation</span>
+                                        <p>The total current equation of a BJT is:</p>
+                                        $$I_E = I_B + I_C$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Divide by $I_C$</span>
+                                        <p>Dividing both sides of the current equation by $I_C$ yields:</p>
+                                        $$\frac{I_E}{I_C} = \frac{I_B}{I_C} + 1$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Substitute the gains definitions</span>
+                                        <p>Recall the definitions: $\alpha = I_C/I_E \implies \frac{I_E}{I_C} = \frac{1}{\alpha}$, and $\beta = I_C/I_B \implies \frac{I_B}{I_C} = \frac{1}{\beta}$. Substitute these ratios back:</p>
+                                        $$\frac{1}{\alpha} = \frac{1}{\beta} + 1$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Solve for \(\beta\)</span>
+                                        <p>Rearrange the equation to isolate $\beta$:</p>
+                                        $$\frac{1}{\beta} = \frac{1}{\alpha} - 1 = \frac{1 - \alpha}{\alpha} \implies \beta = \frac{\alpha}{1 - \alpha}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5: Solve for \(\alpha\)</span>
+                                        <p>Similarly, starting from $\frac{1}{\alpha} = \frac{1 + \beta}{\beta}$:</p>
+                                        $$\alpha = \frac{\beta}{1 + \beta}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 6: Incorporate \(\gamma\)</span>
+                                        <p>By definition, $\gamma = I_E/I_B$. Dividing the fundamental equation $I_E = I_B + I_C$ by $I_B$:</p>
+                                        $$\frac{I_E}{I_B} = 1 + \frac{I_C}{I_B} \implies \gamma = 1 + \beta$$
+                                        Substituting $\beta = \frac{\alpha}{1-\alpha}$ into this:
+                                        $$\gamma = 1 + \frac{\alpha}{1-\alpha} = \frac{1-\alpha+\alpha}{1-\alpha} = \frac{1}{1-\alpha}$$
+                                    </div>
+                                    <p><strong>Hence Proved.</strong> These relations allow effortless switching between configurations.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.2 -->
+                            <div class="derivation-box" style="margin-top: 30px;">
+                                <h4 class="derivation-title">4.2 Derivation of Leakage Current Relationship (\(I_{CEO}\) vs. \(I_{CBO}\))</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Goal:</strong> Mathematically derive why collector leakage current with base open ($I_{CEO}$) is $(\beta+1)$ times larger than leakage with emitter open ($I_{CBO}$).</p>
+                                    <p><strong>Proof:</strong></p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Express total collector current including leakage</span>
+                                        <p>In a Common Base configuration, the total collector current $I_C$ consists of the injected fraction $\alpha I_E$ plus the reverse saturation leakage current $I_{CBO}$:</p>
+                                        $$I_C = \alpha I_E + I_{CBO}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Substitute $I_E = I_B + I_C$</span>
+                                        <p>Since the emitter current is the sum of base and collector currents, substitute this relation:</p>
+                                        $$I_C = \alpha (I_B + I_C) + I_{CBO}$$
+                                        $$I_C = \alpha I_B + \alpha I_C + I_{CBO}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Isolate $I_C$</span>
+                                        <p>Move the $\alpha I_C$ term to the left-hand side and group:</p>
+                                        $$I_C(1 - \alpha) = \alpha I_B + I_{CBO}$$
+                                        Dividing through by $(1 - \alpha)$:
+                                        $$I_C = \left(\frac{\alpha}{1 - \alpha}\right)I_B + \left(\frac{1}{1 - \alpha}\right)I_{CBO}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Substitute $\beta$ and $(\beta + 1)$</span>
+                                        <p>Recognize that $\frac{\alpha}{1-\alpha} = \beta$ and $\frac{1}{1-\alpha} = \beta + 1$. Substitute these into the equation:</p>
+                                        $$I_C = \beta I_B + (\beta + 1)I_{CBO}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5: Apply Open Base Condition ($I_B = 0$)</span>
+                                        <p>By definition, $I_{CEO}$ is the collector current when the base terminal is left open, which means $I_B = 0$. Setting $I_B = 0$ in our equation:</p>
+                                        $$I_C \Big|_{I_B=0} = I_{CEO} = (\beta + 1)I_{CBO}$$
+                                    </div>
+                                    <p><strong>Hence Proved.</strong> Because of BJT amplification, a tiny leakage flowing into the base gets multiplied by BJT gain, creating a much larger collector-to-emitter leakage current.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- EXAMPLE 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        In an NPN transistor, the Emitter current is measured to be $10 \text{ mA}$ and the Collector current is $9.8 \text{ mA}$. Calculate the base current $I_B$, and the BJT current gain factors $\alpha$ and $\beta$.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>Emitter Current: $I_E = 10 \text{ mA}$</li>
+                                        <li>Collector Current: $I_C = 9.8 \text{ mA}$</li>
+                                    </ul>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Calculate the Base current $I_B$ using the fundamental current balance:</p>
+                                        $$I_E = I_B + I_C \implies I_B = I_E - I_C$$
+                                        $$I_B = 10 \text{ mA} - 9.8 \text{ mA} = 0.2 \text{ mA} = 200 \text{ }\mu\text{A}$$
+                                        <p>Step 2: Calculate the Common Base current gain $\alpha$:</p>
+                                        $$\alpha = \frac{I_C}{I_E} = \frac{9.8 \text{ mA}}{10 \text{ mA}} = 0.98$$
+                                        <p>Step 3: Calculate the Common Emitter current gain $\beta$:</p>
+                                        $$\beta = \frac{I_C}{I_B} = \frac{9.8 \text{ mA}}{0.2 \text{ mA}} = 49$$
+                                        <p>*(Alternatively, verify using the conversion formula)*:</p>
+                                        $$\beta = \frac{\alpha}{1 - \alpha} = \frac{0.98}{1 - 0.98} = \frac{0.98}{0.02} = 49$$
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The Base current is <strong>$200\ \mu\text{A}$</strong>, the gain $\alpha$ is <strong>$0.98$</strong>, and the gain $\beta$ is <strong>$49$</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        A Silicon NPN transistor operates in CE configuration with $\beta = 100$. The reverse collector-base leakage current ($I_{CBO}$) is $4 \text{ }\mu\text{A}$. Find:
+                                    </p>
+                                    <ol class="styled-list">
+                                        <li>The collector-emitter leakage current ($I_{CEO}$).</li>
+                                        <li>The total collector current ($I_C$) when the base current is biased at $60 \text{ }\mu\text{A}$.</li>
+                                    </ol>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>Current gain: $\beta = 100$</li>
+                                        <li>CB leakage current: $I_{CBO} = 4 \text{ }\mu\text{A}$</li>
+                                        <li>Base current: $I_B = 60 \text{ }\mu\text{A}$</li>
+                                    </ul>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Calculate the Collector-to-Emitter leakage current ($I_{CEO}$):</p>
+                                        $$I_{CEO} = (\beta + 1)I_{CBO}$$
+                                        $$I_{CEO} = (100 + 1) \times 4 \text{ }\mu\text{A} = 101 \times 4 \text{ }\mu\text{A} = 404 \text{ }\mu\text{A} = 0.404 \text{ mA}$$
+                                        <p>Step 2: Calculate the total Collector current ($I_C$) including the leakage component:</p>
+                                        $$I_C = \beta I_B + I_{CEO}$$
+                                        $$I_C = (100 \times 60 \text{ }\mu\text{A}) + 404 \text{ }\mu\text{A}$$
+                                        $$I_C = 6000 \text{ }\mu\text{A} + 404 \text{ }\mu\text{A} = 6404 \text{ }\mu\text{A} = 6.404 \text{ mA}$$
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The leakage current $I_{CEO}$ is <strong>$0.404\ \text{mA}$</strong>, and the total Collector current $I_C$ is <strong>$6.404\ \text{mA}$</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 3 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        An NPN transistor in a Common Emitter circuit is biased using a base resistor $R_B = 100 \text{ k}\Omega$, collector load resistor $R_C = 1 \text{ k}\Omega$, collector supply voltage $V_{CC} = 12 \text{ V}$, and base supply voltage $V_{BB} = 5 \text{ V}$. The transistor current gain $\beta = 120$. Assuming the transistor is made of Silicon with $V_{BE} = 0.7 \text{ V}$ in active mode, calculate the operating point coordinates ($I_C, V_{CE}$) and determine whether the transistor is in the **Active region** or in **Saturation**.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>Supply Voltages: $V_{CC} = 12 \text{ V}, \ V_{BB} = 5 \text{ V}$</li>
+                                        <li>Resistors: $R_B = 100 \text{ k}\Omega = 100 \times 10^3\ \Omega, \ R_C = 1 \text{ k}\Omega = 1000\ \Omega$</li>
+                                        <li>BJT parameters: $\beta = 120, \ V_{BE} = 0.7 \text{ V}$</li>
+                                    </ul>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Calculate the input base current ($I_B$) using Kirchhoff's Voltage Law (KVL) on the input loop:</p>
+                                        $$V_{BB} - I_B R_B - V_{BE} = 0 \implies I_B = \frac{V_{BB} - V_{BE}}{R_B}$$
+                                        $$I_B = \frac{5 \text{ V} - 0.7 \text{ V}}{100 \text{ k}\Omega} = \frac{4.3 \text{ V}}{100 \text{ k}\Omega} = 43 \text{ }\mu\text{A} = 0.043 \text{ mA}$$
+                                        <p>Step 2: Assuming Active region operation, calculate the Collector current ($I_C$):</p>
+                                        $$I_C = \beta I_B = 120 \times 0.043 \text{ mA} = 5.16 \text{ mA}$$
+                                        <p>Step 3: Calculate the collector-emitter voltage ($V_{CE}$) using KVL on the output collector loop:</p>
+                                        $$V_{CC} - I_C R_C - V_{CE} = 0 \implies V_{CE} = V_{CC} - I_C R_C$$
+                                        $$V_{CE} = 12 \text{ V} - (5.16 \text{ mA} \times 1 \text{ k}\Omega)$$
+                                        $$V_{CE} = 12 \text{ V} - 5.16 \text{ V} = 6.84 \text{ V}$$
+                                        <p>Step 4: Check the operational state of the transistor. For Silicon in active mode, the CB junction is reverse biased as long as $V_{CE} > V_{CE,\text{sat}}$ (where $V_{CE,\text{sat}} \approx 0.2 \text{ V}$). Here:</p>
+                                        $$V_{CE} = 6.84 \text{ V} \gg 0.2 \text{ V}$$
+                                        <p>This confirms that the transistor is safely biased in the **Active region**.</p>
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The operating point coordinates are <strong>$I_C = 5.16\ \text{mA}, V_{CE} = 6.84\ \text{V}$</strong>, and the transistor is in the **Active region**.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                BJTs are versatile components that form the backbone of both analog circuits and digital logic systems:
+                            </p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">📢</div>
+                                    <h4>CE Audio Amplifiers</h4>
+                                    <p>The Common Emitter configuration features high voltage gain and high current gain, yielding the highest overall power gain. This makes it ideal for audio preamplifiers and power amplifier stages.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🎚️</div>
+                                    <h4>Impedance Buffers (CC)</h4>
+                                    <p>The Common Collector (Emitter Follower) acts as an impedance bridge. Featuring high input resistance and low output resistance, it couples high-impedance signal sources to low-impedance transducers (like speakers) without signal loading.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚡</div>
+                                    <h4>Electronic Switching</h4>
+                                    <p>By forcing the transistor to jump between Cut-off ($I_B=0$, fully OFF) and Saturation ($I_B \gg I_{C}/\beta$, fully ON), BJTs act as high-speed electronic switches for driving relays, LEDs, and solenoid coils.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Digital Logic Gates</h4>
+                                    <p>Combinations of BJTs operating as switches are used to construct NAND, NOR, and NOT logic gates (in Transistor-Transistor Logic - TTL circuits) that form the fundamental building blocks of digital microprocessors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary &amp; Mnemonics
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>NPN structure:</strong> Emitter is heavily doped, Base is extremely thin and lightly doped, Collector is largest to dissipate heat.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Active Bias:</strong> EB junction forward biased, CB junction reverse biased.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Current equation:</strong> $I_E = I_B + I_C$ holds true under all configurations.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Current Gains:</strong> $\alpha$ (CB) is $<1$, $\beta$ (CE) is very high (20-500), $\gamma$ (CC) is highest ($\beta+1$).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>CE Phase:</strong> CE is the only configuration that introduces a $180^\circ$ phase shift between input and output voltages.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Leakage:</strong> $I_{CEO}$ is base open leakage, much larger than $I_{CBO}$ (emitter open leakage): $I_{CEO} = (\beta+1)I_{CBO}$.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips &amp; Mnemonics</h4>
+                                </div>
+                                <p>
+                                    <strong>Mnemonic: E.B.C. Sizing Rule</strong><br>
+                                    Think of the regions in terms of their physical characteristics:
+                                    **E**mitter **B**ecomes **C**arrier-injector (**Heavy Doping**), **B**ase is a **B**ridge (**Thin &amp; Light**), **C**ollector is a **C**ontainer (**Largest Physical Volume**).
+                                </p>
+                                <p>
+                                    <strong>Quick Trick (Formula Relations):</strong><br>
+                                    Always remember that the denominator contains $(1-\alpha)$ when calculating $\beta$. Because $\alpha$ is near 1, $1-\alpha$ is a very small decimal, making $\beta$ extremely large!
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the collector region physically larger than the emitter region?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-1">
+                                        <p>
+                                            During transistor operation in the active region, the Collector-Base junction is reverse-biased. The high reverse-bias voltage across this junction, combined with the large collector current flowing through it, results in significant electric power dissipation in the form of heat ($P = V_{CB} \times I_C$).
+                                        </p>
+                                        <p>
+                                            If the collector region were small, this concentrated heat would quickly raise the temperature, potentially causing thermal runaway and physically melting the semiconductor junctions. To prevent this, the collector region is made physically larger to increase its surface area, enabling effective heat dissipation.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the CE configuration preferred over CB for general amplification?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-2">
+                                        <p>
+                                            The CE configuration is widely preferred because it provides the **highest overall power gain** among the three configurations.
+                                        </p>
+                                        <ul class="styled-list">
+                                            <li>In Common Base (CB), current gain $\alpha < 1$, meaning it provides no current amplification, though it has high voltage gain.</li>
+                                            <li>In Common Collector (CC), voltage gain $A_v \approx 1$, meaning it provides no voltage amplification, though it has high current gain.</li>
+                                            <li>In Common Emitter (CE), the circuit yields **both high current gain ($\beta$) and high voltage gain ($A_v$)**, resulting in an exceptionally large power gain ($A_p = A_i \times A_v$).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What physically causes the 180-degree phase shift in a CE amplifier?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-3">
+                                        <p>
+                                            The phase shift in the CE amplifier is a direct consequence of KVL on the collector output loop:
+                                            $$V_{CE} = V_{CC} - I_C R_C$$
+                                        </p>
+                                        <p>
+                                            When the input voltage $V_{\text{in}}$ (applied at the base-emitter) increases, it forward-biases the EB junction further, causing a large increase in base current $I_B$. Due to transistor action, this results in a amplified increase in collector current $I_C$ ($I_C = \beta I_B$).
+                                        </p>
+                                        <p>
+                                            As $I_C$ increases, the voltage drop across the load resistor ($I_C R_C$) increases dramatically. Subtracting this larger drop from the constant supply voltage $V_{CC}$ causes the output voltage $V_{CE}$ to drop. Conversely, a decrease in input voltage causes $I_C$ to fall, increasing the output $V_{CE}$. This inverse relationship produces a $180^\circ$ phase shift.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does temperature increase cause collector current instability?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-4">
+                                        <p>
+                                            The collector current is given by $I_C = \beta I_B + (\beta+1)I_{CBO}$. The reverse leakage current $I_{CBO}$ is a thermal current caused by minority charge carriers.
+                                        </p>
+                                        <p>
+                                            Minority carriers are generated by thermal excitation. As temperature rises, covalent bonds break, and **$I_{CBO}$ doubles for every $10^\circ\text{C}$ rise in temperature**. Because this leakage is multiplied by $(\beta+1)$ in CE circuits, even a small increase in temperature dramatically increases $I_C$. This increase in $I_C$ heats the junction further, generating more carriers, potentially leading to a destructive cycle called **thermal runaway**.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems &amp; MCQs
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Practice Exam Questions</h3>
+                                        <p>Test your knowledge with five high-probability, PG-TRB level multiple-choice questions designed to mirror actual exam formats.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Detailed</strong> Answers</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A common-emitter amplifier has \(h_{fe} = 100\), \(I_C = 2\) mA, and \(R_C = 5\) kΩ. Estimate its voltage gain at room temperature.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(g_m = I_C/V_T = 2\times10^{-3}/0.026 \approx 76.9\) mS. \(A_V \approx -g_m R_C = -(0.0769)(5000) \approx -385\). The 180° inversion is signalled by the minus sign.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Why does the CE configuration give the highest power gain of the three BJT configurations, and why is the CB stage preferred at high frequencies?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>CE offers high voltage and current gain simultaneously → highest power gain. CB has current gain \(\approx 1\) but no Miller effect (base is grounded), so \(f_T\) is high and input impedance is low, making it suitable for RF amplifiers.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For a silicon NPN transistor with \(\beta = 50\) and \(I_B = 40\,\mu\)A, find \(I_C\), \(I_E\), and confirm the device is active if \(V_{CE} = 5\) V.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(I_C = \beta I_B = 50 \times 40\,\mu\text{A} = 2\) mA. \(I_E = I_C + I_B = 2.04\) mA. With \(V_{BE} \approx 0.7\) V and collector reverse-biased (\(V_{CE} = 5\) V \(> V_{BE}\)), the transistor is in the active region.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Compare the three BJT configurations (CE, CB, CC) for input impedance, output impedance, and phase shift.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>CE: \(Z_{in}\) medium, \(Z_{out}\) medium, 180° shift. CB: \(Z_{in}\) low, \(Z_{out}\) high, 0° shift. CC (emitter follower): \(Z_{in}\) high, \(Z_{out}\) low, 0° shift — used as a buffer for impedance matching.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>BJT: current-controlled device (IC = beta IB)</li>
+                                        <li>Three regions: active (amplification), saturation (switch ON), cutoff (switch OFF)</li>
+                                        <li>For NPN: collector most positive, emitter most negative</li>
+                                        <li>beta (current gain) typically 50-300</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Transistor as amplifier (active region)</li>
+                                        <li>TRB 2020: Transistor as switch (saturation/cutoff)</li>
+                                        <li>TRB 2018: Biasing circuits</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Active for amplification, saturation/cutoff for switching</h4>
+                                    <p>Amplifier = always in active region. Digital switch = toggles between saturation and cutoff</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Ic = beta Ib</h4>
+                                    <p>Collector current is beta times base current - this is the basic amplification relation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$I_C = \beta I_B$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$I_E = I_C + I_B$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="diodes.html" class="related-topic-card">
+                                <span class="related-icon">▶|</span>
+                                <span class="related-title">Diodes</span>
+                            </a>
+                            <a href="rectifiers.html" class="related-topic-card">
+                                <span class="related-icon">〜→</span>
+                                <span class="related-title">Rectifiers</span>
+                            </a>
+                            <a href="amplifiers.html" class="related-topic-card">
+                                <span class="related-icon">📢</span>
+                                <span class="related-title">Amplifiers</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="diodes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                                <a href="transistors.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                                <a href="fet.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                                <a href="amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                                <a href="logic-gates.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                                <a href="digital-circuits.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

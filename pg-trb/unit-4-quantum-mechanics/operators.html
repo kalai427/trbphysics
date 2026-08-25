@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Operators in Quantum Mechanics for PG TRB Physics — Hermitian operators, commutators, eigenstates, expectation values, uncertainty principle, and the operator postulates of QM.">
+    <meta name="keywords" content="Operators quantum mechanics, Hermitian operator, commutator, uncertainty principle, eigenvalue, TRB Physics, expectation value">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Operators in Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/operators.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Operators in QM</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-operators.svg" alt="Operators in Quantum Mechanics — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 22 min read</span>
+                        </div>
+                        <h1 class="topic-title">Operators in Quantum Mechanics</h1>
+                        <p class="topic-intro">
+                            In quantum mechanics every observable — position, momentum, energy, angular momentum — is represented by a linear Hermitian operator acting on the Hilbert space of wave functions. The postulates linking operators to measurable quantities, commutators to uncertainty, and eigenstates to definite-outcome measurements form the mathematical backbone of the entire theory.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Conceptual</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Postulates</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Hermitian Operators</a></li>
+                                    <li><a href="#concept-2">2.2 Commutators</a></li>
+                                    <li><a href="#concept-3">2.3 Uncertainty Principle (Generalised)</a></li>
+                                    <li><a href="#concept-4">2.4 Expectation Values &amp; Ehrenfest's Theorem</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Proof: Hermitian ↔ Real Eigenvalues</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Definition &amp; Postulates</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Postulates of QM (Operator form)</div>
+                                <p class="definition-text">
+                                    (1) <strong>State:</strong> A quantum state is a normalised vector $|\psi\rangle$ in a Hilbert space (or a wave function $\psi(x)$).<br>
+                                    (2) <strong>Observables:</strong> Each physical observable $A$ is represented by a linear Hermitian operator $\hat{A}$ with $\hat{A}^\dagger = \hat{A}$.<br>
+                                    (3) <strong>Measurement:</strong> Only eigenvalues $a$ of $\hat{A}$ (satisfying $\hat{A}|\phi_a\rangle = a|\phi_a\rangle$) can be observed.<br>
+                                    (4) <strong>Probability:</strong> Probability of measuring $a$ in state $|\psi\rangle$ is $|\langle\phi_a|\psi\rangle|^2$.<br>
+                                    (5) <strong>Expectation value:</strong> $\langle A\rangle = \langle\psi|\hat{A}|\psi\rangle$.
+                                </p>
+                            </div>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Canonical quantisation rule:</strong> Replace classical variables with operators:
+                                    $x \to \hat{x}$ (multiply by $x$), $p_x \to \hat{p}_x = -i\hbar\partial/\partial x$, $E \to \hat{H} = i\hbar\partial/\partial t$.
+                                    Classical Hamiltonian $H = p^2/2m + V \to \hat{H} = -(\hbar^2/2m)\nabla^2 + V(\hat{x})$.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Hermitian Operators</h3>
+                                <p>An operator $\hat{A}$ is Hermitian (self-adjoint) if $\hat{A}^\dagger = \hat{A}$, i.e.,</p>
+                                $$\langle\psi|\hat{A}|\phi\rangle = \langle\phi|\hat{A}|\psi\rangle^* \quad\text{for all }|\psi\rangle, |\phi\rangle$$
+                                <p>In position space: $\int\psi^*(x)\hat{A}\phi(x)\,dx = \left[\int\phi^*(x)\hat{A}\psi(x)\,dx\right]^*$</p>
+                                <p><strong>Key properties:</strong></p>
+                                <ul class="styled-list">
+                                    <li>Eigenvalues of Hermitian operators are always real (measurable quantities must be real)</li>
+                                    <li>Eigenvectors corresponding to different eigenvalues are orthogonal: $\langle\phi_a|\phi_{a'}\rangle = 0$ if $a\neq a'$</li>
+                                    <li>Eigenvectors form a complete orthonormal basis: $\sum_n|\phi_n\rangle\langle\phi_n| = \hat{I}$</li>
+                                    <li>$\hat{x}$, $\hat{p}$, $\hat{H}$, $\hat{L}^2$, $\hat{L}_z$ are all Hermitian</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Commutators</h3>
+                                <p>The <strong>commutator</strong> of two operators is $[\hat{A},\hat{B}] = \hat{A}\hat{B} - \hat{B}\hat{A}$.</p>
+                                <p><strong>Canonical commutation relation:</strong>
+                                $$[\hat{x},\hat{p}] = i\hbar$$
+                                This is the heart of quantum mechanics — it encodes the uncertainty principle.</p>
+                                <p><strong>Important commutators:</strong></p>
+                                <ul class="styled-list">
+                                    <li>$[\hat{x},\hat{p}] = i\hbar$; $[\hat{x},\hat{p}^2] = 2i\hbar\hat{p}$; $[\hat{x}^2,\hat{p}] = 2i\hbar\hat{x}$</li>
+                                    <li>$[\hat{L}_x,\hat{L}_y] = i\hbar\hat{L}_z$; $[\hat{L}_y,\hat{L}_z] = i\hbar\hat{L}_x$; $[\hat{L}_z,\hat{L}_x] = i\hbar\hat{L}_y$</li>
+                                    <li>$[\hat{L}^2,\hat{L}_i] = 0$ for $i = x,y,z$ — so $L^2$ and $L_z$ have simultaneous eigenstates $Y_l^m$</li>
+                                    <li>$[\hat{H},\hat{L}^2] = [\hat{H},\hat{L}_z] = 0$ (for central potentials) — energy and AM conserved together</li>
+                                    <li>$[\hat{a},\hat{a}^\dagger] = 1$ (QHO ladder operators)</li>
+                                </ul>
+                                <p><strong>Compatible observables:</strong> $[\hat{A},\hat{B}] = 0$ implies simultaneous eigenstates exist and both can be measured with zero uncertainty at the same time.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Generalised Uncertainty Principle</h3>
+                                <p>For any two Hermitian operators $\hat{A}$ and $\hat{B}$:
+                                $$\Delta A\cdot\Delta B \geq \frac{1}{2}\left|\langle[\hat{A},\hat{B}]\rangle\right|$$
+                                where $\Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}$ is the standard deviation.</p>
+                                <p>Applying to $\hat{x}$ and $\hat{p}$ with $[\hat{x},\hat{p}]=i\hbar$:
+                                $$\boxed{\Delta x\cdot\Delta p \geq \frac{\hbar}{2}}$$
+                                </p>
+                                <p>For energy-time:
+                                $$\Delta E\cdot\Delta t \geq \frac{\hbar}{2}$$
+                                (This is different — $\hat{t}$ is not an operator in standard QM; $\Delta t$ is the lifetime of a state.)
+                                </p>
+                                <p><strong>Angular momentum:</strong> $[\hat{L}_x,\hat{L}_y]=i\hbar\hat{L}_z$ gives $\Delta L_x\cdot\Delta L_y \geq \frac{\hbar}{2}|\langle L_z\rangle|$. For $m_l\neq0$ states, $L_x$ and $L_y$ cannot both be zero.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Expectation Values &amp; Ehrenfest's Theorem</h3>
+                                <p><strong>Time evolution of expectation value:</strong>
+                                $$\frac{d\langle A\rangle}{dt} = \frac{1}{i\hbar}\langle[\hat{A},\hat{H}]\rangle + \left\langle\frac{\partial\hat{A}}{\partial t}\right\rangle$$
+                                For time-independent $\hat{A}$: $d\langle A\rangle/dt = (1/i\hbar)\langle[\hat{A},\hat{H}]\rangle$.</p>
+                                <p><strong>Ehrenfest's theorem:</strong>
+                                $$\frac{d\langle x\rangle}{dt} = \frac{\langle p\rangle}{m}, \qquad \frac{d\langle p\rangle}{dt} = -\left\langle\frac{\partial V}{\partial x}\right\rangle \approx -\frac{\partial V}{\partial\langle x\rangle}$$
+                                The expectation values follow classical equations of motion (Newton's 2nd law for expectation values). This bridges QM and classical physics.</p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Conserved quantities:</strong> If $[\hat{A},\hat{H}] = 0$ and $\hat{A}$ has no explicit time dependence, then $d\langle A\rangle/dt = 0$ — quantum conservation law. Example: $[\hat{L}^2,\hat{H}] = 0$ for a central potential → angular momentum is conserved.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Canonical commutator</td><td class="formula-cell"><span class="formula">$[\hat{x},\hat{p}] = i\hbar$</span></td><td>Foundation of QM; replaces Poisson bracket</td></tr>
+                                        <tr><td>2</td><td>Position operator</td><td class="formula-cell"><span class="formula">$\hat{x}\psi = x\psi$</span></td><td>Multiply by $x$</td></tr>
+                                        <tr><td>3</td><td>Momentum operator</td><td class="formula-cell"><span class="formula">$\hat{p} = -i\hbar\partial/\partial x$</span></td><td>In position representation</td></tr>
+                                        <tr><td>4</td><td>Hamiltonian operator</td><td class="formula-cell"><span class="formula">$\hat{H} = -\hbar^2\nabla^2/2m + V$</span></td><td>Replaces $p^2/2m + V$</td></tr>
+                                        <tr><td>5</td><td>Hermitian condition</td><td class="formula-cell"><span class="formula">$\langle\psi|\hat{A}\phi\rangle = \langle\hat{A}\psi|\phi\rangle$</span></td><td>$\hat{A}^\dagger = \hat{A}$</td></tr>
+                                        <tr><td>6</td><td>Generalised uncertainty</td><td class="formula-cell"><span class="formula">$\Delta A\cdot\Delta B \geq \frac{1}{2}|\langle[\hat{A},\hat{B}]\rangle|$</span></td><td>Robertson uncertainty relation</td></tr>
+                                        <tr><td>7</td><td>HUP (position-momentum)</td><td class="formula-cell"><span class="formula">$\Delta x\cdot\Delta p \geq \hbar/2$</span></td><td>From $[\hat{x},\hat{p}]=i\hbar$</td></tr>
+                                        <tr><td>8</td><td>AM commutators</td><td class="formula-cell"><span class="formula">$[\hat{L}_i,\hat{L}_j] = i\hbar\epsilon_{ijk}\hat{L}_k$</span></td><td>$\epsilon_{ijk}$: Levi-Civita symbol</td></tr>
+                                        <tr><td>9</td><td>Ehrenfest (force)</td><td class="formula-cell"><span class="formula">$d\langle p\rangle/dt = -\langle\partial V/\partial x\rangle$</span></td><td>QM analogue of Newton's 2nd law</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>TRB Trap — Heisenberg form:</strong> The original Heisenberg form is $\Delta x\cdot\Delta p \geq \hbar$ (using $\sigma = \text{full width}$), while the Robertson form is $\Delta x\cdot\Delta p \geq \hbar/2$ (using $\sigma = \text{standard deviation}$). In TRB exams, "minimum uncertainty" usually refers to $\hbar/2$ (Robertson / standard deviation form). Check which convention the question uses.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Proof: Hermitian Operators Have Real Eigenvalues</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Theorem: If $\hat{A}^\dagger = \hat{A}$, then all eigenvalues $a$ are real.</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — Start from the eigenvalue equation:</span>
+                                        <p>$\hat{A}|\phi\rangle = a|\phi\rangle$, where $|\phi\rangle \neq 0$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Take inner product with $|\phi\rangle$:</span>
+                                        <div class="equation">$$\langle\phi|\hat{A}|\phi\rangle = a\langle\phi|\phi\rangle = a\|\phi\|^2$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Complex conjugate:</span>
+                                        <div class="equation">$$\langle\phi|\hat{A}|\phi\rangle^* = a^*\|\phi\|^2$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4 — Use Hermitian condition $\hat{A}^\dagger = \hat{A}$:</span>
+                                        <div class="equation">$$\langle\phi|\hat{A}|\phi\rangle^* = \langle\phi|\hat{A}^\dagger|\phi\rangle = \langle\phi|\hat{A}|\phi\rangle$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5 — Conclude:</span>
+                                        <div class="equation">$$a^*\|\phi\|^2 = a\|\phi\|^2 \implies \boxed{a^* = a} \implies a\text{ is real}$$</div>
+                                    </div>
+                                </div>
+                                <p style="margin-top:12px;"><strong>Corollary (orthogonality):</strong> If $\hat{A}|\phi_a\rangle = a|\phi_a\rangle$ and $\hat{A}|\phi_{a'}\rangle = a'|\phi_{a'}\rangle$ with $a\neq a'$, then $\langle\phi_a|\phi_{a'}\rangle = 0$. Proof: $\langle\phi_{a'}|\hat{A}|\phi_a\rangle = a\langle\phi_{a'}|\phi_a\rangle = a'\langle\phi_{a'}|\phi_a\rangle$ (by Hermitian), so $(a-a')\langle\phi_{a'}|\phi_a\rangle = 0$, and since $a\neq a'$, $\langle\phi_{a'}|\phi_a\rangle = 0$. ∎</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Show that $[\hat{x},\hat{p}^n] = in\hbar\hat{p}^{n-1}$ using $[\hat{x},\hat{p}] = i\hbar$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Use the identity $[\hat{A},\hat{B}^n] = n\hat{B}^{n-1}[\hat{A},\hat{B}]$ (when $[\hat{A},\hat{B}]$ commutes with $\hat{B}$).</p>
+                                        <p>Here $[\hat{x},\hat{p}]=i\hbar$ is a $c$-number (commutes with everything).</p>
+                                        <p>$[\hat{x},\hat{p}^n] = n\hat{p}^{n-1}[\hat{x},\hat{p}] = n\hat{p}^{n-1}(i\hbar) = in\hbar\hat{p}^{n-1}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $[\hat{x},\hat{p}^n] = in\hbar\hat{p}^{n-1}$. For $n=2$: $[\hat{x},\hat{p}^2] = 2i\hbar\hat{p}$ (used in Ehrenfest derivation).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A particle is in a superposition $|\psi\rangle = \frac{1}{\sqrt{3}}|\phi_1\rangle + \sqrt{\frac{2}{3}}|\phi_2\rangle$, where $|\phi_1\rangle$ and $|\phi_2\rangle$ are eigenstates of $\hat{A}$ with eigenvalues $a_1=2$ and $a_2=5$. Find $\langle A\rangle$ and $\Delta A$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>$\langle A\rangle = |c_1|^2 a_1 + |c_2|^2 a_2 = \frac{1}{3}(2) + \frac{2}{3}(5) = \frac{2}{3} + \frac{10}{3} = 4$</p>
+                                        <p>$\langle A^2\rangle = |c_1|^2 a_1^2 + |c_2|^2 a_2^2 = \frac{1}{3}(4) + \frac{2}{3}(25) = \frac{4}{3} + \frac{50}{3} = 18$</p>
+                                        <p>$(\Delta A)^2 = \langle A^2\rangle - \langle A\rangle^2 = 18 - 16 = 2$</p>
+                                        <p>$\Delta A = \sqrt{2}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\langle A\rangle = 4$, $\Delta A = \sqrt{2}$. Measurement gives $a_1=2$ with probability $1/3$ and $a_2=5$ with probability $2/3$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Prove Ehrenfest's theorem: $d\langle x\rangle/dt = \langle p\rangle/m$ for a particle with $\hat{H} = \hat{p}^2/2m + V(\hat{x})$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>By the Heisenberg equation: $d\langle x\rangle/dt = (1/i\hbar)\langle[\hat{x},\hat{H}]\rangle$</p>
+                                        <p>$[\hat{x},\hat{H}] = [\hat{x},\hat{p}^2/2m] + [\hat{x},V(\hat{x})]$</p>
+                                        <p>$[\hat{x},V(\hat{x})] = 0$ (both functions of $\hat{x}$ commute)</p>
+                                        <p>$[\hat{x},\hat{p}^2/2m] = \frac{1}{2m}[\hat{x},\hat{p}^2] = \frac{1}{2m}(2i\hbar\hat{p}) = \frac{i\hbar\hat{p}}{m}$</p>
+                                        <p>$\therefore\; d\langle x\rangle/dt = \frac{1}{i\hbar}\cdot\frac{i\hbar\langle p\rangle}{m} = \frac{\langle p\rangle}{m}$ ✓</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $d\langle x\rangle/dt = \langle p\rangle/m$. This is quantum Newton's first law — average position moves at average velocity, just like in classical mechanics.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔭</div>
+                                    <h4>Spectroscopy Selection Rules</h4>
+                                    <p>Commutators of the dipole operator with $\hat{L}^2$ and $\hat{L}_z$ determine which transitions are allowed ($\Delta l=\pm1$, $\Delta m_l = 0,\pm1$). All spectroscopic selection rules flow from operator algebra.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Quantum Computing</h4>
+                                    <p>Quantum gates are unitary operators on qubit Hilbert spaces. The Pauli matrices $\hat{\sigma}_x, \hat{\sigma}_y, \hat{\sigma}_z$ (Hermitian) are the fundamental qubit operators; their commutators $[\hat{\sigma}_i,\hat{\sigma}_j]=2i\epsilon_{ijk}\hat{\sigma}_k$ underlie gate algebra.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚗️</div>
+                                    <h4>Conservation Laws in QM</h4>
+                                    <p>Noether's theorem in QM: $[\hat{A},\hat{H}]=0 \Leftrightarrow$ $A$ is conserved. Translation symmetry → $[\hat{p},\hat{H}]=0$ → momentum conservation. Rotation symmetry → $[\hat{L},\hat{H}]=0$ → angular momentum conservation.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Quantum Optics &amp; Squeezing</h4>
+                                    <p>The HUP $\Delta x\cdot\Delta p \geq \hbar/2$ allows "squeezing" — reducing $\Delta x$ below $\sqrt{\hbar/2m\omega}$ at the cost of increasing $\Delta p$. Used in gravitational wave detectors (LIGO advanced techniques) to improve sensitivity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>Observables ↔ Hermitian operators; eigenvalues are real; eigenvectors are orthogonal and complete</span></li>
+                                    <li><span class="check-icon">✓</span><span>$[\hat{x},\hat{p}] = i\hbar$ — canonical commutation relation; $\hat{p} = -i\hbar\partial/\partial x$</span></li>
+                                    <li><span class="check-icon">✓</span><span>HUP: $\Delta A\cdot\Delta B \geq \frac{1}{2}|\langle[\hat{A},\hat{B}]\rangle|$; for $x$-$p$: $\Delta x\cdot\Delta p \geq \hbar/2$</span></li>
+                                    <li><span class="check-icon">✓</span><span>$[\hat{A},\hat{B}]=0$ → compatible observables, simultaneous eigenstates, no mutual uncertainty</span></li>
+                                    <li><span class="check-icon">✓</span><span>Ehrenfest: $\langle p\rangle/m = d\langle x\rangle/dt$; $d\langle p\rangle/dt = -\langle\partial V/\partial x\rangle$</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>Hermitian:</strong> "Hat equals dagger" — $\hat{A} = \hat{A}^\dagger$; real spectrum.</p>
+                                <p><strong>$[\hat{x},\hat{p}]=i\hbar$:</strong> "Position and momentum never agree — they differ by $i\hbar$."</p>
+                                <p><strong>Compatible ↔ Commuting:</strong> Zero commutator = zero minimum uncertainty = simultaneous measurement possible.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why must observables be Hermitian?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Physical observables (position, energy, momentum…) must yield real numbers when measured. A Hermitian operator $\hat{A} = \hat{A}^\dagger$ guarantees its eigenvalues are real (proved by $a = a^*$). If $\hat{A}$ were not Hermitian, eigenvalues could be complex, which would have no physical meaning. Additionally, Hermitian operators have orthogonal eigenvectors that span the Hilbert space — needed for the completeness of basis states and the probability interpretation.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between a Hermitian and a unitary operator?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Hermitian: $\hat{A}^\dagger = \hat{A}$ — eigenvalues are real; represents an observable. Unitary: $\hat{U}^\dagger = \hat{U}^{-1}$ — eigenvalues have magnitude 1 (complex phases); preserves inner products and probabilities; represents time evolution ($\hat{U} = e^{-i\hat{H}t/\hbar}$) and symmetry operations. Note: $e^{i\hat{A}}$ with Hermitian $\hat{A}$ is unitary ($e^{-i\hat{A}^\dagger} = e^{-i\hat{A}} = (e^{i\hat{A}})^{-1}$).</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Does $[\hat{A},\hat{B}]=0$ mean we can always measure both simultaneously?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Yes — if $[\hat{A},\hat{B}]=0$, the Robertson uncertainty becomes $\Delta A\cdot\Delta B \geq 0$, meaning in principle both can be measured with arbitrary precision simultaneously. They share a common complete set of eigenstates. However, if the system is NOT in a simultaneous eigenstate, individual measurements still have spread; the point is there exist states where $\Delta A = \Delta B = 0$ simultaneously. Example: $\hat{L}^2$ and $\hat{L}_z$ commute, so $|l,m\rangle$ states have definite $L^2$ and $L_z$ simultaneously.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Is the time-energy uncertainty $\Delta E\cdot\Delta t \geq \hbar/2$ the same as the position-momentum HUP?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>No — they are different in origin. The position-momentum HUP $\Delta x\cdot\Delta p \geq \hbar/2$ follows directly from the Robertson relation applied to the canonical commutator $[\hat{x},\hat{p}]=i\hbar$. Time is NOT a quantum mechanical operator in standard (non-relativistic) QM — it is a parameter. The energy-time relation $\Delta E\cdot\Delta t \geq \hbar/2$ has a different meaning: $\Delta t$ is the lifetime of a quantum state and $\Delta E$ is the linewidth of the emission. It relates the time-bandwidth of a wavepacket — a Fourier uncertainty, not an operator uncertainty.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Operators in QM.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Evaluate $[\hat{x}^2,\hat{p}^2]$ in terms of $\hat{x}$, $\hat{p}$, and $\hbar$. Use $[\hat{A},\hat{B}\hat{C}] = \hat{B}[\hat{A},\hat{C}]+[\hat{A},\hat{B}]\hat{C}$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$[\hat{x}^2,\hat{p}^2] = \hat{x}[\hat{x},\hat{p}^2]+[\hat{x},\hat{p}^2]\hat{x} = \hat{x}(2i\hbar\hat{p})+(2i\hbar\hat{p})\hat{x} = 2i\hbar(\hat{x}\hat{p}+\hat{p}\hat{x})$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For $|\psi\rangle = c_0|0\rangle + c_1|1\rangle + c_2|2\rangle$ (energy eigenstates of QHO), determine the conditions on $c_i$ for (a) normalisation, (b) $\langle E\rangle = 2\hbar\omega$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>(a) $|c_0|^2+|c_1|^2+|c_2|^2=1$. (b) $\langle E\rangle = \frac{\hbar\omega}{2}|c_0|^2 + \frac{3\hbar\omega}{2}|c_1|^2 + \frac{5\hbar\omega}{2}|c_2|^2 = 2\hbar\omega$ → $|c_0|^2/2 + 3|c_1|^2/2 + 5|c_2|^2/2 = 2$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Is $\hat{A} = d/dx$ a Hermitian operator in the space of functions that vanish at $\pm\infty$? Verify by integration by parts.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\int_{-\infty}^\infty\psi^*(d\phi/dx)dx = [\psi^*\phi]_{-\infty}^\infty - \int_{-\infty}^\infty(d\psi^*/dx)\phi\,dx = -\int(d\psi/dx)^*\phi\,dx$. So $\hat{A}^\dagger = -d/dx \neq \hat{A}$. Not Hermitian. But $\hat{p}=-i\hbar d/dx$: $\hat{p}^\dagger = (-i\hbar d/dx)^\dagger = +i\hbar(-d/dx) = -i\hbar d/dx = \hat{p}$ ✓ Hermitian.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The Hamiltonian of a two-state system is $\hat{H} = E_0|\phi_1\rangle\langle\phi_1| + 2E_0|\phi_2\rangle\langle\phi_2|$. A state $|\psi\rangle = (|\phi_1\rangle + i|\phi_2\rangle)/\sqrt{2}$ is prepared. Find $\langle H\rangle$ and $\Delta H$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\langle H\rangle = \frac{1}{2}(E_0 + 2E_0) = \frac{3E_0}{2}$. $\langle H^2\rangle = \frac{1}{2}(E_0^2+4E_0^2) = \frac{5E_0^2}{2}$. $(\Delta H)^2 = \frac{5E_0^2}{2} - \frac{9E_0^2}{4} = \frac{E_0^2}{4}$; $\Delta H = E_0/2$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Show that for any state $|\psi\rangle$, $\langle\hat{H}\rangle \geq E_0$ (ground state energy). This is the <em>variational principle</em> — the ground state minimises energy.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Expand $|\psi\rangle = \sum_n c_n|E_n\rangle$. Then $\langle H\rangle = \sum_n|c_n|^2 E_n \geq E_0\sum_n|c_n|^2 = E_0$ (since $E_n \geq E_0$ and $\sum|c_n|^2=1$).</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Position: x_hat = x. Momentum: p_hat = -i hbar d/dx</li>
+                                        <li>Energy: E_hat = i hbar d/dt. Hamiltonian: H_hat = -(hbar^2/2m) nabla^2 + V</li>
+                                        <li>Angular momentum: Lx = -i hbar (y d/dz - z d/dy), etc.</li>
+                                        <li>Commutation: [x_hat, p_hat] = i hbar (canonical commutation relation)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Write operators for position, momentum, energy</li>
+                                        <li>TRB 2020: Commutation relation [x, p] = i hbar</li>
+                                        <li>TRB 2018: Uncertainty principle from commutators</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>p = -i hbar grad</h4>
+                                    <p>Momentum operator in position representation: -i hbar times gradient</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>xp - px = i hbar</h4>
+                                    <p>This single commutation relation leads to the Heisenberg uncertainty principle</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\hat{p} = -i\hbar\frac{\partial}{\partial x}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$[\hat{x}, \hat{p}] = i\hbar$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="schrodinger-equation.html" class="related-topic-card">
+                                <span class="related-icon">ψ</span>
+                                <span class="related-title">Schrödinger Equations</span>
+                            </a>
+                            <a href="harmonic-oscillator.html" class="related-topic-card">
+                                <span class="related-icon">🔄</span>
+                                <span class="related-title">Quantum Harmonic Oscillator</span>
+                            </a>
+                            <a href="perturbation-theory.html" class="related-topic-card">
+                                <span class="related-icon">δ</span>
+                                <span class="related-title">Perturbation Theory</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

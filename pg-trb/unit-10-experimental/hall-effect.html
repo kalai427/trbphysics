@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Hall Effect for PG TRB Physics - Hall voltage, Hall coefficient, carrier type determination, derivation, solved examples and practice questions.">
+    <meta name="keywords" content="Hall Effect, Hall voltage, Hall coefficient, carrier concentration, PG TRB Physics, experimental physics">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Hall Effect - TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Hall Effect with detailed explanations, formulas, and practice questions.">
+    <meta property="og:type" content="article">
+
+    <title>Hall Effect - Experimental Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-10-experimental/hall-effect.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit X: Experimental Physics</a></li>
+                <li class="current" aria-current="page">Hall Effect</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-hall-effect.svg" alt="Hall Effect — Unit X: Experimental Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Experimental Physics</span>
+                            <span class="topic-reading-time">📖 19 min read</span>
+                        </div>
+                        <h1 class="topic-title">Hall Effect</h1>
+                        <p class="topic-intro">
+                            The Hall Effect is the production of a transverse voltage across a current-carrying conductor placed in a perpendicular magnetic field. It is a fundamental tool for determining the type, concentration, and mobility of charge carriers in semiconductors and metals — a high-weightage topic in PG TRB Physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition & Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Hall Effect in Conductors</a></li>
+                                    <li><a href="#concept-2">2.2 Hall Coefficient & Carrier Type</a></li>
+                                    <li><a href="#concept-3">2.3 Hall Mobility</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition & Overview
+                        </h2>
+                        <div class="section-content">
+                            <!-- Hall Effect Setup Diagram -->
+                            <div style="text-align:center; margin-bottom:1.5rem;">
+                                <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;border-radius:12px;background:#f8fafc;padding:10px;">
+                                    <!-- Conductor slab (3D perspective) -->
+                                    <!-- Front face -->
+                                    <polygon points="120,80 400,80 400,220 120,220" fill="#c7d2fe" stroke="#6366f1" stroke-width="2"/>
+                                    <!-- Top face -->
+                                    <polygon points="120,80 400,80 430,50 150,50" fill="#a5b4fc" stroke="#6366f1" stroke-width="2"/>
+                                    <!-- Right face -->
+                                    <polygon points="400,80 430,50 430,190 400,220" fill="#818cf8" stroke="#6366f1" stroke-width="2"/>
+
+                                    <!-- Label: Conductor -->
+                                    <text x="260" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">Semiconductor / Conductor</text>
+                                    <text x="260" y="174" text-anchor="middle" font-size="11" fill="#4338ca">(width w, thickness d)</text>
+
+                                    <!-- Current arrow (left to right) -->
+                                    <defs>
+                                        <marker id="arrowR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/>
+                                        </marker>
+                                        <marker id="arrowL" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+                                            <path d="M8,0 L8,6 L0,3 z" fill="#dc2626"/>
+                                        </marker>
+                                        <marker id="arrowUp" markerWidth="8" markerHeight="8" refX="3" refY="0" orient="auto">
+                                            <path d="M0,8 L6,8 L3,0 z" fill="#059669"/>
+                                        </marker>
+                                        <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="3" refY="8" orient="auto">
+                                            <path d="M0,0 L6,0 L3,8 z" fill="#d97706"/>
+                                        </marker>
+                                        <marker id="arrowB" markerWidth="8" markerHeight="8" refX="3" refY="8" orient="auto">
+                                            <path d="M0,0 L6,0 L3,8 z" fill="#0ea5e9"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Current I arrow -->
+                                    <line x1="40" y1="150" x2="115" y2="150" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowR)"/>
+                                    <text x="22" y="145" font-size="13" font-weight="700" fill="#dc2626">I</text>
+                                    <line x1="400" y1="150" x2="470" y2="150" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowR)"/>
+                                    <text x="474" y="155" font-size="13" font-weight="700" fill="#dc2626">I</text>
+
+                                    <!-- Magnetic field B (downward into slab = dots/crosses) -->
+                                    <!-- Show B going downward with arrow from top -->
+                                    <line x1="260" y1="5" x2="260" y2="44" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                                    <text x="268" y="18" font-size="13" font-weight="700" fill="#0ea5e9">B</text>
+                                    <!-- B field dots on top face -->
+                                    <circle cx="200" cy="65" r="3" fill="#0ea5e9"/>
+                                    <circle cx="240" cy="58" r="3" fill="#0ea5e9"/>
+                                    <circle cx="280" cy="52" r="3" fill="#0ea5e9"/>
+                                    <circle cx="320" cy="58" r="3" fill="#0ea5e9"/>
+                                    <circle cx="360" cy="65" r="3" fill="#0ea5e9"/>
+
+                                    <!-- Hall Voltage VH (top to bottom of front face) -->
+                                    <line x1="108" y1="80" x2="108" y2="220" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+                                    <line x1="108" y1="85" x2="108" y2="140" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowUp)"/>
+                                    <text x="60" y="120" font-size="12" font-weight="700" fill="#059669">V</text>
+                                    <text x="71" y="123" font-size="9" fill="#059669">H</text>
+                                    <!-- + and - labels -->
+                                    <text x="105" y="76" font-size="16" font-weight="800" fill="#dc2626">−</text>
+                                    <text x="105" y="232" font-size="16" font-weight="800" fill="#1d4ed8">+</text>
+
+                                    <!-- Electron label -->
+                                    <text x="200" y="108" font-size="11" fill="#7c3aed">e⁻ deflects →</text>
+                                    <text x="200" y="205" font-size="11" fill="#1d4ed8">Accumulation (+)</text>
+
+                                    <!-- Dimension labels -->
+                                    <line x1="412" y1="50" x2="432" y2="50" stroke="#6b7280" stroke-width="1"/>
+                                    <line x1="412" y1="190" x2="432" y2="190" stroke="#6b7280" stroke-width="1"/>
+                                    <line x1="422" y1="52" x2="422" y2="188" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,2"/>
+                                    <text x="436" y="125" font-size="11" fill="#6b7280">d</text>
+
+                                    <!-- Caption -->
+                                    <text x="280" y="308" text-anchor="middle" font-size="12" fill="#6b7280">Fig. 1: Hall Effect Setup — Current (x), B-field (z), Hall Voltage V_H (y)</text>
+                                </svg>
+                            </div>
+
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Hall Effect</strong> — When a current-carrying conductor (or semiconductor) is placed in a magnetic field perpendicular to the current direction, a transverse electric field (and voltage) develops across the conductor in the direction perpendicular to both the current and the magnetic field. This phenomenon is called the <strong>Hall Effect</strong>, discovered by Edwin H. Hall in <strong>1879</strong>.
+                                </p>
+                            </div>
+                            <p>
+                                The Hall Effect is one of the most important experimental tools in solid-state physics. It directly reveals whether charge carriers in a material are electrons (negative) or holes (positive), and allows precise measurement of carrier concentration and mobility.
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>PG TRB Importance:</strong> Hall Effect questions appear regularly with 2–3 marks. Expect numericals on Hall voltage, Hall coefficient, and carrier concentration.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- n-type vs p-type carrier deflection diagram -->
+                            <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem;">
+
+                                <!-- N-type -->
+                                <div style="flex:1;min-width:220px;max-width:260px;">
+                                    <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;background:#fef3c7;">
+                                        <rect x="30" y="40" width="200" height="120" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                                        <!-- Current arrow -->
+                                        <line x1="5" y1="100" x2="28" y2="100" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowR)"/>
+                                        <line x1="232" y1="100" x2="255" y2="100" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowR)"/>
+                                        <text x="130" y="97" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">I →</text>
+                                        <!-- B field label -->
+                                        <text x="130" y="20" text-anchor="middle" font-size="11" fill="#0ea5e9" font-weight="600">B ↓ (into page)</text>
+                                        <!-- Electron moving left -->
+                                        <circle cx="130" cy="100" r="10" fill="#7c3aed"/>
+                                        <text x="130" y="104" text-anchor="middle" font-size="10" fill="white" font-weight="700">e⁻</text>
+                                        <!-- Force arrow upward -->
+                                        <line x1="130" y1="88" x2="130" y2="50" stroke="#059669" stroke-width="2" marker-end="url(#arrowUp)"/>
+                                        <text x="140" y="70" font-size="10" fill="#059669">F</text>
+                                        <!-- Labels -->
+                                        <text x="130" y="52" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="600">− − − − (top)</text>
+                                        <text x="130" y="158" text-anchor="middle" font-size="10" fill="#1d4ed8" font-weight="600">+ + + + (bottom)</text>
+                                        <text x="130" y="185" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="700">n-type: R_H &lt; 0</text>
+                                    </svg>
+                                </div>
+
+                                <!-- P-type -->
+                                <div style="flex:1;min-width:220px;max-width:260px;">
+                                    <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;background:#fef3c7;">
+                                        <rect x="30" y="40" width="200" height="120" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+                                        <!-- Current arrow -->
+                                        <line x1="5" y1="100" x2="28" y2="100" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowR)"/>
+                                        <line x1="232" y1="100" x2="255" y2="100" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowR)"/>
+                                        <text x="130" y="97" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">I →</text>
+                                        <!-- B field label -->
+                                        <text x="130" y="20" text-anchor="middle" font-size="11" fill="#0ea5e9" font-weight="600">B ↓ (into page)</text>
+                                        <!-- Hole moving right -->
+                                        <circle cx="130" cy="100" r="10" fill="#ec4899"/>
+                                        <text x="130" y="104" text-anchor="middle" font-size="10" fill="white" font-weight="700">h⁺</text>
+                                        <!-- Force arrow upward (hole deflects same direction) -->
+                                        <line x1="130" y1="88" x2="130" y2="50" stroke="#059669" stroke-width="2" marker-end="url(#arrowUp)"/>
+                                        <text x="140" y="70" font-size="10" fill="#059669">F</text>
+                                        <!-- Labels -->
+                                        <text x="130" y="52" text-anchor="middle" font-size="10" fill="#1d4ed8" font-weight="600">+ + + + (top)</text>
+                                        <text x="130" y="158" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="600">− − − − (bottom)</text>
+                                        <text x="130" y="185" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="700">p-type: R_H &gt; 0</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p style="text-align:center;font-size:0.85rem;color:#6b7280;margin-top:-0.5rem;margin-bottom:1rem;">Fig. 2: Carrier deflection in n-type (left) and p-type (right) semiconductors</p>
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Hall Effect in Conductors — Physical Mechanism</h3>
+                                <p>
+                                    Consider a rectangular conductor of width $w$, thickness $d$, carrying current $I$ along the x-direction. A magnetic field $B$ is applied along the z-direction.
+                                </p>
+                                <ul class="styled-list">
+                                    <li>The magnetic Lorentz force $\vec{F} = q\vec{v} \times \vec{B}$ acts on the moving charge carriers, deflecting them toward one face of the conductor.</li>
+                                    <li>For <strong>electrons</strong> (moving in −x direction): force deflects them toward the bottom face → bottom becomes negative, top becomes positive.</li>
+                                    <li>For <strong>holes</strong> (moving in +x direction): force also deflects them toward the bottom face → bottom becomes positive, top becomes negative.</li>
+                                    <li>Charge accumulation creates a transverse electric field $E_H$ (the Hall field) that opposes further deflection.</li>
+                                    <li>At equilibrium: $qE_H = qv_d B$, giving $E_H = v_d B$.</li>
+                                </ul>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Key Point:</strong> The sign of the Hall voltage tells you the type of carrier. Measuring $V_H$ directly identifies whether a material is n-type or p-type.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Hall Coefficient and Carrier Type</h3>
+                                <p>
+                                    The <strong>Hall coefficient</strong> $R_H$ is defined as:
+                                    $$R_H = \frac{E_H}{J \cdot B}$$
+                                    where $J$ is current density and $B$ is the applied magnetic field.
+                                </p>
+                                <ul class="styled-list">
+                                    <li><strong>For electrons (n-type):</strong> $R_H = -\dfrac{1}{ne}$ &nbsp;→ negative value</li>
+                                    <li><strong>For holes (p-type):</strong> $R_H = +\dfrac{1}{pe}$ &nbsp;→ positive value</li>
+                                    <li>The magnitude $|R_H|$ gives carrier concentration: $n = \dfrac{1}{|R_H|e}$</li>
+                                    <li>SI unit of $R_H$: m³/C (or cm³/C in CGS)</li>
+                                </ul>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Sign Convention:</strong> $R_H < 0$ → electrons are majority carriers (n-type). $R_H > 0$ → holes are majority carriers (p-type). This is how Hall effect determines carrier type.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Hall Mobility</h3>
+                                <p>
+                                    The <strong>Hall mobility</strong> $\mu_H$ combines Hall coefficient and conductivity $\sigma$:
+                                    $$\mu_H = |R_H| \cdot \sigma = \frac{|R_H|}{\rho}$$
+                                    where $\rho$ is resistivity. It is a measure of how fast carriers move under applied fields.
+                                </p>
+                                <ul class="styled-list">
+                                    <li>Unit of mobility: m²/V·s (or cm²/V·s)</li>
+                                    <li>Electron mobility in Si: ~0.135 m²/V·s</li>
+                                    <li>Hole mobility in Si: ~0.048 m²/V·s</li>
+                                    <li>Higher mobility → faster device response (important for transistors)</li>
+                                    <li>Mobility decreases with temperature due to increased phonon scattering</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Memorise these formulas for solving Hall Effect numericals in PG TRB exam.
+                            </p>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Quantity</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Hall Voltage</td>
+                                            <td class="formula-cell">$V_H = \dfrac{IB}{ned}$</td>
+                                            <td>$I$ = current, $B$ = field, $n$ = carrier density, $e$ = charge, $d$ = thickness</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Hall Coefficient (electrons)</td>
+                                            <td class="formula-cell">$R_H = -\dfrac{1}{ne}$</td>
+                                            <td>Negative for n-type; $n$ = electron concentration</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Hall Coefficient (holes)</td>
+                                            <td class="formula-cell">$R_H = +\dfrac{1}{pe}$</td>
+                                            <td>Positive for p-type; $p$ = hole concentration</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Hall Coefficient (measured)</td>
+                                            <td class="formula-cell">$R_H = \dfrac{V_H \cdot d}{I \cdot B}$</td>
+                                            <td>Direct experimental measurement formula</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Hall Field</td>
+                                            <td class="formula-cell">$E_H = v_d B = \dfrac{V_H}{w}$</td>
+                                            <td>$v_d$ = drift velocity, $w$ = width of sample</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Carrier Concentration</td>
+                                            <td class="formula-cell">$n = \dfrac{IB}{V_H \cdot d \cdot e}$</td>
+                                            <td>Derived from Hall voltage formula</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Hall Mobility</td>
+                                            <td class="formula-cell">$\mu_H = |R_H| \cdot \sigma = \dfrac{|R_H|}{\rho}$</td>
+                                            <td>$\sigma$ = conductivity, $\rho$ = resistivity</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Hall Angle</td>
+                                            <td class="formula-cell">$\tan\theta_H = \dfrac{E_H}{E_x} = \mu_H B$</td>
+                                            <td>Angle between total electric field and current direction</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Formula summary visual -->
+                            <div style="text-align:center;margin:1.2rem 0;">
+                                <svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;width:100%;border-radius:10px;background:#f0fdf4;">
+                                    <!-- Title -->
+                                    <text x="270" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Key Hall Effect Relationships</text>
+                                    <!-- Box 1: VH -->
+                                    <rect x="20" y="35" width="115" height="55" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                                    <text x="77" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Hall Voltage</text>
+                                    <text x="77" y="76" text-anchor="middle" font-size="12" fill="#14532d">V_H = IB/(ned)</text>
+                                    <!-- Box 2: RH -->
+                                    <rect x="152" y="35" width="115" height="55" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text x="209" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">Hall Coefficient</text>
+                                    <text x="209" y="76" text-anchor="middle" font-size="12" fill="#1e3a8a">R_H = ±1/(ne)</text>
+                                    <!-- Box 3: n -->
+                                    <rect x="284" y="35" width="115" height="55" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+                                    <text x="341" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#9d174d">Carrier Conc.</text>
+                                    <text x="341" y="76" text-anchor="middle" font-size="12" fill="#831843">n = IB/(V_H·e·d)</text>
+                                    <!-- Box 4: μH -->
+                                    <rect x="416" y="35" width="108" height="55" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                    <text x="470" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Hall Mobility</text>
+                                    <text x="470" y="76" text-anchor="middle" font-size="12" fill="#78350f">μ_H = |R_H|/ρ</text>
+                                    <!-- Arrows between boxes -->
+                                    <line x1="135" y1="62" x2="152" y2="62" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrowR)"/>
+                                    <line x1="267" y1="62" x2="284" y2="62" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrowR)"/>
+                                    <line x1="399" y1="62" x2="416" y2="62" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrowR)"/>
+                                    <!-- Sign note -->
+                                    <rect x="20" y="105" width="500" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1"/>
+                                    <text x="270" y="121" text-anchor="middle" font-size="11" fill="#c2410c" font-weight="600">Sign of R_H: Negative (−) → n-type electrons   |   Positive (+) → p-type holes</text>
+                                    <text x="270" y="138" text-anchor="middle" font-size="10" fill="#9a3412">Measured: R_H = V_H · d / (I · B)</text>
+                                </svg>
+                            </div>
+
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Sign Convention:</strong> Always check whether the material is n-type or p-type before applying the sign of $R_H$. In numericals, use magnitude and state the sign separately.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Hall Voltage and Hall Coefficient</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Setup:</strong> A rectangular semiconductor of length $L$ (x-direction), width $w$ (y-direction), and thickness $d$ (z-direction). Current $I$ flows in +x direction, magnetic field $B$ in +z direction.</p>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Lorentz Force</span>
+                                        <p>For electrons (velocity $v_d$ in −x direction), the Lorentz force is:</p>
+                                        $$\vec{F} = q(\vec{v} \times \vec{B}) = (-e)((-v_d\hat{x}) \times (B\hat{z})) = -ev_d B(\hat{x}\times\hat{z}) = ev_d B\hat{y}$$
+                                        <p>Electrons accumulate on the +y face (top), making it negative. Top face becomes negative, bottom face becomes positive.</p>
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Equilibrium Condition</span>
+                                        <p>The Hall electric field $E_H$ (in −y direction for electrons) builds up until it exactly balances the magnetic force:</p>
+                                        $$eE_H = ev_d B \implies E_H = v_d B$$
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Express $v_d$ in terms of current</span>
+                                        <p>Current density $J = nev_d$, so $v_d = \dfrac{J}{ne} = \dfrac{I}{neA} = \dfrac{I}{ne(w \cdot d)}$</p>
+                                        <p>Substituting:</p>
+                                        $$E_H = \frac{IB}{ne \cdot w \cdot d}$$
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Hall Voltage</span>
+                                        <p>Hall voltage across width $w$:</p>
+                                        $$V_H = E_H \cdot w = \frac{IB}{ned}$$
+                                    </div>
+
+                                    <div class="step">
+                                        <span class="step-label">Step 5: Hall Coefficient</span>
+                                        <p>By definition $R_H = E_H / (JB)$:</p>
+                                        $$R_H = \frac{E_H}{JB} = \frac{v_dB}{(nev_d)B} = \frac{1}{ne}$$
+                                        <p>With sign convention (electrons): $R_H = -\dfrac{1}{ne}$</p>
+                                    </div>
+
+                                    <p><strong>Result:</strong> $V_H = \dfrac{IB}{ned}$ and $R_H = \pm\dfrac{1}{ne}$ (− for electrons, + for holes). <strong>Hence derived.</strong></p>
+                                </div>
+                            </div>
+
+                            <!-- Lab measurement diagram -->
+                            <div style="text-align:center;margin:1.2rem 0;">
+                                <svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;width:100%;border-radius:10px;background:#f8fafc;">
+                                    <text x="260" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Fig. 3: Laboratory Hall Effect Measurement Circuit</text>
+                                    <!-- Sample slab -->
+                                    <rect x="170" y="60" width="180" height="90" rx="5" fill="#c7d2fe" stroke="#6366f1" stroke-width="2"/>
+                                    <text x="260" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">Sample</text>
+                                    <text x="260" y="115" text-anchor="middle" font-size="10" fill="#4338ca">(thickness d)</text>
+
+                                    <!-- Current source on left -->
+                                    <rect x="20" y="85" width="60" height="40" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+                                    <text x="50" y="103" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">Current</text>
+                                    <text x="50" y="116" text-anchor="middle" font-size="10" fill="#dc2626">Source I</text>
+                                    <line x1="80" y1="105" x2="170" y2="105" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowR)"/>
+                                    <line x1="350" y1="105" x2="440" y2="105" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowR)"/>
+
+                                    <!-- Voltmeter on top -->
+                                    <rect x="220" y="5" width="80" height="35" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+                                    <text x="260" y="21" text-anchor="middle" font-size="10" font-weight="600" fill="#065f46">Voltmeter</text>
+                                    <text x="260" y="34" text-anchor="middle" font-size="10" fill="#065f46">V_H</text>
+                                    <line x1="210" y1="60" x2="230" y2="40" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,2"/>
+                                    <line x1="310" y1="60" x2="290" y2="40" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+                                    <!-- Magnet poles -->
+                                    <rect x="190" y="165" width="140" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                    <text x="260" y="181" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">S-pole (Magnet, field B ↑)</text>
+                                    <rect x="190" y="35" width="140" height="22" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                                    <text x="260" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="#5b21b6">N-pole (Magnet, field B ↓)</text>
+
+                                    <!-- B field arrows -->
+                                    <line x1="240" y1="57" x2="240" y2="163" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowB)"/>
+                                    <line x1="280" y1="57" x2="280" y2="163" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowB)"/>
+                                    <text x="298" y="115" font-size="11" font-weight="700" fill="#0ea5e9">B</text>
+
+                                    <!-- Ammeter -->
+                                    <circle cx="455" cy="105" r="16" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+                                    <text x="455" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#9d174d">A</text>
+                                </svg>
+                            </div>
+
+                            <div class="derivation-box" style="margin-top:1.5rem;">
+                                <h4 class="derivation-title">Derivation: Hall Coefficient from Experimental Quantities</h4>
+                                <div class="derivation-steps">
+                                    <p>From the measured Hall voltage $V_H$, current $I$, magnetic field $B$, and sample thickness $d$:</p>
+                                    <div class="step">
+                                        <span class="step-label">From $V_H = IB/(ned)$:</span>
+                                        $$n = \frac{IB}{V_H \cdot e \cdot d}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Hall Coefficient:</span>
+                                        $$R_H = \frac{V_H \cdot d}{I \cdot B} = \frac{1}{ne}$$
+                                    </div>
+                                    <p>This is the working formula used in the laboratory Hall effect experiment.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A semiconductor sample has a Hall coefficient of $3.66 \times 10^{-4}$ m³/C. Calculate the carrier concentration. ($e = 1.6 \times 10^{-19}$ C)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $R_H = 3.66 \times 10^{-4}$ m³/C, $e = 1.6 \times 10^{-19}$ C</p>
+                                    <p><strong>To Find:</strong> Carrier concentration $n$</p>
+                                    <p><strong>Formula:</strong> $n = \dfrac{1}{R_H \cdot e}$</p>
+                                    <div class="calculation-steps">
+                                        $$n = \frac{1}{3.66 \times 10^{-4} \times 1.6 \times 10^{-19}}$$
+                                        $$n = \frac{1}{5.856 \times 10^{-23}} = 1.71 \times 10^{22} \text{ m}^{-3}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $n = 1.71 \times 10^{22}$ m⁻³</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A copper strip of thickness $d = 2$ mm carries a current $I = 10$ A. A magnetic field $B = 1.5$ T is applied perpendicular to the strip. The measured Hall voltage is $V_H = 0.18$ mV. Calculate the Hall coefficient and the electron density.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong> $d = 2 \times 10^{-3}$ m, $I = 10$ A, $B = 1.5$ T, $V_H = 0.18 \times 10^{-3}$ V</p>
+                                    <p><strong>To Find:</strong> $R_H$ and $n$</p>
+                                    <div class="calculation-steps">
+                                        <p><strong>Step 1 — Hall Coefficient:</strong></p>
+                                        $$R_H = \frac{V_H \cdot d}{I \cdot B} = \frac{0.18 \times 10^{-3} \times 2 \times 10^{-3}}{10 \times 1.5}$$
+                                        $$R_H = \frac{3.6 \times 10^{-7}}{15} = 2.4 \times 10^{-8} \text{ m}^3/\text{C}$$
+                                        <p><strong>Step 2 — Carrier density:</strong></p>
+                                        $$n = \frac{1}{R_H \cdot e} = \frac{1}{2.4 \times 10^{-8} \times 1.6 \times 10^{-19}} = 2.6 \times 10^{26} \text{ m}^{-3}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $R_H = 2.4 \times 10^{-8}$ m³/C, $n = 2.6 \times 10^{26}$ m⁻³</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An n-type germanium sample has a Hall coefficient $R_H = -8 \times 10^{-3}$ m³/C and resistivity $\rho = 0.004$ Ω·m. Find (i) carrier concentration, (ii) Hall mobility, and (iii) relaxation time. (Given: $m^* = 0.55 m_e$, $m_e = 9.1 \times 10^{-31}$ kg)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p><strong>(i) Carrier concentration:</strong></p>
+                                        $$n = \frac{1}{|R_H| \cdot e} = \frac{1}{8 \times 10^{-3} \times 1.6 \times 10^{-19}} = 7.8 \times 10^{20} \text{ m}^{-3}$$
+
+                                        <p><strong>(ii) Hall mobility:</strong></p>
+                                        $$\mu_H = \frac{|R_H|}{\rho} = \frac{8 \times 10^{-3}}{0.004} = 2 \text{ m}^2/\text{V·s}$$
+
+                                        <p><strong>(iii) Relaxation time:</strong> Using $\mu = \dfrac{e\tau}{m^*}$:</p>
+                                        $$\tau = \frac{\mu \cdot m^*}{e} = \frac{2 \times 0.55 \times 9.1 \times 10^{-31}}{1.6 \times 10^{-19}}$$
+                                        $$\tau = \frac{1.001 \times 10^{-30}}{1.6 \times 10^{-19}} = 6.25 \times 10^{-12} \text{ s} \approx 6.25 \text{ ps}$$
+                                    </div>
+                                    <p class="example-answer"><strong>Answers:</strong> $n = 7.8 \times 10^{20}$ m⁻³, $\mu_H = 2$ m²/V·s, $\tau = 6.25$ ps</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>The Hall Effect has wide-ranging applications in physics, engineering, and everyday devices:</p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Semiconductor Characterisation</h4>
+                                    <p>Determines carrier type (n or p), carrier concentration, and Hall mobility in semiconductors. Essential for quality control in chip fabrication.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧲</div>
+                                    <h4>Hall Sensors / Gaussmeters</h4>
+                                    <p>Hall probes measure magnetic field strength directly and accurately. Used in gaussmeters, automotive ABS systems, and contactless current sensors.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚡</div>
+                                    <h4>Current Measurement</h4>
+                                    <p>Clamp meters use Hall sensors to measure large AC/DC currents without breaking the circuit. Common in electrical testing equipment.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🚗</div>
+                                    <h4>Automotive & Position Sensing</h4>
+                                    <p>Hall effect sensors detect wheel speed (ABS), crankshaft/camshaft position, throttle position, and gear shifting in modern vehicles.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Hard Disk Drives</h4>
+                                    <p>Spindle motors in HDDs use Hall sensors for commutation — detecting rotor position to control the brushless DC motor efficiently.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🏥</div>
+                                    <h4>Quantum Hall Effect (QHE)</h4>
+                                    <p>At low temperatures and high fields, Hall resistance is quantized to $h/e^2 \approx 25813\,\Omega$. Used as a resistance standard and in metrology.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>Hall Effect: transverse voltage appears when current-carrying conductor is placed in a perpendicular magnetic field (discovered by Edwin Hall, 1879).</span></li>
+                                    <li><span class="check-icon">✓</span><span>Hall voltage: $V_H = IB/(ned)$ — increases with magnetic field and decreases with carrier concentration.</span></li>
+                                    <li><span class="check-icon">✓</span><span>$R_H < 0$ → electrons (n-type); $R_H > 0$ → holes (p-type). The sign directly identifies carrier type.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Carrier concentration: $n = IB/(V_H \cdot e \cdot d)$ — directly measurable from experiment.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Hall mobility: $\mu_H = |R_H|/\rho$ — combines Hall effect and resistivity measurements.</span></li>
+                                    <li><span class="check-icon">✓</span><span>Quantum Hall Effect (QHE): at low T and high B, Hall resistance is quantized as $R_H = h/(ne^2)$ — used as a resistance standard.</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p><strong>Mnemonic for sign:</strong> <em>"Negative Hall = N-type; Positive Hall = P-type"</em> — the sign of $R_H$ mirrors the carrier charge.</p>
+                                <p><strong>Quick formula recall:</strong> $V_H = IB/ned$ → remember <strong>"I Buy Nice Electrons Daily"</strong> (I, B, n, e, d).</p>
+                                <p><strong>Common exam trap:</strong> Always check units — $R_H$ is in m³/C (SI) not cm³/C. Convert carefully in numericals.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the Hall coefficient negative for n-type and positive for p-type?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In n-type materials, current is carried by electrons. The Lorentz force deflects them, creating a Hall field that points opposite to the conventional positive-charge convention, giving $R_H = -1/(ne) < 0$. In p-type materials, holes (positive carriers) are deflected to the same face, creating a Hall field in the positive direction, giving $R_H = +1/(pe) > 0$.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What are the common mistakes in Hall Effect numericals?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <ul>
+                                            <li><strong>Confusing $d$ and $w$:</strong> In $V_H = IB/(ned)$, $d$ is the thickness in the direction of $B$, not the width.</li>
+                                            <li><strong>Unit errors:</strong> Mixing SI (m³/C) and CGS (cm³/C) for $R_H$. Always convert to SI first.</li>
+                                            <li><strong>Ignoring sign:</strong> Not stating whether $R_H$ is positive or negative when identifying carrier type.</li>
+                                            <li><strong>Wrong $e$ value:</strong> Using $e = 1.6 \times 10^{-18}$ instead of $1.6 \times 10^{-19}$ C.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between Hall mobility and drift mobility?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Drift mobility $\mu_d = v_d/E$ is the ratio of drift velocity to electric field. Hall mobility $\mu_H = |R_H|\sigma$ is measured from the Hall experiment. For a single-carrier type, $\mu_H = r\mu_d$ where $r$ is the Hall scattering factor (typically 1 to 2). For many practical purposes $r \approx 1$ and $\mu_H \approx \mu_d$.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the Quantum Hall Effect?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>At very low temperatures (~ 1 K) and very high magnetic fields (~ 10 T), the Hall resistance of a 2D electron gas becomes quantized: $R_{xy} = h/(ne^2)$ where $n$ is an integer (integer QHE, discovered by von Klitzing 1980 — Nobel Prize 1985) or a fraction (fractional QHE). The quantum $h/e^2 \approx 25813\,\Omega$ is now used as the international resistance standard.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">How does temperature affect the Hall coefficient?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>For metals, $R_H$ is nearly temperature-independent (carrier concentration $n$ is fixed by band structure). For intrinsic semiconductors, as temperature increases more electron-hole pairs are generated, increasing $n$ and $p$, so $|R_H|$ decreases. For extrinsic semiconductors, at very high temperatures the intrinsic carriers dominate and the sign of $R_H$ can even change from the extrinsic value.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with 20 MCQs based on Unit 10 Experimental Physics topics. Check your understanding and identify areas for improvement.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-10" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A copper strip of thickness \(t = 0.1\) mm carries a current of 10 A in a field \(B = 1\) T, producing a Hall voltage of \(5\,\mu\)V. Find the charge carrier density.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(n = BI/(V_H q t) = (1 \times 10)/(5\times10^{-6} \times 1.6\times10^{-19} \times 10^{-4}) = 10/(8\times10^{-29}) \approx 1.25\times10^{29}\) m⁻³, consistent with \(\approx 8.5\times10^{28}\) m⁻³ for copper.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] How does the sign of the Hall coefficient \(R_H\) tell you whether conduction is by electrons or holes?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(R_H = 1/(nq)\). A negative \(R_H\) (and a negative Hall voltage) means the majority carriers are electrons; a positive \(R_H\) means holes. This is the classic test that distinguishes n-type from p-type semiconductors and explains why p-type Hall probes have positive polarity.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Derive the Hall voltage in terms of current density \(J\), magnetic field \(B\), and carrier concentration \(n\), and state the equilibrium condition.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>At equilibrium the Lorentz force balances the Hall field: \(qv_d B = qE_H\), with \(J = nqv_d\). Hence \(E_H = JB/(nq)\) and \(V_H = E_H w = JBw/(nq)\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Give two practical applications of the Hall effect, and explain the principle of a Hall-effect sensor.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Applications: (1) measuring magnetic fields (Gaussmeters/Hall probes), (2) characterising semiconductors (carrier type, density, mobility via \(R_H\), and \(\mu = R_H \sigma\)). Hall sensors detect proximity/rotation (e.g., brushless motor commutation, automotive position sensors) by sensing the field change and switching the output voltage.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Hall voltage: V_H = IB/(nqd) where d = thickness</li>
+                                        <li>Hall coefficient: R_H = 1/(nq)</li>
+                                        <li>Determines carrier type (n or p) and carrier concentration</li>
+                                        <li>Used to measure magnetic field (Hall probe)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2021: Hall effect measurement of carrier concentration</li>
+                                        <li>TRB 2019: Hall coefficient and its significance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Sign of V_H tells carrier type</h4>
+                                    <p>Positive Hall voltage = p-type (holes). Negative = n-type (electrons)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Hall probe = B field sensor</h4>
+                                    <p>Hall effect is used to build compact, reliable magnetic field sensors</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$V_H = \frac{IB}{nqd}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$R_H = \frac{1}{nq}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            
+                            <a href="error-analysis.html" class="related-topic-card">
+                                <span class="related-icon">📘</span>
+                                <span class="related-title">Error Analysis</span>
+                            </a>
+                            <a href="measurement-techniques.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Measurement Techniques</span>
+                            </a>
+                            <a href="e-m-experiment.html" class="related-topic-card">
+                                <span class="related-icon">📙</span>
+                                <span class="related-title">e/m Experiment</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                
+            <a href="error-analysis.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">±</span>
+                <span class="sidebar-topic-name">Error Analysis</span>
+            </a>
+        
+            <a href="measurement-techniques.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">📏</span>
+                <span class="sidebar-topic-name">Measurement Techniques</span>
+            </a>
+        
+            <a href="hall-effect.html" class="sidebar-topic-card active">
+                <span class="sidebar-topic-icon">🧲</span>
+                <span class="sidebar-topic-name">Hall Effect</span>
+            </a>
+        
+            <a href="e-m-experiment.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">⚡</span>
+                <span class="sidebar-topic-name">e/m Experiment</span>
+            </a>
+        
+            <a href="radiation-detectors.html" class="sidebar-topic-card">
+                <span class="sidebar-topic-icon">☢️</span>
+                <span class="sidebar-topic-name">Radiation Detectors</span>
+            </a>
+        
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

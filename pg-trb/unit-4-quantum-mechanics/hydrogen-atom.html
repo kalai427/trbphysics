@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Hydrogen Atom for PG TRB Physics — Bohr model, Schrödinger solution, quantum numbers, orbitals, spectral series, and selection rules with full derivations.">
+    <meta name="keywords" content="Hydrogen atom, quantum numbers, orbitals, Bohr model, Lyman series, Balmer series, TRB Physics, selection rules">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Hydrogen Atom - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/hydrogen-atom.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Hydrogen Atom</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-hydrogen-atom.svg" alt="Hydrogen Atom — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 26 min read</span>
+                        </div>
+                        <h1 class="topic-title">Hydrogen Atom</h1>
+                        <p class="topic-intro">
+                            The hydrogen atom — a single proton bound to a single electron — is the only atom exactly solvable in quantum mechanics. Its exact energy spectrum $E_n = -13.6/n^2$ eV, its wave functions $\psi_{nlm}(r,\theta,\phi)$, and its spectral series (Lyman, Balmer, Paschen …) are the cornerstone of atomic physics and a prototype for all multi-electron atoms.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">Highest Weightage</span>
+                            <span class="tag">Derivation Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Bohr Model</a></li>
+                                    <li><a href="#concept-2">2.2 Schrödinger Solution &amp; Quantum Numbers</a></li>
+                                    <li><a href="#concept-3">2.3 Spectral Series</a></li>
+                                    <li><a href="#concept-4">2.4 Selection Rules</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Energy Eigenvalue Derivation</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    The hydrogen atom consists of a proton ($Z=1$) and an electron in a Coulomb potential $V(r) = -e^2/4\pi\epsilon_0 r$. The Schrödinger equation in spherical coordinates separates as $\psi_{nlm}(r,\theta,\phi) = R_{nl}(r)\,Y_l^m(\theta,\phi)$, yielding exact energy eigenvalues:
+                                    $$E_n = -\frac{m_e e^4}{2(4\pi\epsilon_0)^2\hbar^2}\cdot\frac{1}{n^2} = -\frac{13.6\text{ eV}}{n^2}, \quad n = 1,2,3,\ldots$$
+                                </p>
+                            </div>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>General hydrogen-like ions:</strong> Replace $e^2 \to Ze^2$ to get $E_n = -13.6\,Z^2/n^2$ eV, Bohr radius $a_0/Z$. So He$^+$ ($Z=2$): $E_1 = -54.4$ eV; Li$^{2+}$ ($Z=3$): $E_1 = -122.4$ eV. This is exact (within relativistic corrections).
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Bohr Model (1913)</h3>
+                                <p>Bohr postulated circular orbits where angular momentum is quantised: $m_e v r = n\hbar$. Combined with the Coulomb-centripetal balance $m_e v^2/r = e^2/4\pi\epsilon_0 r^2$:</p>
+                                <ul class="styled-list">
+                                    <li><strong>Bohr radius:</strong> $a_0 = 4\pi\epsilon_0\hbar^2/m_e e^2 = 0.529$ Å</li>
+                                    <li><strong>Orbit radii:</strong> $r_n = n^2 a_0$</li>
+                                    <li><strong>Orbital velocity:</strong> $v_n = e^2/4\pi\epsilon_0 n\hbar = v_1/n$; $v_1 = \alpha c \approx c/137$</li>
+                                    <li><strong>Energy:</strong> $E_n = -13.6/n^2$ eV (correctly reproduces Rydberg formula)</li>
+                                    <li><strong>Fine structure constant:</strong> $\alpha = e^2/4\pi\epsilon_0\hbar c \approx 1/137$ (dimensionless)</li>
+                                </ul>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Bohr model limitations:</strong> Cannot explain (a) relative intensities of spectral lines, (b) fine structure (spin-orbit coupling), (c) Zeeman effect, (d) multi-electron atoms, (e) molecules. Schrödinger's QM fixes all of these.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Schrödinger Solution &amp; Quantum Numbers</h3>
+                                <p>The wave function is characterised by three quantum numbers:</p>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead><tr><th>Quantum Number</th><th>Symbol</th><th>Allowed Values</th><th>Physical Meaning</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Principal</td><td>$n$</td><td>$1, 2, 3, \ldots$</td><td>Energy ($E \propto 1/n^2$); shell size</td></tr>
+                                            <tr><td>Azimuthal (orbital)</td><td>$l$</td><td>$0, 1, 2, \ldots, n-1$</td><td>Orbital angular momentum $|L|=\sqrt{l(l+1)}\hbar$</td></tr>
+                                            <tr><td>Magnetic</td><td>$m_l$</td><td>$-l, \ldots, 0, \ldots, +l$</td><td>$z$-component: $L_z = m_l\hbar$</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>Subshell notation: $l=0$ (s), $l=1$ (p), $l=2$ (d), $l=3$ (f).</p>
+                                <p><strong>Degeneracy of level $n$:</strong> $\sum_{l=0}^{n-1}(2l+1) = n^2$ (ignoring spin) or $2n^2$ (with spin).</p>
+                                <p><strong>Wave functions (hydrogen):</strong></p>
+                                <ul class="styled-list">
+                                    <li>$\psi_{100} = \frac{1}{\sqrt{\pi}a_0^{3/2}}e^{-r/a_0}$ (1s)</li>
+                                    <li>$\psi_{200} = \frac{1}{4\sqrt{2\pi}a_0^{3/2}}\left(2-\frac{r}{a_0}\right)e^{-r/2a_0}$ (2s)</li>
+                                    <li>$\psi_{210} = \frac{1}{4\sqrt{2\pi}a_0^{3/2}}\frac{r}{a_0}e^{-r/2a_0}\cos\theta$ (2p$_0$)</li>
+                                </ul>
+                                <p>Radial probability density $P(r) = r^2|R_{nl}(r)|^2$; peak at $r = n^2 a_0$ for $l=n-1$.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Spectral Series (Rydberg Formula)</h3>
+                                <p>Photon wavenumber for transition $n_i \to n_f$:
+                                $$\bar{\nu} = \frac{1}{\lambda} = R_H\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)$$
+                                Rydberg constant $R_H = 1.097\times10^7$ m$^{-1}$.</p>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table">
+                                        <thead><tr><th>Series</th><th>$n_f$</th><th>$n_i$</th><th>Region</th><th>First line $\lambda$</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Lyman</td><td>1</td><td>2,3,4,…</td><td>UV (122–91 nm)</td><td>121.6 nm ($2\to1$)</td></tr>
+                                            <tr><td>Balmer</td><td>2</td><td>3,4,5,…</td><td>Visible (656–365 nm)</td><td>656.3 nm (H$\alpha$, $3\to2$)</td></tr>
+                                            <tr><td>Paschen</td><td>3</td><td>4,5,6,…</td><td>Near-IR (1875–820 nm)</td><td>1875 nm ($4\to3$)</td></tr>
+                                            <tr><td>Brackett</td><td>4</td><td>5,6,7,…</td><td>Mid-IR</td><td>4051 nm ($5\to4$)</td></tr>
+                                            <tr><td>Pfund</td><td>5</td><td>6,7,8,…</td><td>Far-IR</td><td>7460 nm ($6\to5$)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>Series limit (ionization from $n_f$): $n_i \to \infty$ gives $\lambda_\text{limit} = n_f^2/R_H$.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Selection Rules for Electric-Dipole Transitions</h3>
+                                <p>Only transitions satisfying:
+                                $$\Delta n = \text{any}, \quad \Delta l = \pm1, \quad \Delta m_l = 0, \pm1$$
+                                are allowed (strong transitions). $\Delta l = 0$ and $|\Delta l|>1$ are forbidden.</p>
+                                <p><strong>Reason:</strong> The photon carries spin $s=1$ (vector boson), so angular momentum conservation requires $\Delta l = \pm1$. The dipole moment operator $\hat{\mathbf{r}}$ (rank-1 tensor) gives these selection rules via Wigner-Eckart theorem.</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Quantity</th><th>Formula</th><th>Value/Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Energy levels</td><td class="formula-cell"><span class="formula">$E_n = -13.6/n^2$ eV</span></td><td>$n=1$: $-13.6$ eV; $n=2$: $-3.4$ eV; $n=3$: $-1.51$ eV</td></tr>
+                                        <tr><td>2</td><td>Bohr radius</td><td class="formula-cell"><span class="formula">$a_0 = 0.529$ Å</span></td><td>$a_0 = 4\pi\epsilon_0\hbar^2/m_e e^2$</td></tr>
+                                        <tr><td>3</td><td>Orbit radius</td><td class="formula-cell"><span class="formula">$r_n = n^2 a_0$</span></td><td>$r_1=0.529$ Å; $r_2=2.116$ Å</td></tr>
+                                        <tr><td>4</td><td>Rydberg formula</td><td class="formula-cell"><span class="formula">$1/\lambda = R_H(1/n_f^2 - 1/n_i^2)$</span></td><td>$R_H = 1.097\times10^7$ m$^{-1}$</td></tr>
+                                        <tr><td>5</td><td>H-like ion energy</td><td class="formula-cell"><span class="formula">$E_n = -13.6 Z^2/n^2$ eV</span></td><td>He$^+$: $Z=2$; Li$^{2+}$: $Z=3$</td></tr>
+                                        <tr><td>6</td><td>Orbital AM magnitude</td><td class="formula-cell"><span class="formula">$|L| = \sqrt{l(l+1)}\hbar$</span></td><td>Not $l\hbar$ as in Bohr!</td></tr>
+                                        <tr><td>7</td><td>$L_z$ component</td><td class="formula-cell"><span class="formula">$L_z = m_l\hbar$</span></td><td>Space quantization</td></tr>
+                                        <tr><td>8</td><td>Degeneracy</td><td class="formula-cell"><span class="formula">$g_n = 2n^2$</span></td><td>Including electron spin</td></tr>
+                                        <tr><td>9</td><td>H$\alpha$ line (Balmer)</td><td class="formula-cell"><span class="formula">$\lambda = 656.3$ nm</span></td><td>$n=3\to2$; visible red</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Energy Eigenvalue Derivation</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $E_n = -13.6/n^2$ eV from Schrödinger equation</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — TISE in spherical coordinates:</span>
+                                        <p>With $V(r) = -e^2/4\pi\epsilon_0 r$, the TISE separates as $\psi = R(r)Y_l^m(\theta,\phi)$. The radial equation is:</p>
+                                        <div class="equation">$$-\frac{\hbar^2}{2m_e}\frac{d^2u}{dr^2} + \left[-\frac{e^2}{4\pi\epsilon_0 r} + \frac{l(l+1)\hbar^2}{2m_e r^2}\right]u = Eu, \quad u=rR$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Boundary conditions:</span>
+                                        <p>For bound states $E < 0$. As $r\to\infty$: $u\to 0$ requires exponential decay. As $r\to0$: $u\to 0$ for regularity. Define $\kappa = \sqrt{-2m_e E}/\hbar > 0$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Power series solution and truncation:</span>
+                                        <p>Writing $u = r^{l+1}e^{-\kappa r}\sum_{j=0}^\infty c_j r^j$ and substituting into the radial equation gives a recurrence $c_{j+1}/c_j = 2(\kappa(j+l+1)-1/a_0)/[(j+1)(j+2l+2)]$. For normalisability, the series must terminate at some $j_\text{max}$:</p>
+                                        <div class="equation">$$\kappa(j_\text{max}+l+1) = \frac{1}{a_0} \implies \kappa = \frac{1}{n a_0}, \quad n \equiv j_\text{max}+l+1 \geq l+1$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4 — Energy eigenvalue:</span>
+                                        <div class="equation">$$E = -\frac{\hbar^2\kappa^2}{2m_e} = -\frac{\hbar^2}{2m_e n^2 a_0^2} = -\frac{m_e e^4}{2(4\pi\epsilon_0)^2\hbar^2 n^2}$$</div>
+                                        <div class="equation">$$\boxed{E_n = -\frac{13.6\text{ eV}}{n^2}}$$</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the wavelength of the first three Balmer series lines and identify their colours in the visible spectrum.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Balmer: $n_f = 2$, $1/\lambda = R_H(1/4 - 1/n_i^2)$, $R_H = 1.097\times10^7$ m$^{-1}$</p>
+                                        <p>H$\alpha$ ($n_i=3$): $1/\lambda = 1.097\times10^7(1/4-1/9) = 1.097\times10^7\times5/36 = 1.524\times10^6$ m$^{-1}$ → $\lambda = 656.3$ nm (Red)</p>
+                                        <p>H$\beta$ ($n_i=4$): $1/\lambda = 1.097\times10^7(1/4-1/16) = 2.057\times10^6$ m$^{-1}$ → $\lambda = 486.1$ nm (Blue-green)</p>
+                                        <p>H$\gamma$ ($n_i=5$): $1/\lambda = 1.097\times10^7(1/4-1/25) = 2.303\times10^6$ m$^{-1}$ → $\lambda = 434.0$ nm (Violet)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> H$\alpha$ = 656.3 nm (red), H$\beta$ = 486.1 nm (blue-green), H$\gamma$ = 434.0 nm (violet). The Balmer series ends at the series limit $\lambda_\text{lim} = 4/R_H = 364.6$ nm.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An electron in hydrogen is in the state $n=3$. (a) List all possible $(n,l,m_l)$ states. (b) Find the total degeneracy including spin. (c) Find the orbital AM magnitude for each $l$ value.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>(a) $n=3$: $l = 0,1,2$</p>
+                                        <p>&nbsp;&nbsp;$l=0$ (3s): $m_l=0$ → 1 state</p>
+                                        <p>&nbsp;&nbsp;$l=1$ (3p): $m_l=-1,0,+1$ → 3 states</p>
+                                        <p>&nbsp;&nbsp;$l=2$ (3d): $m_l=-2,-1,0,+1,+2$ → 5 states</p>
+                                        <p>Total spatial states = $1+3+5 = 9 = n^2$</p>
+                                        <p>(b) With spin ($m_s = \pm\frac{1}{2}$): $g_3 = 2n^2 = 2\times9 = 18$</p>
+                                        <p>(c) $|L| = \sqrt{l(l+1)}\hbar$: for $l=0$: $L=0$; $l=1$: $L=\sqrt{2}\hbar$; $l=2$: $L=\sqrt{6}\hbar$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> 9 spatial states, 18 with spin. Orbital AM: $0$, $\sqrt{2}\hbar$, $\sqrt{6}\hbar$ for $l=0,1,2$. All degenerate at $E_3 = -13.6/9 = -1.51$ eV.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A hydrogen atom is initially in the 3d state ($n=3, l=2$). What transitions to lower states are allowed by electric-dipole selection rules? For each, find the photon wavelength.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Selection rule: $\Delta l = \pm1$. From $l=2$, allowed: $l=1$ (p states).</p>
+                                        <p>Possible lower states with $l=1$: $2p$ ($n=2, l=1$) and $1p$ — but $1p$ doesn't exist ($l<n$ required, so $l\leq n-1=0$ for $n=1$).</p>
+                                        <p><strong>3d → 2p:</strong> $\Delta E = E_3 - E_2 = -1.511 - (-3.4) = 1.889$ eV</p>
+                                        <p>$\lambda = hc/\Delta E = (1240 \text{ eV·nm})/1.889 = 656.3$ nm (H$\alpha$, red, Balmer series)</p>
+                                        <p><strong>3d → 1s:</strong> $\Delta l = 2-0 = 2$ → <em>forbidden</em> by $\Delta l = \pm1$</p>
+                                        <p>So only one allowed transition: $3d \to 2p$ at 656.3 nm.</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Only $3d\to2p$ allowed; $\lambda = 656.3$ nm (H$\alpha$ Balmer line). Direct $3d\to1s$ ($\Delta l=2$) is electric-dipole forbidden.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🌌</div>
+                                    <h4>Astrophysical Spectroscopy</h4>
+                                    <p>Hydrogen spectral lines identify composition of stars and nebulae. The 21-cm hyperfine line (spin-flip) maps the Milky Way. Redshifted Lyman-$\alpha$ (121.6 nm) locates distant quasars.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚕️</div>
+                                    <h4>MRI &amp; NMR</h4>
+                                    <p>Proton spin states in hydrogen nuclei (aligned/anti-aligned to $B_0$) are the basis of NMR and MRI. Zeeman splitting of $m_l$ levels by a magnetic field → medical imaging.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Atomic Clocks</h4>
+                                    <p>The hydrogen maser uses the 1420 MHz (21-cm) hyperfine transition to keep time accurate to $10^{-13}$ seconds/day — the basis for GPS timing.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📡</div>
+                                    <h4>Laser Physics</h4>
+                                    <p>Population inversion between hydrogen energy levels enables stimulated emission. Understanding selection rules guides laser design and spectroscopic analysis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>$E_n = -13.6/n^2$ eV; ground state $n=1$: $-13.6$ eV; ionization energy = $+13.6$ eV</span></li>
+                                    <li><span class="check-icon">✓</span><span>Three quantum numbers: $n$ (shell), $l=0\ldots n-1$ (subshell), $m_l=-l\ldots+l$ (orientation)</span></li>
+                                    <li><span class="check-icon">✓</span><span>Rydberg formula: $1/\lambda = R_H(1/n_f^2 - 1/n_i^2)$; H$\alpha$ = 656.3 nm ($3\to2$)</span></li>
+                                    <li><span class="check-icon">✓</span><span>$|L| = \sqrt{l(l+1)}\hbar$ (not $l\hbar$); $L_z = m_l\hbar$ (space quantization)</span></li>
+                                    <li><span class="check-icon">✓</span><span>Degeneracy $g_n = 2n^2$; selection rules $\Delta l=\pm1$, $\Delta m_l = 0, \pm1$</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>Energy levels:</strong> "13.6 over $n^2$" — negative because bound.</p>
+                                <p><strong>Series names (increasing $n_f$):</strong> "Lyman (UV), Balmer (Visible), Paschen (IR)" — LBP, Like a "Good Physics Problem".</p>
+                                <p><strong>$l$ values:</strong> s,p,d,f — "Sharp, Principal, Diffuse, Fundamental" (spectroscopic terms).</p>
+                                <p><strong>Orbital AM trap:</strong> $L = \sqrt{l(l+1)}\hbar$ NOT $l\hbar$ — a classic TRB distractor.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the $n=1, l=1$ (1p) state forbidden?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The constraint is $l \leq n-1$, i.e., $l$ ranges from $0$ to $n-1$. For $n=1$: $l$ can only be $0$ (1s). The physical reason: the $l$-centrifugal term in the radial equation gives effective potential $\propto l(l+1)/r^2$ — for $n=1$ with $l=1$ the kinetic cost exceeds the Coulomb attraction, and no normalizable bound state exists. Mathematically, the power-series must terminate at $j_\text{max} = n-l-1 \geq 0$, which requires $l \leq n-1$.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the orbital angular momentum $\sqrt{l(l+1)}\hbar$ not $l\hbar$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In Bohr's model, the orbit with integer $n$ carries angular momentum $n\hbar$ — a classical assumption. In quantum mechanics, $\hat{L}^2$ has eigenvalue $l(l+1)\hbar^2$ (not $l^2\hbar^2$) because the uncertainty principle prevents $L_x, L_y, L_z$ from all being simultaneously zero when $L_z = m_l\hbar$. The magnitude must be slightly larger than the $z$-component, giving $|L| = \sqrt{l(l+1)}\hbar > l\hbar$. In Bohr's limit $n\gg1$ both agree asymptotically, but for small quantum numbers the difference is significant.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does H$\alpha$ appear in both the Balmer series and the 3d→2p transition?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The Rydberg formula $1/\lambda = R_H(1/4 - 1/9)$ gives the energy difference $E_3 - E_2$ regardless of $l$. Since for hydrogen all states with the same $n$ are degenerate (same energy), the photon energy for any $n=3\to n=2$ transition is identical — $1.889$ eV — giving 656.3 nm. So H$\alpha$ includes transitions $3s\to2p$, $3d\to2p$, and $3p\to2s$ (all with $\Delta l=\pm1$). This degeneracy is lifted by fine structure (spin-orbit coupling).</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the series limit and what does it correspond to physically?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The series limit is obtained by setting $n_i\to\infty$ in the Rydberg formula: $1/\lambda_\text{lim} = R_H/n_f^2$. For Lyman: $\lambda_\text{lim} = 91.2$ nm; Balmer: 364.6 nm; Paschen: 820.1 nm. Physically, $n_i\to\infty$ means $E_i\to0$ — the electron is just barely ionized (at rest at infinity). So the series limit is the photoionization edge — photons with $\lambda < \lambda_\text{lim}$ can ionize hydrogen from the $n_f$ state, and the photoelectron carries away kinetic energy $E_k = E_\text{photon} - 13.6/n_f^2$.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including the Hydrogen Atom.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Calculate the ionization energy of He$^+$ ($Z=2$) in the ground state. What is the wavelength of the first Lyman-like line (lowest transition to $n=1$) in He$^+$?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$E_n = -13.6Z^2/n^2 = -54.4/n^2$ eV. Ground state $E_1 = -54.4$ eV. First line: $n=2\to1$; $\Delta E = 54.4(1-1/4) = 40.8$ eV; $\lambda = 1240/40.8 = 30.4$ nm.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A hydrogen atom is in the 4f state ($n=4, l=3$). How many allowed electric-dipole transitions exist to lower energy states? List all final $(n',l')$ states.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\Delta l = \pm1$ from $l=3$: only $l=2$ (d) is lower. States: $3d$ ($n=3,l=2$), $2d$ — but $2d$ needs $l\leq n-1=1$, forbidden. So only $4f\to3d$. Also $l=4$ (g) doesn't exist below. Final answer: $4f\to3d$ only.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Find the most probable radius for the hydrogen 1s state. Show it equals $a_0$ by maximizing $P(r) = r^2|R_{10}|^2 \propto r^2 e^{-2r/a_0}$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$dP/dr = (2r - 2r^2/a_0)e^{-2r/a_0} = 0$ → $r(2 - 2r/a_0) = 0$ → $r = a_0$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The wavelength of the first Balmer line (H$\alpha$) is 656.3 nm. Using this, calculate the Rydberg constant $R_H$ and compare with the accepted value.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$1/\lambda = R_H(1/4-1/9) = 5R_H/36$. So $R_H = 36/(5\times656.3\times10^{-9}) = 1.097\times10^7$ m$^{-1}$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">In the Zeeman effect, a $2p$ state splits in an external field $B$. (a) Into how many sub-levels? (b) Find the energy splitting in eV for $B = 1$ T. (c) Apply selection rules to count spectral lines from $2p\to1s$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>(a) $l=1$: $m_l = -1,0,+1$ → 3 sub-levels. (b) $\Delta E = m_l\mu_B B$; $\mu_B = 9.274\times10^{-24}$ J/T $= 5.79\times10^{-5}$ eV/T; splitting $= 5.79\times10^{-5}$ eV. (c) $1s$ has $m_l=0$ only; from $2p$ ($m_l=-1,0,+1$) with $\Delta m_l = 0,\pm1$ → 3 lines.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Energy levels: En = -13.6/n^2 eV (only depends on n)</li>
+                                        <li>Angular momentum: L = sqrt(l(l+1)) hbar where l = 0,1,...,n-1</li>
+                                        <li>Magnetic quantum number: ml = -l,...,+l (2l+1 values)</li>
+                                        <li>Degeneracy: n^2 (without spin), 2n^2 (with spin)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Energy levels and spectral lines of hydrogen</li>
+                                        <li>TRB 2020: Wave functions of hydrogen atom</li>
+                                        <li>TRB 2018: Selection rules for transitions</li>
+                                        <li>NET June 2021: Fine structure and spin-orbit coupling</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>13.6 eV rule</h4>
+                                    <p>Ground state = -13.6 eV. Each level = -13.6/n^2 eV. Easy to remember</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Degeneracy = n squared</h4>
+                                    <p>For hydrogen, n^2 states have same energy. With spin: 2n^2</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Selection rules</h4>
+                                    <p>Allowed transitions: delta_l = +/-1, delta_m = 0, +/-1 (for electric dipole)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$E_n = -\frac{13.6}{n^2} \text{ eV}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$L = \sqrt{l(l+1)}\hbar$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="schrodinger-equation.html" class="related-topic-card">
+                                <span class="related-icon">ψ</span>
+                                <span class="related-title">Schrödinger Equations</span>
+                            </a>
+                            <a href="operators.html" class="related-topic-card">
+                                <span class="related-icon">Ô</span>
+                                <span class="related-title">Operators in QM</span>
+                            </a>
+                            <a href="spin-stern-gerlach.html" class="related-topic-card">
+                                <span class="related-icon">↑↓</span>
+                                <span class="related-title">Spin &amp; Stern-Gerlach</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

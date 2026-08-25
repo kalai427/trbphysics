@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Perturbation Theory for PG TRB Physics — time-independent and time-dependent perturbation theory, first and second order corrections, degenerate perturbation theory, and selection rules.">
+    <meta name="keywords" content="Perturbation theory, time-independent, time-dependent, first order correction, degenerate perturbation, TRB Physics, Fermi golden rule">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Perturbation Theory - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/perturbation-theory.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Perturbation Theory</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-perturbation-theory.svg" alt="Perturbation Theory — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Perturbation Theory</h1>
+                        <p class="topic-intro">
+                            Most quantum systems cannot be solved exactly. Perturbation theory provides systematic corrections when the Hamiltonian $\hat{H} = \hat{H}_0 + \lambda\hat{H}'$ is a known exactly-solvable part $\hat{H}_0$ plus a small perturbation $\hat{H}'$. It gives energy corrections $E_n^{(1)}, E_n^{(2)}$ and state corrections $|\psi_n^{(1)}\rangle$ without solving the full problem. Time-dependent perturbation theory further gives transition rates — leading to Fermi's Golden Rule.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Derivation Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Time-Independent PT (Non-degenerate)</a></li>
+                                    <li><a href="#concept-2">2.2 Degenerate Perturbation Theory</a></li>
+                                    <li><a href="#concept-3">2.3 Time-Dependent PT &amp; Fermi's Golden Rule</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation of First-Order Corrections</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Perturbation theory</strong> expands the exact solution in powers of a small parameter $\lambda$:
+                                    $$E_n = E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2 E_n^{(2)} + \cdots$$
+                                    $$|\psi_n\rangle = |\psi_n^{(0)}\rangle + \lambda|\psi_n^{(1)}\rangle + \lambda^2|\psi_n^{(2)}\rangle + \cdots$$
+                                    where $E_n^{(0)}$, $|\psi_n^{(0)}\rangle$ are the known unperturbed eigenvalues and eigenstates of $\hat{H}_0$.
+                                </p>
+                            </div>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>When to use PT:</strong> $\lambda\langle\hat{H}'\rangle \ll E_n^{(0)} - E_m^{(0)}$ for all $m\neq n$. If unperturbed levels are nearly degenerate, use degenerate PT. If $\lambda$ is large, use variational method or numerical methods.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Time-Independent Perturbation Theory (Non-degenerate)</h3>
+                                <p><strong>First-order energy correction:</strong>
+                                $$E_n^{(1)} = \langle\psi_n^{(0)}|\hat{H}'|\psi_n^{(0)}\rangle$$
+                                This is simply the expectation value of the perturbation in the unperturbed state — no need to know any other states.</p>
+                                <p><strong>First-order state correction:</strong>
+                                $$|\psi_n^{(1)}\rangle = \sum_{m\neq n}\frac{\langle\psi_m^{(0)}|\hat{H}'|\psi_n^{(0)}\rangle}{E_n^{(0)}-E_m^{(0)}}|\psi_m^{(0)}\rangle$$
+                                The sum runs over all unperturbed states $m\neq n$. Nearby levels ($E_m \approx E_n$) contribute the most — the perturbation mixes nearby states.</p>
+                                <p><strong>Second-order energy correction:</strong>
+                                $$E_n^{(2)} = \sum_{m\neq n}\frac{|\langle\psi_m^{(0)}|\hat{H}'|\psi_n^{(0)}\rangle|^2}{E_n^{(0)}-E_m^{(0)}}$$
+                                Always negative for the ground state (energy is pushed down by second-order corrections — all matrix elements add with negative denominators).</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Degenerate Perturbation Theory</h3>
+                                <p>If two or more unperturbed states $|\psi_m^{(0)}\rangle$, $|\psi_n^{(0)}\rangle$ have the same energy $E^{(0)}$, the denominators in the first-order state correction blow up. Instead:</p>
+                                <ul class="styled-list">
+                                    <li>Form the perturbation matrix $W_{ij} = \langle\psi_i^{(0)}|\hat{H}'|\psi_j^{(0)}\rangle$ within the degenerate subspace</li>
+                                    <li>Diagonalise $W$ (find its eigenvalues $E^{(1)}$)</li>
+                                    <li>The eigenvalues give first-order corrections; the eigenvectors give the correct zero-order states (linear combinations of the degenerate basis that diagonalise $\hat{H}'$)</li>
+                                    <li>The perturbation "lifts" (removes) the degeneracy partially or fully</li>
+                                </ul>
+                                <p><strong>Example:</strong> The Stark effect (electric field on hydrogen $n=2$ level) removes 4-fold degeneracy. The Zeeman effect (magnetic field) lifts $m_l$ degeneracy.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Time-Dependent Perturbation Theory &amp; Fermi's Golden Rule</h3>
+                                <p>For a perturbation $\hat{H}'(t)$ switched on at $t=0$ with the system starting in state $|i\rangle$, the probability amplitude of finding the system in final state $|f\rangle$ at time $t$ is (to first order):
+                                $$c_f(t) = \frac{1}{i\hbar}\int_0^t \langle f|\hat{H}'(t')| i\rangle e^{i\omega_{fi}t'}\,dt'$$
+                                where $\omega_{fi} = (E_f-E_i)/\hbar$.</p>
+                                <p>For a monochromatic perturbation $\hat{H}' = V e^{-i\omega t} + \text{h.c.}$ and taking $t\to\infty$ (slowly varying limit):</p>
+                                <p><strong>Fermi's Golden Rule:</strong>
+                                $$W_{i\to f} = \frac{2\pi}{\hbar}|\langle f|\hat{H}'|i\rangle|^2\,\rho(E_f)$$
+                                where $\rho(E_f)$ is the density of final states at energy $E_f = E_i \pm \hbar\omega$. This gives the transition <em>rate</em> (probability per unit time) — the most used result in all of quantum mechanics.</p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Applications of Fermi's Golden Rule:</strong> Radioactive decay, spontaneous emission, photoionization, nuclear reactions, electron scattering — any time-dependent process where an initial state couples to a continuum of final states.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>1st-order energy</td><td class="formula-cell"><span class="formula">$E_n^{(1)} = \langle n^{(0)}|\hat{H}'|n^{(0)}\rangle$</span></td><td>Diagonal matrix element of $\hat{H}'$</td></tr>
+                                        <tr><td>2</td><td>1st-order state</td><td class="formula-cell"><span class="formula">$|\psi_n^{(1)}\rangle = \sum_{m\neq n}\frac{H'_{mn}}{E_n^{(0)}-E_m^{(0)}}|m^{(0)}\rangle$</span></td><td>$H'_{mn}=\langle m|\hat{H}'|n\rangle$; off-diagonal</td></tr>
+                                        <tr><td>3</td><td>2nd-order energy</td><td class="formula-cell"><span class="formula">$E_n^{(2)} = \sum_{m\neq n}\frac{|H'_{mn}|^2}{E_n^{(0)}-E_m^{(0)}}$</span></td><td>Always $\leq 0$ for ground state</td></tr>
+                                        <tr><td>4</td><td>Degenerate PT</td><td class="formula-cell"><span class="formula">$\det[W_{ij} - E^{(1)}\delta_{ij}]=0$</span></td><td>Secular equation; diagonalise $H'$ in degenerate subspace</td></tr>
+                                        <tr><td>5</td><td>Fermi's Golden Rule</td><td class="formula-cell"><span class="formula">$W_{i\to f} = \frac{2\pi}{\hbar}|\langle f|\hat{H}'|i\rangle|^2\rho(E_f)$</span></td><td>Transition rate to continuum</td></tr>
+                                        <tr><td>6</td><td>TDPT amplitude</td><td class="formula-cell"><span class="formula">$c_f(t) = \frac{-i}{\hbar}\int_0^t H'_{fi}(t')e^{i\omega_{fi}t'}dt'$</span></td><td>$\omega_{fi} = (E_f-E_i)/\hbar$</td></tr>
+                                        <tr><td>7</td><td>Transition probability</td><td class="formula-cell"><span class="formula">$P_{i\to f}(t) = |c_f(t)|^2$</span></td><td>Sums to 1 over all final states</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Derivation of First-Order Corrections</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $E_n^{(1)}$ and $|\psi_n^{(1)}\rangle$</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — Power expansion in $\lambda$:</span>
+                                        <p>Insert $E_n = E_n^{(0)} + \lambda E_n^{(1)} + \cdots$ and $|\psi_n\rangle = |n^{(0)}\rangle + \lambda|n^{(1)}\rangle + \cdots$ into $(\hat{H}_0 + \lambda\hat{H}')|\psi_n\rangle = E_n|\psi_n\rangle$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Collect powers of $\lambda$:</span>
+                                        <p>$\lambda^0$: $\hat{H}_0|n^{(0)}\rangle = E_n^{(0)}|n^{(0)}\rangle$ ✓ (unperturbed equation)</p>
+                                        <div class="equation">$$\lambda^1:\quad \hat{H}_0|n^{(1)}\rangle + \hat{H}'|n^{(0)}\rangle = E_n^{(0)}|n^{(1)}\rangle + E_n^{(1)}|n^{(0)}\rangle$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — First-order energy: project onto $\langle n^{(0)}|$:</span>
+                                        <div class="equation">$$E_n^{(1)} = \langle n^{(0)}|\hat{H}'|n^{(0)}\rangle$$</div>
+                                        <p>(The $\hat{H}_0$ and $E_n^{(0)}$ terms cancel by Hermiticity.)</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4 — First-order state: project onto $\langle m^{(0)}|$ ($m\neq n$):</span>
+                                        <div class="equation">$$\langle m^{(0)}|n^{(1)}\rangle = \frac{\langle m^{(0)}|\hat{H}'|n^{(0)}\rangle}{E_n^{(0)}-E_m^{(0)}}$$</div>
+                                        <div class="equation">$$\implies\boxed{|n^{(1)}\rangle = \sum_{m\neq n}\frac{H'_{mn}}{E_n^{(0)}-E_m^{(0)}}|m^{(0)}\rangle}$$</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A harmonic oscillator with $\hat{H}_0 = \hat{p}^2/2m + \frac{1}{2}m\omega^2\hat{x}^2$ is perturbed by $\hat{H}' = b\hat{x}$ (linear perturbation). Find the first- and second-order energy corrections for the ground state ($n=0$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p><strong>1st order:</strong> $E_0^{(1)} = \langle 0|\hat{H}'|0\rangle = b\langle 0|\hat{x}|0\rangle = 0$</p>
+                                        <p>(Since $\hat{x} = \sqrt{\hbar/2m\omega}(\hat{a}+\hat{a}^\dagger)$ and $\langle 0|\hat{a}^\dagger = 0$, $\hat{a}|0\rangle = 0$.)</p>
+                                        <p><strong>2nd order:</strong> Only $m=1$ contributes (from ladder operator).</p>
+                                        <p>$H'_{10} = b\langle 1|\hat{x}|0\rangle = b\sqrt{\hbar/2m\omega}\langle 1|\hat{a}^\dagger|0\rangle = b\sqrt{\hbar/2m\omega}$</p>
+                                        <p>$E_0^{(2)} = \frac{|H'_{10}|^2}{E_0^{(0)}-E_1^{(0)}} = \frac{b^2\hbar/2m\omega}{\hbar\omega/2 - 3\hbar\omega/2} = \frac{b^2\hbar/2m\omega}{-\hbar\omega} = -\frac{b^2}{2m\omega^2}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $E_0^{(1)}=0$, $E_0^{(2)} = -b^2/2m\omega^2$. The exact result (complete the square) is $E_0 = \hbar\omega/2 - b^2/2m\omega^2$ — PT gives the exact answer in this case!</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A particle in an infinite square well ($0 \leq x \leq a$) has a perturbation $\hat{H}' = V_0$ for $0 \leq x \leq a/2$ and $\hat{H}' = 0$ for $a/2 < x \leq a$. Find the first-order energy correction for the $n$-th level.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Unperturbed wave functions: $\psi_n^{(0)}(x) = \sqrt{2/a}\sin(n\pi x/a)$</p>
+                                        <p>$E_n^{(1)} = \int_0^a |\psi_n^{(0)}|^2 \hat{H}'\,dx = \int_0^{a/2}\frac{2}{a}V_0\sin^2\!\left(\frac{n\pi x}{a}\right)dx$</p>
+                                        <p>$= \frac{2V_0}{a}\int_0^{a/2}\frac{1-\cos(2n\pi x/a)}{2}dx = \frac{V_0}{a}\left[\frac{a}{2} - \frac{a}{2n\pi}\sin(n\pi)\right]$</p>
+                                        <p>$\sin(n\pi) = 0$ for all integers $n$, so:</p>
+                                        <p>$E_n^{(1)} = V_0/2$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $E_n^{(1)} = V_0/2$ for all $n$. This makes physical sense — the perturbation covers half the box, so the average energy shift is half the perturbation height regardless of $n$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Two degenerate states $|\phi_1\rangle$ and $|\phi_2\rangle$ with energy $E^{(0)}$ have a perturbation matrix $W = \begin{pmatrix}0 & \epsilon\\ \epsilon & 0\end{pmatrix}$. Find the first-order energy corrections and the correct zeroth-order states.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Secular equation: $\det(W - E^{(1)}I) = 0$</p>
+                                        <p>$\det\begin{pmatrix}-E^{(1)} & \epsilon\\ \epsilon & -E^{(1)}\end{pmatrix} = (E^{(1)})^2 - \epsilon^2 = 0$</p>
+                                        <p>$E^{(1)} = \pm\epsilon$ — degeneracy is fully lifted.</p>
+                                        <p><strong>Eigenvectors (correct zeroth-order states):</strong></p>
+                                        <p>For $E^{(1)} = +\epsilon$: $(W-\epsilon I)\mathbf{v}=0$ → $v_1=v_2$ → state $|\phi_+\rangle = (|\phi_1\rangle+|\phi_2\rangle)/\sqrt{2}$</p>
+                                        <p>For $E^{(1)} = -\epsilon$: $v_1=-v_2$ → state $|\phi_-\rangle = (|\phi_1\rangle-|\phi_2\rangle)/\sqrt{2}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Corrected energies $E^{(0)} \pm \epsilon$; states $|\phi_\pm\rangle = (|\phi_1\rangle\pm|\phi_2\rangle)/\sqrt{2}$. The "good" states are symmetric/antisymmetric combinations — the perturbation forces us to choose these specific linear combinations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">⚡</div>
+                                    <h4>Stark Effect</h4>
+                                    <p>Electric field $\mathbf{E}$ applied to hydrogen: $\hat{H}' = -e\mathbf{E}\cdot\mathbf{r}$. For $n=1$ (1s): $E_1^{(1)}=0$ (no first-order); quadratic Stark effect from $E^{(2)}$. For $n=2$: four degenerate states, linear Stark effect (degenerate PT), splits into 4 levels.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧲</div>
+                                    <h4>Zeeman Effect</h4>
+                                    <p>Magnetic field $B$ along $z$: $\hat{H}' = -\boldsymbol{\mu}\cdot\mathbf{B} = -(e/2m)\hat{L}_z B = -m_l\mu_B B$. First-order energy: $E^{(1)} = -m_l\mu_B B$. Lifts $m_l$ degeneracy — normal Zeeman effect (3 lines).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌌</div>
+                                    <h4>Fine Structure of Hydrogen</h4>
+                                    <p>Perturbations $\hat{H}' = \hat{H}_\text{rel} + \hat{H}_\text{SO} + \hat{H}_\text{Darwin}$ (relativistic, spin-orbit, Darwin terms) give energy corrections $\sim\alpha^2 E_n^{(0)}/n^2$, splitting the $l$-degenerate levels and producing the hydrogen fine structure ($\alpha = 1/137$).</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">☢️</div>
+                                    <h4>Radioactive Decay (Fermi's Rule)</h4>
+                                    <p>Nuclear beta decay, alpha decay tunneling rates, and spontaneous photon emission are all calculated from Fermi's Golden Rule $W = \frac{2\pi}{\hbar}|M_{fi}|^2\rho(E_f)$. The density of states $\rho(E_f)$ sets the rate.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>$E_n^{(1)} = \langle n^{(0)}|\hat{H}'|n^{(0)}\rangle$ — diagonal matrix element; easy first-order correction</span></li>
+                                    <li><span class="check-icon">✓</span><span>$E_n^{(2)} = \sum_{m\neq n}|H'_{mn}|^2/(E_n-E_m)$ — always negative for ground state; second order needed when $E_n^{(1)}=0$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Degenerate PT: diagonalise $H'$ in the degenerate subspace (secular determinant)</span></li>
+                                    <li><span class="check-icon">✓</span><span>Fermi's Golden Rule: $W = (2\pi/\hbar)|M_{fi}|^2\rho(E_f)$ — transition rate proportional to matrix element squared × density of states</span></li>
+                                    <li><span class="check-icon">✓</span><span>PT valid when $|H'_{mn}| \ll |E_n^{(0)}-E_m^{(0)}|$ for all $m\neq n$</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>1st-order energy:</strong> "Sandwich: $\langle n|\hat{H}'|n\rangle$ — expectation value of the perturbation."</p>
+                                <p><strong>2nd order:</strong> "Sum over all paths through other states; denominator = energy gap."</p>
+                                <p><strong>Fermi's rule:</strong> "Rate = $2\pi/\hbar$ × (matrix element)² × (density of states)."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the first-order energy correction just an expectation value?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>When we project the first-order equation $(\hat{H}_0 - E_n^{(0)})|n^{(1)}\rangle = (E_n^{(1)}-\hat{H}')|n^{(0)}\rangle$ onto $\langle n^{(0)}|$, the left side vanishes by Hermiticity of $\hat{H}_0$. We're left with $E_n^{(1)} = \langle n^{(0)}|\hat{H}'|n^{(0)}\rangle$. Physically: the first correction is just the average of the new perturbation in the old state — exactly what classical perturbation theory would give.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does second-order always lower the ground state energy?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$E_0^{(2)} = \sum_{m>0}|H'_{m0}|^2/(E_0-E_m)$. Since the ground state has the lowest energy, $E_0 < E_m$ for all $m > 0$, so every denominator $E_0 - E_m < 0$. Every numerator $|H'_{m0}|^2 \geq 0$. Therefore $E_0^{(2)} \leq 0$ — the ground state energy is always lowered (or unchanged) by a second-order perturbation. This is the quantum analogue of polarizability always being positive.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between the Stark effect in $n=1$ and $n=2$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>For $n=1$ (1s): No degeneracy. $E_1^{(1)} = \langle 1s|er\cos\theta|1s\rangle = 0$ (by parity — 1s is even, $r\cos\theta$ is odd). The first-order correction vanishes. The leading correction is second-order (quadratic Stark effect): $\Delta E \propto -E^2$ — induced dipole. For $n=2$: 4-fold degeneracy ($2s, 2p_0, 2p_{\pm1}$). Must use degenerate PT. The $2s$ and $2p_0$ states have $W_{2s,2p_0} = \langle 2s|er\cos\theta|2p_0\rangle \neq 0$ (both have $m_l=0$ and can mix). This gives a <em>linear</em> Stark effect: $\Delta E \propto \pm eEa_0$.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What does "density of states" mean in Fermi's Golden Rule?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$\rho(E)$ is the number of final states per unit energy at energy $E$. For a free particle in volume $V$: $\rho(E) = V\cdot4\pi(2m)^{3/2}E^{1/2}/(2\pi\hbar)^3$. In atomic transitions, $\rho(E)$ for photons is the electromagnetic mode density. Fermi's Rule says the transition rate is not just the matrix element — it also depends on how many final states are available. A large density of states (continuous spectrum) gives fast decay; a discrete spectrum with no final state at the right energy gives no decay.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Perturbation Theory.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A particle in a 1D box of width $a$ is perturbed by $\hat{H}' = V_0\delta(x-a/2)$ (a delta-function perturbation at the centre). Find the first-order energy correction for the $n$-th level.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$E_n^{(1)} = \frac{2V_0}{a}\sin^2(n\pi/2)$. For even $n$: $\sin(n\pi/2)=0$, so $E_n^{(1)}=0$. For odd $n$: $\sin^2(n\pi/2)=1$, so $E_n^{(1)} = 2V_0/a$. The perturbation is at a node for even $n$ — no correction!</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For the QHO perturbed by $\hat{H}' = \epsilon\hat{x}^2$, find the first-order energy correction for level $n$. Show that PT gives the exact result (since $\hat{H}'$ is quadratic).</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$E_n^{(1)} = \epsilon\langle n|\hat{x}^2|n\rangle = \epsilon(2n+1)\hbar/2m\omega$. Exact: the new potential is $\frac{1}{2}m\omega^2 x^2 + \epsilon x^2 = \frac{1}{2}m\omega'^2 x^2$ with $\omega'^2 = \omega^2 + 2\epsilon/m$. For small $\epsilon$: $E_n = (n+\frac{1}{2})\hbar\omega' \approx (n+\frac{1}{2})\hbar\omega + (n+\frac{1}{2})\hbar\epsilon/m\omega = E_n^{(0)} + \epsilon(2n+1)\hbar/2m\omega$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Two states have energies $E_1^{(0)} = 1$ eV, $E_2^{(0)} = 3$ eV. A perturbation gives off-diagonal element $\langle 2|\hat{H}'|1\rangle = 0.2$ eV. Find the second-order correction to $E_1$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$E_1^{(2)} = |H'_{21}|^2/(E_1-E_2) = (0.04)/(1-3) = -0.02$ eV.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A two-level degenerate system has perturbation matrix $W = \begin{pmatrix}a & b\\ b^* & a\end{pmatrix}$ (with $b$ complex, $a$ real). Find the first-order energy corrections and the correct zero-order states.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Eigenvalues: $a \pm |b|$. Eigenvectors: $(|1\rangle \pm e^{i\phi}|2\rangle)/\sqrt{2}$ where $b = |b|e^{i\phi}$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Using Fermi's Golden Rule, the rate of spontaneous emission from the 2p to 1s state of hydrogen is $A \propto |\langle 1s|\hat{r}|2p\rangle|^2\omega^3$. Explain why $2p\to1s$ is allowed but $2s\to1s$ is forbidden by the electric-dipole selection rule.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>The dipole matrix element $\langle f|\hat{r}|i\rangle$ is non-zero only if $\Delta l = \pm1$ (and $\Delta m_l = 0,\pm1$). For $2p\to1s$: $\Delta l = -1$ ✓. For $2s\to1s$: $\Delta l = 0$ → matrix element vanishes by parity (both have even parity; $\hat{r}$ is odd; integral of odd function over symmetric domain = 0).</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Non-degenerate: En(1) = <n(0)|H'|n(0)> (first-order energy correction)</li>
+                                        <li>Second-order energy: sum over m != n of |<m(0)|H'|n(0)>|^2 / (En(0) - Em(0))</li>
+                                        <li>First-order wave function correction uses mixing of unperturbed states</li>
+                                        <li>Stark effect (linear): first-order correction due to electric field</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: First-order perturbation theory for hydrogen atom in electric field</li>
+                                        <li>TRB 2020: Energy correction for anharmonic oscillator</li>
+                                        <li>TRB 2018: Stark effect calculation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Perturbation = small change</h4>
+                                    <p>Perturbation theory works when the added interaction is small compared to the original Hamiltonian</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>First order = diagonal</h4>
+                                    <p>First-order energy correction uses only the diagonal matrix element</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$E_n^{(1)} = \langle n^{(0)}|H'|n^{(0)}\rangle$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$E_n^{(2)} = \sum_{m \neq n}\frac{|\langle m^{(0)}|H'|n^{(0)}\rangle|^2}{E_n^{(0)} - E_m^{(0)}}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="hydrogen-atom.html" class="related-topic-card">
+                                <span class="related-icon">⚛️</span>
+                                <span class="related-title">Hydrogen Atom</span>
+                            </a>
+                            <a href="operators.html" class="related-topic-card">
+                                <span class="related-icon">Ô</span>
+                                <span class="related-title">Operators in QM</span>
+                            </a>
+                            <a href="spin-stern-gerlach.html" class="related-topic-card">
+                                <span class="related-icon">↑↓</span>
+                                <span class="related-title">Spin &amp; Stern-Gerlach</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

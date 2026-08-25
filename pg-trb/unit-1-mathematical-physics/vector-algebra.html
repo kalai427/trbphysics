@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Vector Algebra &amp; Orthogonal Curvilinear Coordinates for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Products, Linear dependency, Spherical and Cylindrical coordinates, 15+ worked examples, and graded MCQs.">
+    <meta name="keywords" content="Vector Algebra, Scalar Triple Product, Vector Triple Product, BAC-CAB Rule, Linear Dependency, Curvilinear Coordinates, Spherical Polar, Cylindrical Coordinates, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Vector Algebra &amp; Curvilinear Coordinates — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/vector-algebra.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Vector Algebra</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-vector-algebra.svg" alt="Vector Algebra banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Vector Algebra &amp; Orthogonal Curvilinear Systems</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous treatment of vector operations and coordinate transformations for PG TRB &amp; CSIR-NET Physics: directional cosines, projection vectors, BAC-CAB expansion, scalar and vector triple products, coplanarity criteria, linear dependency tests in $\mathbb{R}^3$, transformation matrices for Spherical Polar and Cylindrical systems, 10+ step-by-step solved textbook examples, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 20 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Scalar Triple Product</span>
+                            <span class="tag">BAC-CAB Expansion</span>
+                            <span class="tag">Coplanarity Test</span>
+                            <span class="tag">Linear Dependency</span>
+                            <span class="tag">Spherical Polar Coordinates</span>
+                            <span class="tag">Cylindrical Coordinates</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Foundations of Vectors, Direction Cosines &amp; Projections</a></li>
+                            <li><a href="#section-2">2. Products of Vectors (Dot, Cross, Triple Products)</a></li>
+                            <li><a href="#section-3">3. Linear Dependency of Vectors &amp; Basis of $\mathbb{R}^3$</a></li>
+                            <li><a href="#section-4">4. Orthogonal Curvilinear Coordinates (Spherical &amp; Cylindrical)</a></li>
+                            <li><a href="#section-5">5. Coordinate Transformation Matrices &amp; Unit Vector Rotations</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Vector Identities</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: FOUNDATIONS ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Foundations of Vectors, Tensor Calculus &amp; Kinematics</h2>
+                        <div class="section-content">
+                            <p>
+                                A vector is a geometric and physical entity possessing magnitude, a direction in space, and transforming under orthogonal rotations according to the linear transformation rule $\mathbf{v}' = R\mathbf{v}$.
+                            </p>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.0 Axiomatic Definition of Vector Space $\mathbb{R}^3$ &amp; Levi-Civita Tensor Calculus</h3>
+                                <p>
+                                    A real vector space $V$ over the field $\mathbb{R}$ is an abelian group under addition $(V, +)$ endowed with scalar multiplication $(\mathbb{R} \times V \to V)$ satisfying:
+                                    <br>1. Associativity &amp; Commutativity: $\mathbf{u} + (\mathbf{v} + \mathbf{w}) = (\mathbf{u} + \mathbf{v}) + \mathbf{w}$, $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$.
+                                    <br>2. Distributivity: $a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}$ and $(a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}$ for all $a, b \in \mathbb{R}$.
+                                </p>
+                                <p><strong>Einstein Summation Convention &amp; Index Notation:</strong> Repeated Latin indices in a term imply automatic summation from $1$ to $3$ ($A_i B_i \equiv \sum_{i=1}^3 A_i B_i = \mathbf{A}\cdot\mathbf{B}$).</p>
+                                
+                                <div class="definition-box" style="margin-top: 10px;">
+                                    <span class="definition-label">Kronecker Delta ($\delta_{ij}$) &amp; Levi-Civita Permutation Tensor ($\epsilon_{ijk}$)</span>
+                                    <div class="definition-text">
+                                        $$\delta_{ij} = \begin{cases} 1 & \text{if } i = j \\ 0 & \text{if } i \neq j \end{cases}, \qquad \epsilon_{ijk} = \begin{cases} +1 & \text{if } (i, j, k) \text{ is an even permutation of } (1, 2, 3) \\ -1 & \text{if } (i, j, k) \text{ is an odd permutation of } (1, 2, 3) \\ 0 & \text{if any two indices are equal} \end{cases}$$
+                                        <p style="margin-top: 8px;"><strong>The Master $\epsilon$-$\delta$ Contraction Identity:</strong></p>
+                                        $$\boxed{\epsilon_{ijk}\epsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km}}$$
+                                        <p style="margin-top: 8px;"><strong>Index Representation of Vector Operations:</strong></p>
+                                        $$\mathbf{A}\cdot\mathbf{B} = \delta_{ij}A_i B_j = A_i B_i, \qquad (\mathbf{A}\times\mathbf{B})_i = \epsilon_{ijk}A_j B_k, \qquad [\mathbf{A}\;\mathbf{B}\;\mathbf{C}] = \epsilon_{ijk}A_i B_j C_k$$
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Resolution in Right-Handed Cartesian System</span>
+                                <div class="definition-text">
+                                    Any vector $\mathbf{A}$ in 3D Cartesian coordinates is represented as:
+                                    $$\mathbf{A} = A_x \hat{\mathbf{i}} + A_y \hat{\mathbf{j}} + A_z \hat{\mathbf{k}} = A_1 \hat{\mathbf{e}}_1 + A_2 \hat{\mathbf{e}}_2 + A_3 \hat{\mathbf{e}}_3$$
+                                    $$\text{Magnitude: } |\mathbf{A}| = A = \sqrt{A_x^2 + A_y^2 + A_z^2}, \qquad \text{Unit Vector: } \hat{\mathbf{A}} = \frac{\mathbf{A}}{|\mathbf{A}|} = \frac{A_x \hat{\mathbf{i}} + A_y \hat{\mathbf{j}} + A_z \hat{\mathbf{k}}}{\sqrt{A_x^2 + A_y^2 + A_z^2}}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Direction Cosines &amp; Unit Vector Direction</h3>
+                                <p>If $\mathbf{A}$ makes angles $\alpha, \beta, \gamma$ with the positive $x, y, z$ axes respectively:</p>
+                                $$l = \cos\alpha = \frac{A_x}{A}, \qquad m = \cos\beta = \frac{A_y}{A}, \qquad n = \cos\gamma = \frac{A_z}{A}$$
+                                <p><strong>Fundamental Identity:</strong></p>
+                                $$\boxed{l^2 + m^2 + n^2 = \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1 \implies \sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2}$$
+                                <p>Therefore, the unit vector is directly: $\hat{\mathbf{A}} = l \hat{\mathbf{i}} + m \hat{\mathbf{j}} + n \hat{\mathbf{k}}$.</p>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.2 Vector Projections (Parallel and Perpendicular Components)</h3>
+                                <p>Let $\mathbf{a}$ and $\mathbf{b}$ be two vectors:</p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Scalar Projection of $\mathbf{a}$ on $\mathbf{b}$:</strong> $\text{Proj}_{\mathbf{b}}\mathbf{a} = \mathbf{a}\cdot\hat{\mathbf{b}} = \frac{\mathbf{a}\cdot\mathbf{b}}{|\mathbf{b}|}$.</li>
+                                    <li><strong>Vector Component of $\mathbf{b}$ parallel to $\mathbf{a}$:</strong> $\mathbf{b}_\parallel = (\mathbf{b}\cdot\hat{\mathbf{a}})\hat{\mathbf{a}} = \frac{(\mathbf{b}\cdot\mathbf{a})\mathbf{a}}{a^2}$.</li>
+                                    <li><strong>Vector Component of $\mathbf{b}$ perpendicular to $\mathbf{a}$:</strong>
+                                        $$\boxed{\mathbf{b}_\perp = \mathbf{b} - \mathbf{b}_\parallel = \mathbf{b} - \frac{(\mathbf{a}\cdot\mathbf{b})\mathbf{a}}{a^2} = \frac{a^2 \mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{a}}{a^2} = \frac{\mathbf{a} \times (\mathbf{b} \times \mathbf{a})}{a^2}}$$
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.3 Physical Application: Vector Kinematics in Rotating Reference Frames</h3>
+                                <p>
+                                    Consider a reference frame rotating with instantaneous angular velocity $\boldsymbol{\omega}$ relative to an inertial (fixed) frame. For any vector quantity $\mathbf{G}(t)$ (e.g. position, momentum):
+                                    $$\boxed{\left( \frac{d\mathbf{G}}{dt} \right)_{\text{fixed}} = \left( \frac{d\mathbf{G}}{dt} \right)_{\text{rot}} + \boldsymbol{\omega} \times \mathbf{G}}$$
+                                    <p>Applying this operator identity twice to the position vector $\mathbf{r}$ yields the fundamental acceleration transformation law:</p>
+                                    $$\boxed{\mathbf{a}_{\text{fixed}} = \mathbf{a}_{\text{rot}} + 2(\boldsymbol{\omega} \times \mathbf{v}_{\text{rot}}) + \boldsymbol{\omega} \times (\boldsymbol{\omega} \times \mathbf{r}) + \dot{\boldsymbol{\omega}} \times \mathbf{r}}$$
+                                    <p>Multiplying by particle mass $m$ establishes the equation of motion in the non-inertial frame ($m\mathbf{a}_{\text{rot}} = \mathbf{F}_{\text{real}} + \mathbf{F}_{\text{fictitious}}$):</p>
+                                    <ul style="margin-left: 20px;">
+                                        <li><strong>Coriolis Force:</strong> $\mathbf{F}_{\text{Cor}} = -2m(\boldsymbol{\omega} \times \mathbf{v}_{\text{rot}})$ (acts perpendicular to velocity; causes rightward cyclone deflection in Northern hemisphere, Foucault pendulum precession).</li>
+                                        <li><strong>Centrifugal Force:</strong> $\mathbf{F}_{\text{Cent}} = -m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \mathbf{r}) = m\omega^2 \mathbf{r}_\perp$ (directed radially outward perpendicular to rotation axis).</li>
+                                        <li><strong>Euler Force:</strong> $\mathbf{F}_{\text{Euler}} = -m(\dot{\boldsymbol{\omega}} \times \mathbf{r})$ (arises only under non-uniform angular acceleration $\dot{\boldsymbol{\omega}} \neq 0$).</li>
+                                    </ul>
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: PRODUCTS OF VECTORS ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Products of Vectors (Dot, Cross, Triple Products)</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Scalar Product &amp; Vector Product</span>
+                                <div class="definition-text">
+                                    <p><strong>Scalar (Dot) Product:</strong> $\mathbf{a}\cdot\mathbf{b} = |\mathbf{a}||\mathbf{b}|\cos\theta = a_x b_x + a_y b_y + a_z b_z$.</p>
+                                    <p>• Condition for Orthogonality: $\mathbf{a}\cdot\mathbf{b} = 0 \iff \mathbf{a} \perp \mathbf{b}$ (for non-zero vectors).</p>
+                                    <p style="margin-top: 10px;"><strong>Vector (Cross) Product:</strong> $\mathbf{a}\times\mathbf{b} = |\mathbf{a}||\mathbf{b}|\sin\theta\,\hat{\mathbf{n}} = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ a_x & a_y & a_z \\ b_x & b_y & b_z \end{vmatrix}$.</p>
+                                    <p>• Condition for Collinearity (Parallel / Anti-parallel): $\mathbf{a}\times\mathbf{b} = \mathbf{0} \iff \mathbf{a} \parallel \mathbf{b}$.</p>
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">2.1 Scalar Triple Product (Box Product $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$)</h3>
+                                $$\boxed{[\mathbf{a}\;\mathbf{b}\;\mathbf{c}] = \mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}) = \begin{vmatrix} a_x & a_y & a_z \\ b_x & b_y & b_z \\ c_x & c_y & c_z \end{vmatrix} = \mathbf{b}\cdot(\mathbf{c}\times\mathbf{a}) = \mathbf{c}\cdot(\mathbf{a}\times\mathbf{b})}$$
+                                <p><strong>Key Properties:</strong></p>
+                                <ol style="margin-left: 20px;">
+                                    <li><strong>Volume:</strong> $|[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]|$ equals the volume of the parallelepiped formed by concurrent coterminous edges $\mathbf{a}, \mathbf{b}, \mathbf{c}$.</li>
+                                    <li><strong>Volume of Tetrahedron:</strong> $V_{\text{tet}} = \frac{1}{6}|[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]|$.</li>
+                                    <li><strong>Coplanarity Criterion:</strong> Three vectors $\mathbf{a}, \mathbf{b}, \mathbf{c}$ are <strong>coplanar</strong> if and only if:
+                                        $$\boxed{[\mathbf{a}\;\mathbf{b}\;\mathbf{c}] = 0}$$
+                                    </li>
+                                    <li><strong>Dot and Cross Interchange:</strong> $\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}$.</li>
+                                    <li><strong>Repeated Vectors:</strong> $[\mathbf{a}\;\mathbf{a}\;\mathbf{b}] = 0$ identically.</li>
+                                </ol>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">2.2 Vector Triple Product &amp; BAC-CAB Rule</h3>
+                                $$\boxed{\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b}) \qquad \text{("BAC - CAB" Rule)}}$$
+                                <p><strong>Important Consequences:</strong></p>
+                                <ul style="margin-left: 20px;">
+                                    <li>$(\mathbf{a} \times \mathbf{b}) \times \mathbf{c} = -\mathbf{c} \times (\mathbf{a} \times \mathbf{b}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{a}(\mathbf{b}\cdot\mathbf{c})$.</li>
+                                    <li>Vector triple product is <strong>non-associative</strong>: $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) \neq (\mathbf{a}\times\mathbf{b})\times\mathbf{c}$ in general.</li>
+                                    <li><strong>Jacobi Identity:</strong> $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) + \mathbf{b}\times(\mathbf{c}\times\mathbf{a}) + \mathbf{c}\times(\mathbf{a}\times\mathbf{b}) = \mathbf{0}$.</li>
+                                    <li><strong>Lagrange's Identity:</strong> $(\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c}) = \begin{vmatrix} \mathbf{a}\cdot\mathbf{c} & \mathbf{a}\cdot\mathbf{d} \\ \mathbf{b}\cdot\mathbf{c} & \mathbf{b}\cdot\mathbf{d} \end{vmatrix}$.</li>
+                                    <li><strong>Product of Box Products:</strong> $(\mathbf{a}\times\mathbf{b})\cdot[(\mathbf{b}\times\mathbf{c})\times(\mathbf{c}\times\mathbf{a})] = [\mathbf{a}\;\mathbf{b}\;\mathbf{c}]^2$.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Standard Unit Vector Double Cross Product Reductions</h4>
+                                </div>
+                                <p>
+                                    For any arbitrary vector $\mathbf{a}$:
+                                    $$\boxed{\hat{\mathbf{i}} \times (\mathbf{a} \times \hat{\mathbf{i}}) + \hat{\mathbf{j}} \times (\mathbf{a} \times \hat{\mathbf{j}}) + \hat{\mathbf{k}} \times (\mathbf{a} \times \hat{\mathbf{k}}) = 2\mathbf{a}}$$
+                                    $$\boxed{(\hat{\mathbf{i}} \times \mathbf{a}) \times \hat{\mathbf{i}} + (\hat{\mathbf{j}} \times \mathbf{a}) \times \hat{\mathbf{j}} + (\hat{\mathbf{k}} \times \mathbf{a}) \times \hat{\mathbf{k}} = 2\mathbf{a}}$$
+                                    $$\boxed{(\mathbf{a}\cdot\hat{\mathbf{i}})\hat{\mathbf{i}} + (\mathbf{a}\cdot\hat{\mathbf{j}})\hat{\mathbf{j}} + (\mathbf{a}\cdot\hat{\mathbf{k}})\hat{\mathbf{k}} = \mathbf{a}}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: LINEAR DEPENDENCY ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Linear Dependency of Vectors &amp; Basis of $\mathbb{R}^3$</h2>
+                        <div class="section-content">
+                            <p>
+                                Three vectors $\mathbf{u}, \mathbf{v}, \mathbf{w}$ in 3D space are linearly dependent if there exist non-zero scalars $\alpha_1, \alpha_2, \alpha_3$ (not all zero) such that:
+                                $$\alpha_1 \mathbf{u} + \alpha_2 \mathbf{v} + \alpha_3 \mathbf{w} = \mathbf{0}$$
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Determinant Test for Linear Independence in $\mathbb{R}^3$</span>
+                                <div class="definition-text">
+                                    Construct the matrix with vector components as rows or columns:
+                                    $$D = \begin{vmatrix} u_1 & v_1 & w_1 \\ u_2 & v_2 & w_2 \\ u_3 & v_3 & w_3 \end{vmatrix}$$
+                                    <ul style="margin-top: 8px; margin-left: 20px;">
+                                        <li>If $\mathbf{D = 0} \implies$ Vectors are <strong>Linearly Dependent</strong> (Coplanar; do not span $\mathbb{R}^3$).</li>
+                                        <li>If $\mathbf{D \neq 0} \implies$ Vectors are <strong>Linearly Independent</strong> (Form a complete basis of $\mathbb{R}^3$; non-coplanar).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: CURVILINEAR COORDINATES ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Orthogonal Curvilinear Coordinates &amp; Metric Tensors</h2>
+                        <div class="section-content">
+                            <p>
+                                In physical field theory and quantum mechanics, physical problems with spherical, cylindrical, or ellipsoidal boundary symmetries are most naturally treated in orthogonal curvilinear coordinate systems $(u_1, u_2, u_3)$:
+                            </p>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.0 Metric Tensor Theory, Scale Factors &amp; Differential Elements</h3>
+                                <p>
+                                    Let the position vector be $\mathbf{r}(u_1, u_2, u_3) = x(u_1, u_2, u_3)\hat{\mathbf{i}} + y(u_1, u_2, u_3)\hat{\mathbf{j}} + z(u_1, u_2, u_3)\hat{\mathbf{k}}$.
+                                </p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Covariant Tangent Vectors:</strong> $\mathbf{e}_i = \frac{\partial \mathbf{r}}{\partial u_i} \quad (i = 1, 2, 3)$.</li>
+                                    <li><strong>Metric Tensor ($g_{ij}$):</strong>
+                                        $$g_{ij} = \mathbf{e}_i \cdot \mathbf{e}_j = \frac{\partial \mathbf{r}}{\partial u_i} \cdot \frac{\partial \mathbf{r}}{\partial u_j} = \sum_{k=1}^3 \frac{\partial x_k}{\partial u_i}\frac{\partial x_k}{\partial u_j}$$
+                                    </li>
+                                    <li><strong>Orthogonality Condition:</strong> Coordinate surfaces intersect at right angles $\iff g_{ij} = 0$ for all $i \neq j$. The metric tensor is diagonal:
+                                        $$[g_{ij}] = \begin{pmatrix} h_1^2 & 0 & 0 \\ 0 & h_2^2 & 0 \\ 0 & 0 & h_3^2 \end{pmatrix}$$
+                                    </li>
+                                    <li><strong>Scale Factors ($h_i$):</strong>
+                                        $$\boxed{h_i = \sqrt{g_{ii}} = \left| \frac{\partial \mathbf{r}}{\partial u_i} \right| = \frac{1}{|\nabla u_i|}}$$
+                                    </li>
+                                    <li><strong>Normalized Orthonormal Basis Vectors ($\hat{\mathbf{e}}_i$):</strong>
+                                        $$\boxed{\hat{\mathbf{e}}_i = \frac{\mathbf{e}_i}{h_i} = \frac{1}{h_i}\frac{\partial \mathbf{r}}{\partial u_i} = h_i \nabla u_i \qquad (\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j = \delta_{ij})}$$
+                                    </li>
+                                    <li><strong>Riemannian Arc Length Invariant ($ds^2$):</strong>
+                                        $$\boxed{ds^2 = d\mathbf{r}\cdot d\mathbf{r} = g_{ij} du_i du_j = h_1^2 du_1^2 + h_2^2 du_2^2 + h_3^2 du_3^2}$$
+                                    </li>
+                                    <li><strong>Differential Surface &amp; Volume Elements:</strong>
+                                        $$d\mathbf{S}_1 = h_2 h_3 du_2 du_3\,\hat{\mathbf{e}}_1, \quad d\mathbf{S}_2 = h_1 h_3 du_1 du_3\,\hat{\mathbf{e}}_2, \quad d\mathbf{S}_3 = h_1 h_2 du_1 du_2\,\hat{\mathbf{e}}_3$$
+                                        $$\boxed{dV = \sqrt{\det(g_{ij})}\,du_1 du_2 du_3 = h_1 h_2 h_3\,du_1 du_2 du_3}$$
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.1 Spherical Polar Coordinate System $(r, \theta, \phi)$</h3>
+                                <p>Definition and domain ranges:</p>
+                                $$x = r\sin\theta\cos\phi, \qquad y = r\sin\theta\sin\phi, \qquad z = r\cos\theta \qquad (0 \le r &lt; \infty, \; 0 \le \theta \le \pi, \; 0 \le \phi &lt; 2\pi)$$
+                                <p><strong>Scale factors (Metric coefficients):</strong> $h_r = 1, \; h_\theta = r, \; h_\phi = r\sin\theta$.</p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Line Element:</strong> $d\mathbf{l} = dr\,\hat{\mathbf{r}} + r\,d\theta\,\hat{\boldsymbol{\theta}} + r\sin\theta\,d\phi\,\hat{\boldsymbol{\phi}}$.</li>
+                                    <li><strong>Area Elements:</strong>
+                                        <br>• Radial sphere surface ($r = \text{const}$): $dS_r = r^2\sin\theta\,d\theta\,d\phi$.
+                                        <br>• Conical surface ($\theta = \text{const}$): $dS_\theta = r\sin\theta\,dr\,d\phi$.
+                                        <br>• Azimuthal plane ($\phi = \text{const}$): $dS_\phi = r\,dr\,d\theta$.
+                                    </li>
+                                    <li><strong>Volume Element:</strong> $\boxed{dV = r^2\sin\theta\,dr\,d\theta\,d\phi}$.</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.2 Cylindrical Polar Coordinate System $(\rho, \phi, z)$</h3>
+                                <p>Definition and domain ranges:</p>
+                                $$x = \rho\cos\phi, \qquad y = \rho\sin\phi, \qquad z = z \qquad (0 \le \rho &lt; \infty, \; 0 \le \phi &lt; 2\pi, \; -\infty &lt; z &lt; \infty)$$
+                                <p><strong>Scale factors:</strong> $h_\rho = 1, \; h_\phi = \rho, \; h_z = 1$.</p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Line Element:</strong> $d\mathbf{l} = d\rho\,\hat{\boldsymbol{\rho}} + \rho\,d\phi\,\hat{\boldsymbol{\phi}} + dz\,\hat{\mathbf{k}}$.</li>
+                                    <li><strong>Volume Element:</strong> $\boxed{dV = \rho\,d\rho\,d\phi\,dz}$.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: TRANSFORMATION MATRICES ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Coordinate Transformation Matrices &amp; Unit Vector Rotations</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Spherical Polar Transformation Matrix</span>
+                                <div class="definition-text">
+                                    $$\begin{pmatrix} \hat{\mathbf{r}} \\ \hat{\boldsymbol{\theta}} \\ \hat{\boldsymbol{\phi}} \end{pmatrix} = \begin{pmatrix} \sin\theta\cos\phi & \sin\theta\sin\phi & \cos\theta \\ \cos\theta\cos\phi & \cos\theta\sin\phi & -\sin\theta \\ -\sin\phi & \cos\phi & 0 \end{pmatrix} \begin{pmatrix} \hat{\mathbf{i}} \\ \hat{\mathbf{j}} \\ \hat{\mathbf{k}} \end{pmatrix}$$
+                                    <p style="margin-top: 8px;">The vector components transform via the transpose of this orthogonal matrix:</p>
+                                    $$\begin{pmatrix} A_r \\ A_\theta \\ A_\phi \end{pmatrix} = \begin{pmatrix} \sin\theta\cos\phi & \sin\theta\sin\phi & \cos\theta \\ \cos\theta\cos\phi & \cos\theta\sin\phi & -\sin\theta \\ -\sin\phi & \cos\phi & 0 \end{pmatrix} \begin{pmatrix} A_x \\ A_y \\ A_z \end{pmatrix}$$
+                                </div>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cylindrical Polar Transformation Matrix</span>
+                                <div class="definition-text">
+                                    $$\begin{pmatrix} \hat{\boldsymbol{\rho}} \\ \hat{\boldsymbol{\phi}} \\ \hat{\mathbf{k}} \end{pmatrix} = \begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} \hat{\mathbf{i}} \\ \hat{\mathbf{j}} \\ \hat{\mathbf{k}} \end{pmatrix}, \qquad \begin{pmatrix} A_\rho \\ A_\phi \\ A_z \end{pmatrix} = \begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} A_x \\ A_y \\ A_z \end{pmatrix}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Worked Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 3)</span>
+                                    <span class="example-level level-easy">Angle Condition for Obtuse Vectors</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the range of $x$ for which the angle between the vectors $\mathbf{A} = 2x^2\hat{\mathbf{i}} + 4x\hat{\mathbf{j}} + \hat{\mathbf{k}}$ and $\mathbf{B} = 7\hat{\mathbf{i}} - 2\hat{\mathbf{j}} + x\hat{\mathbf{k}}$ is obtuse ($90^\circ &lt; \theta &lt; 180^\circ$).</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> An angle $\theta$ between non-zero vectors is obtuse if and only if $\cos\theta &lt; 0 \iff \mathbf{A}\cdot\mathbf{B} &lt; 0$.</p>
+                                    <p><strong>Step 2:</strong> Compute the dot product:</p>
+                                    $$\mathbf{A}\cdot\mathbf{B} = (2x^2)(7) + (4x)(-2) + (1)(x) = 14x^2 - 8x + x = 14x^2 - 7x = 7x(2x - 1)$$
+                                    <p><strong>Step 3:</strong> Set the inequality:</p>
+                                    $$7x(2x - 1) &lt; 0 \implies x(2x - 1) &lt; 0 \implies 0 &lt; x &lt; \frac{1}{2}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{0 &lt; x &lt; 1/2}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Worked Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 3)</span>
+                                    <span class="example-level level-medium">Coplanarity Determination for Unknown Parameter</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the value of $m$ for which the vectors $\mathbf{A} = \hat{\mathbf{i}} - \hat{\mathbf{j}} - 2\hat{\mathbf{k}}$, $\mathbf{B} = 3\hat{\mathbf{i}} + 5\hat{\mathbf{j}} + 6\hat{\mathbf{k}}$, and $\mathbf{C} = -\hat{\mathbf{i}} + 4\hat{\mathbf{j}} + m\hat{\mathbf{k}}$ are coplanar.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> The vectors are coplanar if and only if their scalar triple product vanishes: $[\mathbf{A}\;\mathbf{B}\;\mathbf{C}] = 0$.</p>
+                                    <p><strong>Step 2:</strong> Evaluate the $3 \times 3$ determinant:</p>
+                                    $$\begin{vmatrix} 1 & -1 & -2 \\ 3 & 5 & 6 \\ -1 & 4 & m \end{vmatrix} = 0$$
+                                    $$1(5m - 24) - (-1)(3m - (-6)) + (-2)(12 - (-5)) = 0$$
+                                    $$(5m - 24) + (3m + 6) - 2(17) = 0$$
+                                    $$8m - 18 - 34 = 0 \implies 8m - 52 = 0 \implies 8m = 52 \implies m = \frac{52}{8} = \frac{13}{2}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{m = 13/2}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Worked Example 3 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 3 (Textbook Pg 4)</span>
+                                    <span class="example-level level-hard">Vector Triple Product Non-Parallel Angle Derivation</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Three unit vectors $\hat{\mathbf{a}}, \hat{\mathbf{b}}, \hat{\mathbf{c}}$ ($\hat{\mathbf{b}}$ and $\hat{\mathbf{c}}$ non-parallel) satisfy $\hat{\mathbf{a}} \times (\hat{\mathbf{b}} \times \hat{\mathbf{c}}) = \frac{\sqrt{3}}{2}\hat{\mathbf{c}}$. Find the angles that $\hat{\mathbf{a}}$ makes with $\hat{\mathbf{b}}$ and $\hat{\mathbf{c}}$ respectively.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Expand LHS using the BAC-CAB rule:</p>
+                                    $$\hat{\mathbf{a}} \times (\hat{\mathbf{b}} \times \hat{\mathbf{c}}) = \hat{\mathbf{b}}(\hat{\mathbf{a}}\cdot\hat{\mathbf{c}}) - \hat{\mathbf{c}}(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}) = 0\hat{\mathbf{b}} + \frac{\sqrt{3}}{2}\hat{\mathbf{c}}$$
+                                    <p><strong>Step 2:</strong> Equate coefficients of independent vectors $\hat{\mathbf{b}}$ and $\hat{\mathbf{c}}$:</p>
+                                    $$\hat{\mathbf{a}}\cdot\hat{\mathbf{c}} = 0 \implies \cos\theta_{ac} = 0 \implies \theta_{ac} = 90^\circ$$
+                                    $$-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}} = \frac{\sqrt{3}}{2} \implies \hat{\mathbf{a}}\cdot\hat{\mathbf{b}} = -\frac{\sqrt{3}}{2} \implies \cos\theta_{ab} = -\frac{\sqrt{3}}{2} \implies \theta_{ab} = 150^\circ$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\theta_{ab} = 150^\circ, \quad \theta_{ac} = 90^\circ$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 20 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / TRB Classic</span>
+                                        <span class="pyq-topic-tag">Perpendicular Component</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. Let $\mathbf{a}$ and $\mathbf{b}$ be two distinct 3D vectors. The component of $\mathbf{b}$ that is perpendicular to $\mathbf{a}$ is given by:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\mathbf{a} \times (\mathbf{b} \times \mathbf{a})}{a^2}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\mathbf{b} \times (\mathbf{a} \times \mathbf{b})}{b^2}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{(\mathbf{a}\cdot\mathbf{b})\mathbf{b}}{b^2}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{(\mathbf{b}\cdot\mathbf{a})\mathbf{a}}{a^2}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Vector Expansion</span>
+                                                <p>$\mathbf{a}\times(\mathbf{b}\times\mathbf{a}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{a}) - \mathbf{a}(\mathbf{a}\cdot\mathbf{b}) = a^2 \mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{a}$. Dividing by $a^2$ yields $\mathbf{b} - \mathbf{b}_\parallel = \mathbf{b}_\perp$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard Formula</span>
+                                                <p>• Vector perpendicular component is $\frac{\mathbf{a}\times(\mathbf{b}\times\mathbf{a})}{a^2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Direction Cosines Sum of Sines</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. If a vector makes angles $\alpha, \beta, \gamma$ with coordinate axes, the value of $\sin^2\alpha + \sin^2\beta + \sin^2\gamma$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $3$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Trigonometric Identity</span>
+                                                <p>$\sum\sin^2\alpha = \sum(1 - \cos^2\alpha) = 3 - \sum\cos^2\alpha = 3 - 1 = 2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Memory Hack</span>
+                                                <p>• $\sum\cos^2 = 1 \implies \sum\sin^2 = 3 - 1 = 2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Triple Unit Cross Sum</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. For any arbitrary vector $\mathbf{a}$, the expression $\hat{\mathbf{i}}\times(\mathbf{a}\times\hat{\mathbf{i}}) + \hat{\mathbf{j}}\times(\mathbf{a}\times\hat{\mathbf{j}}) + \hat{\mathbf{k}}\times(\mathbf{a}\times\hat{\mathbf{k}})$ simplifies to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2\mathbf{a}$</div>
+                                            <div class="pyq-option-item">(B) $\mathbf{a}$</div>
+                                            <div class="pyq-option-item">(C) $3\mathbf{a}$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{0}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">BAC-CAB Expansion</span>
+                                                <p>$\sum [\mathbf{a}(\hat{\mathbf{i}}\cdot\hat{\mathbf{i}}) - \hat{\mathbf{i}}(\hat{\mathbf{i}}\cdot\mathbf{a})] = 3\mathbf{a} - (a_x\hat{\mathbf{i}} + a_y\hat{\mathbf{j}} + a_z\hat{\mathbf{k}}) = 3\mathbf{a} - \mathbf{a} = 2\mathbf{a}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Identity</span>
+                                                <p>• $3\mathbf{a} - \mathbf{a} = 2\mathbf{a}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Spherical Volume Element</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The differential volume element $dV$ in spherical polar coordinates $(r, \theta, \phi)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $r^2 \sin\theta\,dr\,d\theta\,d\phi$</div>
+                                            <div class="pyq-option-item">(B) $r \sin\theta\,dr\,d\theta\,d\phi$</div>
+                                            <div class="pyq-option-item">(C) $r^2 \cos\theta\,dr\,d\theta\,d\phi$</div>
+                                            <div class="pyq-option-item">(D) $r\,dr\,d\theta\,d\phi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Jacobian Determinant</span>
+                                                <p>$J = h_r h_\theta h_\phi = (1)(r)(r\sin\theta) = r^2\sin\theta \implies dV = r^2\sin\theta dr d\theta d\phi$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $r^2\sin\theta dr d\theta d\phi$. Option (A).</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cylindrical Volume Element</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. The differential volume element $dV$ in cylindrical coordinates $(\rho, \phi, z)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\rho\,d\rho\,d\phi\,dz$</div>
+                                            <div class="pyq-option-item">(B) $\rho^2\,d\rho\,d\phi\,dz$</div>
+                                            <div class="pyq-option-item">(C) $d\rho\,d\phi\,dz$</div>
+                                            <div class="pyq-option-item">(D) $\rho\sin\phi\,d\rho\,d\phi\,dz$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Scale Factors</span>
+                                                <p>$h_\rho h_\phi h_z = 1 \cdot \rho \cdot 1 = \rho \implies dV = \rho d\rho d\phi dz$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\rho d\rho d\phi dz$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / IIT-JAM</span>
+                                        <span class="pyq-topic-tag">Product of Cross Products Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The scalar expression $(\mathbf{a}\times\mathbf{b})\cdot[(\mathbf{b}\times\mathbf{c})\times(\mathbf{c}\times\mathbf{a})]$ is equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]^2$</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $2[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$</div>
+                                            <div class="pyq-option-item">(D) $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">BAC-CAB Expansion</span>
+                                                <p>Let $\mathbf{u} = \mathbf{b}\times\mathbf{c}$. Then $\mathbf{u}\times(\mathbf{c}\times\mathbf{a}) = \mathbf{c}(\mathbf{u}\cdot\mathbf{a}) - \mathbf{a}(\mathbf{u}\cdot\mathbf{c}) = \mathbf{c}[\mathbf{a}\;\mathbf{b}\;\mathbf{c}] - \mathbf{0}$. Dot with $(\mathbf{a}\times\mathbf{b})$ gives $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]^2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Box Identity</span>
+                                                <p>• Result is square of box product $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]^2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Coplanar Linear Combination</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. If $\mathbf{a}, \mathbf{b}, \mathbf{c}$ are coplanar vectors, then $[\mathbf{a}+\mathbf{b}\quad \mathbf{b}+\mathbf{c}\quad \mathbf{c}+\mathbf{a}]$ equals:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$</div>
+                                            <div class="pyq-option-item">(B) $2[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$</div>
+                                            <div class="pyq-option-item">(C) $1$</div>
+                                            <div class="pyq-option-item">(D) $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Box Expansion</span>
+                                                <p>$[\mathbf{a}+\mathbf{b}\quad \mathbf{b}+\mathbf{c}\quad \mathbf{c}+\mathbf{a}] = 2[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$. Since $\mathbf{a},\mathbf{b},\mathbf{c}$ are coplanar, $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}] = 0 \implies 2(0) = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Coplanarity Preservation</span>
+                                                <p>• Sums of coplanar vectors remain coplanar $\implies 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Reciprocal Vector System</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. If $\mathbf{a}', \mathbf{b}', \mathbf{c}'$ form the reciprocal set to non-coplanar vectors $\mathbf{a}, \mathbf{b}, \mathbf{c}$, the value of $\mathbf{a}\cdot\mathbf{a}' + \mathbf{b}\cdot\mathbf{b}' + \mathbf{c}\cdot\mathbf{c}'$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Reciprocal Definition</span>
+                                                <p>$\mathbf{a}' = \frac{\mathbf{b}\times\mathbf{c}}{[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]} \implies \mathbf{a}\cdot\mathbf{a}' = 1, \;\mathbf{b}\cdot\mathbf{b}' = 1, \;\mathbf{c}\cdot\mathbf{c}' = 1 \implies 1 + 1 + 1 = 3$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Identity</span>
+                                                <p>• Sum is $1 + 1 + 1 = 3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Linear Independence Criterion</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The vectors $\mathbf{u} = (1, 2, 3)$, $\mathbf{v} = (0, 1, 4)$, and $\mathbf{w} = (5, 6, 0)$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Linearly Independent (Determinant $= 1 \neq 0$)</div>
+                                            <div class="pyq-option-item">(B) Linearly Dependent</div>
+                                            <div class="pyq-option-item">(C) Orthogonal to each other</div>
+                                            <div class="pyq-option-item">(D) Coplanar vectors</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Determinant</span>
+                                                <p>$\begin{vmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{vmatrix} = 1(0 - 24) - 2(0 - 20) + 3(0 - 5) = -24 + 40 - 15 = 1 \neq 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Non-Zero Det</span>
+                                                <p>• Det $= 1 \neq 0 \implies$ Independent basis. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cylindrical Unit Vector Derivative</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The derivative $\frac{d\hat{\boldsymbol{\rho}}}{d\phi}$ of the radial unit vector in cylindrical coordinates is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\hat{\boldsymbol{\phi}}$</div>
+                                            <div class="pyq-option-item">(B) $-\hat{\boldsymbol{\phi}}$</div>
+                                            <div class="pyq-option-item">(C) $\hat{\mathbf{k}}$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{0}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Derivation</span>
+                                                <p>$\hat{\boldsymbol{\rho}} = \cos\phi\hat{\mathbf{i}} + \sin\phi\hat{\mathbf{j}} \implies \frac{d\hat{\boldsymbol{\rho}}}{d\phi} = -\sin\phi\hat{\mathbf{i}} + \cos\phi\hat{\mathbf{j}} = \hat{\boldsymbol{\phi}}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Unit Derivative</span>
+                                                <p>• $\frac{d\hat{\boldsymbol{\rho}}}{d\phi} = \hat{\boldsymbol{\phi}}$ and $\frac{d\hat{\boldsymbol{\phi}}}{d\phi} = -\hat{\boldsymbol{\rho}}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET Dec 2013</span>
+                                        <span class="pyq-topic-tag">Conservative Closed Work</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. If $\mathbf{A} = yz\hat{\mathbf{i}} + xz\hat{\mathbf{j}} + xy\hat{\mathbf{k}}$, the line integral $\oint_C \mathbf{A}\cdot d\mathbf{l}$ along any closed rectangular perimeter is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$</div>
+                                            <div class="pyq-option-item">(B) $\pi(a^2 + b^2)$</div>
+                                            <div class="pyq-option-item">(C) $a b$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{2}(a^3 + b^3)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Curl Evaluation</span>
+                                                <p>$\nabla\times\mathbf{A} = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \partial_x & \partial_y & \partial_z \\ yz & xz & xy \end{vmatrix} = \hat{\mathbf{i}}(x - x) - \hat{\mathbf{j}}(y - y) + \hat{\mathbf{k}}(z - z) = \mathbf{0}$ (Conservative) $\implies \oint = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Potential Field Match</span>
+                                                <p>• $\mathbf{A} = \nabla(xyz)$ is exact $\implies$ Closed integral $= 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Spherical Cartesian Components</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The Cartesian vector $\mathbf{F} = x\hat{\mathbf{i}} + y\hat{\mathbf{j}} + z\hat{\mathbf{k}} = \mathbf{r}$ expressed in spherical polar coordinates is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $r\,\hat{\mathbf{r}}$</div>
+                                            <div class="pyq-option-item">(B) $r\sin\theta\,\hat{\mathbf{r}} + r\cos\theta\,\hat{\boldsymbol{\theta}}$</div>
+                                            <div class="pyq-option-item">(C) $r\,\hat{\boldsymbol{\theta}} + r\sin\theta\,\hat{\boldsymbol{\phi}}$</div>
+                                            <div class="pyq-option-item">(D) $r^2\,\hat{\mathbf{r}}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Matrix Transformation</span>
+                                                <p>$F_r = \mathbf{r}\cdot\hat{\mathbf{r}} = r$, $F_\theta = \mathbf{r}\cdot\hat{\boldsymbol{\theta}} = 0$, $F_\phi = \mathbf{r}\cdot\hat{\boldsymbol{\phi}} = 0 \implies \mathbf{F} = r\hat{\mathbf{r}}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Definition</span>
+                                                <p>• Position vector is purely radial: $\mathbf{r} = r\hat{\mathbf{r}}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Lagrange's Identity Four Vectors</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The expression $(\mathbf{a}\times\mathbf{b})\times(\mathbf{c}\times\mathbf{d})$ can be written in terms of $\mathbf{c}$ and $\mathbf{d}$ as:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{c}[\mathbf{a}\;\mathbf{b}\;\mathbf{d}] - \mathbf{d}[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$</div>
+                                            <div class="pyq-option-item">(B) $\mathbf{c}[\mathbf{a}\;\mathbf{b}\;\mathbf{c}] - \mathbf{d}[\mathbf{a}\;\mathbf{b}\;\mathbf{d}]$</div>
+                                            <div class="pyq-option-item">(C) $\mathbf{a}[\mathbf{b}\;\mathbf{c}\;\mathbf{d}] - \mathbf{b}[\mathbf{a}\;\mathbf{c}\;\mathbf{d}]$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{0}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">BAC-CAB Expansion</span>
+                                                <p>Treat $(\mathbf{a}\times\mathbf{b}) = \mathbf{u} \implies \mathbf{u}\times(\mathbf{c}\times\mathbf{d}) = \mathbf{c}(\mathbf{u}\cdot\mathbf{d}) - \mathbf{d}(\mathbf{u}\cdot\mathbf{c}) = \mathbf{c}[\mathbf{a}\;\mathbf{b}\;\mathbf{d}] - \mathbf{d}[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Vector Formula</span>
+                                                <p>• $\mathbf{c}[\mathbf{a}\;\mathbf{b}\;\mathbf{d}] - \mathbf{d}[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Unit Vector Triangle Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. If $\hat{\mathbf{a}}$ and $\hat{\mathbf{b}}$ are unit vectors with angle $\theta$ between them, $\sin(\theta/2)$ equals:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{2}|\hat{\mathbf{a}} - \hat{\mathbf{b}}|$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{2}|\hat{\mathbf{a}} + \hat{\mathbf{b}}|$</div>
+                                            <div class="pyq-option-item">(C) $|\hat{\mathbf{a}} - \hat{\mathbf{b}}|$</div>
+                                            <div class="pyq-option-item">(D) $\sqrt{|\hat{\mathbf{a}} - \hat{\mathbf{b}}|}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Expansion</span>
+                                                <p>$|\hat{\mathbf{a}} - \hat{\mathbf{b}}|^2 = 1 + 1 - 2\cos\theta = 2(1 - \cos\theta) = 4\sin^2(\theta/2) \implies |\hat{\mathbf{a}} - \hat{\mathbf{b}}| = 2\sin(\theta/2)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Half-Angle Rule</span>
+                                                <p>• $\sin(\theta/2) = \frac{1}{2}|\hat{\mathbf{a}} - \hat{\mathbf{b}}|$ and $\cos(\theta/2) = \frac{1}{2}|\hat{\mathbf{a}} + \hat{\mathbf{b}}|$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Orthogonal Transformation Invariance</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. Under an orthogonal coordinate rotation $x'_i = R_{ij} x_j$ ($R^T R = I$), which of the following quantities is NOT invariant?
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item">(A) Length of vector $|\mathbf{r}| = \sqrt{x^2 + y^2 + z^2}$</div>
+                                            <div class="pyq-option-item">(B) Scalar dot product $\mathbf{A}\cdot\mathbf{B}$</div>
+                                            <div class="pyq-option-item">(C) Scalar triple product $[\mathbf{A}\;\mathbf{B}\;\mathbf{C}]$ (for proper rotations $\det R = +1$)</div>
+                                            <div class="pyq-option-item correct">(D) Individual component $A_x$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Tensor Invariants</span>
+                                                <p>Lengths, dot products, and volumes are geometric invariants, whereas vector components transform as $A'_i = R_{ij} A_j$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Physics</span>
+                                                <p>• Individual components change with basis rotation. Option (D)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Vector Identities</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of BAC-CAB Rule using Levi-Civita Symbol $\epsilon_{ijk}$</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>In index notation, the cross product is $[\mathbf{b} \times \mathbf{c}]_k = \epsilon_{klm} b_l c_m$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>The $i$-th component of $\mathbf{a} \times (\mathbf{b} \times \mathbf{c})$ is:</p>
+                                        $$[\mathbf{a} \times (\mathbf{b} \times \mathbf{c})]_i = \epsilon_{ijk} a_j (\mathbf{b} \times \mathbf{c})_k = \epsilon_{ijk} \epsilon_{klm} a_j b_l c_m = \epsilon_{kij} \epsilon_{klm} a_j b_l c_m$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Apply the epsilon-delta contraction identity $\epsilon_{kij} \epsilon_{klm} = \delta_{il} \delta_{jm} - \delta_{im} \delta_{jl}$:</p>
+                                        $$= (\delta_{il} \delta_{jm} - \delta_{im} \delta_{jl}) a_j b_l c_m = a_j b_i c_j - a_j b_j c_i = b_i (a_j c_j) - c_i (a_j b_j)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Convert back to vector notation:</p>
+                                        $$\boxed{\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Lagrange's Identity and Reciprocal Basis</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Prove that for any four vectors $\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{d}$, $(\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c})$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Regard $(\mathbf{a}\times\mathbf{b})$ as a single vector $\mathbf{u}$. Then LHS is $\mathbf{u}\cdot(\mathbf{c}\times\mathbf{d})$.</p>
+                                    <p><strong>Step 2:</strong> In a scalar triple product, dot and cross can be interchanged: $\mathbf{u}\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{u}\times\mathbf{c})\cdot\mathbf{d}$.</p>
+                                    <p><strong>Step 3:</strong> Substitute $\mathbf{u} = \mathbf{a}\times\mathbf{b}$:</p>
+                                    $$(\mathbf{u}\times\mathbf{c})\cdot\mathbf{d} = [(\mathbf{a}\times\mathbf{b})\times\mathbf{c}]\cdot\mathbf{d} = [-\mathbf{c}\times(\mathbf{a}\times\mathbf{b})]\cdot\mathbf{d}$$
+                                    <p><strong>Step 4:</strong> Expand $-\mathbf{c}\times(\mathbf{a}\times\mathbf{b}) = -[\mathbf{a}(\mathbf{c}\cdot\mathbf{b}) - \mathbf{b}(\mathbf{c}\cdot\mathbf{a})] = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{a}(\mathbf{b}\cdot\mathbf{c})$.</p>
+                                    <p><strong>Step 5:</strong> Dot with $\mathbf{d}$:</p>
+                                    $$[\mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{a}(\mathbf{b}\cdot\mathbf{c})]\cdot\mathbf{d} = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c})$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $(\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c})$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">📦 Triple Products &amp; Coplanarity</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Scalar Triple Product:</strong> $[\mathbf{a}\ \mathbf{b}\ \mathbf{c}] = \mathbf{a}\cdot(\mathbf{b}\times\mathbf{c})$ represents oriented parallelepiped volume. Cyclic permutations preserve value; non-cyclic flip the sign.
+                                            <br>• <strong>Coplanarity Test:</strong> 3 vectors are coplanar (linearly dependent) $\iff [\mathbf{a}\ \mathbf{b}\ \mathbf{c}] = 0$.
+                                            <br>• <strong>Vector Triple:</strong> $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🌐 Curvilinear Metrics</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Spherical Polar:</strong> $h_r=1, h_\theta=r, h_\phi=r\sin\theta \implies dV = r^2\sin\theta\,dr\,d\theta\,d\phi$.
+                                            <br>• <strong>Cylindrical Polar:</strong> $h_\rho=1, h_\phi=\rho, h_z=1 \implies dV = \rho\,d\rho\,d\phi\,dz$.
+                                            <br>• <strong>Reciprocal Basis:</strong> $\mathbf{a}' = \frac{\mathbf{b}\times\mathbf{c}}{[\mathbf{a}\ \mathbf{b}\ \mathbf{c}]}$, $\mathbf{a}\cdot\mathbf{a}'=1, \mathbf{a}\cdot\mathbf{b}'=0$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🌀 Non-Inertial Kinematics</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Coriolis Force:</strong> $\mathbf{F}_{\text{Cor}} = -2m(\boldsymbol{\omega}\times\mathbf{v})$.
+                                            <br>• <strong>Centrifugal Force:</strong> $\mathbf{F}_{\text{Cent}} = -m\,\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r})$.
+                                            <br>• Euler Force: $\mathbf{F}_{\text{Euler}} = -m(\dot{\boldsymbol{\omega}}\times\mathbf{r})$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "BAC - CAB" Rule &amp; "1 - r - r sin θ" Scale Rhythm</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Vector Triple Product Expansion</div>
+                                        <div class="rev-mnemonic-formula">$\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"BAC minus CAB"</strong> (Middle vector $\mathbf{B}$ comes first with a plus, Outer vector $\mathbf{C}$ comes second with a minus).
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Spherical Metric Scale Factors</div>
+                                        <div class="rev-mnemonic-formula">$(h_r, h_\theta, h_\phi) = (1,\; r,\; r\sin\theta)$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Rhythm:</em> <strong>"One, Radius, Radius with Sin!"</strong> $\implies dV = r^2\sin\theta\,dr\,d\theta\,d\phi$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>Never assume vector cross product is associative: $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) \neq (\mathbf{a}\times\mathbf{b})\times\mathbf{c}$.</li>
+                                        <li>In Levi-Civita identities, verify index ordering: $\epsilon_{ijk}\epsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km}$ (Outer $\times$ Outer minus Inner $\times$ Inner).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Vector Algebra</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Vector Operations &amp; Products</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\mathbf{a}\cdot\mathbf{b} = |\mathbf{a}||\mathbf{b}|\cos\theta = a_x b_x + a_y b_y + a_z b_z$
+                                            <br>• $\mathbf{a}\times\mathbf{b} = |\mathbf{a}||\mathbf{b}|\sin\theta\,\hat{\mathbf{n}} = \begin{vmatrix}\hat{\mathbf{i}} &amp; \hat{\mathbf{j}} &amp; \hat{\mathbf{k}}\\ a_x &amp; a_y &amp; a_z\\ b_x &amp; b_y &amp; b_z\end{vmatrix}$
+                                            <br>• $[\mathbf{a}\ \mathbf{b}\ \mathbf{c}] = \mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}) = \begin{vmatrix}a_x &amp; a_y &amp; a_z\\ b_x &amp; b_y &amp; b_z\\ c_x &amp; c_y &amp; c_z\end{vmatrix}$
+                                            <br>• $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})$
+                                            <br>• $(\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c})$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Curvilinear Coordinate Systems</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Spherical Polar $(r, \theta, \phi)$:</strong>
+                                            <br>&emsp;$h_r = 1, \; h_\theta = r, \; h_\phi = r\sin\theta$
+                                            <br>&emsp;$ds^2 = dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\,d\phi^2$
+                                            <br>&emsp;$dV = r^2\sin\theta\,dr\,d\theta\,d\phi$
+                                            <br>• <strong>Cylindrical Polar $(\rho, \phi, z)$:</strong>
+                                            <br>&emsp;$h_\rho = 1, \; h_\phi = \rho, \; h_z = 1$
+                                            <br>&emsp;$ds^2 = d\rho^2 + \rho^2 d\phi^2 + dz^2$
+                                            <br>&emsp;$dV = \rho\,d\rho\,d\phi\,dz$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ 5-Sec Speed Hacks &amp; Invariants</div>
+                                        <div class="rev-cheat-col-body">
+                                            • Coplanar vectors $\iff [\mathbf{a}\ \mathbf{b}\ \mathbf{c}] = 0$
+                                            <br>• $[\mathbf{a}+\mathbf{b}\quad \mathbf{b}+\mathbf{c}\quad \mathbf{c}+\mathbf{a}] = 2[\mathbf{a}\ \mathbf{b}\ \mathbf{c}]$
+                                            <br>• $[\mathbf{a}\times\mathbf{b}\quad \mathbf{b}\times\mathbf{c}\quad \mathbf{c}\times\mathbf{a}] = [\mathbf{a}\ \mathbf{b}\ \mathbf{c}]^2$
+                                            <br>• Reciprocal: $\mathbf{a}' = \frac{\mathbf{b}\times\mathbf{c}}{[\mathbf{a}\ \mathbf{b}\ \mathbf{c}]}$, $\mathbf{a}\cdot\mathbf{a}' = 1$, $\mathbf{a}\cdot\mathbf{b}' = 0$
+                                            <br>• Coriolis Force: $\mathbf{F}_{\text{Cor}} = -2m(\boldsymbol{\omega}\times\mathbf{v})$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="index.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Unit Overview</span>
+                            <span class="topic-nav-title">Unit I Topic Directory</span>
+                        </a>
+                        <a href="gradient.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Gradient of Scalar Fields ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

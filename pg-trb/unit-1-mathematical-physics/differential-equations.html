@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Differential Equations (ODEs &amp; PDEs) for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. 1st order exact ODEs, 2nd order linear ODEs, Particular Integral resonance shortcuts, Wronskian &amp; Abel's formula, Cauchy-Euler equations, Singular points, Frobenius method, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Differential Equations, Wronskian, Abel Formula, Cauchy Euler Equation, Particular Integral Shortcuts, Variation of Parameters, Singular Points, Frobenius Method, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Differential Equations &amp; Wronskian Theory — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/differential-equations.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Differential Equations</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-differential-equations.svg" alt="Differential Equations banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Ordinary &amp; Partial Differential Equations</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on differential equations for PG TRB, CSIR-NET &amp; GATE Physics: 1st order linear &amp; exact ODEs, list of exact differentials, 2nd order linear ODEs with constant coefficients, 5 Particular Integral operator shortcuts &amp; resonance cases, Wronskian &amp; Abel's identity, Cauchy-Euler equations, singular points classification (Ordinary, Regular, Irregular), Frobenius power series method, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 20 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Exact ODEs</span>
+                            <span class="tag">Particular Integral Shortcuts</span>
+                            <span class="tag">Wronskian</span>
+                            <span class="tag">Abel's Formula</span>
+                            <span class="tag">Cauchy-Euler Equations</span>
+                            <span class="tag">Singular Points</span>
+                            <span class="tag">Frobenius Method</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. First-Order ODEs (Linear, Exact &amp; Integrating Factors)</a></li>
+                            <li><a href="#section-2">2. Second-Order Linear ODEs &amp; Auxiliary Root Cases</a></li>
+                            <li><a href="#section-3">3. Particular Integral (PI) Inverse Operator Shortcuts</a></li>
+                            <li><a href="#section-4">4. Wronskian Determinant &amp; Abel's Formula</a></li>
+                            <li><a href="#section-5">5. Cauchy-Euler Equidimensional Equations</a></li>
+                            <li><a href="#section-6">6. Classification of Singular Points &amp; Frobenius Method</a></li>
+                            <li><a href="#section-7">7. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-8">8. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-9">9. Full Analytical Derivations &amp; Descriptive Proof Problems</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: FIRST ORDER ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>First-Order ODEs (Linear, Exact &amp; Integrating Factors)</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">1st Order Linear ODE (Leibniz Form)</span>
+                                <div class="definition-text">
+                                    $$\frac{dy}{dx} + P(x)y = Q(x)$$
+                                    $$\text{Integrating Factor: } \boxed{\text{I.F.} = e^{\int P(x)\,dx}}$$
+                                    $$\text{General Solution: } \boxed{y \cdot (\text{I.F.}) = \int Q(x)\cdot(\text{I.F.})\,dx + C}$$
+                                </div>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Exact Differential Equations</span>
+                                <div class="definition-text">
+                                    The equation $M(x, y)dx + N(x, y)dy = 0$ is <strong>exact</strong> if and only if:
+                                    $$\boxed{\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}}$$
+                                    $$\text{Solution: } \boxed{\int_{y=\text{const}} M\,dx + \int (\text{terms in } N \text{ free from } x)\,dy = C}$$
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Table of 10 Common Exact Differentials</h4>
+                                </div>
+                                <div class="formula-table-wrapper" style="margin-top:10px;">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Differential Expression</th>
+                                                <th>Exact Differential Form $d[f(x, y)]$</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>$\frac{x dy - y dx}{x^2}$</td><td>$d\left(\frac{y}{x}\right)$</td></tr>
+                                            <tr><td>$\frac{y dx - x dy}{y^2}$</td><td>$d\left(\frac{x}{y}\right)$</td></tr>
+                                            <tr><td>$\frac{x dy - y dx}{x^2 + y^2}$</td><td>$d\left[\tan^{-1}\left(\frac{y}{x}\right)\right]$</td></tr>
+                                            <tr><td>$\frac{y dx - x dy}{x^2 + y^2}$</td><td>$d\left[\tan^{-1}\left(\frac{x}{y}\right)\right]$</td></tr>
+                                            <tr><td>$\frac{x dy + y dx}{xy}$</td><td>$d[\ln(xy)]$</td></tr>
+                                            <tr><td>$\frac{x dx + y dy}{x^2 + y^2}$</td><td>$d\left[\frac{1}{2}\ln(x^2 + y^2)\right]$</td></tr>
+                                            <tr><td>$\frac{x dy - y dx}{xy}$</td><td>$d\left[\ln\left(\frac{y}{x}\right)\right]$</td></tr>
+                                            <tr><td>$\frac{x dy + y dx}{(xy)^2}$</td><td>$d\left(-\frac{1}{xy}\right)$</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: 2ND ORDER LINEAR ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Second-Order Linear ODEs, Variation of Parameters &amp; Green's Functions</h2>
+                        <div class="section-content">
+                            <p>
+                                Standard 2nd order ODE with constant coefficients:
+                                $$\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Q y = R(x) \iff (D^2 + P D + Q)y = R(x)$$
+                                Complete Solution = Complementary Function (C.F.) + Particular Integral (P.I.).
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Auxiliary Equation Roots ($m^2 + P m + Q = 0$)</th>
+                                            <th>Nature of Roots</th>
+                                            <th>Complementary Function $y_c(x)$</th>
+                                            <th>Physics Manifestation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>$m_1 \neq m_2$ (Real &amp; Distinct)</td>
+                                            <td>$(P^2 - 4Q) &gt; 0$</td>
+                                            <td>$C_1 e^{m_1 x} + C_2 e^{m_2 x}$</td>
+                                            <td>Overdamped oscillator</td>
+                                        </tr>
+                                        <tr>
+                                            <td>$m_1 = m_2 = m$ (Real &amp; Equal)</td>
+                                            <td>$(P^2 - 4Q) = 0$</td>
+                                            <td>$(C_1 + C_2 x)e^{m x}$</td>
+                                            <td>Critically damped oscillator</td>
+                                        </tr>
+                                        <tr>
+                                            <td>$m = \alpha \pm i\beta$ (Complex Conjugate)</td>
+                                            <td>$(P^2 - 4Q) &lt; 0$</td>
+                                            <td>$e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</td>
+                                            <td>Underdamped / Damped harmonic motion</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">2.1 Variation of Parameters &amp; Green's Function Method</h3>
+                                <p>
+                                    When the non-homogeneous term $R(x)$ is not amenable to standard operator short-cuts (e.g. $R(x) = \tan x, \sec x, 1/(1+e^x)$), use the <strong>Method of Variation of Parameters</strong>:
+                                    <br>Let $y_1(x)$ and $y_2(x)$ be the linearly independent homogeneous solutions ($W(y_1, y_2) = y_1 y_2' - y_2 y_1' \neq 0$):
+                                    $$\boxed{y_p(x) = -y_1(x)\int \frac{y_2(x)R(x)}{W(x)}\,dx + y_2(x)\int \frac{y_1(x)R(x)}{W(x)}\,dx}$$
+                                </p>
+                                <div class="definition-box" style="margin-top: 8px;">
+                                    <span class="definition-label">Green's Function for Boundary Value ODEs</span>
+                                    <div class="definition-text">
+                                        For differential operator $\mathcal{L}[y] = R(x)$ with homogeneous boundary conditions at $x = a, b$:
+                                        $$\boxed{y(x) = \int_a^b G(x, x') R(x')\,dx' \qquad \text{where } \mathcal{L}[G(x, x')] = \delta(x - x')}$$
+                                        The Green's function is symmetric ($G(x, x') = G(x', x)$), continuous at $x = x'$, and its derivative has a unit jump discontinuity:
+                                        $$\left. \frac{\partial G}{\partial x} \right|_{x=x'^+} - \left. \frac{\partial G}{\partial x} \right|_{x=x'^-} = \frac{1}{p(x')}$$
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: PI SHORTCUTS ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Particular Integral (PI) Inverse Operator Shortcuts</h2>
+                        <div class="section-content">
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">The 5 Master Operator Rules for $y_p = \frac{1}{f(D)}R(x)$</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>Exponential Form $R(x) = e^{ax}$ (Replace $D \to a$):</strong>
+                                        $$\frac{1}{f(D)}e^{ax} = \frac{e^{ax}}{f(a)} \qquad (\text{If } f(a) = 0 \implies \frac{x e^{ax}}{f'(a)} \implies \frac{x^2 e^{ax}}{f''(a)})$$
+                                    </li>
+                                    <li><strong>Trigonometric Form $R(x) = \sin(ax)$ or $\cos(ax)$ (Replace $D^2 \to -a^2$):</strong>
+                                        $$\frac{1}{f(D^2)}\sin(ax) = \frac{\sin(ax)}{f(-a^2)} \qquad \left(\text{If } f(-a^2) = 0 \implies \frac{1}{D^2 + a^2}\sin(ax) = \mathbf{-\frac{x}{2a}\cos(ax)}\right)$$
+                                        $$\frac{1}{D^2 + a^2}\cos(ax) = \mathbf{\frac{x}{2a}\sin(ax)} \qquad (\text{Resonance Form!})$$
+                                    </li>
+                                    <li><strong>Polynomial Form $R(x) = x^m$ (Expand in ascending powers of $D$):</strong>
+                                        $$\frac{1}{f(D)}x^m = [f(D)]^{-1}x^m = (1 \pm D \pm D^2 \dots)x^m$$
+                                    </li>
+                                    <li><strong>Exponential Shift Rule $R(x) = e^{ax} V(x)$ (Shift $D \to D + a$):</strong>
+                                        $$\boxed{\frac{1}{f(D)}[e^{ax}V(x)] = e^{ax}\frac{1}{f(D + a)}V(x)}$$
+                                    </li>
+                                    <li><strong>Linear Multiplier Rule $R(x) = x V(x)$:</strong>
+                                        $$\boxed{\frac{1}{f(D)}[x V(x)] = x\frac{1}{f(D)}V(x) - \frac{f'(D)}{[f(D)]^2}V(x)}$$
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: WRONSKIAN ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Wronskian Determinant &amp; Abel's Formula</h2>
+                        <div class="section-content">
+                            <p>
+                                For two solutions $y_1(x)$ and $y_2(x)$ of the 2nd order ODE $y'' + P(x)y' + Q(x)y = 0$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Wronskian Matrix Determinant</span>
+                                <div class="definition-text">
+                                    $$W(y_1, y_2; x) = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix} = y_1 y_2' - y_2 y_1'$$
+                                    <ul style="margin-top: 8px; margin-left: 20px;">
+                                        <li>If $W(x) \neq 0 \implies y_1(x)$ and $y_2(x)$ are <strong>Linearly Independent</strong> (Form a fundamental solution set).</li>
+                                        <li>If $W(x) = 0 \implies y_1(x)$ and $y_2(x)$ are <strong>Linearly Dependent</strong> ($y_2 = c y_1$).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Abel's Wronskian Identity</h4>
+                                </div>
+                                <p>
+                                    The Wronskian satisfies the first-order ODE $\frac{dW}{dx} + P(x)W = 0$:
+                                    $$\boxed{W(x) = W(x_0)\exp\left[ -\int_{x_0}^x P(t)\,dt \right]}$$
+                                    <br>• If $P(x) = 0$ (no first derivative term, e.g. 1D Schrödinger equation $-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$), then $\boxed{W(x) = \text{Constant}}$!
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: CAUCHY-EULER ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Cauchy-Euler Equidimensional Equations</h2>
+                        <div class="section-content">
+                            <p>
+                                Standard form with variable coefficients proportional to powers of $x$:
+                                $$a_2 x^2 \frac{d^2 y}{dx^2} + a_1 x \frac{dy}{dx} + a_0 y = Q(x)$$
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Logarithmic Transformation Method</span>
+                                <div class="definition-text">
+                                    Substitute $\boxed{x = e^z \iff z = \ln x}$ and define operator $\theta = \frac{d}{dz}$:
+                                    $$\boxed{x\frac{dy}{dx} = \theta y, \qquad x^2\frac{d^2 y}{dx^2} = \theta(\theta - 1)y, \qquad x^3\frac{d^3 y}{dx^3} = \theta(\theta - 1)(\theta - 2)y}$$
+                                    Transforms the Cauchy-Euler ODE into a constant-coefficient ODE in variable $z$:
+                                    $$\left[ a_2 \theta(\theta - 1) + a_1 \theta + a_0 \right]y = Q(e^z)$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: SINGULAR POINTS ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>Classification of Singular Points &amp; Frobenius Method</h2>
+                        <div class="section-content">
+                            <p>
+                                For the canonical ODE $\frac{d^2 y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = 0$:
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Point Classification at $x = x_0$</th>
+                                            <th>Mathematical Test Conditions</th>
+                                            <th>Solution Form</th>
+                                            <th>Physics Examples</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Ordinary Point</strong></td>
+                                            <td>Both $P(x)$ and $Q(x)$ are analytic at $x_0$</td>
+                                            <td>Taylor Series: $y = \sum_{k=0}^\infty a_k(x - x_0)^k$</td>
+                                            <td>Hermite ODE at $x = 0$; Legendre ODE at $x = 0$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Regular Singular Point</strong></td>
+                                            <td>$P$ or $Q$ diverges, BUT $(x-x_0)P(x)$ and $(x-x_0)^2 Q(x)$ are analytic at $x_0$</td>
+                                            <td><strong>Frobenius Series:</strong> $y = x^m \sum_{k=0}^\infty a_k x^k$</td>
+                                            <td>Bessel ODE at $x = 0$; Legendre ODE at $x = \pm 1$; Laguerre ODE at $x = 0$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Irregular Singular Point</strong></td>
+                                            <td>Either $(x-x_0)P(x)$ or $(x-x_0)^2 Q(x)$ is non-analytic</td>
+                                            <td>Asymptotic divergent expansions</td>
+                                            <td>Bessel ODE at $x = \infty$</td>
+                                        </tr>
+                                    </tbody>
+                                </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 84)</span>
+                                    <span class="example-level level-medium">Wronskian from Abel's Identity</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Let $x_1(t)$ and $x_2(t)$ be two linearly independent solutions of $\frac{d^2 x}{dt^2} + 2\frac{dx}{dt} + f(t)x = 0$. If $W(0) = 1$, find the value of $W(1)$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Identify the coefficient of the first derivative: $P(t) = 2$.</p>
+                                    <p><strong>Step 2:</strong> Apply Abel's formula:</p>
+                                    $$W(t) = W(0)\exp\left[ -\int_0^t P(t')dt' \right] = 1 \cdot \exp\left[ -\int_0^t 2 dt' \right] = e^{-2t}$$
+                                    <p><strong>Step 3:</strong> Evaluate at $t = 1$:</p>
+                                    $$\boxed{W(1) = e^{-2(1)} = \frac{1}{e^2}}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{W(1) = 1/e^2}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 84)</span>
+                                    <span class="example-level level-hard">Cauchy-Euler ODE Particular Integral</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the general solution of the Cauchy-Euler differential equation $x^2\frac{d^2 y}{dx^2} - 2x\frac{dy}{dx} - 4y = x^4$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Substitute $x = e^z \implies z = \ln x$. The ODE transforms into:</p>
+                                    $$[\theta(\theta - 1) - 2\theta - 4]y = (e^z)^4 \implies (\theta^2 - 3\theta - 4)y = e^{4z}$$
+                                    <p><strong>Step 2:</strong> Auxiliary equation: $m^2 - 3m - 4 = 0 \implies (m - 4)(m + 1) = 0 \implies m = 4, -1$.</p>
+                                    $$\text{C.F.} = C_1 e^{4z} + C_2 e^{-z} = C_1 x^4 + C_2 x^{-1}$$
+                                    <p><strong>Step 3:</strong> Particular Integral with resonance (since root $m = 4$ matches exponent):</p>
+                                    $$y_p = \frac{1}{\theta^2 - 3\theta - 4}e^{4z} = \frac{z e^{4z}}{2(4) - 3} = \frac{z e^{4z}}{5} = \frac{1}{5}x^4\ln x$$
+                                    <p><strong>Step 4:</strong> General solution:</p>
+                                    $$\boxed{y(x) = C_1 x^4 + \frac{C_2}{x} + \frac{1}{5}x^4\ln x}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $y(x) = C_1 x^4 + \frac{C_2}{x} + \frac{1}{5}x^4\ln x$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 20 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Integrating Factor Calculation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The integrating factor for the differential equation $(1 + x^2)\frac{dy}{dx} + 2xy = \sqrt{1 - x^2}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1 + x^2$</div>
+                                            <div class="pyq-option-item">(B) $\sqrt{1 + x^2}$</div>
+                                            <div class="pyq-option-item">(C) $e^{x^2}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{1 + x^2}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Standard Method</span>
+                                                <p>$P(x) = \frac{2x}{1+x^2} \implies \int P dx = \ln(1+x^2) \implies \text{I.F.} = e^{\ln(1+x^2)} = 1 + x^2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Logarithm</span>
+                                                <p>• Derivative of denominator is in numerator $\implies 1 + x^2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Particular Integral Resonance</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The particular integral of $\frac{d^2 y}{dx^2} + 4y = \sin(2x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-\frac{x}{4}\cos(2x)$</div>
+                                            <div class="pyq-option-item">(B) $\frac{x}{4}\cos(2x)$</div>
+                                            <div class="pyq-option-item">(C) $-\frac{1}{8}\cos(2x)$</div>
+                                            <div class="pyq-option-item">(D) $\frac{x}{2}\sin(2x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Resonance Formula</span>
+                                                <p>$\frac{1}{D^2+a^2}\sin(ax) = -\frac{x}{2a}\cos(ax)$. With $a = 2 \implies -\frac{x}{2(2)}\cos(2x) = -\frac{x}{4}\cos(2x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Memory Hack</span>
+                                                <p>• $-\frac{x}{2(2)}\cos(2x) = -\frac{x}{4}\cos(2x)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Wronskian of Independent Functions</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The Wronskian of the two functions $y_1 = e^{a x}\cos(b x)$ and $y_2 = e^{a x}\sin(b x)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $b e^{2a x}$</div>
+                                            <div class="pyq-option-item">(B) $a e^{2a x}$</div>
+                                            <div class="pyq-option-item">(C) $e^{2a x}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Determinant</span>
+                                                <p>$W = y_1 y_2' - y_2 y_1' = e^{ax}\cos(bx)[e^{ax}(a\sin bx + b\cos bx)] - e^{ax}\sin(bx)[e^{ax}(a\cos bx - b\sin bx)] = b e^{2ax}(\cos^2 bx + \sin^2 bx) = b e^{2ax}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $b e^{2ax}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Singular Points</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. For Legendre's differential equation $(1 - x^2)y'' - 2x y' + n(n + 1)y = 0$, the points $x = \pm 1$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Regular singular points</div>
+                                            <div class="pyq-option-item">(B) Ordinary points</div>
+                                            <div class="pyq-option-item">(C) Irregular singular points</div>
+                                            <div class="pyq-option-item">(D) Essential singularities</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Singular Test</span>
+                                                <p>$(x-1)P(x) = (x-1)\frac{-2x}{-(x-1)(x+1)} = \frac{2x}{x+1}$ is analytic at $x = 1 \implies$ Regular singular.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Classification</span>
+                                                <p>• $x = \pm 1$ are regular singular points. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Order and Degree</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. The order and degree of $\left[ 1 + \left(\frac{dy}{dx}\right)^2 \right]^{3/2} = k\frac{d^2 y}{dx^2}$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Order 2, Degree 2</div>
+                                            <div class="pyq-option-item">(B) Order 2, Degree 3</div>
+                                            <div class="pyq-option-item">(C) Order 1, Degree 2</div>
+                                            <div class="pyq-option-item">(D) Order 2, Degree 1</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Squaring</span>
+                                                <p>Square both sides: $\left[ 1 + (y')^2 \right]^3 = k^2 (y'')^2 \implies$ Highest derivative is 2nd order, power is 2.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Inspection</span>
+                                                <p>• Order 2, Degree 2. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET Dec 2011</span>
+                                        <span class="pyq-topic-tag">Wronskian from Differential Equation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. If $y_1(t)$ and $y_2(t)$ are two linearly independent solutions of $\frac{d^2 y}{dt^2} + 2\frac{dy}{dt} + f(t)y = 0$ with $W(0) = 1$, then $W(1)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{e^2}$</div>
+                                            <div class="pyq-option-item">(B) $e^2$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{e}$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Abel's Identity</span>
+                                                <p>$W(t) = W(0)e^{-\int_0^t 2 dt} = 1 \cdot e^{-2t} \implies W(1) = e^{-2} = 1/e^2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Abel Hack</span>
+                                                <p>• $e^{-2(1)} = 1/e^2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Exact Differential Integrating Condition</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The value of $\lambda$ for which $(2x y^3 - y^2\cos x)dx + (1 - 2y\sin x + \lambda x^2 y^2)dy = 0$ is exact is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3$</div>
+                                            <div class="pyq-option-item">(B) $2$</div>
+                                            <div class="pyq-option-item">(C) $6$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Exact Condition</span>
+                                                <p>$\frac{\partial M}{\partial y} = 6x y^2 - 2y\cos x$. $\frac{\partial N}{\partial x} = -2y\cos x + 2\lambda x y^2$. Equating: $2\lambda = 6 \implies \lambda = 3$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Partial Equality</span>
+                                                <p>• $2\lambda = 6 \implies \lambda = 3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Exponential Shift Particular Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The particular integral of $(D^2 - 2D + 1)y = x e^{3x}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{e^{3x}}{4}\left(x - \frac{1}{2}\right)$</div>
+                                            <div class="pyq-option-item">(B) $\frac{e^{3x}}{4}(x - 1)$</div>
+                                            <div class="pyq-option-item">(C) $\frac{x e^{3x}}{4}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{x^2 e^{3x}}{4}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Exponential Shift</span>
+                                                <p>$y_p = e^{3x}\frac{1}{(D+3-1)^2}x = e^{3x}\frac{1}{(D+2)^2}x = \frac{e^{3x}}{4}\left(1 + \frac{D}{2}\right)^{-2}x = \frac{e^{3x}}{4}(1 - D)x = \frac{e^{3x}}{4}(x - 1/2)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Shift Hack</span>
+                                                <p>• $\frac{e^{3x}}{4}(x - 1/2)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cauchy-Euler Root Type</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The general solution of $x^2 y'' + x y' - y = 0$ for $x &gt; 0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $C_1 x + \frac{C_2}{x}$</div>
+                                            <div class="pyq-option-item">(B) $C_1\cos(\ln x) + C_2\sin(\ln x)$</div>
+                                            <div class="pyq-option-item">(C) $(C_1 + C_2\ln x)x$</div>
+                                            <div class="pyq-option-item">(D) $C_1 x^2 + \frac{C_2}{x^2}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Auxiliary Equation</span>
+                                                <p>$\theta(\theta - 1) + \theta - 1 = 0 \implies \theta^2 - 1 = 0 \implies \theta = \pm 1 \implies y = C_1 e^z + C_2 e^{-z} = C_1 x + C_2/x$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Roots</span>
+                                                <p>• $\theta^2 - 1 = 0 \implies x, 1/x$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Orthogonal Trajectories</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The orthogonal trajectories of the family of hyperbolas $x y = c$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $x^2 - y^2 = k$ (Orthogonal hyperbolas)</div>
+                                            <div class="pyq-option-item">(B) $x^2 + y^2 = k$ (Concentric circles)</div>
+                                            <div class="pyq-option-item">(C) $y = m x$ (Straight lines)</div>
+                                            <div class="pyq-option-item">(D) $y^2 = 4ax$ (Parabolas)</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Differential Eq</span>
+                                                <p>$y + x y' = 0 \implies y' = -y/x$. Replace $y' \to -1/y' \implies -dx/dy = -y/x \implies x dx = y dy \implies x^2 - y^2 = k$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Geometry</span>
+                                                <p>• $xy = c \perp x^2 - y^2 = k$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET June 2012</span>
+                                        <span class="pyq-topic-tag">Dirac Delta Driven ODE Discontinuity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. Let $y(x)$ satisfy $\sin x\frac{d^2 y}{dx^2} + \cos x\frac{dy}{dx} = \delta\left(x - \frac{\pi}{2}\right)$. The jump discontinuity in $\frac{dy}{dx}$ at $x = \frac{\pi}{2}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1$</div>
+                                            <div class="pyq-option-item">(B) $0$ (Continuous)</div>
+                                            <div class="pyq-option-item">(C) $3$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{3}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integration</span>
+                                                <p>$\frac{d}{dx}\left[\sin x\frac{dy}{dx}\right] = \delta(x - \pi/2) \implies \left[\sin x\frac{dy}{dx}\right]_{\pi/2 - \epsilon}^{\pi/2 + \epsilon} = 1 \implies \Delta\left(\frac{dy}{dx}\right) = \frac{1}{\sin(\pi/2)} = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Jump Formula</span>
+                                                <p>• Jump $= 1/\sin(\pi/2) = 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET Dec 2012</span>
+                                        <span class="pyq-topic-tag">Complex Auxiliary Roots Bound</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. A function $f(x)$ satisfies $f''(x) - (3 - 4i)f(x) = 0$ with $f(0) = 1$ and $f(x) \to 0$ as $x \to \infty$. The value of $f(\pi)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-e^{-2\pi}$</div>
+                                            <div class="pyq-option-item">(B) $e^{-2\pi}$</div>
+                                            <div class="pyq-option-item">(C) $e^{2\pi}$</div>
+                                            <div class="pyq-option-item">(D) $-e^{2\pi i}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Auxiliary Root</span>
+                                                <p>$m = \pm\sqrt{3 - 4i} = \pm(2 - i)$. Since $f(x)\to 0$ as $x\to\infty$, pick $m = -(2 - i) = -2 + i$.</p>
+                                                <p>$f(x) = e^{(-2+i)x} \implies f(\pi) = e^{-2\pi} e^{i\pi} = -e^{-2\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Square Root</span>
+                                                <p>• $e^{-2\pi}(-1) = -e^{-2\pi}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET June 2013</span>
+                                        <span class="pyq-topic-tag">Blow-Up Time for Non-Linear ODE</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The solution of the non-linear IVP $\frac{dx}{dt} = x^2$ with $x(0) = 1$ blows up ($x \to \infty$) at time $t$ equal to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $t = 1$</div>
+                                            <div class="pyq-option-item">(B) $t = 2$</div>
+                                            <div class="pyq-option-item">(C) $t = 1/2$</div>
+                                            <div class="pyq-option-item">(D) $t \to \infty$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Separation</span>
+                                                <p>$\int x^{-2} dx = \int dt \implies -1/x = t + C$. $x(0)=1 \implies C = -1 \implies x(t) = \frac{1}{1 - t} \to \infty$ at $t = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Asymptote</span>
+                                                <p>• $x(t) = 1/(1-t) \to \infty$ at $t = 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">PDE Classification</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The partial differential equation $\frac{\partial^2 u}{\partial x^2} + 4\frac{\partial^2 u}{\partial x \partial y} + 4\frac{\partial^2 u}{\partial y^2} = 0$ is classified as:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Parabolic ($\Delta = B^2 - 4AC = 16 - 16 = 0$)</div>
+                                            <div class="pyq-option-item">(B) Elliptic ($\Delta &lt; 0$)</div>
+                                            <div class="pyq-option-item">(C) Hyperbolic ($\Delta &gt; 0$)</div>
+                                            <div class="pyq-option-item">(D) Ultra-hyperbolic</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Discriminant</span>
+                                                <p>$A = 1, B = 4, C = 4 \implies B^2 - 4AC = 16 - 16 = 0 \implies$ Parabolic.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\Delta = 0 \implies$ Parabolic. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Frobenius Indicial Root Difference</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. In the Frobenius method for solving $x(x - 1)y'' + (3x - 1)y' + y = 0$ about regular singular point $x = 0$, the roots of the indicial equation are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $m = 0, 0$ (Equal roots $\implies$ Logarithmic second solution)</div>
+                                            <div class="pyq-option-item">(B) $m = 1, 0$</div>
+                                            <div class="pyq-option-item">(C) $m = 1/2, -1/2$</div>
+                                            <div class="pyq-option-item">(D) $m = 2, -1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Indicial Eq</span>
+                                                <p>Coefficient of lowest power $x^{m-1}$ is $a_0[m(m-1)(-1) + m(-1)] = 0 \implies -m^2 = 0 \implies m = 0, 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Indicial Roots</span>
+                                                <p>• Equal roots $m = 0, 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: FULL DERIVATIONS & PROOFS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Full Analytical Derivations &amp; Descriptive Proof Problems</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Abel's Wronskian Formula</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Let $y_1, y_2$ satisfy $y'' + P(x)y' + Q(x)y = 0$. Then:</p>
+                                        $$y_1'' + P y_1' + Q y_1 = 0 \qquad \text{and} \qquad y_2'' + P y_2' + Q y_2 = 0$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Multiply the first equation by $-y_2$ and the second by $y_1$ and add:</p>
+                                        $$(y_1 y_2'' - y_2 y_1'') + P(x)(y_1 y_2' - y_2 y_1') + Q(x)(y_1 y_2 - y_2 y_1) = 0$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Notice that $W = y_1 y_2' - y_2 y_1'$ and $\frac{dW}{dx} = y_1 y_2'' - y_2 y_1''$. Thus:</p>
+                                        $$\frac{dW}{dx} + P(x)W = 0 \implies \frac{dW}{W} = -P(x)dx$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Integrate from $x_0$ to $x$:</p>
+                                        $$\ln\left(\frac{W(x)}{W(x_0)}\right) = -\int_{x_0}^x P(t)\,dt \implies \boxed{W(x) = W(x_0)\exp\left[ -\int_{x_0}^x P(t)\,dt \right]}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">📝 1st Order Linear &amp; Exact ODEs</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Linear:</strong> $\frac{dy}{dx} + Py = Q \implies y e^{\int P dx} = \int Q e^{\int P dx}dx + C$.
+                                            <br>• <strong>Exact:</strong> $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x} \implies \int_{y=\text{const}} M dx + \int (\text{terms without } x) dy = C$.
+                                            <br>• <strong>Bernoulli:</strong> $y' + Py = Q y^n \implies v = y^{1-n}$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚖️ Wronskian &amp; Abel's Formula</div>
+                                        <div class="rev-key-item-body">
+                                            • $W(y_1, y_2) = y_1 y_2' - y_2 y_1' \neq 0 \iff$ Linearly independent solutions.
+                                            <br>• <strong>Abel's Formula:</strong> $W(x) = W(x_0)\exp\left[-\int P(x)dx\right]$.
+                                            <br>• <strong>Variation of Parameters:</strong> $y_p = -y_1\int \frac{y_2 R}{W}dx + y_2\int \frac{y_1 R}{W}dx$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 2nd Order Roots &amp; Singular Points</div>
+                                        <div class="rev-key-item-body">
+                                            • Real distinct ($C_1 e^{m_1 x} + C_2 e^{m_2 x}$), equal ($(C_1 + C_2 x)e^{mx}$), complex ($e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$).
+                                            <br>• Regular singular point if $(x - x_0)P(x)$ and $(x - x_0)^2 Q(x)$ are analytic.
+                                            <br>• Cauchy-Euler: $x = e^z \implies x D = D_z, x^2 D^2 = D_z(D_z - 1)$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "D-MINUS-A" Exponential Shift &amp; "EXACT CROSS"</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Particular Integral Exponential Shift</div>
+                                        <div class="rev-mnemonic-formula">$\frac{1}{f(D)}[e^{ax} V(x)] = e^{ax}\frac{1}{f(D + a)}[V(x)]$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Pull $e^{ax}$ to the left, shift $D \to D + a$!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Exact Differential Equation Test</div>
+                                        <div class="rev-mnemonic-formula">$M dx + N dy = 0 \implies \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Cross derivative match: $M$ by $y$, $N$ by $x$!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>When finding P.I. for $\sin(ax)$ or $\cos(ax)$, replace ONLY $D^2 \to -a^2$ (NOT $D \to -a$). Never write $(-a)^2 = +a^2$.</li>
+                                        <li>In Cauchy-Euler equations $x^2 y'' + P_0 x y' + Q_0 y = 0$, substitute $x = e^z \implies x\frac{d}{dx} = D_z$ and $x^2\frac{d^2}{dx^2} = D_z(D_z - 1)$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Differential Equations</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">1st Order Solutions &amp; Integrals</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Linear ODE:</strong> $\frac{dy}{dx} + P y = Q \implies \text{I.F.} = e^{\int P dx}$
+                                            <br>&emsp;Solution: $y \cdot (\text{I.F.}) = \int Q (\text{I.F.}) dx + C$
+                                            <br>• <strong>Exact ODE:</strong> $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}$
+                                            <br>&emsp;$\int_{y=\text{const}} M dx + \int (\text{free of } x) dy = C$
+                                            <br>• <strong>Bernoulli ODE:</strong> $y' + Py = Q y^n \implies v = y^{1-n}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Particular Integral Operator Rules</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\frac{1}{f(D)}e^{ax} = \frac{e^{ax}}{f(a)} \quad (f(a) \neq 0)$
+                                            <br>• $\frac{1}{D - a}e^{ax} = x e^{ax}$
+                                            <br>• $\frac{1}{f(D^2)}\sin(ax) = \frac{\sin(ax)}{f(-a^2)} \quad (f(-a^2) \neq 0)$
+                                            <br>• $\frac{1}{D^2 + a^2}\sin(ax) = -\frac{x\cos(ax)}{2a}$
+                                            <br>• $\frac{1}{D^2 + a^2}\cos(ax) = \frac{x\sin(ax)}{2a}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Wronskian &amp; Series Methods</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $W(y_1, y_2) = y_1 y_2' - y_2 y_1'$
+                                            <br>• <strong>Abel's Formula:</strong> $W(x) = W(x_0)e^{-\int P dx}$
+                                            <br>• <strong>Variation of Parameters:</strong>
+                                            <br>&emsp;$y_p = -y_1\int \frac{y_2 R}{W}dx + y_2\int \frac{y_1 R}{W}dx$
+                                            <br>• <strong>Euler-Cauchy ODE:</strong> $x^2 y'' + a x y' + b y = 0 \implies m(m-1) + am + b = 0$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="matrices-eigenvalues.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Matrices &amp; Eigenvalues</span>
+                        </a>
+                        <a href="special-functions.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Special Functions ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

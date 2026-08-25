@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Master Field Effect Transistors (FETs), Junction FETs (JFETs), and MOSFETs (Depletion &amp; Enhancement) for the PG-TRB Physics exam. Learn input/output characteristics, Shockley's equation, and transconductance.">
+    <meta name="keywords" content="FET, JFET, MOSFET, Depletion MOSFET, Enhancement MOSFET, Shockley Equation, Pinch-off Voltage, Transconductance, Drain Resistance, Amplification Factor, PG-TRB Physics Notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Field Effect Transistors (FET) - Electronics | TRB Physics Complete Guide">
+    <meta property="og:description" content="A comprehensive, textbook-grade study module covering JFET and MOSFET structures, operating parameters, and parameter relations for the PG-TRB Physics exam.">
+    <meta property="og:type" content="article">
+
+    <title>Field Effect Transistors (FET) - Unit IX: Electronics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-9-electronics/fet.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IX: Electronics</a></li>
+                <li class="current" aria-current="page">Field Effect Transistors</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-fet.svg" alt="Field Effect Transistors (FET) — Unit IX: Electronics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IX: Electronics</span>
+                            <span class="topic-reading-time">📖 26 min read</span>
+                        </div>
+                        <h1 class="topic-title">Field Effect Transistors (FET)</h1>
+                        <p class="topic-intro">
+                            Explore the physics, configurations, and parameter relations of Junction Field Effect Transistors (JFETs) and Metal-Oxide-Semiconductor FETs (MOSFETs). Master Shockley's equation, conduction channels, and transconductance coefficients.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Derivations &amp; MCQs</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#jfet-carrier-dynamics">2.1 Junction Field Effect Transistor (JFET)</a></li>
+                                    <li><a href="#jfet-characteristics">2.2 JFET Characteristics &amp; Pinch-off</a></li>
+                                    <li><a href="#mosfet-dynamics">2.3 MOSFET (Metal-Oxide-Semiconductor FET)</a></li>
+                                    <li><a href="#fet-parameters">2.4 Key FET Parameters &amp; Gains</a></li>
+                                    <li><a href="#comparison-matrix">2.5 FET Configurations Comparison Matrix</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivations</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#derivation-gm">4.1 JFET Transconductance Derivation</a></li>
+                                    <li><a href="#derivation-mu">4.2 Proof of FET Parameter Relationship (\(\mu = g_m \times r_d\))</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary &amp; Mnemonics</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems &amp; MCQs</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    A <strong>Field Effect Transistor (FET)</strong> is a three-terminal, voltage-controlled, unipolar semiconductor device in which current conduction is carried out entirely by one type of charge carrier (majority carriers) flowing through a conduction channel, with the channel's effective width modulated by an applied electric field.
+                                </p>
+                            </div>
+                            <p>
+                                The FET differs fundamentally from the Bipolar Junction Transistor (BJT). Understanding the physical contrasts between these two active devices is one of the most high-probability conceptual topics in the PG-TRB Physics exam:
+                            </p>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Bipolar Junction Transistor (BJT)</th>
+                                            <th>Field Effect Transistor (FET)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Operation Mode</strong></td>
+                                            <td>Current-Controlled Current Source</td>
+                                            <td>Voltage-Controlled Current Source</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Charge Carriers</strong></td>
+                                            <td>Bipolar (both Electrons &amp; Holes carry current)</td>
+                                            <td>Unipolar (only Majority Carriers carry current)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Input Impedance</strong></td>
+                                            <td>Low/Moderate ($\approx 1\ \text{k}\Omega$ to $2\ \text{k}\Omega$)</td>
+                                            <td>**Extremely High** ($\approx 10^8\ \Omega$ to $10^{15}\ \Omega$)</td>
+                                            
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Thermal Stability</strong></td>
+                                            <td>Prone to thermal runaway (positive temp coefficient)</td>
+                                            <td>Highly stable (negative temp coefficient at high currents)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Noise Performance</strong></td>
+                                            <td>Higher noise due to recombination currents</td>
+                                            <td>Extremely low noise (ideal for weak signals)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>
+                                Field Effect Transistors are split into two major categories depending on their gate structure: the **Junction Field Effect Transistor (JFET)** and the **Metal-Oxide-Semiconductor Field Effect Transistor (MOSFET)**.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- CONCEPT 2.1: JFET DYNAMICS -->
+                            <div class="concept-block" id="jfet-carrier-dynamics">
+                                <h3 class="concept-title">2.1 Junction Field Effect Transistor (JFET)</h3>
+                                <p>
+                                    A **Junction FET (JFET)** consists of a bar of semiconductor material (usually silicon) of either $n$-type or $p$-type, forming a conduction channel. Two heavily doped $p$-type (or $n$-type) regions are diffused onto the sides of the bar to form the **Gate** (G). The terminal where majority carriers enter the channel is the **Source** (S), and the terminal where they leave is the **Drain** (D).
+                                </p>
+                                <p>
+                                    For an **N-channel JFET**, current conduction is due to electrons. The Gate-to-Source junction is always kept **reverse-biased** ($V_{GS} \le 0$). Applying a reverse bias grows the depletion regions of the reverse-biased p-n junctions into the $n$-channel. Since the depletion regions are devoid of free carriers, they restrict the path through which electrons can flow from Source to Drain:
+                                    $$\text{Modulating the reverse voltage } V_{GS} \text{ directly controls the channel width, regulating the drain current } I_D.$$
+                                </p>
+
+                                <!-- SVG 1: JFET STRUCTURE & MODULATION -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                            </pattern>
+                                            <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                                            </marker>
+                                            <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+                                            </marker>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid)"/>
+
+                                        <!-- N-Channel Semiconductor Bar -->
+                                        <rect x="250" y="60" width="300" height="200" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="2"/>
+                                        <text x="360" y="80" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="14" font-weight="bold">n-CHANNEL</text>
+
+                                        <!-- P-Gate Regions (Top & Bottom gates) -->
+                                        <!-- Top Gate -->
+                                        <rect x="330" y="60" width="140" height="50" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="2"/>
+                                        <text x="385" y="90" fill="#f59e0b" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">p+ Gate</text>
+
+                                        <!-- Bottom Gate -->
+                                        <rect x="330" y="210" width="140" height="50" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="2"/>
+                                        <text x="385" y="240" fill="#f59e0b" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">p+ Gate</text>
+
+                                        <!-- Depletion Regions (Shaded grey overlays) -->
+                                        <!-- Top Depletion Layer -->
+                                        <rect x="310" y="110" width="180" height="30" fill="#94a3b8" fill-opacity="0.25" stroke="#475569" stroke-dasharray="3" stroke-width="1"/>
+                                        <!-- Bottom Depletion Layer -->
+                                        <rect x="310" y="180" width="180" height="30" fill="#94a3b8" fill-opacity="0.25" stroke="#475569" stroke-dasharray="3" stroke-width="1"/>
+                                        <text x="350" y="128" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">DEPLETION LAYER</text>
+                                        <text x="350" y="198" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">DEPLETION LAYER</text>
+
+                                        <!-- Terminals & Flow -->
+                                        <!-- Source Connection -->
+                                        <line x1="250" y1="160" x2="160" y2="160" stroke="#f8fafc" stroke-width="2"/>
+                                        <text x="110" y="165" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Source (S)</text>
+
+                                        <!-- Drain Connection -->
+                                        <line x1="550" y1="160" x2="640" y2="160" stroke="#f8fafc" stroke-width="2"/>
+                                        <text x="650" y="165" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Drain (D)</text>
+
+                                        <!-- Gate Connections (wired together) -->
+                                        <line x1="400" y1="60" x2="400" y2="20" stroke="#f59e0b" stroke-width="2"/>
+                                        <line x1="400" y1="260" x2="400" y2="300" stroke="#f59e0b" stroke-width="2"/>
+                                        <line x1="400" y1="20" x2="200" y2="20" stroke="#f59e0b" stroke-width="2"/>
+                                        <line x1="200" y1="20" x2="200" y2="110" stroke="#f59e0b" stroke-width="2"/>
+                                        <text x="160" y="105" fill="#f59e0b" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Gate (G)</text>
+
+                                        <!-- Majority electron flow arrow -->
+                                        <line x1="220" y1="160" x2="520" y2="160" stroke="#10b981" stroke-width="4" marker-end="url(#arrow-green)"/>
+                                        <text x="255" y="150" fill="#10b981" font-family="'Inter', sans-serif" font-size="10.5" font-weight="bold">Electron Conduction Path (Channel)</text>
+
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="15" font-weight="bold">JFET Physical Structure &amp; Channel Modulation</text>
+                                        <text x="20" y="50" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Applying reverse bias VGS expands side depletion regions, narrowing the conductive n-channel path.</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- CONCEPT 2.2: JFET CHARACTERISTICS -->
+                            <div class="concept-block" id="jfet-characteristics">
+                                <h3 class="concept-title">2.2 JFET Characteristics &amp; Pinch-off Voltage</h3>
+                                <p>
+                                    As the gate reverse-bias increases, the depletion layers grow until they meet at the center of the channel. The gate-to-source voltage at which the two depletion layers physically touch, closing the conductive channel entirely, is called the **Pinch-off Voltage ($V_P$)**. At this voltage, the drain current falls to zero ($I_D = 0$).
+                                </p>
+                                <p>
+                                    The JFET is fully characterized by two sets of curves:
+                                </p>
+                                <ol class="styled-list">
+                                    <li><strong>Drain (Output) Characteristics:</strong> Plots drain current $I_D$ against drain-source voltage $V_{DS}$ for different values of $V_{GS}$.
+                                        <ul class="styled-list">
+                                            <li>*Ohmic Region:* At low $V_{DS}$, $I_D$ increases linearly with $V_{DS}$; the JFET behaves as a voltage-controlled linear resistor.</li>
+                                            <li>*Saturation Region:* When $V_{DS} \ge V_{GS} - V_P$, the channel is pinched off at the drain end. The current saturates and remains constant, independent of $V_{DS}$.</li>
+                                            <li>*Breakdown Region:* At very high $V_{DS}$, avalanche breakdown occurs, causing $I_D$ to surge uncontrollably.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Transfer (Input) Characteristics:</strong> Plots output current $I_D$ against input voltage $V_{GS}$ in the saturation region. It is parabolic and obeys **Shockley's Equation**:
+                                        $$I_D = I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right)^2$$
+                                        where $I_{DSS}$ is the maximum drain saturation current measured at $V_{GS} = 0$.
+                                    </li>
+                                </ol>
+
+                                <!-- SVG JFET CHARACTERISTICS -->
+                                <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                    <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <pattern id="grid-char" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill="#0f172a"/>
+                                        <rect width="100%" height="100%" fill="url(#grid-char)"/>
+
+                                        <!-- Left Panel: Drain Characteristics (ID vs VDS) -->
+                                        <g transform="translate(10, 0)">
+                                            <line x1="70" y1="260" x2="70" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="70" y1="260" x2="330" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="75" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">ID (mA)</text>
+                                            <text x="315" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VDS (Volts)</text>
+
+                                            <!-- Regions Shading -->
+                                            <rect x="70" y="60" width="50" height="200" fill="#3b82f6" fill-opacity="0.06"/>
+                                            <rect x="120" y="60" width="210" height="200" fill="#10b981" fill-opacity="0.04"/>
+
+                                            <!-- Drain curves -->
+                                            <!-- VGS = 0V -->
+                                            <path d="M 70 260 Q 110 90 140 80 H 310" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="312" y="85" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="9">VGS = 0V (IDSS)</text>
+
+                                            <!-- VGS = -1V -->
+                                            <path d="M 70 260 Q 105 150 130 140 H 310" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                            <text x="312" y="145" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="9">VGS = -1V</text>
+
+                                            <!-- VGS = -3V (Pinch off threshold) -->
+                                            <line x1="70" y1="255" x2="310" y2="255" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="312" y="258" fill="#ef4444" font-family="'Inter', sans-serif" font-size="9">VGS = VP (-3V)</text>
+
+                                            <!-- Locus of pinch-off dashed curve -->
+                                            <path d="M 70 260 Q 105 150 140 80" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="3"/>
+                                            <text x="130" y="210" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8">Pinch-off Locus</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Drain Output Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Ohmic (Left) vs. Saturation (Right) regions</text>
+                                        </g>
+
+                                        <!-- Right Panel: Transfer Characteristics (ID vs VGS) -->
+                                        <g transform="translate(420, 0)">
+                                            <line x1="200" y1="260" x2="200" y2="60" stroke="#475569" stroke-width="1.5"/>
+                                            <line x1="50" y1="260" x2="310" y2="260" stroke="#475569" stroke-width="1.5"/>
+                                            <text x="205" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">ID (mA)</text>
+                                            <text x="312" y="275" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">VGS (Volts)</text>
+
+                                            <!-- Shockley Parabolic Curve -->
+                                            <path d="M 80 260 Q 150 240 200 80" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                            <circle cx="80" cy="260" r="4" fill="#ef4444"/>
+                                            <circle cx="200" cy="80" r="4" fill="#3b82f6"/>
+                                            
+                                            <!-- Labels -->
+                                            <text x="50" y="250" fill="#ef4444" font-family="'Outfit', sans-serif" font-size="10" font-weight="bold">VP (Pinch-off)</text>
+                                            <text x="210" y="85" fill="#3b82f6" font-family="'Outfit', sans-serif" font-size="10" font-weight="bold">IDSS (Max)</text>
+
+                                            <text x="70" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Transfer Characteristics</text>
+                                            <text x="70" y="45" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">Parabolic Shockley Curve: ID vs. VGS</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONCEPT 2.3: MOSFET DYNAMICS -->
+                    <section class="content-section" id="mosfet-dynamics">
+                        <div class="concept-block">
+                            <h3 class="concept-title">2.3 MOSFET (Metal-Oxide-Semiconductor FET)</h3>
+                            <p>
+                                In a **MOSFET**, the Gate terminal is electrically isolated from the conduction channel by an extremely thin layer of silicon dioxide ($SiO_2$). This insulating layer provides an **extremely high input impedance** ($10^{10}\ \Omega$ to $10^{15}\ \Omega$), which is orders of magnitude higher than a JFET. MOSFETs are classified into two main types:
+                            </p>
+                            <ul class="styled-list">
+                                <li><strong>Depletion-type MOSFET (D-MOSFET):</strong> A physical channel is physically diffused between the source and drain during manufacturing. Applying a negative $V_{GS}$ repels channel electrons, depleting the channel (**Depletion Mode**). Applying a positive $V_{GS}$ attracts extra electrons, increasing conduction (**Enhancement Mode**).</li>
+                                <li><strong>Enhancement-type MOSFET (E-MOSFET):</strong> No physical channel exists at manufacturing. To initiate current flow, a positive voltage must be applied to the gate. Once $V_{GS}$ exceeds the **Threshold Voltage ($V_{th}$)**, it attracts minority electrons to the gate boundary, inducing an inversion layer (channel). The E-MOSFET operates solely in enhancement mode, governed by:
+                                    $$I_D = k(V_{GS} - V_{th})^2 \quad \text{when } V_{DS} \ge V_{GS} - V_{th}$$
+                                    where $k$ is the conduction parameter ($\text{mA/V}^2$).
+                                </li>
+                            </ul>
+
+                            <!-- SVG 3: MOSFET STRUCTURES -->
+                            <div class="svg-container" style="text-align: center; margin: 25px 0;">
+                                <svg width="100%" height="320" viewBox="0 0 800 320" style="background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#0f172a"/>
+                                    <rect width="100%" height="100%" fill="url(#grid-char)"/>
+
+                                    <!-- Panel A: Depletion MOSFET Structure -->
+                                    <g transform="translate(10, 0)">
+                                        <rect width="360" height="240" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Depletion-type MOSFET (N-Channel)</text>
+                                        <!-- P-Substrate Block -->
+                                        <rect x="50" y="80" width="260" height="110" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.5"/>
+                                        <text x="140" y="180" fill="#f59e0b" font-family="'Inter', sans-serif" font-size="10.5">p-Substrate</text>
+                                        
+                                        <!-- N+ Wells -->
+                                        <rect x="70" y="80" width="50" height="40" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6"/>
+                                        <text x="85" y="105" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">n+</text>
+                                        <rect x="240" y="80" width="50" height="40" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6"/>
+                                        <text x="255" y="105" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">n+</text>
+
+                                        <!-- Built-in channel (Physical strip) -->
+                                        <rect x="120" y="80" width="120" height="15" fill="#3b82f6" fill-opacity="0.4"/>
+                                        <text x="135" y="92" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="8" font-weight="bold">Physical n-Channel</text>
+
+                                        <!-- SiO2 Layer (Insulating barrier) -->
+                                        <rect x="120" y="70" width="120" height="10" fill="#ec4899" fill-opacity="0.25" stroke="#ec4899" stroke-width="0.5"/>
+                                        <!-- Metal Gate -->
+                                        <rect x="130" y="55" width="100" height="15" fill="#e2e8f0" fill-opacity="0.2" stroke="#94a3b8"/>
+                                        <text x="165" y="67" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">GATE</text>
+                                    </g>
+
+                                    <!-- Panel B: Enhancement MOSFET Structure -->
+                                    <g transform="translate(420, 0)">
+                                        <rect width="360" height="240" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                        <text x="20" y="30" fill="#f8fafc" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold">Enhancement-type MOSFET (N-Channel)</text>
+                                        <!-- P-Substrate Block -->
+                                        <rect x="50" y="80" width="260" height="110" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.5"/>
+                                        <text x="140" y="180" fill="#f59e0b" font-family="'Inter', sans-serif" font-size="10.5">p-Substrate</text>
+                                        
+                                        <!-- N+ Wells -->
+                                        <rect x="70" y="80" width="50" height="40" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6"/>
+                                        <text x="85" y="105" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">n+</text>
+                                        <rect x="240" y="80" width="50" height="40" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6"/>
+                                        <text x="255" y="105" fill="#3b82f6" font-family="'Inter', sans-serif" font-size="10" font-weight="bold">n+</text>
+
+                                        <!-- Induced channel (No physical strip) -->
+                                        <line x1="120" y1="80" x2="240" y2="80" stroke="#10b981" stroke-dasharray="3 3" stroke-width="3"/>
+                                        <text x="135" y="95" fill="#10b981" font-family="'Inter', sans-serif" font-size="8" font-weight="bold">Induced Inversion Layer</text>
+
+                                        <!-- SiO2 Layer (Insulating barrier) -->
+                                        <rect x="120" y="70" width="120" height="10" fill="#ec4899" fill-opacity="0.25" stroke="#ec4899" stroke-width="0.5"/>
+                                        <!-- Metal Gate -->
+                                        <rect x="130" y="55" width="100" height="15" fill="#e2e8f0" fill-opacity="0.2" stroke="#94a3b8"/>
+                                        <text x="165" y="67" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="9" font-weight="bold">GATE</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONCEPT 2.4: FET PARAMETERS -->
+                    <section class="content-section" id="fet-parameters">
+                        <div class="concept-block">
+                            <h3 class="concept-title">2.4 Key FET Parameters &amp; Gains</h3>
+                            <p>
+                                The performance of a Field Effect Transistor is defined by three dynamic parameters, which relate small-signal AC variations around a steady operating point:
+                            </p>
+                            <ol class="styled-list">
+                                <li><strong>Dynamic Drain Resistance ($r_d$):</strong> The ratio of change in drain-source voltage to the corresponding change in drain current, with gate-source voltage kept constant:
+                                    $$r_d = \left(\frac{\Delta V_{DS}}{\Delta I_D}\right)_{V_{GS}=\text{constant}}$$
+                                    In the saturation region, the curve is very flat, making $r_d$ extremely high ($10\ \text{k}\Omega$ to $1\ \text{M}\Omega$).
+                                </li>
+                                <li><strong>Transconductance ($g_m$):</strong> The ratio of change in drain current to the change in gate-source voltage, with drain-source voltage kept constant:
+                                    $$g_m = \left(\frac{\Delta I_D}{\Delta V_{GS}}\right)_{V_{DS}=\text{constant}}$$
+                                    It represents the control efficiency of the gate voltage over the channel current (measured in millisiemens, $\text{mS}$).
+                                </li>
+                                <li><strong>Amplification Factor ($\mu$):</strong> The ratio of change in drain-source voltage to the change in gate-source voltage required to keep the drain current constant:
+                                    $$\mu = \left(\frac{\Delta V_{DS}}{\Delta V_{GS}}\right)_{I_D=\text{constant}}$$
+                                </li>
+                            </ol>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>The Fundamental FET Relationship:</strong> The three parameters are dynamically connected by a simple yet crucial product relation:
+                                    $$\mu = g_m \times r_d$$
+                                    This formula is a core target of PG-TRB exam questions (see Section 4.2 for the formal proof).
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONCEPT 2.5: COMPARISON MATRIX -->
+                    <section class="content-section" id="comparison-matrix">
+                        <div class="concept-block">
+                            <h3 class="concept-title">2.5 FET Configurations Comparison Matrix</h3>
+                            <p>
+                                Understanding the physical distinctions between the various field-effect families is critical. This comparison table highlights their structural and electrical variations:
+                            </p>
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Junction FET (JFET)</th>
+                                            <th>Depletion MOSFET (D-MOSFET)</th>
+                                            <th>Enhancement MOSFET (E-MOSFET)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Physical Channel</strong></td>
+                                            <td>Built-in channel exists</td>
+                                            <td>Built-in channel exists</td>
+                                            <td>**No physical channel** (Induced)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Gate Insulation</strong></td>
+                                            <td>Reverse-biased p-n junction</td>
+                                            <td>Thin Silicon Dioxide ($SiO_2$) layer</td>
+                                            <td>Thin Silicon Dioxide ($SiO_2$) layer</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Operating Mode</strong></td>
+                                            <td>Depletion Mode only</td>
+                                            <td>Both Depletion &amp; Enhancement Mode</td>
+                                            <td>Enhancement Mode only</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Equation</strong></td>
+                                            <td>Shockley's Equation</td>
+                                            <td>Shockley's Equation</td>
+                                            <td>$I_D = k(V_{GS} - V_{th})^2$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Input Impedance</strong></td>
+                                            <td>High ($\approx 10^8\ \Omega$)</td>
+                                            <td>Extremely High ($\approx 10^{12}\ \Omega$)</td>
+                                            <td>Extremely High ($\approx 10^{12}\ \Omega$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Threshold Bias ($V_{th}$)</strong></td>
+                                            <td>Not applicable</td>
+                                            <td>Not applicable</td>
+                                            <td>Required to induce channel ($V_{GS} > V_{th}$)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                The formulas listed below represent the mathematical backbone of Field Effect Transistors. Memorizing these is crucial for direct numerical applications.
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>JFET Shockley Equation</td>
+                                            <td class="formula-cell"><span class="formula">\(I_D = I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right)^2\)</span></td>
+                                            <td>Models JFET and D-MOSFET drain current in the saturation region.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>E-MOSFET Drain Current</td>
+                                            <td class="formula-cell"><span class="formula">\(I_D = k(V_{GS} - V_{th})^2\)</span></td>
+                                            <td>Models E-MOSFET drain current once threshold is exceeded (\(V_{GS} &gt; V_{th}\)).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Dynamic Transconductance</td>
+                                            <td class="formula-cell"><span class="formula">\(g_m = g_{m0} \left(1 - \frac{V_{GS}}{V_P}\right)\)</span></td>
+                                            <td>Calculates dynamic transconductance at a specific bias voltage.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Maximum Transconductance</td>
+                                            <td class="formula-cell"><span class="formula">\(g_{m0} = \frac{2I_{DSS}}{|V_P|}\)</span></td>
+                                            <td>Maximum transconductance value measured at \(V_{GS} = 0\).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>FET Parameter Relation</td>
+                                            <td class="formula-cell"><span class="formula">\(\mu = g_m \times r_d\)</span></td>
+                                            <td>Relates amplification factor, transconductance, and drain resistance.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Transconductance in terms of Current</td>
+                                            <td class="formula-cell"><span class="formula">\(g_m = g_{m0} \sqrt{\frac{I_D}{I_{DSS}}}\)</span></td>
+                                            <td>Relates transconductance directly to the instantaneous drain current.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivations
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- DERIVATION 4.1 -->
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">4.1 Derivation of JFET Transconductance (\(g_m\))</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Goal:</strong> Mathematically derive the expression for transconductance $g_m$ starting from JFET Shockley's Equation.</p>
+                                    <p><strong>Proof:</strong></p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Write down Shockley's current equation</span>
+                                        <p>The drain current in the saturation region is modeled by:</p>
+                                        $$I_D = I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right)^2$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Differentiate with respect to $V_{GS}$</span>
+                                        <p>By definition, transconductance $g_m$ is the partial derivative of $I_D$ with respect to $V_{GS}$:</p>
+                                        $$g_m = \frac{dI_D}{dV_{GS}} = \frac{d}{dV_{GS}} \left[ I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right)^2 \right]$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Apply the Chain Rule</span>
+                                        <p>Differentiating using the chain rule:</p>
+                                        $$g_m = I_{DSS} \times 2\left(1 - \frac{V_{GS}}{V_P}\right) \times \frac{d}{dV_{GS}}\left(1 - \frac{V_{GS}}{V_P}\right)$$
+                                        $$g_m = 2I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right) \times \left(-\frac{1}{V_P}\right)$$
+                                        $$g_m = -\frac{2I_{DSS}}{V_P} \left(1 - \frac{V_{GS}}{V_P}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Define maximum transconductance \(g_{m0}\)</span>
+                                        <p>Since $V_P$ is negative for an N-channel JFET, we can take the absolute magnitude $|V_P|$ to write the positive maximum transconductance at $V_{GS} = 0$ as $g_{m0} = \frac{2I_{DSS}}{|V_P|}$. Substituting this back:</p>
+                                        $$g_m = g_{m0} \left(1 - \frac{V_{GS}}{V_P}\right)$$
+                                    </div>
+                                    <p><strong>Hence Proved.</strong> The transconductance varies linearly with the applied input gate voltage.</p>
+                                </div>
+                            </div>
+
+                            <!-- DERIVATION 4.2 -->
+                            <div class="derivation-box" style="margin-top: 30px;">
+                                <h4 class="derivation-title">4.2 Proof of FET Parameter Relationship (\(\mu = g_m \times r_d\))</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Goal:</strong> Prove that the amplification factor $\mu$ of a field effect transistor is the product of transconductance $g_m$ and dynamic drain resistance $r_d$.</p>
+                                    <p><strong>Proof:</strong></p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1: Write the functional dependence of Drain Current</span>
+                                        <p>The drain current $I_D$ is a function of two independent input voltages: the gate-source voltage $V_{GS}$ and the drain-source voltage $V_{DS}$:</p>
+                                        $$I_D = f(V_{GS}, V_{DS})$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2: Formulate the total differential</span>
+                                        <p>Taking the total differential of $I_D$ yields:</p>
+                                        $$dI_D = \left(\frac{\partial I_D}{\partial V_{GS}}\right)_{V_{DS}} dV_{GS} + \left(\frac{\partial I_D}{\partial V_{DS}}\right)_{V_{GS}} dV_{DS}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3: Substitute the parameter definitions</span>
+                                        <p>Recall the definitions of transconductance ($g_m = \frac{\partial I_D}{\partial V_{GS}}$) and dynamic drain resistance ($r_d = \frac{\partial V_{DS}}{\partial I_D} \implies \frac{\partial I_D}{\partial V_{DS}} = \frac{1}{r_d}$). Substitute these terms back:</p>
+                                        $$dI_D = g_m dV_{GS} + \frac{1}{r_d} dV_{DS}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4: Impose constant current condition ($dI_D = 0$)</span>
+                                        <p>To evaluate the amplification factor $\mu$, the drain current must remain perfectly constant, meaning $dI_D = 0$:</p>
+                                        $$0 = g_m dV_{GS} + \frac{1}{r_d} dV_{DS}$$
+                                        $$g_m dV_{GS} = -\frac{1}{r_d} dV_{DS}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 5: Solve for the ratio of voltages</span>
+                                        <p>Rearranging this equation to find the ratio of change in output voltage to input voltage:</p>
+                                        $$-\left(\frac{dV_{DS}}{dV_{GS}}\right)_{I_D} = g_m \times r_d$$
+                                        Since the magnitude of this voltage ratio is defined as the amplification factor $\mu$:
+                                        $$\mu = g_m \times r_d$$
+                                    </div>
+                                    <p><strong>Hence Proved.</strong> This fundamental link matches output loop parameters to input control factors.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <!-- EXAMPLE 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        An n-channel JFET has a maximum saturation current $I_{DSS} = 12 \text{ mA}$ and a pinch-off voltage $V_P = -4 \text{ V}$. Calculate the drain current $I_D$ when the gate-source voltage is biased at $V_{GS} = -2 \text{ V}$.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>Maximum saturation current: $I_{DSS} = 12 \text{ mA}$</li>
+                                        <li>Pinch-off voltage: $V_P = -4 \text{ V}$</li>
+                                        <li>Gate-Source bias voltage: $V_{GS} = -2 \text{ V}$</li>
+                                    </ul>
+                                    <p><strong>Formula Used:</strong></p>
+                                    $$I_D = I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right)^2$$
+                                    <div class="calculation-steps">
+                                        <p>Substitute the given parameters into Shockley's Equation:</p>
+                                        $$I_D = 12 \text{ mA} \times \left(1 - \frac{-2 \text{ V}}{-4 \text{ V}}\right)^2$$
+                                        $$I_D = 12 \text{ mA} \times \left(1 - 0.5\right)^2$$
+                                        $$I_D = 12 \text{ mA} \times \left(0.5\right)^2 = 12 \text{ mA} \times 0.25$$
+                                        $$I_D = 3 \text{ mA}$$
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The drain current is <strong>$3\ \text{mA}$</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        A JFET exhibits parameters $I_{DSS} = 8 \text{ mA}$ and $V_P = -3 \text{ V}$. If the dynamic drain resistance is $r_d = 20 \text{ k}\Omega$, find the dynamic transconductance $g_m$ and the amplification factor $\mu$ of the device at a gate bias of $V_{GS} = -1 \text{ V}$.
+                                    </p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>$I_{DSS} = 8 \text{ mA} = 8 \times 10^{-3}\ \text{A}$</li>
+                                        <li>$V_P = -3 \text{ V}$</li>
+                                        <li>$V_{GS} = -1 \text{ V}$</li>
+                                        <li>Drain resistance: $r_d = 20 \text{ k}\Omega = 20 \times 10^3\ \Omega$</li>
+                                    </ul>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Calculate the maximum transconductance ($g_{m0}$):</p>
+                                        $$g_{m0} = \frac{2I_{DSS}}{|V_P|} = \frac{2 \times 8 \text{ mA}}{|-3 \text{ V}|} = \frac{16 \text{ mA}}{3 \text{ V}} \approx 5.33 \text{ mS}$$
+                                        <p>Step 2: Calculate the dynamic transconductance ($g_m$) at $V_{GS} = -1 \text{ V}$:</p>
+                                        $$g_m = g_{m0} \left(1 - \frac{V_{GS}}{V_P}\right) = 5.33 \text{ mS} \times \left(1 - \frac{-1 \text{ V}}{-3 \text{ V}}\right)$$
+                                        $$g_m = 5.33 \text{ mS} \times \left(1 - \frac{1}{3}\right) = 5.33 \text{ mS} \times \frac{2}{3} \approx 3.55 \text{ mS}$$
+                                        <p>Step 3: Calculate the amplification factor ($\mu$) using the fundamental relationship:</p>
+                                        $$\mu = g_m \times r_d = 3.55 \text{ mS} \times 20 \text{ k}\Omega$$
+                                        $$\mu = (3.55 \times 10^{-3}\ \text{S}) \times (20 \times 10^3\ \Omega) = 71$$
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The dynamic transconductance is <strong>$3.55\ \text{mS}$</strong> and the amplification factor is <strong>$71$</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- EXAMPLE 3 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>
+                                        An n-channel Enhancement MOSFET has a threshold voltage $V_{th} = 2 \text{ V}$. An experimental measurement shows a drain current of $I_D = 4 \text{ mA}$ when a gate-source voltage $V_{GS} = 4 \text{ V}$ is applied in saturation. Calculate:
+                                    </p>
+                                    <ol class="styled-list">
+                                        <li>The conduction parameter $k$ of the E-MOSFET.</li>
+                                        <li>The drain current $I_D$ when the gate bias is increased to $V_{GS} = 5 \text{ V}$.</li>
+                                        <li>The transconductance $g_m$ at the $V_{GS} = 5 \text{ V}$ operating point.</li>
+                                    </ol>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Given:</strong></p>
+                                    <ul class="styled-list">
+                                        <li>Threshold voltage: $V_{th} = 2 \text{ V}$</li>
+                                        <li>Experimental point: $I_D = 4 \text{ mA}$ at $V_{GS} = 4 \text{ V}$</li>
+                                    </ul>
+                                    <div class="calculation-steps">
+                                        <p>Step 1: Calculate the conduction parameter ($k$):</p>
+                                        $$I_D = k(V_{GS} - V_{th})^2 \implies 4 \text{ mA} = k(4 \text{ V} - 2 \text{ V})^2$$
+                                        $$4 \text{ mA} = k(2 \text{ V})^2 = 4k \implies k = 1 \text{ mA/V}^2$$
+                                        <p>Step 2: Calculate the new drain current ($I_D$) at $V_{GS} = 5 \text{ V}$:</p>
+                                        $$I_D = 1 \text{ mA/V}^2 \times (5 \text{ V} - 2 \text{ V})^2$$
+                                        $$I_D = 1 \text{ mA/V}^2 \times (3 \text{ V})^2 = 9 \text{ mA}$$
+                                        <p>Step 3: Derive and calculate transconductance ($g_m$) at $V_{GS} = 5 \text{ V}$. For an E-MOSFET:</p>
+                                        $$g_m = \frac{dI_D}{dV_{GS}} = \frac{d}{dV_{GS}} [k(V_{GS} - V_{th})^2] = 2k(V_{GS} - V_{th})$$
+                                        <p>Substitute $k = 1 \text{ mA/V}^2$ and $V_{GS} = 5 \text{ V}$ into this expression:</p>
+                                        $$g_m = 2 \times 1 \text{ mA/V}^2 \times (5 \text{ V} - 2 \text{ V}) = 2 \times 3 \text{ mS} = 6 \text{ mS}$$
+                                    </div>
+                                    <p class="example-answer">
+                                        <strong>Answer:</strong> The conduction parameter is <strong>$1\ \text{mA/V}^2$</strong>, the new drain current is <strong>$9\ \text{mA}$</strong>, and the transconductance is <strong>$6\ \text{mS}$</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <p>
+                                Field Effect Transistors play a central role in modern microelectronics due to their high density integration capability and minimal power requirements:
+                            </p>
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>CMOS Digital Circuits</h4>
+                                    <p>Enhancement MOSFETs are paired to form Complementary MOS (CMOS) structures. Since one transistor is always OFF in static states, CMOS logic gates draw almost zero static current, forming the foundation of all computer microprocessors.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🎛️</div>
+                                    <h4>High-Input Buffers</h4>
+                                    <p>The extremely high input resistance of JFETs and MOSFETs is ideal for input stages of electrometers, measuring oscilloscopes, and sensitive RF receivers, preventing signal loading.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔌</div>
+                                    <h4>Analog Switches</h4>
+                                    <p>In the Ohmic region, a FET acts as a voltage-controlled resistor. Modulating $V_{GS}$ changes the resistance from a few ohms (ON) to gigohms (OFF), making it perfect for analog multiplexers and signal choppers.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">📡</div>
+                                    <h4>RF Mixers &amp; Amplifiers</h4>
+                                    <p>Due to the square-law transfer characteristics (Shockley's equation), JFETs introduce far less intermodulation distortion than BJTs, making them highly preferred in high-frequency RF mixers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary &amp; Mnemonics
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Voltage Control:</strong> FETs are voltage-controlled devices, meaning input voltage controls output current.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Unipolar Conduction:</strong> Current flows solely via majority carriers (electrons in N-channel).</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Pinch-off ($V_P$):</strong> The gate reverse-bias voltage that completely shuts down JFET channel conduction.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>MOSFET Gate:</strong> Isolated by a thin $SiO_2$ layer, yielding input impedances up to $10^{15}\ \Omega$.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Shockley Equation:</strong> Governs JFET and D-MOSFET active saturation current.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Parameters Link:</strong> Amplification factor equals product of resistances: $\mu = g_m \times r_d$.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips &amp; Mnemonics</h4>
+                                </div>
+                                <p>
+                                    <strong>Mnemonic: P.I.G.S.</strong><br>
+                                    Remember JFET channel shut-down: **P**inch-off **I**s **G**ate-**S**ource threshold ($V_{GS} = V_P$).
+                                </p>
+                                <p>
+                                    <strong>Quick Trick (Amplification Factor):</strong><br>
+                                    Always think of $\mu = g_m \times r_d$ in terms of dimensional analysis:
+                                    $$\text{Transconductance } (I/V) \times \text{Resistance } (V/I) = \text{Dimensionless ratio } (\mu).$$
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does a MOSFET have higher input impedance than a JFET?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-1">
+                                        <p>
+                                            In a JFET, the high input impedance is achieved by reverse-biasing the p-n junction between the Gate and the Channel. Although the reverse leakage current is extremely small, a tiny current still flows ($\approx 10^{-9}\ \text{A}$).
+                                        </p>
+                                        <p>
+                                            In a MOSFET, the gate is physically and electrically isolated from the channel by a solid layer of **Silicon Dioxide ($SiO_2$)**, which is a highly efficient electrical insulator. Because of this physical barrier, no direct current flows under static DC conditions, giving MOSFETs an extremely high input impedance ($\approx 10^{12}\ \Omega$ to $10^{15}\ \Omega$).
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the physical cause of Pinch-off?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-2">
+                                        <p>
+                                            As the drain-source voltage ($V_{DS}$) increases, a voltage gradient is created along the length of the channel. The region near the drain end of the channel experiences a higher reverse bias than the region near the source.
+                                        </p>
+                                        <p>
+                                            This gradient forces the side depletion regions to grow wider near the drain, forming a wedge shape. When $V_{DS}$ reaches the pinch-off threshold ($V_{DS} = V_{GS} - V_P$), the depletion regions meet at the drain boundary. Any further increase in $V_{DS}$ simply increases the electric field strength without increasing current, keeping the drain current saturated at a constant value.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does CMOS technology consume almost zero static power?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-3">
+                                        <p>
+                                            CMOS (Complementary MOSFET) circuits pair an N-channel MOSFET with a P-channel MOSFET in series between the supply voltage ($V_{DD}$) and ground.
+                                        </p>
+                                        <p>
+                                            When the digital input is high, the N-channel transistor is turned ON and the P-channel transistor is OFF. When the input is low, the P-channel transistor is ON and the N-channel is OFF. In either static state, one of the series transistors is completely open (OFF), preventing current from flowing from $V_{DD}$ to ground. Significant power is consumed only during the high-speed transition (switching) when both transistors are briefly partially ON.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why are N-channel FETs preferred over P-channel FETs?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer" id="faq-ans-4">
+                                        <p>
+                                            In N-channel FETs, current conduction is due to **electrons** as majority carriers. In P-channel FETs, conduction is due to **holes**.
+                                        </p>
+                                        <p>
+                                            Electrons have much higher charge carrier mobility ($\approx 1300\ \text{cm}^2/\text{V}\cdot\text{s}$ in Silicon) compared to holes ($\approx 450\ \text{cm}^2/\text{V}\cdot\text{s}$). This higher mobility allows N-channel devices to switch faster, operate at higher frequencies, and have a lower channel ON-resistance than equivalent P-channel FETs.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems &amp; MCQs
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Practice Exam Questions</h3>
+                                        <p>Test your knowledge with five high-probability, PG-TRB level multiple-choice questions designed to mirror actual exam formats.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Detailed</strong> Answers</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-9" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">For an n-channel JFET with \(I_{DSS} = 12\) mA and \(V_P = -4\) V, find \(I_D\) when \(V_{GS} = -1\) V.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(I_D = I_{DSS}(1 - V_{GS}/V_P)^2 = 12(1 - (-1)/(-4))^2 = 12(1 - 0.25)^2 = 12 \times 0.5625 = 6.75\) mA.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Explain why the input impedance of a MOSFET is much higher than that of a JFET, and why both exceed BJT input impedance.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>JFET: reverse-biased gate-channel junction \(\to R_{in} \sim 10^8\,\Omega\). MOSFET: gate is insulated from channel by a SiO₂ layer \(\to R_{in} \sim 10^{12}\text{–}10^{15}\,\Omega\). BJT has a forward-biased base-emitter junction \(\to R_{in}\) only \(\sim k\Omega\).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A common-source amplifier uses a JFET with \(g_m = 4\) mS and \(R_D = 3\) kΩ. Find the voltage gain and comment on the phase.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>\(A_V = -g_m R_D = -(4\times10^{-3})(3\times10^3) = -12\). The negative sign means the CS stage inverts (180° phase shift), exactly analogous to the CE amplifier.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Compare enhancement-type and depletion-type MOSFETs with respect to mode of operation and gate bias requirement.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Depletion-type: conducts at \(V_{GS} = 0\) (channel pre-exists); needs \(V_{GS}\) negative (n-channel) to pinch off. Enhancement-type: no channel at \(V_{GS} = 0\); conducts only when \(|V_{GS}|\) exceeds threshold \(V_T\). Most digital CMOS uses enhancement MOSFETs (normally OFF).</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>FET: voltage-controlled device (unlike BJT which is current-controlled)</li>
+                                        <li>JFET: depletion mode only. MOSFET: enhancement and depletion modes</li>
+                                        <li>High input impedance (gate draws almost no current)</li>
+                                        <li>Transconductance gm = dID/dVGS</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: FET vs BJT comparison</li>
+                                        <li>TRB 2020: MOSFET operating regions</li>
+                                        <li>TRB 2018: FET as amplifier</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Voltage-controlled</h4>
+                                    <p>FET gate voltage controls drain current - high input impedance is the key advantage</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>MOSFET modes</h4>
+                                    <p>Cutoff (off), Linear/Triode (resistor-like), Saturation (constant current)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$g_m = \frac{\partial I_D}{\partial V_{GS}}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IX</h3>
+                        <div class="related-topics-grid">
+                            <a href="diodes.html" class="related-topic-card">
+                                <span class="related-icon">▶|</span>
+                                <span class="related-title">Diodes</span>
+                            </a>
+                            <a href="transistors.html" class="related-topic-card">
+                                <span class="related-icon">🔀</span>
+                                <span class="related-title">Transistors</span>
+                            </a>
+                            <a href="amplifiers.html" class="related-topic-card">
+                                <span class="related-icon">📢</span>
+                                <span class="related-title">Amplifiers</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="diodes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▶|</span>
+                                    <span class="sidebar-topic-name">Diodes</span>
+                                </a>
+                                <a href="rectifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">〜→</span>
+                                    <span class="sidebar-topic-name">Rectifiers</span>
+                                </a>
+                                <a href="transistors.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔀</span>
+                                    <span class="sidebar-topic-name">Transistors</span>
+                                </a>
+                                <a href="fet.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">⊣</span>
+                                    <span class="sidebar-topic-name">Field Effect Transistors</span>
+                                </a>
+                                <a href="amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📢</span>
+                                    <span class="sidebar-topic-name">Amplifiers</span>
+                                </a>
+                                <a href="oscillators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">∿</span>
+                                    <span class="sidebar-topic-name">Oscillators</span>
+                                </a>
+                                <a href="operational-amplifiers.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">▷</span>
+                                    <span class="sidebar-topic-name">Operational Amplifiers</span>
+                                </a>
+                                <a href="logic-gates.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⊕</span>
+                                    <span class="sidebar-topic-name">Logic Gates</span>
+                                </a>
+                                <a href="digital-circuits.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔢</span>
+                                    <span class="sidebar-topic-name">Digital Circuits</span>
+                                </a>
+                                <a href="communication-systems.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📡</span>
+                                    <span class="sidebar-topic-name">Communication Systems</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

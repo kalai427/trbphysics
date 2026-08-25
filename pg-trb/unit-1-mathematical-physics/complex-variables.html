@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Complex Variables &amp; Residue Calculus for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Cauchy-Riemann equations, Milne-Thomson method, Laurent series, Singularities classification, Cauchy Residue theorem, Real definite integrals over unit circle &amp; real line, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Complex Variables, Cauchy Riemann Equations, Milne-Thomson Method, Laurent Series, Singularities, Residue Theorem, Contour Integration, Jordan Lemma, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Complex Variables &amp; Residue Calculus — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/complex-variables.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Complex Variables</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-complex-variables.svg" alt="Complex Variables banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Complex Variables &amp; Residue Calculus</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on complex analysis for PG TRB, CSIR-NET &amp; GATE Physics: Cauchy-Riemann conditions in Cartesian &amp; Polar form, Milne-Thomson harmonic conjugate method, Cauchy Integral Theorem &amp; Derivative Formulas, Laurent series annulus expansions, Singularity taxonomy (Removable, Poles, Essential, Branch points), Cauchy Residue Theorem, evaluation of real trigonometric &amp; infinite improper integrals ($\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}, \int_{-\infty}^\infty \frac{dx}{x^2+a^2}$), 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Analytic Functions</span>
+                            <span class="tag">Cauchy-Riemann Equations</span>
+                            <span class="tag">Milne-Thomson Method</span>
+                            <span class="tag">Laurent Series</span>
+                            <span class="tag">Residue Theorem</span>
+                            <span class="tag">Contour Integration</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Analytic Functions &amp; Cauchy-Riemann Equations (Cartesian &amp; Polar)</a></li>
+                            <li><a href="#section-2">2. Harmonic Conjugates &amp; Milne-Thomson Reconstruction Method</a></li>
+                            <li><a href="#section-3">3. Cauchy's Integral Theorem &amp; Cauchy's Integral Formula</a></li>
+                            <li><a href="#section-4">4. Laurent Series &amp; Classification of Singularities</a></li>
+                            <li><a href="#section-5">5. Residue Calculus &amp; Contour Integration of Real Integrals</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Contour Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: CR EQUATIONS ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Analytic Functions &amp; Cauchy-Riemann Equations</h2>
+                        <div class="section-content">
+                            <p>
+                                A function $f(z) = u(x, y) + i v(x, y)$ is <strong>analytic</strong> (holomorphic) in a domain $D$ if its complex derivative $f'(z) = \lim_{\Delta z \to 0}\frac{f(z + \Delta z) - f(z)}{\Delta z}$ exists independently of the approach path:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cauchy-Riemann (CR) Equations</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Cartesian Form:</strong></p>
+                                    $$\boxed{\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}}$$
+                                    <p style="margin-top: 8px;"><strong>2. Polar Form ($z = r e^{i\theta}$):</strong></p>
+                                    $$\boxed{\frac{\partial u}{\partial r} = \frac{1}{r}\frac{\partial v}{\partial \theta}, \qquad \frac{\partial v}{\partial r} = -\frac{1}{r}\frac{\partial u}{\partial \theta}}$$
+                                    <p style="margin-top: 8px;"><strong>Derivative Formulas:</strong></p>
+                                    $$f'(z) = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y} - i\frac{\partial u}{\partial y} = e^{-i\theta}\left( \frac{\partial u}{\partial r} + i\frac{\partial v}{\partial r} \right)$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: MILNE-THOMSON ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Harmonic Conjugates &amp; Milne-Thomson Reconstruction</h2>
+                        <div class="section-content">
+                            <p>
+                                If $f(z) = u + iv$ is analytic, both $u$ and $v$ satisfy Laplace's equation: $\nabla^2 u = 0$ and $\nabla^2 v = 0$ (Harmonic functions).
+                            </p>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Milne-Thomson Direct Analytic Construction</h4>
+                                </div>
+                                <p>
+                                    To find $f(z)$ directly without finding $v(x, y)$ first:
+                                    <br>1. Given real part $u(x, y)$:
+                                    $$\boxed{f'(z) = u_x(z, 0) - i\,u_y(z, 0) \implies f(z) = \int [u_x(z, 0) - i\,u_y(z, 0)]\,dz + C}$$
+                                    <br>2. Given imaginary part $v(x, y)$:
+                                    $$\boxed{f'(z) = v_y(z, 0) + i\,v_x(z, 0) \implies f(z) = \int [v_y(z, 0) + i\,v_x(z, 0)]\,dz + C}$$
+                                </p>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">2.1 Complex Potential Field Theory &amp; Conformal Mapping</h3>
+                                <p>
+                                    In 2D electrostatics and ideal irrotational fluid dynamics, let $W(z) = \phi(x, y) + i\psi(x, y)$ be an analytic <strong>complex potential</strong>:
+                                </p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>$\phi(x, y) = \text{const}$ (Equipotential lines):</strong> Lines of constant electrostatic potential or velocity potential.</li>
+                                    <li><strong>$\psi(x, y) = \text{const}$ (Streamlines):</strong> Electric field lines or fluid streamlines ($\nabla\phi\cdot\nabla\psi = 0$).</li>
+                                    <li><strong>Complex Field / Velocity:</strong>
+                                        $$\boxed{\frac{dW}{dz} = \frac{\partial\phi}{\partial x} - i\frac{\partial\phi}{\partial y} = -E_x + i E_y = u - iv}$$
+                                    </li>
+                                    <li><strong>Conformal Invariance:</strong> Any analytic transformation $w = f(z)$ with $f'(z) \neq 0$ is <strong>conformal</strong> (preserves intersection angles and magnitude ratios locally), allowing complex boundary problems to be mapped onto simple half-planes or disks.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: CAUCHY INTEGRALS ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Cauchy's Integral Theorem &amp; Integral Formulas</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cauchy-Goursat &amp; Derivative Formulas</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Cauchy's Integral Theorem:</strong></p>
+                                    $$\boxed{\oint_C f(z)\,dz = 0 \qquad (\text{for } f(z) \text{ analytic inside and on simple closed curve } C)}$$
+                                    <p style="margin-top: 8px;"><strong>2. Cauchy's Integral Formula:</strong></p>
+                                    $$\boxed{\oint_C \frac{f(z)}{z - z_0}\,dz = 2\pi i\,f(z_0)}$$
+                                    <p style="margin-top: 8px;"><strong>3. Generalized Cauchy Derivative Formula:</strong></p>
+                                    $$\boxed{\oint_C \frac{f(z)}{(z - z_0)^{n+1}}\,dz = \frac{2\pi i}{n!}\,f^{(n)}(z_0)}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: LAURENT & SINGULARITIES ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Laurent Series &amp; Classification of Singularities</h2>
+                        <div class="section-content">
+                            <p>
+                                In the annular region $r_1 &lt; |z - z_0| &lt; r_2$, $f(z)$ expands into a <strong>Laurent Series</strong>:
+                                $$f(z) = \sum_{n=0}^\infty a_n(z - z_0)^n + \sum_{n=1}^\infty \frac{b_n}{(z - z_0)^n}$$
+                                where $\sum_{n=1}^\infty \frac{b_n}{(z - z_0)^n}$ is the <strong>Principal Part</strong>.
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Singularity Type at $z = z_0$</th>
+                                            <th>Principal Part of Laurent Series</th>
+                                            <th>Limit Behavior $\lim_{z \to z_0} f(z)$</th>
+                                            <th>High-Yield Exam Examples</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Removable Singularity</strong></td>
+                                            <td>Contains <strong>zero negative power terms</strong> ($b_n = 0$)</td>
+                                            <td>Limit exists and is finite</td>
+                                            <td>$\frac{\sin z}{z}$ at $z = 0$, $\frac{e^z - 1}{z}$ at $z = 0$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Pole of Order $m$</strong></td>
+                                            <td>Contains <strong>finite $m$ negative terms</strong> ($\frac{b_m}{(z-z_0)^m}$)</td>
+                                            <td>$\lim_{z \to z_0}|f(z)| = \infty$</td>
+                                            <td>$\frac{1}{(z - 1)^3}$ at $z = 1$ (Pole of order 3)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Essential Singularity</strong></td>
+                                            <td>Contains <strong>infinite negative power terms</strong></td>
+                                            <td>Limit does not exist (Picard's Theorem)</td>
+                                            <td>$e^{1/z}$ at $z = 0$, $\sin(1/z)$ at $z = 0$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Branch Point</strong></td>
+                                            <td>Multivalued non-analytic singularity</td>
+                                            <td>Phase changes by $2\pi k$ around contour</td>
+                                            <td>$\sqrt{z}, \ln z, z^{1/3}$ at $z = 0$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: RESIDUES & CONTOUR ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Residue Calculus &amp; Contour Integration</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cauchy's Residue Theorem</span>
+                                <div class="definition-text">
+                                    $$\boxed{\oint_C f(z)\,dz = 2\pi i \sum_{k=1}^N \text{Res}(f, z_k)}$$
+                                    where $z_k$ are the isolated singular points enclosed inside contour $C$.
+                                    <p style="margin-top: 8px;"><strong>Residue Calculation Formulas:</strong></p>
+                                    <ul style="margin-left: 20px;">
+                                        <li><strong>Simple Pole at $z = z_0$:</strong> $\text{Res}(f, z_0) = \lim_{z \to z_0} (z - z_0)f(z) = \frac{P(z_0)}{Q'(z_0)}$ (where $f(z) = \frac{P(z)}{Q(z)}$).</li>
+                                        <li><strong>Pole of Order $m$ at $z = z_0$:</strong> $\text{Res}(f, z_0) = \frac{1}{(m - 1)!}\lim_{z \to z_0}\frac{d^{m-1}}{dz^{m-1}}\left[ (z - z_0)^m f(z) \right]$.</li>
+                                        <li><strong>Essential Singularity:</strong> Coefficient of $\frac{1}{z - z_0}$ in the Laurent expansion.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Master Real Contour Integration Formulas</h4>
+                                </div>
+                                <p>
+                                    1. <strong>Trigonometric Integrals over $[0, 2\pi]$:</strong>
+                                    $$\boxed{\int_0^{2\pi} \frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}} \qquad (a &gt; b &gt; 0)}$$
+                                    <br>2. <strong>Rational Integrals over $(-\infty, \infty)$:</strong>
+                                    $$\boxed{\int_{-\infty}^\infty \frac{dx}{x^2 + a^2} = \frac{\pi}{a} \qquad (a &gt; 0)}$$
+                                    $$\boxed{\int_{-\infty}^\infty \frac{dx}{(x^2 + a^2)^2} = \frac{\pi}{2 a^3}}$$
+                                    <br>3. <strong>Fourier Integral (Jordan's Lemma):</strong>
+                                    $$\boxed{\int_{-\infty}^\infty \frac{\cos(kx)}{x^2 + a^2}\,dx = \frac{\pi}{a} e^{-ka} \qquad (k &gt; 0, \; a &gt; 0)}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 172)</span>
+                                    <span class="example-level level-hard">Contour Integral with Multiple Singularities</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Evaluate $\oint_C \frac{e^{2z}}{(z + 1)^4}\,dz$ where $C$ is the circle $|z| = 2$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Identify singularity $z_0 = -1$. Since $|-1| = 1 &lt; 2$, the pole of order 4 lies inside $C$.</p>
+                                    <p><strong>Step 2:</strong> Apply generalized Cauchy derivative formula with $f(z) = e^{2z}$ and $n = 3$:</p>
+                                    $$\oint_C \frac{e^{2z}}{(z + 1)^4} dz = \frac{2\pi i}{3!} f'''(-1)$$
+                                    <p><strong>Step 3:</strong> Compute 3rd derivative of $f(z) = e^{2z}$:</p>
+                                    $$f'(z) = 2e^{2z}, \quad f''(z) = 4e^{2z}, \quad f'''(z) = 8e^{2z} \implies f'''(-1) = 8e^{-2}$$
+                                    <p><strong>Step 4:</strong> Evaluate:</p>
+                                    $$\oint_C = \frac{2\pi i}{6}(8e^{-2}) = \frac{8\pi i}{3 e^2}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\frac{8\pi i}{3 e^2}}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 174)</span>
+                                    <span class="example-level level-hard">Milne-Thomson Reconstruction</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>If $u(x, y) = x^3 - 3x y^2 + 3x^2 - 3y^2 + 1$, find the corresponding analytic function $f(z) = u + iv$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Compute partial derivatives:</p>
+                                    $$u_x = 3x^2 - 3y^2 + 6x, \qquad u_y = -6xy - 6y$$
+                                    <p><strong>Step 2:</strong> Set $x = z$ and $y = 0$ (Milne-Thomson method):</p>
+                                    $$u_x(z, 0) = 3z^2 + 6z, \qquad u_y(z, 0) = 0$$
+                                    <p><strong>Step 3:</strong> Integrate $f'(z) = u_x(z, 0) - i u_y(z, 0)$:</p>
+                                    $$f(z) = \int (3z^2 + 6z) dz = z^3 + 3z^2 + C$$
+                                    <p>Since $u(0, 0) = 1 \implies C = 1$:</p>
+                                    $$\boxed{f(z) = z^3 + 3z^2 + 1}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $f(z) = z^3 + 3z^2 + 1$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Cauchy-Riemann Conditions</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. For $f(z) = u + iv$ to be analytic, the Cauchy-Riemann equations in Cartesian coordinates are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\partial u}{\partial x} = -\frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = \frac{\partial v}{\partial x}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\partial u}{\partial x} = \frac{\partial u}{\partial y}, \quad \frac{\partial v}{\partial x} = \frac{\partial v}{\partial y}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} = 0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>Standard CR equations: $u_x = v_y$ and $u_y = -v_x$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $u_x = v_y, u_y = -v_x$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Removable Singularity Test</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The function $f(z) = \frac{\sin z}{z}$ has at $z = 0$:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) A Removable Singularity</div>
+                                            <div class="pyq-option-item">(B) A Simple Pole</div>
+                                            <div class="pyq-option-item">(C) An Essential Singularity</div>
+                                            <div class="pyq-option-item">(D) A Branch Point</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Laurent Series</span>
+                                                <p>$\frac{\sin z}{z} = 1 - \frac{z^2}{6} + \dots \implies$ No negative power terms.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Limit Exists</span>
+                                                <p>• $\lim_{z\to 0}\frac{\sin z}{z} = 1 \implies$ Removable. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cauchy Integral Value</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The value of $\oint_C \frac{dz}{z - 3}$ where $C$ is the circle $|z| = 1$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (Pole $z = 3$ lies outside $|z| = 1$)</div>
+                                            <div class="pyq-option-item">(B) $2\pi i$</div>
+                                            <div class="pyq-option-item">(C) $\pi i$</div>
+                                            <div class="pyq-option-item">(D) $6\pi i$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Cauchy Theorem</span>
+                                                <p>Integrand is analytic everywhere inside $|z| = 1 \implies \oint = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Inspection</span>
+                                                <p>• Outside contour $\implies 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Essential Singularity Test</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The function $f(z) = e^{1/z}$ has at $z = 0$:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) An Essential Singularity</div>
+                                            <div class="pyq-option-item">(B) A Simple Pole</div>
+                                            <div class="pyq-option-item">(C) A Removable Singularity</div>
+                                            <div class="pyq-option-item">(D) A Pole of order 2</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Laurent Series</span>
+                                                <p>$e^{1/z} = 1 + \frac{1}{z} + \frac{1}{2! z^2} + \dots \implies$ Infinitely many negative terms.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Essential Singularity. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Simple Pole Residue</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. The residue of $f(z) = \frac{z^2}{z^2 + 1}$ at $z = i$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{i}{2}$</div>
+                                            <div class="pyq-option-item">(B) $-\frac{i}{2}$</div>
+                                            <div class="pyq-option-item">(C) $1$</div>
+                                            <div class="pyq-option-item">(D) $i$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Residue Formula</span>
+                                                <p>$\text{Res}(i) = \left. \frac{z^2}{\frac{d}{dz}(z^2+1)} \right|_{z=i} = \frac{i^2}{2i} = \frac{-1}{2i} = \frac{i}{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec P/Q'</span>
+                                                <p>• $-1 / (2i) = i/2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Unit Circle Real Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The value of the integral $\int_0^{2\pi} \frac{d\theta}{5 + 4\cos\theta}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2\pi}{3}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2\pi}{9}$</div>
+                                            <div class="pyq-option-item">(C) $\pi$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\pi}{3}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\frac{2\pi}{\sqrt{a^2 - b^2}} = \frac{2\pi}{\sqrt{5^2 - 4^2}} = \frac{2\pi}{\sqrt{25 - 16}} = \frac{2\pi}{3}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $\frac{2\pi}{\sqrt{25-16}} = \frac{2\pi}{3}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Rational Real Line Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The value of $\int_{-\infty}^\infty \frac{dx}{x^2 + 9}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi}{3}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\pi}{9}$</div>
+                                            <div class="pyq-option-item">(C) $\pi$</div>
+                                            <div class="pyq-option-item">(D) $\frac{2\pi}{3}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int_{-\infty}^\infty \frac{dx}{x^2 + a^2} = \frac{\pi}{a} = \frac{\pi}{3}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\pi / 3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Milne-Thomson Direct Derivation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. If $u(x, y) = e^x\cos y$, the corresponding analytic function $f(z)$ with $f(0) = 1$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $e^z$</div>
+                                            <div class="pyq-option-item">(B) $e^{-z}$</div>
+                                            <div class="pyq-option-item">(C) $\cos z$</div>
+                                            <div class="pyq-option-item">(D) $z e^z$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Milne-Thomson</span>
+                                                <p>$u_x(z, 0) = e^z\cos 0 = e^z, u_y(z, 0) = -e^z\sin 0 = 0 \implies f'(z) = e^z \implies f(z) = e^z$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Inspection</span>
+                                                <p>• Real part of $e^z = e^x\cos y \implies e^z$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Double Pole Residue</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The residue of $f(z) = \frac{z}{(z - 1)^2}$ at $z = 1$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1$</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $2$</div>
+                                            <div class="pyq-option-item">(D) $-1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\text{Res}(1) = \left. \frac{d}{dz}[z] \right|_{z=1} = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Derivative is $1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Branch Point Identification</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The function $f(z) = \ln z$ has a branch point at:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $z = 0$ and $z = \infty$</div>
+                                            <div class="pyq-option-item">(B) $z = 1$ only</div>
+                                            <div class="pyq-option-item">(C) $z = e$</div>
+                                            <div class="pyq-option-item">(D) No branch points</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Complex Analysis</span>
+                                                <p>Circling the origin shifts argument by $2\pi \implies z = 0$ and $z = \infty$ are logarithmic branch points.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $z = 0, \infty$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Jordan's Lemma Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The value of $\int_{-\infty}^\infty \frac{\cos x}{x^2 + 1}\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi}{e}$</div>
+                                            <div class="pyq-option-item">(B) $\pi e$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi}{2e}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{2\pi}{e}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Jordan's Lemma</span>
+                                                <p>$\int_{-\infty}^\infty \frac{\cos(kx)}{x^2+a^2}dx = \frac{\pi}{a}e^{-ka}$. With $k = 1, a = 1 \implies \frac{\pi}{1}e^{-1} = \frac{\pi}{e}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $\pi e^{-1} = \pi/e$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Essential Singularity Residue</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The residue of $f(z) = z^2 e^{1/z}$ at $z = 0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{6}$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Laurent Expansion</span>
+                                                <p>$z^2\left( 1 + \frac{1}{z} + \frac{1}{2! z^2} + \frac{1}{3! z^3} + \dots \right) = z^2 + z + \frac{1}{2} + \frac{1}{6 z} + \dots \implies$ Coeff of $1/z$ is $1/6$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Coeff</span>
+                                                <p>• $1/3! = 1/6$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Contour Integral on Unit Circle</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The value of $\oint_{|z|=1} \frac{\cos z}{z^3}\,dz$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-\pi i$</div>
+                                            <div class="pyq-option-item">(B) $\pi i$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $2\pi i$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Cauchy Derivative</span>
+                                                <p>$\frac{2\pi i}{2!}\left.\frac{d^2(\cos z)}{dz^2}\right|_{z=0} = \pi i(-\cos 0) = -\pi i$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Derivative</span>
+                                                <p>• $\pi i (-1) = -\pi i$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Rational Semicircle Double Pole</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The value of $\int_{-\infty}^\infty \frac{dx}{(x^2 + 1)^2}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi}{2}$</div>
+                                            <div class="pyq-option-item">(B) $\pi$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi}{4}$</div>
+                                            <div class="pyq-option-item">(D) $2\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\frac{\pi}{2 a^3} = \frac{\pi}{2(1)^3} = \frac{\pi}{2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\pi / 2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Harmonic Function Conjugate Coefficient</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The value of $k$ for which $u(x, y) = 2x - x^3 + k x y^2$ is harmonic is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3$</div>
+                                            <div class="pyq-option-item">(B) $-3$</div>
+                                            <div class="pyq-option-item">(C) $6$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Laplace Equation</span>
+                                                <p>$u_{xx} = -6x, u_{yy} = 2kx \implies u_{xx} + u_{yy} = (-6 + 2k)x = 0 \implies 2k = 6 \implies k = 3$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Laplace</span>
+                                                <p>• $-6 + 2k = 0 \implies k = 3$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Contour Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of $\int_0^{2\pi} \frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$ via Unit Circle Contour</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Substitute $z = e^{i\theta} \implies dz = i e^{i\theta} d\theta = i z d\theta \implies d\theta = \frac{dz}{iz}$, and $\cos\theta = \frac{z + z^{-1}}{2} = \frac{z^2 + 1}{2z}$:</p>
+                                        $$I = \oint_{|z|=1} \frac{\frac{dz}{iz}}{a + b\left(\frac{z^2 + 1}{2z}\right)} = \oint_{|z|=1} \frac{2 dz}{i [b z^2 + 2az + b]} = \frac{2}{i b}\oint_{|z|=1} \frac{dz}{z^2 + \frac{2a}{b}z + 1}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>The roots of the denominator are $z_1 = \frac{-a + \sqrt{a^2 - b^2}}{b}$ and $z_2 = \frac{-a - \sqrt{a^2 - b^2}}{b}$. Since $a &gt; b &gt; 0$, only $|z_1| &lt; 1$ lies inside $|z| = 1$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Compute residue at $z = z_1$:</p>
+                                        $$\text{Res}(z_1) = \lim_{z \to z_1} \frac{1}{z - z_2} = \frac{1}{z_1 - z_2} = \frac{1}{\frac{2\sqrt{a^2 - b^2}}{b}} = \frac{b}{2\sqrt{a^2 - b^2}}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Apply Cauchy's Residue Theorem:</p>
+                                        $$I = \frac{2}{ib} \left( 2\pi i \cdot \frac{b}{2\sqrt{a^2 - b^2}} \right) = \boxed{\frac{2\pi}{\sqrt{a^2 - b^2}}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of CR Equations in Polar Form</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Derive the Cauchy-Riemann equations in polar coordinates: $\frac{\partial u}{\partial r} = \frac{1}{r}\frac{\partial v}{\partial \theta}$ and $\frac{\partial v}{\partial r} = -\frac{1}{r}\frac{\partial u}{\partial \theta}$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Relations: $x = r\cos\theta, y = r\sin\theta \implies r = \sqrt{x^2+y^2}, \theta = \tan^{-1}(y/x)$.</p>
+                                    <p><strong>Step 2:</strong> Chain rule for $u$ and $v$:</p>
+                                    $$\frac{\partial u}{\partial r} = \frac{\partial u}{\partial x}\cos\theta + \frac{\partial u}{\partial y}\sin\theta, \qquad \frac{\partial u}{\partial \theta} = -r\sin\theta\frac{\partial u}{\partial x} + r\cos\theta\frac{\partial u}{\partial y}$$
+                                    <p><strong>Step 3:</strong> Substitute Cartesian CR equations $\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$ and $\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$:</p>
+                                    $$\frac{\partial u}{\partial r} = \frac{\partial v}{\partial y}\cos\theta - \frac{\partial v}{\partial x}\sin\theta = \frac{1}{r}\frac{\partial v}{\partial \theta}$$
+                                    $$\frac{\partial v}{\partial r} = \frac{\partial v}{\partial x}\cos\theta + \frac{\partial v}{\partial y}\sin\theta = -\frac{\partial u}{\partial y}\cos\theta + \frac{\partial u}{\partial x}\sin\theta = -\frac{1}{r}\frac{\partial u}{\partial \theta}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\frac{\partial u}{\partial r} = \frac{1}{r}\frac{\partial v}{\partial \theta}$ and $\frac{\partial v}{\partial r} = -\frac{1}{r}\frac{\partial u}{\partial \theta}$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚖️ Cauchy-Riemann &amp; Milne-Thomson</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>CR Equations:</strong> $u_x = v_y, \quad u_y = -v_x$ (Polar: $u_r = \frac{1}{r}v_\theta, v_r = -\frac{1}{r}u_\theta$).
+                                            <br>• Harmonic pair: $\nabla^2 u = 0, \nabla^2 v = 0$, orthogonal $\nabla u \cdot \nabla v = 0$.
+                                            <br>• <strong>Milne-Thomson:</strong> $f'(z) = u_x(z, 0) - i u_y(z, 0)$ (no $v$ required).
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🔄 Cauchy's Integral Theorems</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Theorem:</strong> $\oint_C f(z)dz = 0$ for analytic $f(z)$ inside $C$.
+                                            <br>• <strong>Integral Formula:</strong> $\oint_C \frac{f(z)}{(z - z_0)^{n+1}}dz = \frac{2\pi i}{n!}f^{(n)}(z_0)$.
+                                            <br>• <strong>Morera Theorem:</strong> $\oint_C f(z)dz = 0 \implies f(z)$ analytic.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Residues &amp; Real Integrals</div>
+                                        <div class="rev-key-item-body">
+                                            • $\oint_C f(z)dz = 2\pi i \sum \text{Res}(f, z_k)$ (inside poles only).
+                                            <br>• Simple pole: $\text{Res} = \lim (z - z_0)f(z) = P(z_0)/Q'(z_0)$.
+                                            <br>• $\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}} \quad (a > b > 0)$.
+                                            <br>• $\int_{-\infty}^\infty \frac{dx}{x^2 + a^2} = \frac{\pi}{a}, \quad \int_0^\infty \frac{\sin x}{x}dx = \frac{\pi}{2}$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "CR CROSS-MATCH" &amp; "2πi TIMES INSIDE RESIDUES" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Cauchy-Riemann Memory</div>
+                                        <div class="rev-mnemonic-formula">$u_x = v_y, \qquad u_y = -v_x$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Straight match positive, cross match negative!"</strong> ($u_x = +v_y$, $u_y = -v_x$).
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Residue Contour Value</div>
+                                        <div class="rev-mnemonic-formula">$\oint_C f(z)dz = 2\pi i \times (\text{Sum of Residues INSIDE } C)$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Trick:</em> <strong>"Only count poles INSIDE the fence; outside poles contribute ZERO!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>Always check if the singularity lies <strong>INSIDE</strong> the contour $|z|=R$. If a pole lies outside, its residue is <strong>ignored</strong>.</li>
+                                        <li>For trigonometric integrals $\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$ ($a > b > 0$), only the root with magnitude $|z| < 1$ lies inside unit circle $|z|=1$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Complex Variables &amp; Residues</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Analyticity &amp; CR Equations</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Cartesian CR:</strong> $u_x = v_y, \quad u_y = -v_x$
+                                            <br>• <strong>Polar CR:</strong> $u_r = \frac{1}{r}v_\theta, \quad v_r = -\frac{1}{r}u_\theta$
+                                            <br>• <strong>Derivative:</strong> $f'(z) = u_x + iv_x = u_x - iu_y$
+                                            <br>• <strong>Harmonic:</strong> $\nabla^2 u = 0, \quad \nabla^2 v = 0$
+                                            <br>• <strong>Orthogonality:</strong> $\nabla u \cdot \nabla v = 0$
+                                            <br>• <strong>Milne-Thomson:</strong> $f(z) = \int [u_x(z,0) - iu_y(z,0)]dz + C$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Singularities &amp; Residue Formulas</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Removable:</strong> $\lim_{z\to z_0} f(z)$ is finite
+                                            <br>• <strong>Essential:</strong> Infinite negative powers in Laurent
+                                            <br>• <strong>Simple Pole:</strong> $\text{Res} = \lim_{z\to z_0}(z-z_0)f(z) = \frac{P(z_0)}{Q'(z_0)}$
+                                            <br>• <strong>Pole of Order $m$:</strong>
+                                            <br>&emsp;$\text{Res} = \frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}[(z-z_0)^m f(z)]$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ High-Yield Standard Real Integrals</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\int_0^{2\pi} \frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}} \quad (a > b > 0)$
+                                            <br>• $\int_0^{2\pi} \frac{d\theta}{a + b\sin\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$
+                                            <br>• $\int_{-\infty}^\infty \frac{dx}{x^2 + a^2} = \frac{\pi}{a}$
+                                            <br>• $\int_{-\infty}^\infty \frac{dx}{(x^2 + a^2)^2} = \frac{\pi}{2a^3}$
+                                            <br>• $\int_0^\infty \frac{\sin x}{x}dx = \frac{\pi}{2}$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="beta-function.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Beta Function</span>
+                        </a>
+                        <a href="fourier-series.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Fourier Series ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

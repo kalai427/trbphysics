@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Hamiltonian Mechanics — High-Yield PG TRB Physics Coaching Module. Canonical equations, Generating functions, Canonical transformations, Poisson brackets, Liouville's theorem, PYQs & MCQs.">
+    <meta name="keywords" content="Hamiltonian Mechanics, Hamilton Canonical Equations, Legendre Transformation, Canonical Transformations, Generating Functions, Poisson Brackets, Liouville Theorem, TRB Physics, Classical Mechanics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Hamiltonian Mechanics &amp; Poisson Brackets — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-2-classical-mechanics/hamiltonian-mechanics.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit II: Classical Mechanics</a></li>
+                <li class="current" aria-current="page">Hamiltonian Mechanics</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #7c3aed;">
+                        <img class="topic-banner" src="images/banner-hamiltonian-mechanics.svg" alt="Hamiltonian Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit II Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Hamiltonian Dynamics, Canonical Transformations &amp; Poisson Brackets</h1>
+                        <p class="topic-intro">
+                            Master phase-space canonical mechanics for PG TRB Physics: Legendre transformations, Hamilton's canonical equations, generating functions ($F_1, F_2, F_3, F_4$), Poisson bracket algebra, Jacobi identity, and Liouville's theorem.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">4 – 6 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Highest Yield</div>
+                                    <div class="coaching-meta-lbl">Exam Priority</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 45 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Hamilton's Equations</span>
+                            <span class="tag">Canonical Transformations</span>
+                            <span class="tag">Poisson Brackets</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#hamiltonian-def">1. Legendre Transformation &amp; Hamilton's Canonical Equations</a></li>
+                            <li><a href="#energy-conditions">2. Physical Meaning of $H$: Conditions for $H = E$ &amp; $H = \text{const}$</a></li>
+                            <li><a href="#canonical-trans">3. Canonical Transformations &amp; The 4 Generating Functions ($F_1\text{–}F_4$)</a></li>
+                            <li><a href="#poisson-brackets">4. Poisson Brackets, Jacobi Identity &amp; Poisson's Theorem</a></li>
+                            <li><a href="#phase-space">5. Phase Space Dynamics &amp; Liouville's Theorem</a></li>
+                            <li><a href="#pyq-drill">6. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">7. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">8. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: HAMILTONIAN DEFINITION ================= -->
+                    <section class="content-section" id="hamiltonian-def">
+                        <h2 class="section-heading"><span class="section-number">1</span>Legendre Transformation &amp; Canonical Equations</h2>
+                        <div class="section-content">
+                            <p>
+                                Hamiltonian mechanics reformulates dynamics from configuration space $(q_j, \dot{q}_j, t)$ to $2f$-dimensional <strong>Phase Space $(q_j, p_j, t)$</strong> via a Legendre transformation of the Lagrangian:
+                            </p>
+                            $$\boxed{H(q_j, p_j, t) = \sum_{j=1}^f p_j \dot{q}_j - L(q_j, \dot{q}_j, t)}$$
+                            <p>Where conjugate momentum is $p_j = \frac{\partial L}{\partial \dot{q}_j}$.</p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Hamilton's Canonical Equations of Motion ($2f$ First-Order Eqns)</h4>
+                                </div>
+                                <div class="equation">
+                                    $$\boxed{\dot{q}_j = +\frac{\partial H}{\partial p_j}, \qquad \dot{p}_j = -\frac{\partial H}{\partial q_j}, \qquad \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>If coordinate $q_k$ is cyclic ($\frac{\partial H}{\partial q_k} = 0$) $\implies \dot{p}_k = 0 \implies p_k = \text{constant}$.</li>
+                                    <li>Total time rate of change of $H$: $\frac{dH}{dt} = \sum_j \left(\frac{\partial H}{\partial q_j}\dot{q}_j + \frac{\partial H}{\partial p_j}\dot{p}_j\right) + \frac{\partial H}{\partial t} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Instant $L \leftrightarrow H$ Conversion Rules</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>1D Standard:</strong> $L = \frac{1}{2}m\dot{x}^2 - V(x) \iff \mathbf{H = \frac{p_x^2}{2m} + V(x)}$</li>
+                                    <li><strong>2D Polar:</strong> $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - V(r) \iff \mathbf{H = \frac{p_r^2}{2m} + \frac{p_\theta^2}{2mr^2} + V(r)}$</li>
+                                    <li><strong>Relativistic:</strong> $L = -m_0 c^2\sqrt{1-v^2/c^2} - V \iff \mathbf{H = \sqrt{p^2c^2 + m_0^2c^4} + V}$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: ENERGY CONDITIONS ================= -->
+                    <section class="content-section" id="energy-conditions">
+                        <h2 class="section-heading"><span class="section-number">2</span>Physical Meaning of $H$: $H = E$ vs $H = \text{Constant}$</h2>
+                        <div class="section-content">
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 1</span>
+                                    <h4 class="trap-title">Does $H = E$? Is $H = \text{Constant}$? (Master Distinction)</h4>
+                                </div>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="background:#fff;">
+                                        <thead>
+                                            <tr>
+                                                <th>Question</th>
+                                                <th>Required Physical Condition</th>
+                                                <th>Result</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>When does $H = E$ (Total Energy $T+V$)?</strong></td>
+                                                <td>1. Coordinates transformations are time-independent ($\mathbf{r}_i = \mathbf{r}_i(q)$ $\implies T = T_2$).<br>2. Potential $V$ is velocity-independent.</td>
+                                                <td>$\sum p_j\dot{q}_j = 2T \implies H = 2T - (T-V) = \mathbf{T + V = E}$.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>When is $H = \text{Constant of Motion}$?</strong></td>
+                                                <td>$H$ (or $L$) does not depend explicitly on time $t$ ($\frac{\partial H}{\partial t} = 0$).</td>
+                                                <td>$\frac{dH}{dt} = \frac{\partial H}{\partial t} = 0 \implies \mathbf{H = \text{Constant}}$.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p style="color: #991b1b; font-weight: 700; margin-top: 8px;">
+                                    📌 TRB TAKEAWAY: A rotating coordinate system with $\omega = \text{const}$ has $\frac{\partial H}{\partial t} = 0 \implies H = \text{constant}$, but $H \neq E$!
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: CANONICAL TRANSFORMATIONS ================= -->
+                    <section class="content-section" id="canonical-trans">
+                        <h2 class="section-heading"><span class="section-number">3</span>Canonical Transformations &amp; Generating Functions</h2>
+                        <div class="section-content">
+                            <p>
+                                A change of phase space coordinates $(q, p) \to (Q, P)$ is <strong>canonical</strong> if the new variables satisfy Hamilton's equations with new Hamiltonian $K(Q, P, t)$.
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">The 4 Generating Functions Master Chart</h4>
+                                </div>
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="background:#fff;">
+                                        <thead>
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Generating Function</th>
+                                                <th>Old Variable Relation</th>
+                                                <th>New Variable Relation</th>
+                                                <th>New Hamiltonian ($K$)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Type 1</strong></td>
+                                                <td>$F_1(q, Q, t)$</td>
+                                                <td>$p_j = +\frac{\partial F_1}{\partial q_j}$</td>
+                                                <td>$P_j = -\frac{\partial F_1}{\partial Q_j}$</td>
+                                                <td>$K = H + \frac{\partial F_1}{\partial t}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Type 2</strong></td>
+                                                <td>$F_2(q, P, t)$</td>
+                                                <td>$p_j = +\frac{\partial F_2}{\partial q_j}$</td>
+                                                <td>$Q_j = +\frac{\partial F_2}{\partial P_j}$</td>
+                                                <td>$K = H + \frac{\partial F_2}{\partial t}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Type 3</strong></td>
+                                                <td>$F_3(p, Q, t)$</td>
+                                                <td>$q_j = -\frac{\partial F_3}{\partial p_j}$</td>
+                                                <td>$P_j = -\frac{\partial F_3}{\partial Q_j}$</td>
+                                                <td>$K = H + \frac{\partial F_3}{\partial t}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Type 4</strong></td>
+                                                <td>$F_4(p, P, t)$</td>
+                                                <td>$q_j = -\frac{\partial F_4}{\partial p_j}$</td>
+                                                <td>$Q_j = +\frac{\partial F_4}{\partial P_j}$</td>
+                                                <td>$K = H + \frac{\partial F_4}{\partial t}$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">10-Second Canonical Test</h4>
+                                </div>
+                                <p>A 1D transformation $(q, p) \to (Q, P)$ is canonical if and only if:</p>
+                                $$\boxed{[Q, P]_{q, p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = 1}$$
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: POISSON BRACKETS ================= -->
+                    <section class="content-section" id="poisson-brackets">
+                        <h2 class="section-heading"><span class="section-number">4</span>Poisson Brackets, Jacobi Identity &amp; Poisson's Theorem</h2>
+                        <div class="section-content">
+                            <p>
+                                The Poisson bracket of two dynamical variables $u(q, p)$ and $v(q, p)$ is:
+                            </p>
+                            $$\boxed{[u, v]_{q, p} = \sum_{j=1}^f \left( \frac{\partial u}{\partial q_j}\frac{\partial v}{\partial p_j} - \frac{\partial u}{\partial p_j}\frac{\partial v}{\partial q_j} \right)}$$
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Key Property</th>
+                                            <th>Formula</th>
+                                            <th>TRB Significance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Fundamental PB</strong></td>
+                                            <td>$[q_j, q_k] = 0, \quad [p_j, p_k] = 0, \quad [q_j, p_k] = \delta_{jk}$</td>
+                                            <td>Canonical invariants</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Anti-symmetry</strong></td>
+                                            <td>$[u, v] = -[v, u] \implies [u, u] = 0$</td>
+                                            <td>Swapping order introduces minus sign</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Jacobi Identity</strong></td>
+                                            <td>$[u, [v, w]] + [v, [w, u]] + [w, [u, v]] = 0$</td>
+                                            <td>Guarantees Lie algebra structure</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Equation of Motion</strong></td>
+                                            <td>$\frac{df}{dt} = [f, H] + \frac{\partial f}{\partial t}$</td>
+                                            <td>$f$ is conserved iff $[f, H] = 0$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Poisson's Theorem</strong></td>
+                                            <td>If $[f, H]=0$ and $[g, H]=0 \implies [[f, g], H] = 0$</td>
+                                            <td>PB of two constants of motion is a constant</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Dirac Quantum Correspondence</strong></td>
+                                            <td>$[u, v]_{\text{PB}} \longleftrightarrow \frac{1}{i\hbar}[\hat{u}, \hat{v}]_{\text{QM}}$</td>
+                                            <td>Bridges classical and quantum commutators</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PHASE SPACE & LIOUVILLE ================= -->
+                    <section class="content-section" id="phase-space">
+                        <h2 class="section-heading"><span class="section-number">5</span>Phase Space Dynamics &amp; Liouville's Theorem</h2>
+                        <div class="section-content">
+                            <p>
+                                <strong>Liouville's Theorem:</strong> The phase-space distribution function $\rho(q, p, t)$ of an ensemble of Hamiltonian systems behaves as an <strong>incompressible fluid</strong>:
+                            </p>
+                            $$\boxed{\frac{d\rho}{dt} = \frac{\partial \rho}{\partial t} + [\rho, H] = 0}$$
+
+                            <!-- Physics Diagram Card: Phase Space & Liouville Theorem -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <linearGradient id="ellipseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#c7d2fe"/>
+                                        </linearGradient>
+                                        <linearGradient id="patchGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
+                                        </linearGradient>
+                                        <linearGradient id="patchGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
+                                        </linearGradient>
+                                        <marker id="arrowAxis" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#475569"/>
+                                        </marker>
+                                        <marker id="arrowFlow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L6,3 z" fill="#059669"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Panel 1: Harmonic Oscillator Phase Orbit -->
+                                    <g transform="translate(30, 20)">
+                                        <rect x="0" y="0" width="330" height="220" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="165" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">Harmonic Oscillator Phase Orbit</text>
+
+                                        <!-- Axes -->
+                                        <line x1="30" y1="120" x2="300" y2="120" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+                                        <line x1="165" y1="200" x2="165" y2="40" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+                                        <text x="305" y="125" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">q</text>
+                                        <text x="172" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">p</text>
+
+                                        <!-- Concentric Ellipses -->
+                                        <ellipse cx="165" cy="120" rx="60" ry="35" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                        <ellipse cx="165" cy="120" rx="90" ry="55" fill="url(#ellipseGrad)" stroke="#4f46e5" stroke-width="2.5" opacity="0.85"/>
+
+                                        <!-- Direction Arrow on Ellipse -->
+                                        <path d="M 255 120 A 90 55 0 0 1 165 175" fill="none" stroke="#4338ca" stroke-width="2.5"/>
+                                        <polygon points="165,178 160,170 170,170" fill="#4338ca"/>
+
+                                        <!-- Orbit Formula Label -->
+                                        <text x="165" y="115" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#312e81" text-anchor="middle">H = p²/2m + ½kq² = E</text>
+                                        <text x="165" y="132" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#4338ca" text-anchor="middle">Area = 2&pi;E/&omega; = J</text>
+                                    </g>
+
+                                    <!-- Panel 2: Liouville's Theorem Phase Volume Invariance -->
+                                    <g transform="translate(390, 20)">
+                                        <rect x="0" y="0" width="340" height="220" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <text x="170" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">Liouville's Incompressible Volume Flow</text>
+
+                                        <!-- Axes -->
+                                        <line x1="30" y1="180" x2="310" y2="180" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+                                        <line x1="30" y1="180" x2="30" y2="40" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+                                        <text x="315" y="185" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">q</text>
+                                        <text x="20" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">p</text>
+
+                                        <!-- Initial Phase Patch at t = t1 -->
+                                        <rect x="65" y="95" width="45" height="45" rx="4" fill="url(#patchGrad1)" stroke="#d97706" stroke-width="2"/>
+                                        <text x="87" y="122" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">&Delta;&Gamma;₁</text>
+                                        <text x="87" y="155" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">t = t₁</text>
+
+                                        <!-- Evolution Trajectory Flow Arrow -->
+                                        <path d="M 120 115 Q 180 80 210 100" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,4" marker-end="url(#arrowFlow)"/>
+                                        <text x="175" y="80" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#047857">Hamiltonian Flow</text>
+
+                                        <!-- Distorted Phase Patch at t = t2 -->
+                                        <polygon points="220,70 290,110 270,145 200,105" fill="url(#patchGrad2)" stroke="#d97706" stroke-width="2"/>
+                                        <text x="245" y="112" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">&Delta;&Gamma;₂</text>
+                                        <text x="245" y="165" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">t = t₂</text>
+
+                                        <!-- Invariant Volume Badge -->
+                                        <rect x="75" y="188" width="190" height="24" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+                                        <text x="170" y="204" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">&Delta;&Gamma;₁ = &Delta;&Gamma;₂  (d&Gamma;/dt = 0)</text>
+                                    </g>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 4.1:</strong> Phase Space Topography: (Left) Harmonic oscillator closed elliptical orbit of invariant area $J = \oint p\,dq = 2\pi E/\omega$. (Right) Liouville's Theorem: Phase space volume $\Delta\Gamma = \prod dq_i dp_i$ preserves its measure continuously over time as an incompressible fluid ($d\rho/dt = 0$).
+                                </div>
+                            </div>
+                            <ul class="styled-list">
+                                <li>The volume element $d\Gamma = \prod dq_j dp_j$ occupied by an ensemble is conserved in time.</li>
+                                <li>Phase space trajectories corresponding to different initial conditions <strong>NEVER intersect</strong>.</li>
+                                <li>1D Harmonic Oscillator ($E = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$) trajectory is an <strong>ellipse</strong> with Area $= \frac{2\pi E}{\omega} = \frac{E}{\nu} = \text{Action } J$.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2019</span>
+                                    <span class="pyq-topic-tag">Hamiltonian Formulation</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. If the Lagrangian of a system is $L = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2 - \alpha x^3$, the Hamiltonian $H$ is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $\frac{p^2}{2m} - \frac{1}{2}kx^2 - \alpha x^3$</div>
+                                        <div class="pyq-option-item correct">(B) $\frac{p^2}{2m} + \frac{1}{2}kx^2 + \alpha x^3$</div>
+                                        <div class="pyq-option-item">(C) $\frac{p^2}{m} + \frac{1}{2}kx^2 + \alpha x^3$</div>
+                                        <div class="pyq-option-item">(D) $\frac{p^2}{2m} + \frac{1}{2}kx^2 - \alpha x^3$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Standard Method</span>
+                                            <p>1. $p = \frac{\partial L}{\partial \dot{x}} = m\dot{x} \implies \dot{x} = \frac{p}{m}$.</p>
+                                            <p>2. $H = p\dot{x} - L = \frac{p^2}{m} - \left[\frac{p^2}{2m} - V(x)\right] = \frac{p^2}{2m} + V(x)$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                            <p>• For any velocity-independent potential: $H = T + V$.</p>
+                                            <p>• $V(x) = \frac{1}{2}kx^2 + \alpha x^3 \implies H = \frac{p^2}{2m} + \frac{1}{2}kx^2 + \alpha x^3$.</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Poisson Brackets</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. The Poisson bracket $[L_x, L_y]$ between the $x$ and $y$ components of orbital angular momentum is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $0$</div>
+                                        <div class="pyq-option-item correct">(B) $L_z$</div>
+                                        <div class="pyq-option-item">(C) $-L_z$</div>
+                                        <div class="pyq-option-item">(D) $i\hbar L_z$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Concept</span>
+                                            <p>Classical angular momentum components satisfy cyclic Poisson bracket relations: $[L_x, L_y] = L_z, [L_y, L_z] = L_x, [L_z, L_x] = L_y$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Exam Trap Alert</span>
+                                            <p>• Option (D) $i\hbar L_z$ is the QUANTUM commutator $[\hat{L}_x, \hat{L}_y] = i\hbar\hat{L}_z$.</p>
+                                            <p>• In classical mechanics, Poisson bracket is simply $L_z$. Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012</span>
+                                    <span class="pyq-topic-tag">Generating Functions</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. The generating function $F_2(q, P, t) = \sum_j q_j P_j$ generates which transformation?
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) Identity transformation ($Q_j = q_j, P_j = p_j$)</div>
+                                        <div class="pyq-option-item">(B) Exchange transformation ($Q_j = p_j, P_j = -q_j$)</div>
+                                        <div class="pyq-option-item">(C) Scale transformation</div>
+                                        <div class="pyq-option-item">(D) Inversion transformation</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Proof</span>
+                                            <p>$p_j = \frac{\partial F_2}{\partial q_j} = P_j \implies P_j = p_j$.</p>
+                                            <p>$Q_j = \frac{\partial F_2}{\partial P_j} = q_j \implies Q_j = q_j$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Result</span>
+                                            <p>• $F_2 = qP$ is the standard identity generator.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formula &amp; Canonical Properties (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> Hamilton's canonical equation for $\dot{p}_j$ is:</p>
+                                            <p>(A) $\dot{p}_j = \frac{\partial H}{\partial q_j}$ &nbsp;&nbsp; (B) $\dot{p}_j = -\frac{\partial H}{\partial q_j}$ &nbsp;&nbsp; (C) $\dot{p}_j = \frac{\partial H}{\partial p_j}$ &nbsp;&nbsp; (D) $\dot{p}_j = -\frac{\partial L}{\partial p_j}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $\dot{p}_j = -\frac{\partial H}{\partial q_j}$</strong> (Always remember the minus sign!)</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> The Poisson bracket of $[q_j, p_k]$ equals:</p>
+                                            <p>(A) $0$ &nbsp;&nbsp; (B) $1$ &nbsp;&nbsp; (C) $\delta_{jk}$ &nbsp;&nbsp; (D) $-\delta_{jk}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) $\delta_{jk}$</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> The generating function of Type 1 $F_1(q, Q, t)$ produces which relation for new momentum $P$?</p>
+                                            <p>(A) $P = \frac{\partial F_1}{\partial Q}$ &nbsp;&nbsp; (B) $P = -\frac{\partial F_1}{\partial Q}$ &nbsp;&nbsp; (C) $P = \frac{\partial F_1}{\partial q}$ &nbsp;&nbsp; (D) $P = -\frac{\partial F_1}{\partial q}$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $P = -\frac{\partial F_1}{\partial Q}$</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> The Poisson bracket relation $[A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0$ is called:</p>
+                                            <p>(A) Euler Identity &nbsp;&nbsp; (B) Jacobi Identity &nbsp;&nbsp; (C) Liouville Identity &nbsp;&nbsp; (D) Dirac Identity</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Jacobi Identity</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> The phase space volume element $d\Gamma = dq\,dp$ under time evolution according to Liouville's theorem is:</p>
+                                            <p>(A) Invariant &nbsp;&nbsp; (B) Exponentially decaying &nbsp;&nbsp; (C) Increasing with entropy &nbsp;&nbsp; (D) Zero</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Invariant</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Calculations &amp; Transformations (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 45s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> The Poisson bracket $[x, p_x^3]$ evaluates to:</p>
+                                            <p>(A) $3p_x^2$ &nbsp;&nbsp; (B) $p_x^3$ &nbsp;&nbsp; (C) $3x^2$ &nbsp;&nbsp; (D) $0$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $3p_x^2$</strong><br>$[x, f(p)] = \frac{\partial f}{\partial p} = \frac{d}{dp_x}(p_x^3) = 3p_x^2$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> For what values of constants $\alpha$ and $\beta$ is the transformation $Q = \alpha q, P = \beta p$ canonical?</p>
+                                            <p>(A) $\alpha = \beta$ &nbsp;&nbsp; (B) $\alpha \beta = 1$ &nbsp;&nbsp; (C) $\alpha + \beta = 1$ &nbsp;&nbsp; (D) $\alpha/\beta = 1$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $\alpha \beta = 1$</strong><br>$[Q, P]_{q,p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = (\alpha)(\beta) - 0 = \alpha\beta = 1$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> For the Hamiltonian $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$, the time derivative $\dot{q}$ is:</p>
+                                            <p>(A) $\frac{p}{m}$ &nbsp;&nbsp; (B) $-\frac{p}{m}$ &nbsp;&nbsp; (C) $-m\omega^2 q$ &nbsp;&nbsp; (D) $m\omega^2 q$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{p}{m}$</strong><br>$\dot{q} = \frac{\partial H}{\partial p} = \frac{p}{m}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> The area enclosed by the phase space orbit of a 1D harmonic oscillator of energy $E$ and frequency $\omega$ is:</p>
+                                            <p>(A) $\frac{E}{\omega}$ &nbsp;&nbsp; (B) $\frac{2\pi E}{\omega}$ &nbsp;&nbsp; (C) $\frac{\pi E}{\omega}$ &nbsp;&nbsp; (D) $2\pi E\omega$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $\frac{2\pi E}{\omega}$</strong><br>$\text{Area} = \pi a b = \frac{2\pi E}{\omega} = \frac{E}{\nu} = J$ (Action variable).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> For a central force Hamiltonian $H = \frac{p_r^2}{2m} + \frac{p_\theta^2}{2mr^2} + V(r)$, the Poisson bracket $[p_\theta, H]$ is:</p>
+                                            <p>(A) $0$ &nbsp;&nbsp; (B) $\frac{p_\theta}{mr^2}$ &nbsp;&nbsp; (C) $-\frac{dV}{dr}$ &nbsp;&nbsp; (D) $p_r$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $0$</strong><br>Since $\theta$ does not appear in $H$ ($\frac{\partial H}{\partial \theta} = 0$), $[p_\theta, H] = -\frac{\partial H}{\partial \theta} = 0 \implies p_\theta = \text{constant}$.</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Assertion-Reason &amp; Theorems (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> If two quantities $f$ and $g$ are constants of motion, their Poisson bracket $[f, g]$ is also a constant of motion.<br>
+                                            <strong>Reason (R):</strong> According to Jacobi's identity, $[[f, g], H] = -[[g, H], f] - [[H, f], g] = 0$.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> The Poisson bracket is invariant under canonical transformations ($[u, v]_{q,p} = [u, v]_{Q,P}$).<br>
+                                            <strong>Reason (R):</strong> Canonical transformations preserve the symplectic area and bilinear form of phase space.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> Match List-I (Generating Function) with List-II (Differential Relations):<br>
+                                            <table style="width:100%; font-size:0.9rem; margin-top:8px;">
+                                                <tr><td><strong>List-I</strong></td><td><strong>List-II</strong></td></tr>
+                                                <tr><td>a. $F_1(q, Q)$</td><td>1. $p = \frac{\partial F_2}{\partial q}, \quad Q = \frac{\partial F_2}{\partial P}$</td></tr>
+                                                <tr><td>b. $F_2(q, P)$</td><td>2. $p = \frac{\partial F_1}{\partial q}, \quad P = -\frac{\partial F_1}{\partial Q}$</td></tr>
+                                                <tr><td>c. $F_3(p, Q)$</td><td>3. $q = -\frac{\partial F_4}{\partial p}, \quad Q = \frac{\partial F_4}{\partial P}$</td></tr>
+                                                <tr><td>d. $F_4(p, P)$</td><td>4. $q = -\frac{\partial F_3}{\partial p}, \quad P = -\frac{\partial F_3}{\partial Q}$</td></tr>
+                                            </table>
+                                            </p>
+                                            <p>(A) a-2, b-1, c-4, d-3 &nbsp;&nbsp; (B) a-1, b-2, c-3, d-4 &nbsp;&nbsp; (C) a-2, b-4, c-1, d-3 &nbsp;&nbsp; (D) a-4, b-3, c-2, d-1</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) a-2, b-1, c-4, d-3</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> If $Q = q\cos\alpha - \frac{p}{m\omega}\sin\alpha$ and $P = m\omega q\sin\alpha + p\cos\alpha$, the Poisson bracket $[Q, P]_{q,p}$ is:</p>
+                                            <p>(A) $0$ &nbsp;&nbsp; (B) $1$ &nbsp;&nbsp; (C) $m\omega$ &nbsp;&nbsp; (D) $\cos^2\alpha - \sin^2\alpha$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $1$</strong><br>$[Q, P] = (\cos\alpha)(\cos\alpha) - \left(-\frac{\sin\alpha}{m\omega}\right)(m\omega\sin\alpha) = \cos^2\alpha + \sin^2\alpha = 1$. The transformation is canonical for all $\alpha$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> For a 1D damped harmonic oscillator whose energy decays with time, phase space trajectories:</p>
+                                            <p>(A) Remain closed concentric ellipses<br>
+                                               (B) Spiral inward toward the origin (phase volume shrinks)<br>
+                                               (C) Diverge to infinity<br>
+                                               (D) Intersect each other at regular intervals</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Spiral inward toward the origin</strong><br>Damping is non-conservative (Liouville's theorem does not hold for dissipative systems; phase volume contracts to a point attractor).</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">8</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">HAMILTONIAN MECHANICS &amp; POISSON BRACKETS — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Concept</th>
+                                                <th>Core Formula / Relation</th>
+                                                <th>Key Exam Takeaway</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Hamiltonian ($H$)</strong></td>
+                                                <td>$H = \sum p_j \dot{q}_j - L$</td>
+                                                <td>Legendre transformation $L(q,\dot{q}) \to H(q,p)$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Canonical Eqns</strong></td>
+                                                <td>$\dot{q}_j = +\frac{\partial H}{\partial p_j}, \quad \dot{p}_j = -\frac{\partial H}{\partial q_j}$</td>
+                                                <td>$2f$ first-order differential equations</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Energy Conservation</strong></td>
+                                                <td>$H = T + V = E$ (if $T = T_2$); $\frac{dH}{dt} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$</td>
+                                                <td>$H = \text{const}$ if no explicit $t$ dependence</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Canonical Test</strong></td>
+                                                <td>$[Q, P]_{q, p} = 1$</td>
+                                                <td>Bilinear invariant / Fundamental PB condition</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Generating Functions</strong></td>
+                                                <td>$F_1(q,Q): p=\frac{\partial F_1}{\partial q}, P=-\frac{\partial F_1}{\partial Q}$<br>$F_2(q,P): p=\frac{\partial F_2}{\partial q}, Q=\frac{\partial F_2}{\partial P}$</td>
+                                                <td>$F_2 = qP$ gives Identity transformation</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Poisson Bracket Eqn</strong></td>
+                                                <td>$\frac{df}{dt} = [f, H] + \frac{\partial f}{\partial t}$</td>
+                                                <td>$f$ is conserved iff $[f, H] = 0$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Poisson's Theorem</strong></td>
+                                                <td>$[f, H]=0, [g, H]=0 \implies [[f, g], H] = 0$</td>
+                                                <td>PB of constants of motion is constant</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Quantum Correspondence</strong></td>
+                                                <td>$[u, v]_{\text{PB}} \longleftrightarrow \frac{1}{i\hbar}[\hat{u}, \hat{v}]_{\text{QM}}$</td>
+                                                <td>Dirac correspondence principle</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Liouville's Theorem</strong></td>
+                                                <td>$\frac{d\rho}{dt} = \frac{\partial\rho}{\partial t} + [\rho, H] = 0$</td>
+                                                <td>Phase space volume is incompressible</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit II Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="constraints-coordinates.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔗</span>
+                                <span class="sidebar-topic-name">Constraints &amp; Coordinates</span>
+                            </a>
+                            <a href="conservation-laws.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚖️</span>
+                                <span class="sidebar-topic-name">Conservation Laws</span>
+                            </a>
+                            <a href="lagrangian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℒ</span>
+                                <span class="sidebar-topic-name">Lagrangian Mechanics</span>
+                            </a>
+                            <a href="hamiltonian-mechanics.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">ℋ</span>
+                                <span class="sidebar-topic-name">Hamiltonian Mechanics</span>
+                            </a>
+                            <a href="rigid-body-dynamics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🎯</span>
+                                <span class="sidebar-topic-name">Rigid Body Dynamics</span>
+                            </a>
+                            <a href="euler-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Euler Equations</span>
+                            </a>
+                            <a href="applications.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚙️</span>
+                                <span class="sidebar-topic-name">Applications</span>
+                            </a>
+                            <a href="special-relativity.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🚀</span>
+                                <span class="sidebar-topic-name">Special Relativity</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit II.</p>
+                        <a href="../quiz.html?unit=unit-2" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit II Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

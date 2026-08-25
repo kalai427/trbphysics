@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Memory and Forgetting Curve — types of memory, encoding, Ebbinghaus's forgetting curve, interference theory, and evidence-based retention strategies. PG TRB Paper II Unit V.">
+    <meta name="keywords" content="Memory, Forgetting Curve, Ebbinghaus, Short-Term Memory, Long-Term Memory, Working Memory, Retrieval, PG TRB Paper II, Unit V">
+    <title>Memory and Forgetting Curve — Unit V | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-5-learning-teaching/memory-forgetting-curve.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        .mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin:1rem 0;}
+        .mem-card{border-radius:13px;padding:1rem 1.1rem;border:2px solid;}
+        .mem-card.sensory{background:#fef9c3;border-color:#ca8a04;}
+        .mem-card.stm{background:#eff6ff;border-color:#2563eb;}
+        .mem-card.ltm{background:#f0fdf4;border-color:#059669;}
+        .mem-card.working{background:#fdf4ff;border-color:#a21caf;}
+        .mc-label{font-weight:700;font-size:.88rem;margin-bottom:.25rem;}
+        .mem-card.sensory .mc-label{color:#a16207;} .mem-card.stm .mc-label{color:#1d4ed8;} .mem-card.ltm .mc-label{color:#065f46;} .mem-card.working .mc-label{color:#a21caf;}
+        .mc-body{font-size:.8rem;color:#374151;line-height:1.55;}
+        .curve-box{background:linear-gradient(135deg,#1e3a2f,#0d4a35);border-radius:16px;padding:1.5rem;margin:1rem 0;color:#fff;}
+        .curve-title{font-weight:800;font-size:1.1rem;margin-bottom:.7rem;color:#6ee7b7;}
+        .curve-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;}
+        .curve-point{background:rgba(255,255,255,.1);border-radius:10px;padding:.7rem;text-align:center;}
+        .cp-time{font-size:.78rem;color:#6ee7b7;font-weight:600;margin-bottom:.2rem;}
+        .cp-val{font-size:1.5rem;font-weight:800;color:#fff;}
+        .cp-pct{font-size:.72rem;color:#a7f3d0;}
+        .strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0;}
+        .strategy-card{background:#fff;border-radius:12px;border:1.5px solid #6ee7b7;border-left:5px solid #059669;padding:.9rem 1rem;}
+        .sc-title{font-weight:700;color:#065f46;font-size:.88rem;margin-bottom:.3rem;}
+        .sc-body{font-size:.8rem;color:#374151;line-height:1.55;}
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit V: Learning &amp; Teaching</a></li>
+                <li class="current" aria-current="page">Memory and Forgetting Curve</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Learning and Teaching</span>
+                            <span class="topic-reading-time">📖 14 min read</span>
+                        </div>
+                        <h1 class="topic-title">🧠 Memory and the Forgetting Curve</h1>
+                        <p class="topic-intro">Memory is the system by which the brain encodes, stores, and retrieves information. Ebbinghaus's forgetting curve reveals how rapidly we forget what we learn — and why spaced repetition, retrieval practice, and meaningful encoding are the most powerful antidotes. Essential for PG TRB Paper II Unit V.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">Unit V</span>
+                            <span class="tag">High Weightage</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition and Nature of Memory</a></li>
+                            <li><a href="#types">2. Types of Memory — Atkinson-Shiffrin Model</a></li>
+                            <li><a href="#working">3. Working Memory (Baddeley, 1974)</a></li>
+                            <li><a href="#ltm-types">4. Types of Long-Term Memory</a></li>
+                            <li><a href="#encoding">5. Encoding — How We Get Information In</a></li>
+                            <li><a href="#ebbinghaus">6. Ebbinghaus's Forgetting Curve</a></li>
+                            <li><a href="#theories">7. Theories of Forgetting</a></li>
+                            <li><a href="#strategies">8. Evidence-Based Strategies to Improve Retention</a></li>
+                            <li><a href="#serial">9. Serial Position Effects</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Definition and Nature of Memory</h2>
+                        <div class="section-content">
+                            <p><strong>Memory</strong> is the cognitive system that allows organisms to encode, store, and retrieve information and past experiences. Without memory, learning is impossible — every experience would be brand new with no accumulation of knowledge or skill.</p>
+                            <p>Memory involves three core processes: <strong>Encoding</strong> (transforming sensory input into a mental representation); <strong>Storage</strong> (maintaining the encoded information over time); and <strong>Retrieval</strong> (accessing stored information when needed).</p>
+                            <div class="insight-box">
+                                <p><strong>Hermann Ebbinghaus (1850–1909)</strong> was the first to study memory scientifically and quantitatively, using himself as the subject. He memorised lists of nonsense syllables (e.g., DAX, BUP) and measured retention at different intervals using the <em>savings method</em> — how much less time it took to relearn a list compared to the first learning. His work produced the Forgetting Curve and the spacing effect — foundational to modern memory science.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="types">
+                        <h2 class="section-heading"><span class="section-number">2</span>Types of Memory — Atkinson-Shiffrin Modal Model (1968)</h2>
+                        <div class="section-content">
+                            <p>Richard Atkinson and Richard Shiffrin proposed the <strong>Multi-Store Model of Memory</strong>, describing three distinct memory stores that differ in capacity, duration, and encoding type.</p>
+                            <div class="mem-grid">
+                                <div class="mem-card sensory">
+                                    <div class="mc-label">👁️ Sensory Memory</div>
+                                    <div class="mc-body"><strong>Duration:</strong> 0.5–3 seconds<br><strong>Capacity:</strong> Very large (all sensory input)<br><strong>Encoding:</strong> Modality-specific (iconic for visual; echoic for auditory)<br><strong>Function:</strong> Brief buffer holding raw sensory data long enough for attention to select relevant items<br><strong>Types:</strong> Iconic (visual, ~0.5s) and Echoic (auditory, ~3–4s)</div>
+                                </div>
+                                <div class="mem-card stm">
+                                    <div class="mc-label">💭 Short-Term Memory (STM)</div>
+                                    <div class="mc-body"><strong>Duration:</strong> ~15–30 seconds without rehearsal<br><strong>Capacity:</strong> 7 ± 2 items (Miller's Magic Number, 1956)<br><strong>Encoding:</strong> Primarily acoustic (sound-based)<br><strong>Function:</strong> Conscious, active workspace; information decays rapidly unless rehearsed<br><strong>Maintenance rehearsal</strong> loops information in STM; <strong>elaborative rehearsal</strong> transfers to LTM</div>
+                                </div>
+                                <div class="mem-card ltm">
+                                    <div class="mc-label">📚 Long-Term Memory (LTM)</div>
+                                    <div class="mc-body"><strong>Duration:</strong> Minutes to lifetime<br><strong>Capacity:</strong> Effectively unlimited<br><strong>Encoding:</strong> Primarily semantic (meaning-based); also visual and acoustic<br><strong>Function:</strong> Permanent storage of knowledge, skills, experiences, and emotional associations<br><strong>Retrieval</strong> depends on cue quality and strength of encoding</div>
+                                </div>
+                                <div class="mem-card working">
+                                    <div class="mc-label">⚙️ Working Memory (Baddeley)</div>
+                                    <div class="mc-body"><strong>Duration:</strong> Same as STM but more active<br><strong>Capacity:</strong> Very limited; cognitive load theory based on this<br><strong>Encoding:</strong> Multi-modal<br><strong>Function:</strong> Not just passive storage — active manipulation of information during thinking, reasoning, comprehension, and problem-solving</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="working">
+                        <h2 class="section-heading"><span class="section-number">3</span>Working Memory — Baddeley's Model (1974)</h2>
+                        <div class="section-content">
+                            <p>Alan Baddeley replaced the simple STM concept with a multi-component <strong>Working Memory</strong> model to explain how we actively process information during thinking and problem-solving.</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Component</th><th>Function</th><th>Educational Relevance</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Central Executive</strong></td><td>Attentional controller; allocates resources to other components; directs attention; switches between tasks; coordinates the other three subsystems</td><td>When cognitive load exceeds the central executive's capacity → errors and confusion; why multitasking impairs learning</td></tr>
+                                    <tr><td><strong>Phonological Loop</strong></td><td>Stores and rehearses verbal and acoustic information; has two parts: phonological store (inner ear) and articulatory rehearsal process (inner voice)</td><td>Critical for reading, language learning, following verbal instructions, mental arithmetic; overloads with lengthy verbal instruction</td></tr>
+                                    <tr><td><strong>Visuo-Spatial Sketchpad</strong></td><td>Stores and manipulates visual and spatial information — mental images, maps, 3D shapes</td><td>Essential for geometry, graphs, diagrams, navigation; overloads with complex diagrams without sufficient explanation</td></tr>
+                                    <tr><td><strong>Episodic Buffer</strong> (added 2000)</td><td>Temporary multi-modal store that integrates information from the phonological loop, sketchpad, and LTM into coherent episodes; links WM to LTM</td><td>Allows complex narratives, multi-step problems, and integrated learning experiences to be held together temporarily</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Cognitive Load Theory (Sweller, 1988)</strong> — built directly on Working Memory limits: (1) <em>Intrinsic load</em> — complexity inherent in the material (cannot be reduced without changing the content); (2) <em>Extraneous load</em> — unnecessary cognitive demand from poor instructional design (can and should be minimised by good teachers); (3) <em>Germane load</em> — productive effort spent building schemas. Good instruction minimises extraneous load and maximises germane load within total WM capacity.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="ltm-types">
+                        <h2 class="section-heading"><span class="section-number">4</span>Types of Long-Term Memory</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Type</th><th>Also Called</th><th>What is Stored</th><th>Example</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Declarative (Explicit) Memory</strong></td><td>Conscious memory</td><td>Facts and events that can be consciously recalled and verbally described</td><td>Knowing that the capital of India is New Delhi</td></tr>
+                                    <tr><td>→ <strong>Episodic Memory</strong> (Tulving, 1972)</td><td>Autobiographical memory</td><td>Personal events and experiences — "what happened to me"; includes time, place, and emotional context</td><td>Memory of your first day at school; yesterday's lunch</td></tr>
+                                    <tr><td>→ <strong>Semantic Memory</strong> (Tulving, 1972)</td><td>Factual / general knowledge</td><td>General world knowledge, concepts, facts, language, rules — independent of personal experience</td><td>Newton's laws of motion; the meaning of "photosynthesis"</td></tr>
+                                    <tr><td><strong>Procedural (Implicit) Memory</strong></td><td>Non-declarative; motor memory</td><td>Skills and habits — "how to do" knowledge; not easily verbally described; acquired through practice</td><td>Riding a bicycle; touch-typing; playing an instrument; driving</td></tr>
+                                    <tr><td><strong>Priming</strong></td><td>Implicit perceptual memory</td><td>Prior exposure to a stimulus influences response to a later stimulus without conscious awareness</td><td>Having recently seen the word "table" makes you faster to recognise "chair"</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="encoding">
+                        <h2 class="section-heading"><span class="section-number">5</span>Encoding — Getting Information into Long-Term Memory</h2>
+                        <div class="section-content">
+                            <p><strong>Levels of Processing Theory (Craik &amp; Lockhart, 1972)</strong> proposes that the depth of processing at encoding determines retention — not the amount of time spent. Shallow processing (visual/acoustic features) produces weak traces; deep processing (meaning, elaboration, connections) produces strong, durable traces.</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Level</th><th>Type of Processing</th><th>Example</th><th>Retention</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Shallow</strong></td><td>Structural — physical appearance</td><td>"Is the word in capitals?" YES/NO for APPLE</td><td>Very poor</td></tr>
+                                    <tr><td><strong>Intermediate</strong></td><td>Phonemic — sound</td><td>"Does the word rhyme with 'stable'?" → APPLE/TABLE</td><td>Moderate</td></tr>
+                                    <tr><td><strong>Deep</strong></td><td>Semantic — meaning, connections, elaboration</td><td>"Does the word fit in the sentence 'I ate a ___'?" → APPLE</td><td>Excellent</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Educational Implication of Levels of Processing:</strong> Any teaching strategy that forces students to process meaning deeply — summarising in their own words, generating examples, explaining to a peer, connecting to prior knowledge — will produce far better retention than re-reading or copying notes (shallow processing). The <em>generation effect</em>: self-generated information is remembered better than passively received information — explaining why teaching others (the Protégé Effect) is one of the most powerful study strategies.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="ebbinghaus">
+                        <h2 class="section-heading"><span class="section-number">6</span>Ebbinghaus's Forgetting Curve</h2>
+                        <div class="section-content">
+                            <p>Hermann Ebbinghaus (1885) memorised nonsense syllables and measured how much he forgot at increasing intervals. The result was the <strong>Forgetting Curve</strong> — one of the most important empirical findings in educational psychology.</p>
+                            <!-- SVG Forgetting Curve Diagram -->
+                            <div style="background:linear-gradient(135deg,#1e3a2f,#0d4a35);border-radius:16px;padding:1.4rem 1.2rem 1rem;margin:1rem 0;">
+                                <div style="font-weight:800;font-size:1rem;color:#6ee7b7;margin-bottom:.9rem;text-align:center;">📉 Ebbinghaus Forgetting Curve — Retention Over Time</div>
+                                <svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;display:block;margin:0 auto;" aria-label="Ebbinghaus Forgetting Curve">
+                                    <!-- Grid background -->
+                                    <rect x="60" y="20" width="540" height="220" rx="6" fill="rgba(255,255,255,0.05)"/>
+                                    <!-- Horizontal grid lines -->
+                                    <line x1="60" y1="20"  x2="600" y2="20"  stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                                    <line x1="60" y1="75"  x2="600" y2="75"  stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4,4"/>
+                                    <line x1="60" y1="130" x2="600" y2="130" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4,4"/>
+                                    <line x1="60" y1="185" x2="600" y2="185" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4,4"/>
+                                    <line x1="60" y1="240" x2="600" y2="240" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                                    <!-- Y-axis labels -->
+                                    <text x="50" y="24"  text-anchor="end" fill="#a7f3d0" font-size="11" font-family="Inter,sans-serif">100%</text>
+                                    <text x="50" y="79"  text-anchor="end" fill="#a7f3d0" font-size="11" font-family="Inter,sans-serif">75%</text>
+                                    <text x="50" y="134" text-anchor="end" fill="#a7f3d0" font-size="11" font-family="Inter,sans-serif">50%</text>
+                                    <text x="50" y="189" text-anchor="end" fill="#a7f3d0" font-size="11" font-family="Inter,sans-serif">25%</text>
+                                    <text x="50" y="244" text-anchor="end" fill="#a7f3d0" font-size="11" font-family="Inter,sans-serif">0%</text>
+                                    <!-- Y-axis label -->
+                                    <text x="14" y="135" text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="Inter,sans-serif" transform="rotate(-90,14,135)">Retention (%)</text>
+                                    <!-- Axes -->
+                                    <line x1="60" y1="20" x2="60" y2="245" stroke="#6ee7b7" stroke-width="1.5"/>
+                                    <line x1="60" y1="240" x2="605" y2="240" stroke="#6ee7b7" stroke-width="1.5"/>
+                                    <!-- Data points: x positions spread across 540px, y = 240 - (retention/100)*220 -->
+                                    <!-- (x0=60,y0=20) t=0 100%; (x1=150,y1=152) t=20min 58%; (x2=230,y2=185) t=1h 44%; (x3=340,y3=167+6=207) t=1day 33%; wait: y=240-(33/100)*220=240-72.6=167; (x4=450,y4=240-55=185) t=1wk 25% → 240-55=185; (x5=580,y5=240-46.2=194) t=1month 21% -->
+                                    <!-- Recalc: y = 240 - (pct/100)*220 -->
+                                    <!-- 100% → 240-220=20; 58% → 240-127.6=112; 44% → 240-96.8=143; 33% → 240-72.6=167; 25% → 240-55=185; 21% → 240-46.2=194 -->
+                                    <!-- X positions: 0→60, 20min→155, 1h→250, 1day→360, 1wk→470, 1month→580 -->
+                                    <!-- Smooth forgetting curve fill -->
+                                    <defs>
+                                        <linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+                                            <stop offset="100%" stop-color="#10b981" stop-opacity="0.03"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Area fill under curve -->
+                                    <path d="M60,20 C90,20 130,80 155,112 C185,150 215,140 250,143 C300,148 320,160 360,167 C410,175 435,181 470,185 C520,189 550,192 580,194 L580,240 L60,240 Z"
+                                          fill="url(#curveGrad)"/>
+                                    <!-- Curve line — forgetting (solid green) -->
+                                    <path d="M60,20 C90,20 130,80 155,112 C185,150 215,140 250,143 C300,148 320,160 360,167 C410,175 435,181 470,185 C520,189 550,192 580,194"
+                                          fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- After-review curve (dashed teal) -->
+                                    <path d="M360,167 C385,155 410,148 470,152 C520,155 550,157 580,159"
+                                          fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="6,4" stroke-linecap="round"/>
+                                    <!-- Data point dots -->
+                                    <circle cx="60"  cy="20"  r="5" fill="#fff" stroke="#10b981" stroke-width="2"/>
+                                    <circle cx="155" cy="112" r="5" fill="#fff" stroke="#10b981" stroke-width="2"/>
+                                    <circle cx="250" cy="143" r="5" fill="#fff" stroke="#10b981" stroke-width="2"/>
+                                    <circle cx="360" cy="167" r="5" fill="#fff" stroke="#10b981" stroke-width="2"/>
+                                    <circle cx="470" cy="185" r="5" fill="#fff" stroke="#10b981" stroke-width="2"/>
+                                    <circle cx="580" cy="194" r="5" fill="#fff" stroke="#10b981" stroke-width="2"/>
+                                    <!-- Value labels above dots -->
+                                    <text x="60"  y="14"  text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">100%</text>
+                                    <text x="155" y="106" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">58%</text>
+                                    <text x="250" y="137" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">44%</text>
+                                    <text x="360" y="161" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">33%</text>
+                                    <text x="470" y="179" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">25%</text>
+                                    <text x="580" y="188" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">21%</text>
+                                    <!-- X-axis time labels -->
+                                    <text x="60"  y="257" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">Start</text>
+                                    <text x="155" y="257" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">20 min</text>
+                                    <text x="250" y="257" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">1 hour</text>
+                                    <text x="360" y="257" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">1 day</text>
+                                    <text x="470" y="257" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">1 week</text>
+                                    <text x="580" y="257" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">1 month</text>
+                                    <!-- X-axis label -->
+                                    <text x="330" y="275" text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="Inter,sans-serif">Time Since Learning</text>
+                                    <!-- Review point annotation -->
+                                    <text x="362" y="143" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700" font-family="Inter,sans-serif">↑ REVIEW HERE</text>
+                                    <line x1="360" y1="148" x2="360" y2="163" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2"/>
+                                    <!-- Legend -->
+                                    <rect x="62" y="28" width="12" height="3" rx="1.5" fill="#10b981"/>
+                                    <text x="79" y="33" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">Without review</text>
+                                    <line x1="62" y1="45" x2="74" y2="45" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="5,3"/>
+                                    <text x="79" y="48" fill="#a7f3d0" font-size="10" font-family="Inter,sans-serif">After timely review</text>
+                                </svg>
+                            </div>
+                            <p>Key findings from the forgetting curve: (1) Forgetting is <strong>rapid at first</strong> then levels off — most forgetting occurs within the first 20 minutes to 24 hours; (2) The curve is <strong>negatively accelerated</strong> (rapid initial drop, then increasingly gradual decline); (3) <strong>Meaning increases retention</strong> — meaningful material shows a much flatter forgetting curve; (4) <strong>Review arrests the curve</strong> — a single review session shortly after learning dramatically reduces subsequent forgetting.</p>
+                            <div class="insight-box">
+                                <p><strong>Ebbinghaus's Savings Method:</strong> He measured forgetting not by recall but by how many fewer trials it took to relearn a list. If a list of 16 syllables took 10 trials to learn on Day 1, and 6 trials to relearn on Day 7, the <em>savings score</em> = (10−6)/10 × 100 = 40%. This is more sensitive than recall — it detects memory traces that are too weak for recall but still reduce relearning time. This method showed that even apparently "forgotten" material leaves some trace in LTM.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="theories">
+                        <h2 class="section-heading"><span class="section-number">7</span>Theories of Forgetting</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Theory</th><th>Key Idea</th><th>Evidence</th><th>Educational Implication</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Decay Theory</strong> (Thorndike, Ebbinghaus)</td><td>Memory traces (engrams) fade over time if not used — like a path through grass that grows over if untrodden</td><td>Ebbinghaus forgetting curve; rapid forgetting of nonsense syllables</td><td>Practice and review maintain traces — "use it or lose it"; spaced repetition</td></tr>
+                                    <tr><td><strong>Interference Theory</strong></td><td>Forgetting is caused by other memories interfering — not time itself</td><td>Forgetting rate is much slower in sleep than in waking activity (Jenkins &amp; Dallenbach, 1924)</td><td>Avoid learning similar topics back-to-back; interleave different subjects; sleep improves retention</td></tr>
+                                    <tr><td>→ <em>Proactive Interference (PI)</em></td><td>Old learning interferes with new learning — prior knowledge makes the new harder to acquire</td><td>Learning French makes learning Italian harder (similar vocabulary interferes)</td><td>Explicitly address potential interference; contrast new with old</td></tr>
+                                    <tr><td>→ <em>Retroactive Interference (RI)</em></td><td>New learning interferes with recall of old learning — something learned later disrupts earlier memories</td><td>After learning Italian, you forget some French you knew before</td><td>Review old learning after studying new related material; space out similar topics</td></tr>
+                                    <tr><td><strong>Retrieval Failure Theory</strong> (Tulving &amp; Pearlstone, 1966)</td><td>Information is in LTM but cannot be accessed without appropriate retrieval cues — "tip of the tongue" states</td><td>Cue-dependent forgetting; context-dependent and state-dependent memory effects</td><td>Learn and test in the same context where possible; provide retrieval cues; varied practice contexts</td></tr>
+                                    <tr><td><strong>Motivated Forgetting / Repression</strong> (Freud)</td><td>Threatening or painful memories are pushed into the unconscious to protect the ego</td><td>Clinical case studies; controversial empirically</td><td>Emotional safety in classrooms; trauma-informed teaching</td></tr>
+                                    <tr><td><strong>Encoding Failure</strong></td><td>Information was never properly encoded into LTM in the first place — so there is nothing to retrieve</td><td>Inability to remember lecture content when only passive listening occurred</td><td>Active encoding strategies; note-taking; discussion; retrieval practice during learning</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="strategies">
+                        <h2 class="section-heading"><span class="section-number">8</span>Evidence-Based Strategies to Improve Retention</h2>
+                        <div class="section-content">
+                            <div class="strategy-grid">
+                                <div class="strategy-card">
+                                    <div class="sc-title">📅 Spaced Practice (Distributed Practice)</div>
+                                    <div class="sc-body">Review material at increasing intervals rather than cramming. Each review resets and steepens the forgetting curve. Schedule: review after 1 day, then 3 days, then 1 week, then 1 month. The <em>spacing effect</em> was Ebbinghaus's second great discovery.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">❓ Retrieval Practice (Testing Effect)</div>
+                                    <div class="sc-body">Actively recalling information (via self-testing, flashcards, practice questions) is far more effective than re-reading. The act of retrieval itself strengthens the memory trace. Low-stakes quizzes, exit tickets, and the Feynman Technique implement this.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">🔀 Interleaving</div>
+                                    <div class="sc-body">Mixing different topics or problem types within a study session (rather than blocking — doing all of type A then all of type B). Interleaving feels harder but produces better long-term retention and transfer. Applies to maths problem types, language vocabulary, science concepts.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">🏗️ Elaborative Interrogation</div>
+                                    <div class="sc-body">Asking "why?" and "how?" about the material forces deep semantic processing. "Why does this make sense?" "How does this connect to what I already know?" Generates meaningful links that serve as retrieval cues later.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">🗺️ Mnemonics and Memory Aids</div>
+                                    <div class="sc-body">Acronyms (VIBGYOR), acrostics, rhymes, method of loci (memory palace), pegword system, story method. Most useful for arbitrary, low-meaning associations (names, dates, formulas). Should supplement, not replace, deep understanding.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">😴 Sleep and Consolidation</div>
+                                    <div class="sc-body">Sleep plays a critical role in memory consolidation — during slow-wave and REM sleep, the hippocampus replays and transfers memory traces to the cortex for long-term storage. One night of sleep after learning can double long-term retention. Adequate sleep before exams is as important as studying.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">🔗 Meaningful Encoding</div>
+                                    <div class="sc-body">Connect new information to prior knowledge, personal experience, and real-world context. Meaningful material is forgotten far more slowly than arbitrary material (Ebbinghaus showed meaningless syllables are forgotten far faster than meaningful prose). Advance organisers (Ausubel) create the mental hooks for new knowledge.</div>
+                                </div>
+                                <div class="strategy-card">
+                                    <div class="sc-title">👥 The Protégé Effect</div>
+                                    <div class="sc-body">Explaining material to someone else (peer teaching, tutoring) dramatically improves the teacher's own retention. Forces deep processing, identification of gaps, and generation of examples. Peer tutoring in classrooms simultaneously benefits tutor and tutee.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="serial">
+                        <h2 class="section-heading"><span class="section-number">9</span>Serial Position Effects</h2>
+                        <div class="section-content">
+                            <p>When a list of items is presented sequentially, recall is not uniform — position in the list affects recall probability.</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Effect</th><th>Position</th><th>Explanation</th><th>Educational Implication</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Primacy Effect</strong></td><td>Items at the beginning of the list</td><td>First items have had more time for rehearsal and transfer to LTM — thus recalled from LTM</td><td>Introduce the most important concepts first; "hook" students at the start of the lesson</td></tr>
+                                    <tr><td><strong>Recency Effect</strong></td><td>Items at the end of the list</td><td>Last items are still in STM/WM at time of recall — quickly available</td><td>Lesson summaries at the end; revisit key points at the end; the "ending" of a lesson is remembered</td></tr>
+                                    <tr><td><strong>Serial Position Curve</strong></td><td>U-shaped — high at start, low in middle, high at end</td><td>Middle items have neither the rehearsal advantage of early items nor the recency advantage of late items</td><td>The middle of a lesson is the most forgettable — use novelty, activity, or retrieval practice in the middle</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>TRB Memory Hook — Primacy vs Recency:</strong> Primacy = LTM (had time to rehearse and consolidate); Recency = STM/WM (still active in working memory). If you delay recall (e.g., test after a delay), the recency effect disappears (STM has been displaced) but primacy effect persists (LTM is stable). This confirms the two-store model of STM and LTM.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q1. George Miller (1956) established that short-term memory has a capacity of approximately:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) 3 ± 1 items</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) 7 ± 2 items</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) 12 ± 2 items</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) 5 ± 1 items</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>7 ± 2 items</strong> — this is Miller's "Magic Number" from his landmark 1956 paper "The Magical Number Seven, Plus or Minus Two." The capacity of short-term memory is approximately 5–9 chunks of information. A chunk can be a single digit, a word, or even a phrase — chunking allows us to effectively expand STM by grouping items into meaningful units (e.g., phone number 044-2837-9154 as 3 chunks vs 12 individual digits). Recent research (Cowan, 2001) suggests the true capacity may be closer to 4 ± 1 chunks, but 7 ± 2 remains the standard for TRB purposes.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q2. According to Ebbinghaus's forgetting curve, approximately what percentage of nonsense syllable learning is lost within the first 24 hours?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) 20%</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) 40%</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) 50%</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) 67% (retains ~33%)</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Ebbinghaus's data showed that retention after 24 hours was approximately <strong>33%</strong>, meaning roughly <strong>67% was forgotten</strong> within the first day. Forgetting is most rapid in the first 20 minutes (42% lost) and first hour (56% lost). After the first day, the rate of forgetting slows considerably. This underscores why a single review session within 24 hours of learning dramatically improves long-term retention — catching the steepest part of the curve. This is the scientific basis for spaced repetition systems (SRS) like Anki.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q3. A student learned French last year and now finds that it is interfering with their new Italian lessons — they keep using French words when trying to speak Italian. This is an example of:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Proactive interference</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Retroactive interference</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Retrieval failure</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Negative transfer</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Proactive Interference (PI)</strong> occurs when old learning (French, learned earlier = <em>pro</em>active = acting forward in time) interferes with the acquisition or recall of new learning (Italian). The older memory competes with and disrupts encoding of the new. <em>Retroactive Interference (RI)</em> is the reverse — new learning (Italian) interferes with recall of old learning (you forget some French after learning Italian). Memory aid: <strong>PRO</strong>active = <strong>PRO</strong>blem caused by <strong>PRO</strong>viously learned material; <strong>RETRO</strong>active = the new material goes <strong>RETRO</strong>spectively back and disrupts the old.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q4. Which component of Baddeley's Working Memory model acts as the overall controller, directing attentional resources to the other components?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) Phonological Loop</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) Episodic Buffer</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) Central Executive</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) Visuo-Spatial Sketchpad</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 The <strong>Central Executive</strong> is the supervisory attentional controller in Baddeley's Working Memory model. It does not store information itself but controls and coordinates the other slave systems (Phonological Loop and Visuo-Spatial Sketchpad), allocates attentional resources, switches between tasks, and inhibits irrelevant information. Deficits in the central executive are associated with ADHD, learning difficulties, and age-related cognitive decline. Phonological Loop = verbal/acoustic processing; Visuo-Spatial Sketchpad = visual/spatial processing; Episodic Buffer (added 2000) = integrates multi-modal information and links WM to LTM.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q5. The "Testing Effect" (or Retrieval Practice Effect) in memory research refers to:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) The negative impact of repeated testing on students' motivation and well-being</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) The finding that actively retrieving information from memory strengthens the memory trace more than passive re-study</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) The effect of test anxiety on performance in high-stakes exams</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) The tendency to remember information better when tested in the same room where it was learned</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 The <strong>Testing Effect</strong> (also called Retrieval Practice Effect) is the robust finding that retrieving information from memory is a more powerful learning strategy than passively re-reading or re-studying the same material. The act of retrieval itself strengthens the memory trace — sometimes called "desirable difficulty." Roediger and Karpicke (2006) showed that students who were tested on material after studying retained far more a week later than students who restudied the same material three times. This is the scientific justification for regular low-stakes quizzes, self-testing, flashcards, and retrieval-based review. Option D describes context-dependent memory (a different phenomenon).</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit V topics in TRB pattern.</p>
+                                        <div class="quiz-stats"><span class="quiz-stat"><strong>Unit V</strong> Focus</span><span class="quiz-stat"><strong>30 MCQs</strong></span><span class="quiz-stat"><strong>TRB</strong> Pattern</span></div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit5&mode=practice" class="quiz-start-btn"><span>Launch Mock Exam</span><span class="btn-arrow">→</span></a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            <a href="learning-process.html" class="related-topic-card"><span class="related-icon">📘</span><span class="related-title">The Learning Process</span></a>
+                            <a href="thorndike-pavlov-skinner.html" class="related-topic-card"><span class="related-icon">🔬</span><span class="related-title">Thorndike, Pavlov &amp; Skinner</span></a>
+                            <a href="transfer-of-learning.html" class="related-topic-card"><span class="related-icon">🔁</span><span class="related-title">Transfer of Learning</span></a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit V Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="learning-process.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📘</span><span class="sidebar-topic-name">The Learning Process</span></a>
+                                <a href="memory-forgetting-curve.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">🧠</span><span class="sidebar-topic-name">Memory &amp; Forgetting Curve</span></a>
+                                <a href="paradigms-behaviourism-constructivism.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚖️</span><span class="sidebar-topic-name">Behaviourism &amp; Constructivism</span></a>
+                                <a href="thorndike-pavlov-skinner.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔬</span><span class="sidebar-topic-name">Thorndike, Pavlov &amp; Skinner</span></a>
+                                <a href="kohler-gestalt-insight.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💡</span><span class="sidebar-topic-name">Köhler &amp; Gestalt</span></a>
+                                <a href="transfer-of-learning.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔁</span><span class="sidebar-topic-name">Transfer of Learning</span></a>
+                                <a href="micro-teaching-lesson-planning.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🎙️</span><span class="sidebar-topic-name">Micro-Teaching &amp; Lesson Planning</span></a>
+                                <a href="learning-teaching-styles.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🎨</span><span class="sidebar-topic-name">Learning &amp; Teaching Styles</span></a>
+                                <a href="methods-of-teaching.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📋</span><span class="sidebar-topic-name">Methods of Teaching</span></a>
+                                <a href="models-of-teaching.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🏗️</span><span class="sidebar-topic-name">Models of Teaching</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav"><button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button></div>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div></div></footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

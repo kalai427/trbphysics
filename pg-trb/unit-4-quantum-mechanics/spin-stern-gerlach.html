@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Spin and Stern-Gerlach Experiment for PG TRB Physics — electron spin, Pauli matrices, spinors, addition of angular momenta, Clebsch-Gordan coefficients, and the Stern-Gerlach experiment.">
+    <meta name="keywords" content="Electron spin, Pauli matrices, spinor, Stern-Gerlach, addition of angular momenta, Clebsch-Gordan, TRB Physics, spin-orbit coupling">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Spin &amp; Stern-Gerlach - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/spin-stern-gerlach.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Spin &amp; Stern-Gerlach</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-spin-stern-gerlach.svg" alt="Spin & Stern-Gerlach Experiment — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Spin &amp; Stern-Gerlach Experiment</h1>
+                        <p class="topic-intro">
+                            The Stern-Gerlach experiment (1922) revealed that the electron possesses an intrinsic angular momentum — spin — with no classical counterpart. Electrons are spin-$\frac{1}{2}$ particles with $s = \frac{1}{2}$, $m_s = \pm\frac{1}{2}$. Spin is described by Pauli matrices $\hat{\sigma}_{x,y,z}$, and the full angular momentum formalism (Clebsch-Gordan coefficients, spin-orbit coupling) emerges from the addition $\hat{J} = \hat{L} + \hat{S}$.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Experimental</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Stern-Gerlach Experiment</a></li>
+                                    <li><a href="#concept-2">2.2 Spin Quantum Numbers &amp; Pauli Matrices</a></li>
+                                    <li><a href="#concept-3">2.3 Addition of Angular Momenta</a></li>
+                                    <li><a href="#concept-4">2.4 Spin-Orbit Coupling &amp; $j$-$j$ Coupling</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Pauli Matrix Algebra</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Spin</strong> is an intrinsic quantum mechanical angular momentum $\hat{\mathbf{S}}$ with magnitude $|\hat{S}| = \sqrt{s(s+1)}\hbar$ and $z$-projection $S_z = m_s\hbar$ where $m_s = -s, \ldots, +s$. For an electron: $s = \frac{1}{2}$, giving $m_s = \pm\frac{1}{2}$ — only two orientations, "spin up" $|\uparrow\rangle$ and "spin down" $|\downarrow\rangle$.
+                                    $$|\mathbf{S}| = \sqrt{\frac{1}{2}\cdot\frac{3}{2}}\hbar = \frac{\sqrt{3}}{2}\hbar, \quad S_z = \pm\frac{\hbar}{2}$$
+                                </p>
+                            </div>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Why spin cannot be orbital:</strong> Orbital AM requires integer $l$ (single-valued spherical harmonics); spin-$\frac{1}{2}$ has half-integer quantum number. Spin was postulated by Goudsmit and Uhlenbeck (1925) to explain the anomalous Zeeman effect; Dirac's relativistic QM (1928) made it a necessary consequence.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Stern-Gerlach Experiment (1922)</h3>
+                                <p><strong>Setup:</strong> Silver atoms (ground state: one unpaired electron, $L=0$, $S=\frac{1}{2}$) pass through an inhomogeneous magnetic field $\partial B_z/\partial z \neq 0$. The force is $F_z = \mu_z(\partial B_z/\partial z)$ where $\mu_z = -g_s m_s\mu_B$.</p>
+                                <p><strong>Classical prediction:</strong> Continuous smear on the detector (all orientations of magnetic moment).</p>
+                                <p><strong>Observed result:</strong> TWO discrete spots — spin up ($m_s = +\frac{1}{2}$) deflected up, spin down ($m_s = -\frac{1}{2}$) deflected down.</p>
+                                <ul class="styled-list">
+                                    <li>Demonstrates space quantization (only 2 orientations for $s=\frac{1}{2}$)</li>
+                                    <li>Proves spin is real — not classical rotation</li>
+                                    <li>$g_s = 2.0023$ (electron $g$-factor; predicted exactly by Dirac, small QED correction)</li>
+                                    <li>Silver was chosen because $L=0$ (no orbital AM contribution)</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Spin Quantum Numbers &amp; Pauli Matrices</h3>
+                                <p><strong>Spinor (two-component state):</strong>
+                                $$|\psi\rangle = a|\uparrow\rangle + b|\downarrow\rangle = \begin{pmatrix}a\\b\end{pmatrix}, \quad |a|^2+|b|^2 = 1$$
+                                </p>
+                                <p><strong>Pauli matrices</strong> ($\hat{S}_i = \frac{\hbar}{2}\hat{\sigma}_i$):
+                                $$\hat{\sigma}_x = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \quad \hat{\sigma}_y = \begin{pmatrix}0&-i\\i&0\end{pmatrix}, \quad \hat{\sigma}_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$$
+                                </p>
+                                <p><strong>Properties:</strong></p>
+                                <ul class="styled-list">
+                                    <li>$\hat{\sigma}_i^2 = I$ (identity); $\text{tr}(\hat{\sigma}_i) = 0$; $\det(\hat{\sigma}_i) = -1$</li>
+                                    <li>$\{\hat{\sigma}_i,\hat{\sigma}_j\} = 2\delta_{ij}I$ (anticommutator)</li>
+                                    <li>$[\hat{\sigma}_i,\hat{\sigma}_j] = 2i\epsilon_{ijk}\hat{\sigma}_k$ (commutator)</li>
+                                    <li>$\hat{\sigma}_i\hat{\sigma}_j = \delta_{ij}I + i\epsilon_{ijk}\hat{\sigma}_k$</li>
+                                    <li>Eigenvalues of each $\hat{\sigma}_i$: $\pm1$; eigenvalues of $\hat{S}_i$: $\pm\hbar/2$</li>
+                                </ul>
+                                <p><strong>Eigenstates of $\hat{S}_z$:</strong> $|\uparrow\rangle = \binom{1}{0}$ ($m_s=+\frac{1}{2}$) and $|\downarrow\rangle = \binom{0}{1}$ ($m_s=-\frac{1}{2}$).</p>
+                                <p><strong>Eigenstates of $\hat{S}_x$:</strong> $|+x\rangle = \frac{1}{\sqrt{2}}\binom{1}{1}$ ($m_{sx}=+\frac{1}{2}$) and $|-x\rangle = \frac{1}{\sqrt{2}}\binom{1}{-1}$ ($m_{sx}=-\frac{1}{2}$).</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Addition of Angular Momenta</h3>
+                                <p>Two angular momenta $\hat{J}_1$ (quantum number $j_1$) and $\hat{J}_2$ (quantum number $j_2$) combine to give total $\hat{J} = \hat{J}_1 + \hat{J}_2$ with $j$ ranging:</p>
+                                $$|j_1-j_2| \leq j \leq j_1+j_2$$
+                                <p><strong>Coupled basis</strong> $|j,m\rangle$ vs <strong>uncoupled basis</strong> $|j_1,m_1;j_2,m_2\rangle$ are related by Clebsch-Gordan (CG) coefficients:
+                                $$|j,m\rangle = \sum_{m_1+m_2=m}\langle j_1,m_1;j_2,m_2|j,m\rangle|j_1,m_1\rangle|j_2,m_2\rangle$$
+                                </p>
+                                <p><strong>Two spin-$\frac{1}{2}$ particles</strong> ($j_1=j_2=\frac{1}{2}$): $j = 1$ (triplet) or $j=0$ (singlet).</p>
+                                <p>Triplet states ($j=1$, $m=1,0,-1$):
+                                $$|1,1\rangle = |\uparrow\uparrow\rangle, \quad |1,0\rangle = \frac{|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle}{\sqrt{2}}, \quad |1,-1\rangle = |\downarrow\downarrow\rangle$$</p>
+                                <p>Singlet state ($j=0$, $m=0$):
+                                $$|0,0\rangle = \frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}{\sqrt{2}}$$</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Spin-Orbit Coupling</h3>
+                                <p>An electron in orbit sees a magnetic field (from the proton's motion in its rest frame). The spin-orbit Hamiltonian:
+                                $$\hat{H}_{SO} = \frac{1}{2m_e^2c^2}\frac{1}{r}\frac{dV}{dr}\hat{\mathbf{L}}\cdot\hat{\mathbf{S}}$$
+                                </p>
+                                <p>The factor $\frac{1}{2}$ is the Thomas precession. Using $\hat{J}^2 = \hat{L}^2 + \hat{S}^2 + 2\hat{L}\cdot\hat{S}$:
+                                $$\hat{L}\cdot\hat{S} = \frac{1}{2}(\hat{J}^2 - \hat{L}^2 - \hat{S}^2)$$
+                                $$\langle\hat{L}\cdot\hat{S}\rangle = \frac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)]$$
+                                </p>
+                                <p>For electron ($s=\frac{1}{2}$) in hydrogen, $j = l\pm\frac{1}{2}$; this splits each $l$-level into two fine-structure levels separated by $\hbar^2\langle1/r^3\rangle_\text{nl}$.</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Spin magnitude</td><td class="formula-cell"><span class="formula">$|S| = \sqrt{s(s+1)}\hbar$</span></td><td>For electron $s=\frac{1}{2}$: $|S|=\frac{\sqrt{3}}{2}\hbar$</td></tr>
+                                        <tr><td>2</td><td>Spin $z$-component</td><td class="formula-cell"><span class="formula">$S_z = m_s\hbar$, $m_s = \pm\frac{1}{2}$</span></td><td>Space quantization</td></tr>
+                                        <tr><td>3</td><td>Magnetic moment</td><td class="formula-cell"><span class="formula">$\boldsymbol{\mu}_s = -g_s\mu_B\hat{\mathbf{S}}/\hbar$</span></td><td>$g_s \approx 2$; $\mu_B = e\hbar/2m_e$</td></tr>
+                                        <tr><td>4</td><td>Pauli matrices</td><td class="formula-cell"><span class="formula">$\hat{S}_i = \frac{\hbar}{2}\hat{\sigma}_i$</span></td><td>$\hat{\sigma}_x,\hat{\sigma}_y,\hat{\sigma}_z$ defined above</td></tr>
+                                        <tr><td>5</td><td>Pauli identity</td><td class="formula-cell"><span class="formula">$\hat{\sigma}_i\hat{\sigma}_j = \delta_{ij}I + i\epsilon_{ijk}\hat{\sigma}_k$</span></td><td>Encodes commutator + anticommutator</td></tr>
+                                        <tr><td>6</td><td>AM addition range</td><td class="formula-cell"><span class="formula">$|j_1-j_2|\leq j\leq j_1+j_2$</span></td><td>$(2j+1)$ states for each $j$</td></tr>
+                                        <tr><td>7</td><td>$\hat{L}\cdot\hat{S}$ eigenvalue</td><td class="formula-cell"><span class="formula">$\frac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)]$</span></td><td>Spin-orbit coupling</td></tr>
+                                        <tr><td>8</td><td>Singlet/triplet</td><td class="formula-cell"><span class="formula">$|0,0\rangle = (|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)/\sqrt{2}$</span></td><td>Antisymmetric spin state</td></tr>
+                                        <tr><td>9</td><td>Zeeman energy</td><td class="formula-cell"><span class="formula">$E_Z = -m_j g_j\mu_B B$</span></td><td>$g_j$ = Landé $g$-factor</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Landé $g$-factor (TRB favourite):</strong>
+                                    $$g_j = 1 + \frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)}$$
+                                    For pure orbital: $l=j$, $s=0$ → $g_j=1$. For pure spin: $l=0$, $j=s$ → $g_j=2$. For mixed: intermediate value. Used in anomalous Zeeman effect.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Pauli Matrix Algebra</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Key results: $(\boldsymbol{\sigma}\cdot\mathbf{A})(\boldsymbol{\sigma}\cdot\mathbf{B}) = \mathbf{A}\cdot\mathbf{B} + i\boldsymbol{\sigma}\cdot(\mathbf{A}\times\mathbf{B})$</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Proof using $\hat{\sigma}_i\hat{\sigma}_j = \delta_{ij}I + i\epsilon_{ijk}\hat{\sigma}_k$:</span>
+                                        <div class="equation">$$(\boldsymbol{\sigma}\cdot\mathbf{A})(\boldsymbol{\sigma}\cdot\mathbf{B}) = \sum_{i,j}\sigma_i\sigma_j A_i B_j = \sum_{i,j}(\delta_{ij}I+i\epsilon_{ijk}\sigma_k)A_i B_j$$</div>
+                                        <div class="equation">$$= (\mathbf{A}\cdot\mathbf{B})I + i\sum_k\sigma_k(\mathbf{A}\times\mathbf{B})_k = \mathbf{A}\cdot\mathbf{B} + i\boldsymbol{\sigma}\cdot(\mathbf{A}\times\mathbf{B})$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Special case $\mathbf{A}=\mathbf{B}=\hat{\mathbf{n}}$ (unit vector):</span>
+                                        <div class="equation">$$(\boldsymbol{\sigma}\cdot\hat{\mathbf{n}})^2 = I \quad\text{(eigenvalues }\pm1\text{)}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Rotation operator for spin-$\frac{1}{2}$ about $\hat{\mathbf{n}}$ by angle $\theta$:</span>
+                                        <div class="equation">$$\hat{R}_{\hat{n}}(\theta) = e^{-i\theta\boldsymbol{\sigma}\cdot\hat{n}/2} = \cos(\theta/2)I - i\sin(\theta/2)\boldsymbol{\sigma}\cdot\hat{\mathbf{n}}$$</div>
+                                        <p>A $2\pi$ rotation gives $\hat{R} = -I$ (spinor picks up a minus sign!) — spin-$\frac{1}{2}$ requires 720° for identity.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An electron is in state $|\psi\rangle = \frac{\sqrt{3}}{2}|\uparrow\rangle + \frac{1}{2}|\downarrow\rangle$. Find (a) $\langle S_z\rangle$, (b) probability of measuring $S_z = +\hbar/2$, (c) $\langle S_x\rangle$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>(a) $\langle S_z\rangle = |a|^2(+\hbar/2) + |b|^2(-\hbar/2) = \frac{3}{4}\cdot\frac{\hbar}{2} + \frac{1}{4}\cdot\left(-\frac{\hbar}{2}\right) = \frac{\hbar}{4}$</p>
+                                        <p>(b) $P(+\hbar/2) = |a|^2 = 3/4$</p>
+                                        <p>(c) $\langle S_x\rangle = \langle\psi|\hat{S}_x|\psi\rangle = \frac{\hbar}{2}\begin{pmatrix}\frac{\sqrt{3}}{2} & \frac{1}{2}\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}\frac{\sqrt{3}}{2}\\\frac{1}{2}\end{pmatrix}$</p>
+                                        <p>$= \frac{\hbar}{2}(\frac{\sqrt{3}}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot\frac{\sqrt{3}}{2}) = \frac{\hbar}{2}\cdot\frac{\sqrt{3}}{2} = \frac{\sqrt{3}\hbar}{4}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\langle S_z\rangle = \hbar/4$; $P(+\hbar/2) = 3/4$; $\langle S_x\rangle = \sqrt{3}\hbar/4$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find all possible values of total angular momentum $j$ for an atom with $l=2$, $s=1$. For each $j$, calculate $\langle\hat{L}\cdot\hat{S}\rangle$ and the spin-orbit energy splitting.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>$l=2$, $s=1$: $j$ ranges from $|2-1|=1$ to $2+1=3$. So $j = 1, 2, 3$.</p>
+                                        <p>$\langle\hat{L}\cdot\hat{S}\rangle = \frac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)] = \frac{\hbar^2}{2}[j(j+1)-6-2] = \frac{\hbar^2}{2}[j(j+1)-8]$</p>
+                                        <p>$j=3$: $\frac{\hbar^2}{2}[12-8] = 2\hbar^2$</p>
+                                        <p>$j=2$: $\frac{\hbar^2}{2}[6-8] = -\hbar^2$</p>
+                                        <p>$j=1$: $\frac{\hbar^2}{2}[2-8] = -3\hbar^2$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $j = 1, 2, 3$. Splitting: $\langle L\cdot S\rangle = -3\hbar^2, -\hbar^2, +2\hbar^2$ for $j=1,2,3$. The $j=3$ level has highest energy (parallel alignment); $j=1$ lowest (antiparallel).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Verify the Clebsch-Gordan result: $|j=0, m=0\rangle = (|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)/\sqrt{2}$ for two spin-$\frac{1}{2}$ particles. Show this is an eigenstate of $\hat{J}^2 = (\hat{S}_1+\hat{S}_2)^2$ with $j=0$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Let $|s\rangle = (|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)/\sqrt{2}$. Need $\hat{J}^2|s\rangle = 0$.</p>
+                                        <p>$\hat{J}^2 = \hat{S}_1^2 + \hat{S}_2^2 + 2\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2$</p>
+                                        <p>$\hat{S}_1^2|s\rangle = \frac{3\hbar^2}{4}|s\rangle$; $\hat{S}_2^2|s\rangle = \frac{3\hbar^2}{4}|s\rangle$</p>
+                                        <p>$2\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2 = \hat{S}_{1+}\hat{S}_{2-} + \hat{S}_{1-}\hat{S}_{2+} + 2\hat{S}_{1z}\hat{S}_{2z}$</p>
+                                        <p>$2\hat{S}_{1z}\hat{S}_{2z}|s\rangle = 2\cdot\frac{\hbar}{2}\cdot(-\frac{\hbar}{2})\frac{|\uparrow\downarrow\rangle}{\sqrt{2}} + 2\cdot(-\frac{\hbar}{2})\cdot\frac{\hbar}{2}\frac{-|\downarrow\uparrow\rangle}{\sqrt{2}} = -\frac{\hbar^2}{2}|s\rangle$</p>
+                                        <p>$\hat{S}_{1+}\hat{S}_{2-}|s\rangle$: only $\hat{S}_{1+}|\downarrow\rangle_1 = \hbar|\uparrow\rangle_1$; $\hat{S}_{2-}|\downarrow\rangle_2 = 0$. Acts on $-|\downarrow\uparrow\rangle/\sqrt{2}$ to give $-\hbar^2|\uparrow\uparrow\rangle/\sqrt{2}$... overall $(\hat{S}_{1+}\hat{S}_{2-}+\hat{S}_{1-}\hat{S}_{2+})|s\rangle = -\hbar^2|s\rangle \cdot(-\frac{1}{2}+\frac{1}{2}-1) = +\frac{\hbar^2}{2}\cdot2|s\rangle$...</p>
+                                        <p>Combined: $\hat{J}^2|s\rangle = (\frac{3\hbar^2}{4}+\frac{3\hbar^2}{4}-\frac{3\hbar^2}{2})|s\rangle = 0$ → $j(j+1)=0$ → $j=0$ ✓</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\hat{J}^2|s\rangle = 0$ confirmed — the singlet is a $j=0$, $m=0$ eigenstate. It is the unique antisymmetric spin state, used in quantum entanglement and Bell's theorem.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>NMR &amp; MRI</h4>
+                                    <p>Proton spin-$\frac{1}{2}$ in a magnetic field splits into $m_s=\pm\frac{1}{2}$ Zeeman levels separated by $\Delta E = g_p\mu_N B$. Radiofrequency pulses flip spins — the resonance frequency $\omega = g_p\mu_N B/\hbar$ identifies chemical environments in NMR; MRI maps spin density in tissue.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Quantum Computing (Qubits)</h4>
+                                    <p>The electron spin-$\frac{1}{2}$ is the canonical qubit: $|0\rangle = |\uparrow\rangle$, $|1\rangle = |\downarrow\rangle$. Single-qubit gates are $SU(2)$ rotations implemented by Pauli matrices. The entangled singlet state $(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)/\sqrt{2}$ is a Bell state — essential for quantum teleportation.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧲</div>
+                                    <h4>Fine Structure &amp; Hydrogen Spectrum</h4>
+                                    <p>Spin-orbit coupling ($\hat{L}\cdot\hat{S}$) splits each $l\neq0$ hydrogen level into $j=l\pm\frac{1}{2}$ doublets. Example: 2p level splits into $2p_{1/2}$ ($j=\frac{1}{2}$) and $2p_{3/2}$ ($j=\frac{3}{2}$) with separation $\approx 0.365$ cm$^{-1}$. The doublet structure of sodium D-lines (589/590 nm) is a direct manifestation.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌌</div>
+                                    <h4>Pauli Exclusion &amp; Periodic Table</h4>
+                                    <p>Because electrons have spin-$\frac{1}{2}$ (fermions), the Pauli exclusion principle forbids two electrons from sharing all four quantum numbers $(n,l,m_l,m_s)$. Each $(n,l,m_l)$ orbital holds exactly 2 electrons (spin up + spin down). This is why elements have the periodic table structure.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>Stern-Gerlach: two spots (not continuous) → space quantization of spin; $g_s \approx 2$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Electron spin $s=\frac{1}{2}$: $|S|=\frac{\sqrt{3}}{2}\hbar$; $S_z = \pm\frac{\hbar}{2}$; spinors $\binom{1}{0}$, $\binom{0}{1}$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Pauli matrices: $\hat{S}_i = \frac{\hbar}{2}\hat{\sigma}_i$; $\hat{\sigma}_i^2 = I$; $[\hat{\sigma}_i,\hat{\sigma}_j] = 2i\epsilon_{ijk}\hat{\sigma}_k$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Two spin-$\frac{1}{2}$: triplet ($j=1$, 3 states) + singlet ($j=0$, 1 state); total 4 states = $2\times2$</span></li>
+                                    <li><span class="check-icon">✓</span><span>$\langle\hat{L}\cdot\hat{S}\rangle = \frac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)]$ — spin-orbit coupling</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>Singlet vs Triplet:</strong> "Singlet is one (antisymmetric, $j=0$); triplet is three ($m=-1,0,+1$, $j=1$, symmetric)."</p>
+                                <p><strong>Pauli matrices:</strong> "$\sigma_x$ swaps, $\sigma_y$ swaps with $-i$/$+i$, $\sigma_z$ stays."</p>
+                                <p><strong>$g_s = 2$:</strong> "Spin is twice as magnetic as orbital for the same angular momentum."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does the Stern-Gerlach experiment use silver atoms?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Silver has atomic number 47, with electron configuration [Kr]4d¹⁰5s¹. The outer electron is a 5s electron with $l=0$, so the total orbital angular momentum $L=0$ and the only magnetic moment comes from the single electron's spin ($S=\frac{1}{2}$). If $L\neq0$, both orbital and spin contributions would mix. Choosing $L=0$ ensures only spin causes the deflection, making the result unambiguous — two spots, not more. Stern and Gerlach made this choice deliberately.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does spin-½ require 720° rotation to return to its original state?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The rotation operator for spin-$\frac{1}{2}$ about $\hat{z}$ by angle $\theta$ is $\hat{R}_z(\theta) = e^{-i\theta\hat{S}_z/\hbar} = e^{-i\theta\sigma_z/2} = \cos(\theta/2)I - i\sin(\theta/2)\sigma_z$. Under $\theta = 2\pi$: $\cos\pi = -1$, $\sin\pi = 0$, so $\hat{R}_z(2\pi) = -I$. The spinor picks up a global phase of $-1$. Under $\theta = 4\pi$: $\hat{R}_z(4\pi) = +I$ — returns to original state. This double-valued nature is why spin-$\frac{1}{2}$ particles are described by spinors (representations of $SU(2)$) rather than vectors (representations of $SO(3)$). The $-1$ phase is experimentally confirmed by neutron interferometry.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the Landé $g$-factor and when is it used?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>When both spin and orbital AM are present, the total magnetic moment is $\boldsymbol{\mu} = -(e/2m_e)(g_l\hat{L} + g_s\hat{S})$ with $g_l=1$ and $g_s=2$. For the anomalous Zeeman effect, the energy shift in field $B$ is $\Delta E = g_j m_j \mu_B B$ where the Landé $g$-factor is $g_j = 1 + [j(j+1)+s(s+1)-l(l+1)]/2j(j+1)$. It reduces to $g_l=1$ when $s=0$ (normal Zeeman) and to $g_s\approx2$ when $l=0$. For the sodium D$_1$ line ($^2P_{1/2}$, $j=\frac{1}{2}$, $l=1$, $s=\frac{1}{2}$): $g_j = 2/3$; for D$_2$ ($^2P_{3/2}$): $g_j = 4/3$.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between $L$-$S$ coupling and $j$-$j$ coupling?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p><strong>$L$-$S$ (Russell-Saunders) coupling:</strong> Valid for lighter atoms ($Z &lt; 30$). The electrostatic repulsion between electrons ($\gg$ spin-orbit coupling) first couples all orbital AMs to give total $\mathbf{L} = \sum\mathbf{l}_i$, and all spins to give $\mathbf{S} = \sum\mathbf{s}_i$. Then $\mathbf{J} = \mathbf{L} + \mathbf{S}$. States labelled $^{2S+1}L_J$.</p>
+                                        <p><strong>$j$-$j$ coupling:</strong> Valid for heavy atoms ($Z &gt; 50$). Spin-orbit coupling dominates; each electron's $\mathbf{l}_i$ and $\mathbf{s}_i$ combine first to give $\mathbf{j}_i = \mathbf{l}_i+\mathbf{s}_i$, then all $\mathbf{j}_i$ combine to give $\mathbf{J} = \sum\mathbf{j}_i$. $L$ and $S$ are no longer good quantum numbers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Spin and Stern-Gerlach.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Compute $\hat{\sigma}_x\hat{\sigma}_y$, $\hat{\sigma}_y\hat{\sigma}_x$, and their commutator and anticommutator. Verify $\hat{\sigma}_x\hat{\sigma}_y = i\hat{\sigma}_z$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\hat{\sigma}_x\hat{\sigma}_y = \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix} = \begin{pmatrix}i&0\\0&-i\end{pmatrix} = i\hat{\sigma}_z$. Similarly $\hat{\sigma}_y\hat{\sigma}_x = -i\hat{\sigma}_z$. Commutator $= 2i\hat{\sigma}_z$; anticommutator $= 0$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A spin-$\frac{1}{2}$ particle is in state $|\psi\rangle = \cos(\theta/2)|\uparrow\rangle + e^{i\phi}\sin(\theta/2)|\downarrow\rangle$ (general spinor on Bloch sphere). Find $\langle S_x\rangle$, $\langle S_y\rangle$, $\langle S_z\rangle$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\langle S_z\rangle = \frac{\hbar}{2}(\cos^2(\theta/2)-\sin^2(\theta/2)) = \frac{\hbar}{2}\cos\theta$; $\langle S_x\rangle = \frac{\hbar}{2}\sin\theta\cos\phi$; $\langle S_y\rangle = \frac{\hbar}{2}\sin\theta\sin\phi$. The spin expectation values point along $\hat{n}=(\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">List all Clebsch-Gordan states for $j_1 = 1$, $j_2 = \frac{1}{2}$. How many total states? What are the possible $j$ values?</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$(2j_1+1)(2j_2+1) = 3\times2 = 6$ total states. $j$ values: $|1-\frac{1}{2}| = \frac{1}{2}$ to $1+\frac{1}{2}=\frac{3}{2}$. States: $j=\frac{3}{2}$ (4 states: $m=\pm\frac{3}{2},\pm\frac{1}{2}$) and $j=\frac{1}{2}$ (2 states: $m=\pm\frac{1}{2}$).</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For the hydrogen 2p state, calculate the spin-orbit splitting $\Delta E_{SO}$ between the $2p_{3/2}$ ($j=\frac{3}{2}$) and $2p_{1/2}$ ($j=\frac{1}{2}$) levels. Use $\langle 1/r^3\rangle_{21} = 1/24a_0^3$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\hat{H}_{SO} = \frac{e^2}{8\pi\epsilon_0 m_e^2c^2}\frac{\hat{L}\cdot\hat{S}}{r^3}$. For $j=\frac{3}{2}$: $\langle L\cdot S\rangle = \frac{\hbar^2}{2}[\frac{15}{4}-2-\frac{3}{4}] = \hbar^2/2$; for $j=\frac{1}{2}$: $= \frac{\hbar^2}{2}[\frac{3}{4}-2-\frac{3}{4}] = -\hbar^2$. Splitting $= \frac{3\hbar^2}{2}\cdot\frac{e^2}{8\pi\epsilon_0 m_e^2c^2}\cdot\frac{1}{24a_0^3} \approx 4.5\times10^{-5}$ eV.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Silver atoms ($S=\frac{1}{2}$) pass through a Stern-Gerlach apparatus with $\partial B_z/\partial z = 15$ T/m over a length $l=0.1$ m. If $v = 500$ m/s, find the angular deflection of the two beams.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Force: $F = \mu_z(\partial B/\partial z) = g_s m_s\mu_B(\partial B/\partial z) = \pm\mu_B\times15$ N. Time in field: $t=l/v=2\times10^{-4}$ s. Transverse momentum: $\Delta p = Ft = \pm\mu_B\times15\times2\times10^{-4}$. Deflection angle $\tan\theta = \Delta p/p_0$ where $p_0 = m_\text{Ag}v$.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Spin: intrinsic angular momentum, s = 1/2 for electron</li>
+                                        <li>Spin operators: Sx, Sy, Sz with Sz|ms> = +/- hbar/2 |ms></li>
+                                        <li>Stern-Gerlach: separates particles based on spin component along field direction</li>
+                                        <li>Pauli matrices: sigma_x, sigma_y, sigma_z with Si = hbar sigma_i / 2</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Stern-Gerlach experiment description</li>
+                                        <li>TRB 2020: Spin operators and Pauli matrices</li>
+                                        <li>TRB 2018: Spin-1/2 measurement probabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Two outcomes</h4>
+                                    <p>Stern-Gerlach on spin-1/2 particle: always exactly two spots (spin up, spin down)</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Pauli matrices</h4>
+                                    <p>sigma_x = [[0,1],[1,0]], sigma_y = [[0,-i],[i,0]], sigma_z = [[1,0],[0,-1]]</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$S_z|m_s\rangle = \pm\frac{\hbar}{2}|m_s\rangle$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \sigma_y = \begin{pmatrix}0&-i\\i&0\end{pmatrix}, \sigma_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="hydrogen-atom.html" class="related-topic-card">
+                                <span class="related-icon">⚛️</span>
+                                <span class="related-title">Hydrogen Atom</span>
+                            </a>
+                            <a href="perturbation-theory.html" class="related-topic-card">
+                                <span class="related-icon">δ</span>
+                                <span class="related-title">Perturbation Theory</span>
+                            </a>
+                            <a href="relativistic-qm.html" class="related-topic-card">
+                                <span class="related-icon">🚀</span>
+                                <span class="related-title">Relativistic QM</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

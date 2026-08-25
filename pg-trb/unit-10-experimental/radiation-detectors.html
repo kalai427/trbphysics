@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Gas-filled detectors (ionisation chamber, proportional counter, Geiger-Müller counter), scintillation detectors, semiconductor detectors, and cloud/bubble chambers — working principles, characteristics, and applications in nuclear and particle physics.">
+    <meta name="keywords" content="Radiation Detectors, GM Counter, Scintillation Detector, HPGe, Proportional Counter, TRB Physics, PG TRB Physics notes">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Radiation Detectors - Unit X: Experimental Physics | TRB Physics Complete Guide">
+    <meta property="og:description" content="Master Radiation Detectors with gas-filled detectors, scintillation detectors, semiconductor detectors, and track detectors for nuclear and particle physics.">
+    <meta property="og:type" content="article">
+
+    <title>Radiation Detectors - Unit X: Experimental Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-10-experimental/radiation-detectors.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit X: Experimental Physics</a></li>
+                <li class="current" aria-current="page">Radiation Detectors</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-radiation-detectors.svg" alt="Radiation Detectors — Unit X: Experimental Physics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit X: Experimental Physics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Radiation Detectors</h1>
+                        <p class="topic-intro">
+                            Gas-filled detectors (ionisation chamber, proportional counter, Geiger-Müller counter), scintillation detectors, semiconductor detectors, and cloud/bubble chambers — working principles, characteristics, and applications in nuclear and particle physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag tag-important">TRB Core Topic</span>
+                            <span class="tag tag-weightage">High Weightage</span>
+                            <span class="tag tag-numerical">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Gas-Filled Detectors</a></li>
+                            <li><a href="#key-concepts">2. Scintillation &amp; Semiconductor Detectors</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#scintillation">2.1 Scintillation Detector</a></li>
+                                    <li><a href="#semiconductor">2.2 Semiconductor Detectors</a></li>
+                                    <li><a href="#track">2.3 Track Detectors</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Key Formulas &amp; Parameters</a></li>
+                            <li><a href="#derivations">4. GM Counter — Dead Time &amp; Efficiency</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Gas-Filled Detectors
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Radiation detectors</strong> convert the energy deposited by ionising radiation into an electrical signal. Gas-filled detectors exploit the ionisation produced by radiation passing through a gas: a central anode wire and cylindrical cathode create a radial electric field, and ion pairs produced by radiation drift to the electrodes, generating a current pulse.
+                                </p>
+                            </div>
+
+                            <h3 class="concept-title">1.1 Operating Regions (vs. Applied Voltage)</h3>
+                            <p>A characteristic plot of collected charge vs. applied voltage reveals five regions:</p>
+                            <p><strong>Region I — Recombination:</strong> Voltage too low; ions recombine before reaching electrodes. No useful signal.</p>
+                            <p><strong>Region II — Ionisation Chamber:</strong> All primary ion pairs are collected (no gas multiplication). Collected charge $Q = eN_0$ where $N_0$ is the number of primary ion pairs. The output is proportional to the energy deposited. Very stable, used for dosimetry and alpha counting. No amplification: gas multiplication factor $M = 1$.</p>
+                            <p><strong>Region III — Proportional Counter:</strong> Higher voltage accelerates primary electrons; they gain enough energy to create secondary ionisation (Townsend avalanche). Gas multiplication $M = 10^3$–$10^6$. The total charge $Q = MeN_0$ remains proportional to the initial ionisation (hence proportional to deposited energy). Used for energy spectroscopy of X-rays and neutrons.</p>
+                            <p><strong>Region IV — Geiger-Müller Region:</strong> Avalanche propagates along the entire anode wire — the discharge becomes independent of the initial ionisation. All pulses have the same amplitude regardless of the type or energy of radiation. Good for counting, not energy measurement. $M \sim 10^8$–$10^{10}$.</p>
+                            <p><strong>Region V — Continuous Discharge:</strong> Voltage too high; continuous breakdown — damages the detector.</p>
+
+                            <h3 class="concept-title">1.2 Ionisation Chamber</h3>
+                            <p>Works in Region II. The current $I = eN_0 R$ where $R$ is the source activity (decays/s). Used as: (1) <strong>current mode</strong> — integrates charge over time for dosimetry; (2) <strong>pulse mode</strong> — counts individual events. Example: pocket dosimeters worn by radiation workers measure total exposure by charge accumulation. The Frisch grid ionisation chamber can measure the energy of alpha particles to $\sim0.1\%$ precision.</p>
+
+                            <h3 class="concept-title">1.3 Proportional Counter</h3>
+                            <p>Filled with noble gas (Ar, He, Ne) + quenching gas ($\sim10\%$ CO₂ or CH₄) to absorb UV photons from the avalanche (preventing spurious pulses). Energy resolution: $\sim10\%$ FWHM for X-rays at 6 keV. Used for: low-energy X-ray detection, neutron detection (using $^3$He or BF₃ filling — thermal neutron capture gives charged products that are easily detected), and alpha/beta discrimination.</p>
+
+                            <h3 class="concept-title">1.4 Geiger-Müller (GM) Counter</h3>
+                            <p>The Geiger discharge: a single primary electron → avalanche → UV photons → photoelectrons → avalanche spreads entire anode. Quenching is essential (halogen or organic vapour quench gas). Each particle gives one standard pulse ($\sim 1$–$10$ V amplitude). Dead time $\tau \sim 100$–$300$ μs — during this time no new pulse can be registered. Plateau region: range of HV over which count rate is nearly constant ($\sim 200$ V wide, slope $< 0.1\%$/V). GM counters detect alpha, beta, and gamma radiation but cannot distinguish between them or measure energy.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Scintillation &amp; Semiconductor Detectors
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="scintillation">
+                                <h3 class="concept-title">2.1 Scintillation Detector</h3>
+                                <p><strong>Working principle:</strong> Radiation deposits energy in a scintillator (inorganic crystal or organic plastic), exciting electrons which emit UV/visible photons on de-excitation. These photons are detected by a photomultiplier tube (PMT). The number of photons is proportional to the deposited energy → good energy spectroscopy.</p>
+                                <p><strong>NaI(Tl) crystal (sodium iodide, thallium-doped):</strong> Most common inorganic scintillator. Density 3.67 g/cm³, high atomic number (I, Z=53) → efficient gamma detection. Decay time: $\sim 250$ ns. Light yield: $\sim 38$ photons/keV. Energy resolution: $\sim 6$–$8\%$ FWHM at 662 keV ($^{137}$Cs). Used for gamma-ray spectroscopy, medical imaging (SPECT).</p>
+                                <p><strong>Organic scintillators:</strong> Anthracene, stilbene, plastic scintillators. Fast ($\sim 2$–$10$ ns decay time), good for timing. Lower Z → mainly beta/fast neutron detection. Pulse-shape discrimination (PSD) can distinguish neutrons from gamma rays.</p>
+                                <p><strong>Photomultiplier tube (PMT):</strong> Photons hit photocathode → photoelectrons via photoelectric effect → accelerated to dynodes → secondary emission cascade (gain $10^5$–$10^7$). Output current pulse is amplified and shaped for analysis by a multi-channel analyser (MCA).</p>
+                            </div>
+
+                            <div class="concept-block" id="semiconductor">
+                                <h3 class="concept-title">2.2 Semiconductor Detectors</h3>
+                                <p><strong>Working principle:</strong> Radiation creates electron-hole pairs in a reverse-biased p-n junction (or p-i-n diode). Energy to create one e-h pair: $\varepsilon \approx 3.6$ eV (Si), $2.96$ eV (Ge) — much less than in gas ($\sim 30$ eV/pair) or scintillator ($\sim 300$ eV per photoelectron). Result: many more charge carriers → superior energy resolution.</p>
+                                <p><strong>Si surface barrier detector:</strong> Used for charged particle (alpha, beta) spectroscopy. Thin depletion layer ($\sim 100$–$500$ μm). Energy resolution: $\sim 15$–$25$ keV FWHM. Operated at room temperature.</p>
+                                <p><strong>High-Purity Germanium (HPGe) detector:</strong> Best energy resolution for gamma-ray spectroscopy: $\sim 1.8$–$2.5$ keV FWHM at 1.33 MeV ($^{60}$Co) — 30× better than NaI(Tl). Must be cooled to liquid nitrogen temperature (77 K) to reduce thermal noise (since Ge has small bandgap $E_g = 0.67$ eV). Used in nuclear safeguards, environmental monitoring, neutron activation analysis.</p>
+                                <p><strong>CdTe / CdZnTe (CZT) detectors:</strong> Room-temperature operation (wide bandgap $\sim 1.6$ eV). Medium resolution between NaI(Tl) and HPGe. Used in medical imaging (PET, SPECT), security screening.</p>
+                            </div>
+
+                            <div class="concept-block" id="track">
+                                <h3 class="concept-title">2.3 Track Detectors</h3>
+                                <p><strong>Cloud chamber (Wilson):</strong> Supersaturated vapour (alcohol in cold air) condenses on ions left by passing radiation → visible tracks. Alpha particles: thick, straight tracks. Beta particles: thin, curving tracks. Historic importance: first positron detection (Anderson, 1932), kaon discovery.</p>
+                                <p><strong>Bubble chamber (Glaser):</strong> Superheated liquid hydrogen (or freon). Radiation forms bubbles along its track. Higher density → more interactions per unit length. Used at CERN/Fermilab to discover many particles: strange particles, resonances. Nobel Prize to Glaser 1960.</p>
+                                <p><strong>Nuclear emulsion:</strong> Silver halide grains in gelatin. Radiation leaves latent image tracks developed photographically. Used in cosmic ray physics and early neutrino studies.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Key Formulas &amp; Parameters
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>#</th><th>Quantity</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>GM dead time correction</td><td class="formula-cell">$N_{true} = N_{obs}/(1-N_{obs}\tau)$</td><td>$\tau$ = dead time</td></tr>
+                                        <tr><td>2</td><td>Two-source method (dead time)</td><td class="formula-cell">$\tau = (N_1+N_2-N_{12}-N_b)/2N_1N_2$</td><td>$N_b$ = background rate</td></tr>
+                                        <tr><td>3</td><td>Energy resolution</td><td class="formula-cell">$R = \Delta E/E_0 = \text{FWHM}/E_0$</td><td>Lower is better</td></tr>
+                                        <tr><td>4</td><td>FWHM vs. $\sigma$</td><td class="formula-cell">$\text{FWHM} = 2\sqrt{2\ln2}\,\sigma \approx 2.355\,\sigma$</td><td>For Gaussian peak</td></tr>
+                                        <tr><td>5</td><td>Statistical limit of resolution</td><td class="formula-cell">$R = 2.355/\sqrt{N}$</td><td>$N$ = number of e-h pairs (or photons)</td></tr>
+                                        <tr><td>6</td><td>Gas multiplication factor</td><td class="formula-cell">$M = Q_{total}/Q_{primary}$</td><td>$M=1$ (ion chamber), $10^6$ (GM)</td></tr>
+                                        <tr><td>7</td><td>Efficiency (intrinsic)</td><td class="formula-cell">$\varepsilon = \text{pulses recorded}/\text{particles incident}$</td><td>Different from geometric efficiency</td></tr>
+                                        <tr><td>8</td><td>Fano factor</td><td class="formula-cell">$\sigma^2 = F\cdot\bar{N}$</td><td>$F<1$ for semiconductors (better res.)</td></tr>
+                                        <tr><td>9</td><td>Photopeak energy (Compton edge)</td><td class="formula-cell">$E_C = E_\gamma\frac{2E_\gamma/m_ec^2}{1+2E_\gamma/m_ec^2}$</td><td>Max recoil electron energy</td></tr>
+                                        <tr><td>10</td><td>Backscatter peak</td><td class="formula-cell">$E_{bs} = E_\gamma - E_C$</td><td>$=m_ec^2/2$ for $E_\gamma\gg m_ec^2$</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Remember:</strong> The dead-time correction $N_{true}=N_{obs}/(1-N_{obs}\tau)$ becomes critical when $N_{obs}\tau$ is not negligible — e.g. for $N_{obs}\gtrsim1000$ cps with $\tau=100\,\mu$s.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            GM Counter — Dead Time &amp; Efficiency
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Dead Time Correction Formula</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Model:</strong> After each detected pulse, the GM tube is "dead" for time $\tau$ (cannot register another particle).</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>If the true count rate is $N_{true}$ (particles/s), the fraction of time the detector is alive is $(1 - N_{true}\cdot\tau)$. The observed count rate:</p>
+                                        <div class="equation">$$N_{obs} = N_{true}\cdot(1 - N_{true}\tau)$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Solving for $N_{true}$ gives the boxed correction formula:</p>
+                                        <div class="equation">$$\boxed{N_{true} = \frac{N_{obs}}{1 - N_{obs}\tau}}$$</div>
+                                        <p>This correction is important when $N_{obs}\tau$ is not negligible (i.e., when $N_{obs} \gtrsim 1000$ cps for $\tau = 100\,\mu$s).</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p><strong>Two-Source Method for Dead Time:</strong> Measure count rates individually and together. Let $N_1$, $N_2$ = count rates with source 1 and 2 alone; $N_{12}$ = both together; $N_b$ = background. Without dead time: $N_1 + N_2 = N_{12} + N_b$ (additivity). With dead time: $N_{true,12} = N_{true,1} + N_{true,2}$. Expanding and solving to first order in $\tau$:</p>
+                                        <div class="equation">$$\tau \approx \frac{N_1 + N_2 - N_{12} - N_b}{2(N_1 N_2 - N_{12}N_b)}$$</div>
+                                        <p>For negligible background ($N_b \approx 0$): $\tau \approx (N_1 + N_2 - N_{12})/(2N_1 N_2)$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p><strong>Efficiency:</strong> The <em>intrinsic efficiency</em> $\varepsilon_i$ = pulses counted / particles that enter the detector window. The <em>geometric efficiency</em> $\varepsilon_g$ = fraction of particles that enter the detector $= \Omega/4\pi$ where $\Omega$ is the solid angle. Total efficiency $= \varepsilon_i \times \varepsilon_g$. GM counters have nearly 100% intrinsic efficiency for charged particles, but $\sim1\%$ intrinsic efficiency for gamma rays (due to their high penetrability — most pass through the gas without interaction).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A GM counter has a dead time of 200 μs. It records 800 counts/s. Find the true count rate.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>$\tau = 200\times10^{-6}$ s; $N_{obs} = 800$ c/s</p>
+                                    <p>$N_{obs}\tau = 800\times200\times10^{-6} = 0.16$</p>
+                                    <div class="equation">$$N_{true} = \frac{800}{1-0.16} = \frac{800}{0.84} = 952 \text{ c/s}$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> The dead time correction increases the rate by $\sim19\%$ — significant at this count rate.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>An NaI(Tl) detector has energy resolution 7% FWHM at 662 keV. How many photoelectrons are produced in the PMT per detected photon? (Assume only statistical contribution to resolution.)</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Resolution $R = \text{FWHM}/E_0 = 0.07$ (7%)</p>
+                                    <p>Statistical resolution: $R = 2.355/\sqrt{N}$ where $N$ = number of photoelectrons</p>
+                                    <div class="equation">$$N = \left(\frac{2.355}{R}\right)^2 = \left(\frac{2.355}{0.07}\right)^2 = (33.6)^2 \approx 1130 \text{ photoelectrons}$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\approx 1130$ photoelectrons. Check: NaI(Tl) light yield $\approx 38$ ph/keV at 662 keV → $38\times662 = 25{,}156$ photons. PMT quantum efficiency $\approx 25\%$ → $\approx 6300$ photoelectrons. The actual PMT provides more photoelectrons than this estimate; the 7% resolution includes non-statistical contributions (crystal non-uniformity, PMT gain variations).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A GM counter records: with source A alone: $N_1 = 1200$ c/s; source B alone: $N_2 = 1000$ c/s; both together: $N_{12} = 2000$ c/s; background: $N_b = 50$ c/s. Find the dead time $\tau$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p>Using the two-source formula: $\tau \approx (N_1 + N_2 - N_{12} - N_b)/(2N_1 N_2)$</p>
+                                    <div class="equation">$$\tau = \frac{1200 + 1000 - 2000 - 50}{2\times1200\times1000} = \frac{150}{2{,}400{,}000} = 6.25\times10^{-5} \text{ s} = 62.5\,\mu\text{s}$$</div>
+                                    <p class="example-answer"><strong>Answer:</strong> Dead time $\tau \approx 62.5\,\mu$s. (Typical for a halogen-quenched GM tube, shorter than organic-quenched tubes.)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🏥</div>
+                                    <h4>Medical Imaging</h4>
+                                    <p>NaI(Tl) gamma cameras (SPECT): detect 140 keV gamma rays from $^{99m}$Tc injected as a radiopharmaceutical. A collimator defines directionality. HPGe detectors are used for in-vivo body counting to measure radioactivity in organs. PET scanners use BGO or LSO crystals to detect 511 keV annihilation photons in coincidence from $^{18}$F-FDG.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🛡️</div>
+                                    <h4>Nuclear Safeguards &amp; Security</h4>
+                                    <p>HPGe detectors identify fissile materials (U-235, Pu-239) by their characteristic gamma signatures in spent fuel and waste. Portable NaI(Tl) survey meters are used at border crossings and ports to screen cargo. Neutron detectors ($^3$He tubes) detect neutrons — a sign of fissile material.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚛️</div>
+                                    <h4>Particle Physics Experiments</h4>
+                                    <p>Modern particle detectors (at LHC) use silicon strip detectors for tracking (microstrip pitch $\sim50\,\mu$m), BGO/PbWO₄ calorimeters for energy measurement, and time-of-flight (TOF) scintillators for particle identification. The CMS detector at CERN used lead tungstate (PbWO₄) crystals — 80,000 of them — to measure electron and photon energies in the Higgs discovery.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🌍</div>
+                                    <h4>Environmental Monitoring</h4>
+                                    <p>GM counters measure dose rates in nuclear power plants, laboratories, and accident response. Spectrometric systems (HPGe) identify specific radionuclides ($^{137}$Cs, $^{131}$I) in environmental samples — food, water, soil — following nuclear accidents (Chernobyl, Fukushima monitoring networks).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Ion Chamber (M=1):</strong> All primary pairs collected; used for dosimetry and alpha spectroscopy. No amplification.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Proportional Counter ($M=10^3$–$10^6$):</strong> Output $\propto$ energy; gas multiplication; used for X-ray and neutron spectroscopy with energy discrimination.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>GM Counter ($M=10^8$–$10^{10}$):</strong> All pulses same height; counting only; dead time $\tau\sim100\,\mu$s; needs dead-time correction at high rates.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>NaI(Tl) Scintillator:</strong> Resolution $\sim7\%$ at 662 keV; high density; used with PMT for gamma spectroscopy and medical imaging.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>HPGe Detector:</strong> Best resolution ($\sim2$ keV FWHM at 1.3 MeV); needs LN₂ cooling; gold standard for gamma-ray spectroscopy.</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span><strong>Track Detectors:</strong> Cloud chamber: supersaturated vapour; Bubble chamber: superheated liquid H₂; visual tracks of ionizing radiation.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>Detector ladder (voltage order):</strong> Recombination → <strong>Ion</strong> chamber → <strong>Proportional</strong> → <strong>Geiger</strong> → Continuous discharge. As voltage rises, gain rises: $1 \to 10^4 \to 10^9$. Remember "I-P-G": <em>Ion</em> current mode, <em>Proportional</em> energy spectroscopy, <em>Geiger</em> pure counting.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between a proportional counter and a GM counter?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In a <strong>proportional counter</strong>, the gas multiplication ($M\sim10^4$) is limited — the avalanche stays localised near where ionisation occurred. The output pulse height is proportional to the energy deposited, enabling energy spectroscopy. In a <strong>GM counter</strong>, the voltage is higher — the avalanche spreads along the entire anode wire, causing a discharge. All pulses are the same size regardless of the initial ionisation. GM counters count but cannot measure energy. The key practical difference: proportional counters can distinguish alpha from beta (larger vs. smaller pulse), while GM counters cannot.</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why must HPGe detectors be cooled to liquid nitrogen temperature?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Germanium has a small bandgap ($E_g = 0.67$ eV at 300 K). At room temperature, thermal energy ($kT \approx 0.026$ eV) is enough to excite electrons across the gap in large numbers, creating enormous leakage current that overwhelms the tiny signal current from radiation (which creates e-h pairs at only $\sim3$ eV/pair). Cooling to 77 K (LN₂) reduces thermal electron excitation by a factor of $\sim e^{(E_g/2)(1/kT_{77}-1/kT_{300})} \sim 10^{9}$, making the leakage current negligible. Silicon has a larger bandgap (1.12 eV) and Si detectors can operate at room temperature for charged particle detection (though for high-resolution gamma spectroscopy, Si(Li) also needs cooling).</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">TRB Trap — "Why is the GM counter not suitable for energy measurement?"</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>In the GM region, the avalanche propagates the <em>entire length of the anode</em> regardless of how much energy was deposited — even a single primary ion pair triggers a full discharge. The output pulse height ($\sim1$–$10$ V) is determined by the external circuit (capacitance, quench gas), <strong>not by the energy of the incident radiation</strong>. A 100 keV gamma and a 1 MeV gamma both give the same pulse. This is why GM counters are used only as radiation survey meters (count rate / dose rate) and NOT for gamma-ray spectroscopy. For spectroscopy: use proportional counter (low-energy X-rays), NaI(Tl) (medium resolution), or HPGe (high resolution).</p>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What features appear in a gamma-ray spectrum from an NaI(Tl) detector?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>A monoenergetic gamma source produces several features: (1) <strong>Full-energy (photo) peak</strong> — gamma totally absorbed via photoelectric effect; at energy $E_\gamma$. (2) <strong>Compton continuum</strong> — from Compton-scattered electrons; extends from 0 to the Compton edge $E_C = E_\gamma\cdot2\alpha/(1+2\alpha)$ where $\alpha=E_\gamma/m_ec^2$. (3) <strong>Backscatter peak</strong> — gammas Compton-scattered back from surrounding material; at $E_{bs}=E_\gamma-E_C \approx 200$–$250$ keV. (4) <strong>Escape peaks</strong> — if $E_\gamma > 1.022$ MeV, pair production occurs; single-escape peak at $E_\gamma - 511$ keV and double-escape at $E_\gamma - 1022$ keV when one or both 511 keV annihilation photons escape. (5) Characteristic X-ray peaks from the NaI crystal itself.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Radiation Detectors. Covers detector types, dead time correction, and energy resolution.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-10" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A GM counter has dead time $\tau = 300\,\mu$s and records $N_{obs} = 2000$ c/s. Find the true count rate and the percentage error if dead time is ignored.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$N_{obs}\tau = 2000\times300\times10^{-6}=0.6$. $N_{true}=2000/(1-0.6)=2000/0.4=5000$ c/s. Percentage error if ignored $= (5000-2000)/5000\times100=60\%$. This illustrates why dead-time correction is critical at high rates.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] Which detector has the best energy resolution for gamma-ray spectroscopy? (a) NaI(Tl) scintillation detector (b) Proportional counter (c) HPGe semiconductor detector (d) GM counter</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p><strong>(c) HPGe</strong>. Energy resolution $\sim 0.1\%$ FWHM at 1.33 MeV ($\approx 2$ keV) — approximately 30× better than NaI(Tl) ($\sim 7\%$ FWHM $\approx 46$ keV at 662 keV). This is because semiconductors require only $\sim 3$ eV per electron-hole pair vs. $\sim 300$ eV per photoelectron in a scintillator, giving far better statistics.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Calculate the Compton edge energy for a 1.33 MeV gamma ray from $^{60}$Co. ($m_ec^2 = 0.511$ MeV)</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\alpha = E_\gamma/m_ec^2 = 1.33/0.511 = 2.603$. $E_C = E_\gamma\cdot2\alpha/(1+2\alpha) = 1.33\times5.206/6.206 = 1.33\times0.8388 = 1.116$ MeV. Backscatter peak: $E_{bs}=1.33-1.116=0.214$ MeV $\approx 214$ keV.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A scintillation detector shows a photopeak at 1.17 MeV with FWHM = 82 keV. Find the energy resolution $R$ and estimate the number of photoelectrons.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$R = \text{FWHM}/E_0 = 82/1170 = 7.0\%$. Number of photoelectrons: $N = (2.355/R)^2 = (2.355/0.07)^2 = (33.6)^2 \approx 1130$. This is consistent with NaI(Tl) performance.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">[TRB Level] The plateau of a GM counter spans from 1000 V to 1200 V with the count rate changing from 1000 c/s to 1020 c/s. Find the slope of the plateau in %/100V.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Change in count rate: $(1020-1000)/1000\times100 = 2\%$ over $200$ V. Slope $= (2\%/200\,\text{V})\times100 = 1\%/100\,\text{V}$. A slope $< 2\%/100\,\text{V}$ indicates a good, flat plateau. Operating point is usually chosen at $\sim50$–$100$ V above the plateau start.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Geiger-Muller counter: ionization of gas</li>
+                                        <li>Scintillation counter: flash of light from scintillator</li>
+                                        <li>Semiconductor detectors: electron-hole pairs</li>
+                                        <li>Bubble chamber: tracks of ionizing particles in superheated liquid</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2021: Working of GM counter</li>
+                                        <li>TRB 2019: Comparison of radiation detectors</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>GM counter = gas ionization</h4>
+                                    <p>Radiation ionizes gas -> avalanche of electrons -> electrical pulse</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Dead time</h4>
+                                    <p>GM counter has dead time after each pulse - can't count very fast radiation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit X</h3>
+                        <div class="related-topics-grid">
+                            <a href="error-analysis.html" class="related-topic-card">
+                                <span class="related-icon">±</span>
+                                <span class="related-title">Error Analysis</span>
+                            </a>
+                            <a href="measurement-techniques.html" class="related-topic-card">
+                                <span class="related-icon">📏</span>
+                                <span class="related-title">Measurement Techniques</span>
+                            </a>
+                            <a href="../unit-8-nuclear-physics/radioactive-decay.html" class="related-topic-card">
+                                <span class="related-icon">☢</span>
+                                <span class="related-title">Radioactivity</span>
+                            </a>
+                            <a href="../unit-8-nuclear-physics/nuclear-reactions.html" class="related-topic-card">
+                                <span class="related-icon">⚛</span>
+                                <span class="related-title">Nuclear Reactions</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="error-analysis.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">±</span>
+                                    <span class="sidebar-topic-name">Error Analysis</span>
+                                </a>
+                                <a href="measurement-techniques.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📏</span>
+                                    <span class="sidebar-topic-name">Measurement Techniques</span>
+                                </a>
+                                <a href="hall-effect.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🧲</span>
+                                    <span class="sidebar-topic-name">Hall Effect</span>
+                                </a>
+                                <a href="e-m-experiment.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚡</span>
+                                    <span class="sidebar-topic-name">e/m Experiment</span>
+                                </a>
+                                <a href="radiation-detectors.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">☢️</span>
+                                    <span class="sidebar-topic-name">Radiation Detectors</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section">
+            <span>↑</span>
+        </button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section">
+            <span>↓</span>
+        </button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top">
+            <span>⬆</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

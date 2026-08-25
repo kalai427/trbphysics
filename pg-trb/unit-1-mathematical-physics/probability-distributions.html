@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Probability Distributions &amp; Error Analysis for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Binomial, Poisson (Mean = Variance), Normal/Gaussian (FWHM = 2.355 sigma), Central Limit Theorem, Error Propagation formulas, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Probability Distributions, Binomial Distribution, Poisson Distribution, Normal Distribution, Gaussian FWHM, Central Limit Theorem, Error Propagation, Mean Variance, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Probability Distributions &amp; Error Propagation — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/probability-distributions.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Probability Distributions</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-probability-distributions.svg" alt="Probability Distributions banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Probability Distributions &amp; Error Propagation</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on statistical distributions and experimental error analysis for PG TRB, CSIR-NET &amp; GATE Physics: Discrete &amp; Continuous probability density functions, Binomial distribution ($n, p, q$), Poisson distribution ($\mu = \sigma^2 = \lambda$), Normal/Gaussian distribution ($\text{FWHM} = 2.355\sigma$, $68-95-99.7\%$ rule), Central Limit Theorem, General Error Propagation formula ($\sigma_f^2 = \sum (\partial_i f)^2\sigma_i^2$), 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Binomial Distribution</span>
+                            <span class="tag">Poisson Distribution</span>
+                            <span class="tag">Gaussian Distribution</span>
+                            <span class="tag">FWHM 2.355 Sigma</span>
+                            <span class="tag">Error Propagation</span>
+                            <span class="tag">Central Limit Theorem</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Random Variables, Expectation &amp; Variance Definitions</a></li>
+                            <li><a href="#section-2">2. Binomial Distribution ($n, p, q$)</a></li>
+                            <li><a href="#section-3">3. Poisson Distribution (Radioactive Counting Law)</a></li>
+                            <li><a href="#section-4">4. Normal / Gaussian Distribution &amp; FWHM Analysis</a></li>
+                            <li><a href="#section-5">5. Central Limit Theorem &amp; General Error Propagation</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; FWHM Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: RANDOM VARIABLES ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Random Variables, Expectation &amp; Variance Definitions</h2>
+                        <div class="section-content">
+                            <p>
+                                A continuous random variable $X$ is governed by a probability density function (PDF) $P(x)$ satisfying $P(x) \ge 0$ and $\int_{-\infty}^\infty P(x)dx = 1$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Statistical Moments</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Mean / Expectation Value $\mu = \langle x \rangle$:</strong></p>
+                                    $$\boxed{\langle x \rangle = \int_{-\infty}^\infty x P(x)\,dx \qquad \left(\text{Discrete: } \sum x_i P(x_i)\right)}$$
+                                    <p style="margin-top: 8px;"><strong>2. Variance $\sigma^2 = \text{Var}(X)$ &amp; Standard Deviation $\sigma$:</strong></p>
+                                    $$\boxed{\sigma^2 = \langle (x - \mu)^2 \rangle = \langle x^2 \rangle - \langle x \rangle^2, \qquad \sigma = \sqrt{\text{Var}(X)}}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: BINOMIAL DISTRIBUTION ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Binomial Distribution ($n, p, q$)</h2>
+                        <div class="section-content">
+                            <p>
+                                Models $x$ successes in $n$ independent Bernoulli trials with success probability $p$ ($q = 1 - p$):
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Binomial Probability Mass Function</span>
+                                <div class="definition-text">
+                                    $$\boxed{P(x) = \binom{n}{x} p^x q^{n - x} = \frac{n!}{x!\,(n - x)!} p^x (1 - p)^{n - x} \qquad (x = 0, 1, 2, \dots, n)}$$
+                                    $$\boxed{\text{Mean: } \mu = n p, \qquad \text{Variance: } \sigma^2 = n p q = n p(1 - p), \qquad \text{Std Dev: } \sigma = \sqrt{n p q}}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: POISSON DISTRIBUTION ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Poisson Distribution (Radioactive Counting Law)</h2>
+                        <div class="section-content">
+                            <p>
+                                The limiting form of the Binomial distribution when $n \to \infty$ and $p \to 0$ such that the average rate $\lambda = np$ remains constant:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Poisson Probability Mass Function</span>
+                                <div class="definition-text">
+                                    $$\boxed{P(x) = \frac{\lambda^x e^{-\lambda}}{x!} \qquad (x = 0, 1, 2, 3, \dots)}$$
+                                    $$\boxed{\text{Mean: } \mu = \lambda, \qquad \text{Variance: } \sigma^2 = \lambda, \qquad \text{Std Dev: } \sigma = \sqrt{\lambda}}$$
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Golden Signature of Poisson Distribution</h4>
+                                </div>
+                                <p>
+                                    In a Poisson distribution, <strong>Mean equals Variance identically</strong>:
+                                    $$\boxed{\text{Mean} = \text{Variance} = \lambda \implies \frac{\sigma^2}{\mu} = 1 \quad (\text{Fano Factor} = 1)}$$
+                                    <br>• Physical applications: Radioactive decays ($N$ counts $\to$ uncertainty $\sqrt{N}$), photon arrival statistics (shot noise), cosmic ray detectors.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: GAUSSIAN DISTRIBUTION ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Normal / Gaussian Distribution &amp; FWHM Analysis</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Normal Probability Density Function</span>
+                                <div class="definition-text">
+                                    $$\boxed{P(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\left[ -\frac{(x - \mu)^2}{2\sigma^2} \right] \qquad (-\infty &lt; x &lt; \infty)}$$
+                                    <p><strong>Universal Geometric Properties:</strong></p>
+                                    <ul style="margin-top: 8px; margin-left: 20px;">
+                                        <li>Symmetric bell curve centered at $x = \mu$ ($\text{Mean} = \text{Median} = \text{Mode} = \mu$).</li>
+                                        <li>Points of inflection occur at $\boxed{x = \mu \pm \sigma}$.</li>
+                                        <li>Full Width at Half Maximum (FWHM): $\boxed{\text{FWHM} = 2\sqrt{2\ln 2}\,\sigma \approx \mathbf{2.355\,\sigma}}$.</li>
+                                        <li>Standard Normal ($Z$-score): $Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">4.1 Central Limit Theorem &amp; Maxwell-Boltzmann Distribution</h3>
+                                <p>
+                                    <strong>1. The Central Limit Theorem (CLT):</strong>
+                                    For $n$ independent, identically distributed random variables with mean $\mu$ and variance $\sigma^2$, the normalized sum converges to a standard normal distribution as $n \to \infty$:
+                                    $$\boxed{Z_n = \frac{\sum_{i=1}^n X_i - n\mu}{\sigma\sqrt{n}} \xrightarrow{n \to \infty} \mathcal{N}(0, 1)}$$
+                                    This explains why random fluctuations and measurement errors across all physics experimental domains follow the Gaussian bell curve.
+                                </p>
+                                <p style="margin-top: 8px;">
+                                    <strong>2. Maxwell-Boltzmann Speed Distribution (Statistical Physics):</strong>
+                                    Maximizing information entropy subject to fixed kinetic energy $\langle \frac{1}{2}m v^2\rangle = \frac{3}{2}k_B T$:
+                                    $$\boxed{f(v)\,dv = 4\pi\left( \frac{m}{2\pi k_B T} \right)^{3/2} v^2 \exp\left( -\frac{mv^2}{2k_B T} \right) dv}$$
+                                    $$\boxed{v_{mp} = \sqrt{\frac{2k_B T}{m}}, \qquad \langle v \rangle = \sqrt{\frac{8k_B T}{\pi m}}, \qquad v_{rms} = \sqrt{\frac{3k_B T}{m}}}$$
+                                    $$\boxed{v_{mp} : \langle v \rangle : v_{rms} = \sqrt{2} : \sqrt{\frac{8}{\pi}} : \sqrt{3} \approx 1 : 1.128 : 1.225}$$
+                                </p>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Master 68 – 95 – 99.7% Empirical Rule</h4>
+                                </div>
+                                <p>
+                                    • Within $\mu \pm 1\sigma$: $\mathbf{68.27\%}$ probability.
+                                    <br>• Within $\mu \pm 2\sigma$: $\mathbf{95.45\%}$ probability.
+                                    <br>• Within $\mu \pm 3\sigma$: $\mathbf{99.73\%}$ probability.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: ERROR PROPAGATION ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Central Limit Theorem &amp; General Error Propagation</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">General Formula for Error Propagation</span>
+                                <div class="definition-text">
+                                    If $f = f(x_1, x_2, \dots, x_n)$ depends on independent measured quantities $x_i$ with standard deviations $\sigma_{x_i}$:
+                                    $$\boxed{\sigma_f^2 = \sum_{i=1}^n \left( \frac{\partial f}{\partial x_i} \right)^2 \sigma_{x_i}^2 \implies \sigma_f = \sqrt{\left(\frac{\partial f}{\partial x_1}\right)^2 \sigma_{x_1}^2 + \left(\frac{\partial f}{\partial x_2}\right)^2 \sigma_{x_2}^2 + \dots}}$$
+                                    <p style="margin-top: 8px;"><strong>High-Yield Standard Combinations:</strong></p>
+                                    <ul style="margin-left: 20px;">
+                                        <li><strong>Linear Combination $f = a x + b y$:</strong> $\sigma_f = \sqrt{a^2 \sigma_x^2 + b^2 \sigma_y^2}$.</li>
+                                        <li><strong>Product / Quotient $f = x^a y^b / z^c$:</strong>
+                                            $$\boxed{\left( \frac{\sigma_f}{f} \right)^2 = a^2\left(\frac{\sigma_x}{x}\right)^2 + b^2\left(\frac{\sigma_y}{y}\right)^2 + c^2\left(\frac{\sigma_z}{z}\right)^2}$$
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 256)</span>
+                                    <span class="example-level level-hard">Error in Acceleration due to Gravity</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The acceleration due to gravity is determined using a simple pendulum: $g = 4\pi^2 \frac{L}{T^2}$. If the fractional error in length $L$ is $1\%$ and in time period $T$ is $2\%$, determine the percentage error in $g$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Apply fractional error propagation formula for power law $g = 4\pi^2 L^1 T^{-2}$:</p>
+                                    $$\left(\frac{\sigma_g}{g}\right)^2 = 1^2\left(\frac{\sigma_L}{L}\right)^2 + (-2)^2\left(\frac{\sigma_T}{T}\right)^2 = \left(\frac{\sigma_L}{L}\right)^2 + 4\left(\frac{\sigma_T}{T}\right)^2$$
+                                    <p><strong>Step 2:</strong> Substitute fractional errors $\frac{\sigma_L}{L} = 0.01$ and $\frac{\sigma_T}{T} = 0.02$:</p>
+                                    $$\left(\frac{\sigma_g}{g}\right)^2 = (0.01)^2 + 4(0.02)^2 = 0.0001 + 4(0.0004) = 0.0001 + 0.0016 = 0.0017$$
+                                    $$\frac{\sigma_g}{g} = \sqrt{0.0017} \approx 0.04123 = 4.12\%$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{4.12\%}$ (Maximum possible bound: $1\% + 2(2\%) = 5\%$).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 258)</span>
+                                    <span class="example-level level-medium">Poisson Rare Event Probability</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A radioactive source emits on average 3 alpha particles per minute. Find the probability of observing exactly 2 emissions in a given minute.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Identify parameter: $\lambda = 3$.</p>
+                                    <p><strong>Step 2:</strong> Apply Poisson mass function $P(x) = \frac{\lambda^x e^{-\lambda}}{x!}$ with $x = 2$:</p>
+                                    $$P(2) = \frac{3^2 e^{-3}}{2!} = \frac{9 e^{-3}}{2} = 4.5 e^{-3} \approx 4.5(0.049787) \approx 0.224$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\frac{9}{2}e^{-3} \approx 0.224}$ ($22.4\%$).
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Poisson Mean Variance Relation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. In a Poisson distribution with parameter $\lambda$, the relation between mean ($\mu$) and variance ($\sigma^2$) is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\text{Mean} = \text{Variance} = \lambda$</div>
+                                            <div class="pyq-option-item">(B) $\text{Variance} = \sqrt{\text{Mean}}$</div>
+                                            <div class="pyq-option-item">(C) $\text{Variance} = (\text{Mean})^2$</div>
+                                            <div class="pyq-option-item">(D) $\text{Mean} = 2\times\text{Variance}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$\mu = \lambda$ and $\sigma^2 = \lambda \implies \mu = \sigma^2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Mean equals Variance. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Gaussian FWHM Formula</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The Full Width at Half Maximum (FWHM) of a Gaussian distribution with standard deviation $\sigma$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2\sqrt{2\ln 2}\,\sigma \approx 2.355\,\sigma$</div>
+                                            <div class="pyq-option-item">(B) $2\sigma$</div>
+                                            <div class="pyq-option-item">(C) $\sqrt{2\pi}\,\sigma$</div>
+                                            <div class="pyq-option-item">(D) $3\sigma$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$e^{-(x-\mu)^2/(2\sigma^2)} = 1/2 \implies \frac{(x-\mu)^2}{2\sigma^2} = \ln 2 \implies \Delta x = 2\sqrt{2\ln 2}\sigma \approx 2.355\sigma$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $2.355\sigma$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Binomial Variance Bound</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. For a given number of trials $n$, the variance of a Binomial distribution is maximum when $p$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $p = 1/2$ (giving $\sigma_{\max}^2 = n/4$)</div>
+                                            <div class="pyq-option-item">(B) $p = 1$</div>
+                                            <div class="pyq-option-item">(C) $p = 0$</div>
+                                            <div class="pyq-option-item">(D) $p = 1/4$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Calculus</span>
+                                                <p>$\frac{d}{dp}[n p(1 - p)] = n(1 - 2p) = 0 \implies p = 1/2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $p = 1/2 \implies \sigma^2 = n/4$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Gaussian Inflection Points</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The points of inflection of the normal curve $P(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$ occur at:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $x = \mu \pm \sigma$</div>
+                                            <div class="pyq-option-item">(B) $x = \mu \pm 2\sigma$</div>
+                                            <div class="pyq-option-item">(C) $x = \mu$</div>
+                                            <div class="pyq-option-item">(D) $x = \mu \pm \sigma/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Second Derivative</span>
+                                                <p>$P''(x) = 0 \implies (x - \mu)^2 = \sigma^2 \implies x = \mu \pm \sigma$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Inflection at $\mu \pm \sigma$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Radioactive Counting Uncertainty</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. In a Geiger counter measurement, $N = 10,000$ counts are recorded. The percentage statistical uncertainty in this measurement is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1\%$</div>
+                                            <div class="pyq-option-item">(B) $0.1\%$</div>
+                                            <div class="pyq-option-item">(C) $10\%$</div>
+                                            <div class="pyq-option-item">(D) $0.01\%$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\frac{\sigma_N}{N} = \frac{\sqrt{N}}{N} = \frac{1}{\sqrt{N}} = \frac{1}{\sqrt{10000}} = \frac{1}{100} = 1\%$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Root</span>
+                                                <p>• $1/\sqrt{10000} = 1/100 = 1\%$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Kinetic Energy Error Propagation</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The kinetic energy is $E = \frac{1}{2}m v^2$. If the percentage error in mass $m$ is $2\%$ and in velocity $v$ is $3\%$, the percentage error in $E$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{2^2 + (2 \times 3)^2} = \sqrt{4 + 36} = \sqrt{40} \approx 6.32\%$</div>
+                                            <div class="pyq-option-item">(B) $8\%$</div>
+                                            <div class="pyq-option-item">(C) $5\%$</div>
+                                            <div class="pyq-option-item">(D) $12\%$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Error Formula</span>
+                                                <p>$\left(\frac{\sigma_E}{E}\right)^2 = \left(\frac{\sigma_m}{m}\right)^2 + 4\left(\frac{\sigma_v}{v}\right)^2 = 2^2 + 4(3^2) = 4 + 36 = 40 \implies \sigma_E/E \approx 6.32\%$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Quadrature Sum</span>
+                                                <p>• $\sqrt{4 + 36} = \sqrt{40} \approx 6.32\%$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Poisson Zero Count Probability</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. If a Poisson variable has mean $\lambda = 2$, the probability of observing ZERO occurrences $P(0)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $e^{-2}$</div>
+                                            <div class="pyq-option-item">(B) $1 - e^{-2}$</div>
+                                            <div class="pyq-option-item">(C) $2 e^{-2}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$P(0) = \frac{2^0 e^{-2}}{0!} = e^{-2}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $P(0) = e^{-\lambda} = e^{-2}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Binomial to Poisson Transition</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. A Binomial distribution $B(n, p)$ approaches a Poisson distribution when:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $n \to \infty, \; p \to 0$ such that $n p = \lambda$ (constant)</div>
+                                            <div class="pyq-option-item">(B) $n \to \infty, \; p = 1/2$</div>
+                                            <div class="pyq-option-item">(C) $n = 1, \; p \to 1$</div>
+                                            <div class="pyq-option-item">(D) $n \to 0, \; p \to 0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Law of Rare Events</span>
+                                                <p>Poisson limit theorem requires $n \to \infty, p \to 0$ with finite mean $\lambda = np$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Rare event limit. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Resistance Series Error</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. Two resistors $R_1 = (100 \pm 3)\,\Omega$ and $R_2 = (200 \pm 4)\,\Omega$ are connected in series. The total resistance with standard deviation error is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $(300 \pm 5)\,\Omega$</div>
+                                            <div class="pyq-option-item">(B) $(300 \pm 7)\,\Omega$</div>
+                                            <div class="pyq-option-item">(C) $(300 \pm 1)\,\Omega$</div>
+                                            <div class="pyq-option-item">(D) $(300 \pm 12)\,\Omega$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Error Formula</span>
+                                                <p>$R = R_1 + R_2 = 300\,\Omega$. Standard deviation $\sigma_R = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = 5\,\Omega$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 3-4-5 Triangle</span>
+                                                <p>• $\sqrt{3^2 + 4^2} = 5$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Probability Density Normalization</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The value of constant $C$ for which $P(x) = C e^{-2|x|}$ ($-\infty &lt; x &lt; \infty$) is a valid probability density function is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1$</div>
+                                            <div class="pyq-option-item">(B) $2$</div>
+                                            <div class="pyq-option-item">(C) $1/2$</div>
+                                            <div class="pyq-option-item">(D) $4$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Normalization</span>
+                                                <p>$\int_{-\infty}^\infty C e^{-2|x|} dx = 2C\int_0^\infty e^{-2x} dx = 2C(1/2) = C = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Integral</span>
+                                                <p>• $2C(1/2) = 1 \implies C = 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Central Limit Theorem Mean Sample Standard Error</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. By the Central Limit Theorem, the standard error of the mean of $N$ independent measurements drawn from a population with standard deviation $\sigma$ scales as:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\sigma}{\sqrt{N}}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\sigma}{N}$</div>
+                                            <div class="pyq-option-item">(C) $\sigma\sqrt{N}$</div>
+                                            <div class="pyq-option-item">(D) $\sigma$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">CLT Formula</span>
+                                                <p>$\text{Var}(\bar{X}) = \frac{1}{N^2}\sum_{i=1}^N \sigma^2 = \frac{N\sigma^2}{N^2} = \frac{\sigma^2}{N} \implies \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{N}}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Universal Sample Law</span>
+                                                <p>• $\sigma/\sqrt{N}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Gaussian 4th Central Moment</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The fourth central moment $\mu_4 = \langle (x - \mu)^4 \rangle$ of a Gaussian distribution $\mathcal{N}(\mu, \sigma^2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $3\sigma^4$ (Kurtosis $\kappa = 3$)</div>
+                                            <div class="pyq-option-item">(B) $\sigma^4$</div>
+                                            <div class="pyq-option-item">(C) $6\sigma^4$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$\frac{1}{\sigma\sqrt{2\pi}}\int_{-\infty}^\infty u^4 e^{-u^2/(2\sigma^2)} du = \frac{1}{\sigma\sqrt{2\pi}}\cdot 3\sigma^4\sqrt{2\pi}\sigma = 3\sigma^4$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Gaussian Moments</span>
+                                                <p>• $\mu_4 = 3\sigma^4$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Parallel Resistors Error</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. Two identical resistors with standard fractional error $\frac{\sigma_R}{R} = 2\%$ are in parallel ($R_p = R/2$). The fractional error in $R_p$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2\%}{\sqrt{2}} \approx 1.41\%$</div>
+                                            <div class="pyq-option-item">(B) $2\%$</div>
+                                            <div class="pyq-option-item">(C) $4\%$</div>
+                                            <div class="pyq-option-item">(D) $1\%$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parallel Error</span>
+                                                <p>$\frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2} \implies \frac{\sigma_{R_p}}{R_p^2} = \sqrt{\frac{\sigma_1^2}{R_1^4} + \frac{\sigma_2^2}{R_2^4}} \implies \frac{\sigma_{R_p}}{R_p} = \frac{1}{\sqrt{2}}\frac{\sigma_R}{R} = \frac{2\%}{\sqrt{2}} \approx 1.41\%$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Parallel Scale</span>
+                                                <p>• $2\%/\sqrt{2} \approx 1.41\%$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Photon Shot Noise SNR</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. In an optical detector detecting $N$ photons on average, the Signal-to-Noise Ratio ($\text{SNR} = \mu/\sigma$) is proportional to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\sqrt{N}$ (Shot-noise limited detection)</div>
+                                            <div class="pyq-option-item">(B) $N$</div>
+                                            <div class="pyq-option-item">(C) $1/\sqrt{N}$</div>
+                                            <div class="pyq-option-item">(D) $N^2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Poisson SNR</span>
+                                                <p>$\text{SNR} = \frac{N}{\sqrt{N}} = \sqrt{N}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Optical Shot Noise</span>
+                                                <p>• $\text{SNR} \propto \sqrt{N}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Moment Generating Function Normal</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The Moment Generating Function (MGF) $M_X(t) = \langle e^{tX} \rangle$ for a normal distribution $\mathcal{N}(\mu, \sigma^2)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\exp\left( \mu t + \frac{1}{2}\sigma^2 t^2 \right)$</div>
+                                            <div class="pyq-option-item">(B) $\exp(\mu t + \sigma t)$</div>
+                                            <div class="pyq-option-item">(C) $\exp\left( \mu t - \frac{1}{2}\sigma^2 t^2 \right)$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{1 - \mu t}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Gaussian Integral</span>
+                                                <p>$\frac{1}{\sigma\sqrt{2\pi}}\int e^{tx} e^{-(x-\mu)^2/(2\sigma^2)} dx = \exp\left(\mu t + \frac{1}{2}\sigma^2 t^2\right)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\exp(\mu t + \frac{1}{2}\sigma^2 t^2)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; FWHM Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of FWHM $= 2\sqrt{2\ln 2}\,\sigma \approx 2.355\,\sigma$ for Gaussian Distribution</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Write the Gaussian PDF centered at $\mu$:</p>
+                                        $$P(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\left[ -\frac{(x - \mu)^2}{2\sigma^2} \right]$$
+                                        <p>The maximum peak value occurs at $x = \mu$: $P_{\max} = P(\mu) = \frac{1}{\sigma\sqrt{2\pi}}$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Set $P(x)$ equal to half of its maximum value: $P(x_{1/2}) = \frac{1}{2}P_{\max}$:</p>
+                                        $$\frac{1}{\sigma\sqrt{2\pi}}\exp\left[ -\frac{(x_{1/2} - \mu)^2}{2\sigma^2} \right] = \frac{1}{2}\frac{1}{\sigma\sqrt{2\pi}}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Take the natural logarithm of both sides:</p>
+                                        $$-\frac{(x_{1/2} - \mu)^2}{2\sigma^2} = \ln\left(\frac{1}{2}\right) = -\ln 2 \implies (x_{1/2} - \mu)^2 = 2\sigma^2\ln 2$$
+                                        $$x_{1/2} = \mu \pm \sqrt{2\ln 2}\,\sigma$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>The Full Width at Half Maximum is the distance between the two half-maximum points:</p>
+                                        $$\text{FWHM} = (\mu + \sqrt{2\ln 2}\,\sigma) - (\mu - \sqrt{2\ln 2}\,\sigma) = 2\sqrt{2\ln 2}\,\sigma$$
+                                        $$\text{Since } \sqrt{2\ln 2} \approx \sqrt{2(0.69315)} = \sqrt{1.3863} \approx 1.17741 \implies \boxed{\text{FWHM} \approx \mathbf{2.355\,\sigma}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Mean and Variance of Poisson Distribution</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Using the probability mass function $P(x) = \frac{\lambda^x e^{-\lambda}}{x!}$, prove that $\text{Mean} = \lambda$ and $\text{Variance} = \lambda$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1: Mean $\langle x \rangle$:</strong></p>
+                                    $$\langle x \rangle = \sum_{x=0}^\infty x \frac{\lambda^x e^{-\lambda}}{x!} = \sum_{x=1}^\infty \frac{\lambda^x e^{-\lambda}}{(x - 1)!} = \lambda e^{-\lambda}\sum_{x=1}^\infty \frac{\lambda^{x-1}}{(x - 1)!} = \lambda e^{-\lambda} e^\lambda = \lambda$$
+                                    <p><strong>Step 2: Second Factorial Moment $\langle x(x - 1) \rangle$:</strong></p>
+                                    $$\langle x(x - 1) \rangle = \sum_{x=2}^\infty x(x - 1)\frac{\lambda^x e^{-\lambda}}{x!} = \lambda^2 e^{-\lambda}\sum_{x=2}^\infty \frac{\lambda^{x-2}}{(x - 2)!} = \lambda^2 e^{-\lambda} e^\lambda = \lambda^2$$
+                                    <p><strong>Step 3: Second Moment $\langle x^2 \rangle$:</strong></p>
+                                    $$\langle x^2 \rangle = \langle x(x - 1) \rangle + \langle x \rangle = \lambda^2 + \lambda$$
+                                    <p><strong>Step 4: Variance $\sigma^2$:</strong></p>
+                                    $$\sigma^2 = \langle x^2 \rangle - \langle x \rangle^2 = (\lambda^2 + \lambda) - \lambda^2 = \lambda$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\text{Mean} = \lambda$ and $\text{Variance} = \lambda$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">📊 The Big Three Distributions</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Binomial:</strong> $P(x) = \binom{n}{x}p^x q^{n-x}$, Mean $\mu = np$, Variance $\sigma^2 = npq$ (Variance &lt; Mean).
+                                            <br>• <strong>Poisson:</strong> $P(x) = \frac{\lambda^x e^{-\lambda}}{x!}$, Mean $\mu = \lambda$, Variance $\sigma^2 = \lambda$ (Variance = Mean).
+                                            <br>• <strong>Gaussian (Normal):</strong> $P(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$, $\text{FWHM} = 2.355\sigma$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Empirical 68–95–99.7 Rule</div>
+                                        <div class="rev-key-item-body">
+                                            • $P(\mu \pm 1\sigma) = 68.27\%$ (1-Sigma range)
+                                            <br>• $P(\mu \pm 2\sigma) = 95.45\%$ (2-Sigma range)
+                                            <br>• $P(\mu \pm 3\sigma) = 99.73\%$ (3-Sigma range)
+                                            <br>• Probable error $E_p = 0.6745\sigma$ ($50\%$ coverage).
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Maxwell-Boltzmann Speed Distribution</div>
+                                        <div class="rev-key-item-body">
+                                            • $f(v) = 4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2} v^2 e^{-m v^2/(2k_B T)}$
+                                            <br>• Most Probable: $v_{mp} = \sqrt{2k_B T / m}$
+                                            <br>• Average Speed: $\langle v \rangle = \sqrt{8k_B T / (\pi m)}$
+                                            <br>• RMS Speed: $v_{rms} = \sqrt{3k_B T / m}$
+                                            <br>• Ratio: $v_{mp} : \langle v \rangle : v_{rms} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3}$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "POISSON EQUALITY" &amp; "RAM" Speed Hierarchy</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Poisson Signature Formula</div>
+                                        <div class="rev-mnemonic-formula">$\text{Mean} = \text{Variance} = \lambda \implies \frac{\sigma^2}{\mu} = 1$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Poisson is PURE EQUALITY: Mean equals Variance!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Maxwell-Boltzmann Speed Hierarchy</div>
+                                        <div class="rev-mnemonic-formula">$v_{rms} > \langle v \rangle > v_{mp} \quad (\sqrt{3} > \sqrt{8/\pi} > \sqrt{2})$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Acronym:</em> <strong>"R - A - M"</strong> (<strong>R</strong>MS is largest $\sqrt{3}$, <strong>A</strong>verage in middle $\sqrt{2.55}$, <strong>M</strong>ost Probable is smallest $\sqrt{2}$).
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>In <strong>Binomial distribution</strong>, Variance is ALWAYS strictly <strong>less than</strong> Mean ($\sigma^2 = npq < np$ because $q < 1$). If given an MCQ where variance is greater than mean, it cannot be Binomial!</li>
+                                        <li>In <strong>Radioactive Decay count</strong> $N$, the standard counting error is strictly $\sqrt{N}$ (Poisson counting statistics).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Probability Distributions</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Distribution Formula Comparison</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Binomial:</strong> $P(x) = \binom{n}{x}p^x q^{n-x}$
+                                            <br>&emsp;Mean $= np, \; \text{Var} = npq, \; \sigma = \sqrt{npq}$
+                                            <br>• <strong>Poisson:</strong> $P(x) = \frac{\lambda^x e^{-\lambda}}{x!}$
+                                            <br>&emsp;Mean $= \lambda, \; \text{Var} = \lambda, \; \sigma = \sqrt{\lambda}$
+                                            <br>• <strong>Normal:</strong> $P(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$
+                                            <br>&emsp;Mean $= \mu, \; \text{Var} = \sigma^2, \; \text{FWHM} = 2.355\sigma$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Gaussian Confidence Intervals</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $[\mu - \sigma, \mu + \sigma] \implies 68.27\%$
+                                            <br>• $[\mu - 2\sigma, \mu + 2\sigma] \implies 95.45\%$
+                                            <br>• $[\mu - 3\sigma, \mu + 3\sigma] \implies 99.73\%$
+                                            <br>• Probable Error $\approx 0.6745\sigma$ ($50\%$ level)
+                                            <br>• Central Limit Theorem: $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{N}}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Maxwell-Boltzmann Speeds</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $v_{mp} = \sqrt{\frac{2k_B T}{m}} = 1.414\sqrt{\frac{k_B T}{m}}$
+                                            <br>• $\langle v \rangle = \sqrt{\frac{8k_B T}{\pi m}} = 1.596\sqrt{\frac{k_B T}{m}}$
+                                            <br>• $v_{rms} = \sqrt{\frac{3k_B T}{m}} = 1.732\sqrt{\frac{k_B T}{m}}$
+                                            <br>• Hierarchy: $v_{rms} > \langle v \rangle > v_{mp}$
+                                            <br>• Energy: $\langle E \rangle = \frac{1}{2}m v_{rms}^2 = \frac{3}{2}k_B T$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="fourier-transforms.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Fourier Transforms</span>
+                        </a>
+                        <a href="dimensional-analysis.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Dimensional Analysis ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Theories of Intelligence — Spearman, Thurstone, Guilford, Cattell, Gardner, Sternberg, Vygotsky. Full notes for PG TRB Paper II Unit VI Educational Psychology.">
+    <meta name="keywords" content="Theories of Intelligence, Multiple Intelligences, Triarchic Theory, Two Factor Theory, PG TRB Paper II, Unit VI">
+    <title>Theories of Intelligence — Unit VI | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-6-intelligence-personality/theories-of-intelligence.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .sub-heading{font-size:1.05rem;font-weight:700;color:#065f46;margin:1.4rem 0 0.5rem;border-left:4px solid #059669;padding-left:.7rem;}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        /* Theory cards */
+        .theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1rem 0;}
+        .theory-card{background:#fff;border-radius:14px;border:1.5px solid #6ee7b7;padding:1.1rem 1.2rem;border-left:5px solid;}
+        .theory-card.blue{border-left-color:#3b82f6;}
+        .theory-card.purple{border-left-color:#8b5cf6;}
+        .theory-card.amber{border-left-color:#f59e0b;}
+        .theory-card.teal{border-left-color:#0d9488;}
+        .theory-card.green{border-left-color:#059669;}
+        .theory-card.red{border-left-color:#ef4444;}
+        .th-meta{font-size:.78rem;font-weight:700;margin-bottom:.3rem;}
+        .theory-card.blue .th-meta{color:#1d4ed8;}
+        .theory-card.purple .th-meta{color:#6d28d9;}
+        .theory-card.amber .th-meta{color:#b45309;}
+        .theory-card.teal .th-meta{color:#0f766e;}
+        .theory-card.green .th-meta{color:#065f46;}
+        .theory-card.red .th-meta{color:#b91c1c;}
+        .th-name{font-weight:700;color:#1e3a2f;font-size:.97rem;margin-bottom:.4rem;}
+        .th-body{font-size:.83rem;color:#374151;line-height:1.6;}
+        /* MI grid */
+        .mi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin:1rem 0;}
+        .mi-card{border-radius:10px;padding:.75rem .9rem;border:1.5px solid #6ee7b7;background:#f0fdf4;}
+        .mi-icon{font-size:1.4rem;margin-bottom:.3rem;}
+        .mi-name{font-weight:700;font-size:.88rem;color:#065f46;margin-bottom:.2rem;}
+        .mi-body{font-size:.79rem;color:#374151;line-height:1.5;}
+        /* MCQ */
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit VI: Intelligence &amp; Personality</a></li>
+                <li class="current" aria-current="page">Theories of Intelligence</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VI: Intelligence and Personality</span>
+                            <span class="topic-reading-time">📖 18 min read</span>
+                        </div>
+                        <h1 class="topic-title">🧩 Theories of Intelligence</h1>
+                        <p class="topic-intro">From Spearman's single general factor to Gardner's eight distinct intelligences, theories of intelligence have evolved dramatically over a century. Understanding each theory — its key claims, year, theorist, and educational implications — is essential for PG TRB Paper II Unit VI, where multiple theory-based MCQs appear every year.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">Unit VI</span>
+                            <span class="tag">Very High Weightage</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#overview">1. Overview</a></li>
+                            <li><a href="#unitary">2. Unitary / Factor Theories</a></li>
+                            <li><a href="#multi">3. Multi-Factor Theories</a></li>
+                            <li><a href="#fluid">4. Fluid and Crystallised Intelligence (Cattell)</a></li>
+                            <li><a href="#soi">5. Guilford's Structure of Intellect (SOI)</a></li>
+                            <li><a href="#mi">6. Gardner's Multiple Intelligences (MI)</a></li>
+                            <li><a href="#triarchic">7. Sternberg's Triarchic Theory</a></li>
+                            <li><a href="#vygotsky">8. Vygotsky and ZPD</a></li>
+                            <li><a href="#comparison">9. Quick Comparison Table</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="overview">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview</h2>
+                        <div class="section-content">
+                            <p>Intelligence theories can be grouped into three broad approaches:</p>
+                            <ul class="key-points-list">
+                                <li><strong>Psychometric theories</strong> — use factor analysis to identify the structure of intelligence (Spearman, Thurstone, Cattell, Guilford)</li>
+                                <li><strong>Cognitive theories</strong> — describe the mental processes underlying intelligence (Sternberg, Vygotsky)</li>
+                                <li><strong>Multiple-intelligence theories</strong> — argue that intelligence is not a single entity but a collection of distinct abilities (Gardner)</li>
+                            </ul>
+                            <div class="insight-box">
+                                <p><strong>TRB Exam Tip:</strong> The most frequently tested items are: Spearman's g and s factors; Thurstone's 7 PMA; Gardner's 8 intelligences and their domains; Sternberg's 3 types; Guilford's 3 dimensions of SOI; Cattell's Gf vs Gc distinction. Know the theorist + year + key claim for each.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="unitary">
+                        <h2 class="section-heading"><span class="section-number">2</span>Unitary / Factor Theories</h2>
+                        <div class="section-content">
+                            <div class="theory-grid">
+                                <div class="theory-card blue">
+                                    <div class="th-meta">SPEARMAN · 1904</div>
+                                    <div class="th-name">Two-Factor Theory (g + s)</div>
+                                    <div class="th-body">
+                                        Used factor analysis on school test scores. Found a general factor <strong>g</strong> (general intelligence) common to all tasks, and specific factors <strong>s</strong> (unique to each task).<br><br>
+                                        <strong>g</strong> = mental energy present in all cognitive activity<br>
+                                        <strong>s</strong> = specific ability unique to a test (mechanical, musical, etc.)<br><br>
+                                        Educational implication: If g is strong, a student will tend to do well across all subjects. Teachers cannot raise s without relevant domain practice.
+                                    </div>
+                                </div>
+                                <div class="theory-card purple">
+                                    <div class="th-meta">THURSTONE · 1938</div>
+                                    <div class="th-name">Primary Mental Abilities (PMA)</div>
+                                    <div class="th-body">
+                                        Rejected Spearman's single g. Identified <strong>7 independent primary abilities</strong> through factor analysis of 56 tests on college students:<br><br>
+                                        <strong>V</strong>erbal Comprehension · <strong>W</strong>ord Fluency · <strong>N</strong>umerical · <strong>S</strong>patial · <strong>M</strong>emory · <strong>P</strong>erceptual Speed · <strong>R</strong>easoning<br><br>
+                                        Memory aid: <strong>VWN-SMPR</strong> ("Very Wise Numbers — Spatial Memory Powers Reasoning")<br><br>
+                                        Educational implication: Different students have different ability profiles — instruction should account for varied strengths.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="multi">
+                        <h2 class="section-heading"><span class="section-number">3</span>Multi-Factor Theories</h2>
+                        <div class="section-content">
+                            <div class="theory-grid">
+                                <div class="theory-card amber">
+                                    <div class="th-meta">THORNDIKE · 1920</div>
+                                    <div class="th-name">Multi-Factor (S-O-A) Theory</div>
+                                    <div class="th-body">
+                                        E.L. Thorndike proposed that intelligence consists of <strong>thousands of independent S-R connections</strong> (stimulus-response bonds), not a single underlying factor. Intelligence = total number of neural connections.<br><br>
+                                        Three types:<br>
+                                        • <strong>Social intelligence</strong> — ability to understand and manage people<br>
+                                        • <strong>Concrete intelligence</strong> — ability to deal with objects and mechanical things<br>
+                                        • <strong>Abstract intelligence</strong> — ability to deal with symbols, ideas, words, numbers<br><br>
+                                        Memory aid: <strong>SCA</strong> — "Students Can Achieve" (Social, Concrete, Abstract)
+                                    </div>
+                                </div>
+                                <div class="theory-card teal">
+                                    <div class="th-meta">GOLEMAN · 1995</div>
+                                    <div class="th-name">Emotional Intelligence (EI)</div>
+                                    <div class="th-body">
+                                        Extended beyond traditional IQ. EI = ability to recognise, understand, manage, and use emotions effectively in self and others.<br><br>
+                                        <strong>Goleman's 5 components:</strong><br>
+                                        1. Self-awareness<br>
+                                        2. Self-regulation<br>
+                                        3. Motivation (intrinsic)<br>
+                                        4. Empathy<br>
+                                        5. Social skills<br><br>
+                                        Salovey &amp; Mayer (1990) coined the term; Goleman (1995) popularised it. Bar-On (1997) developed the EQ-i scale.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="fluid">
+                        <h2 class="section-heading"><span class="section-number">4</span>Fluid and Crystallised Intelligence — Cattell (1963)</h2>
+                        <div class="section-content">
+                            <p>Raymond Cattell (1963) used factor analysis to split Spearman's g into two distinct components:</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Aspect</th><th>Fluid Intelligence (Gf)</th><th>Crystallised Intelligence (Gc)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Definition</td><td>Capacity to reason and solve novel problems independent of prior knowledge</td><td>Accumulated knowledge, skills, and verbal ability acquired through experience and education</td></tr>
+                                    <tr><td>Basis</td><td>Neurological / biological — brain structure and functioning</td><td>Cultural / educational — learning and experience</td></tr>
+                                    <tr><td>Age trajectory</td><td>Peaks in late teens to early 20s; declines with age and neurological ageing</td><td>Increases steadily with education and experience; remains relatively stable into old age</td></tr>
+                                    <tr><td>Examples</td><td>Abstract reasoning tests; Raven's Progressive Matrices; pattern recognition</td><td>Vocabulary tests; general knowledge; reading comprehension; arithmetic</td></tr>
+                                    <tr><td>Brain link</td><td>Depends on working memory and processing speed — frontal lobe</td><td>Stored in long-term memory — temporal and parietal lobes</td></tr>
+                                    <tr><td>Educational implication</td><td>Teaching strategies that use worked examples and structured scaffolding help students with lower Gf</td><td>Rich reading, vocabulary, science education increases Gc — life-long learning benefits Gc</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Horn–Cattell Theory:</strong> John Horn extended Cattell's work into the CHC (Cattell-Horn-Carroll) model — the most comprehensive psychometric model of intelligence, which identifies over 70 specific cognitive abilities grouped under 9 broad abilities. This model underlies modern IQ tests like WJ-IV and KABC-II.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="soi">
+                        <h2 class="section-heading"><span class="section-number">5</span>Guilford's Structure of Intellect (SOI) — 1967</h2>
+                        <div class="section-content">
+                            <p>J. P. Guilford (1967) proposed a three-dimensional model — the <strong>Structure of Intellect (SOI)</strong> — based on factor analysis of over 150 abilities. Each ability is a unique combination of one element from each of the three dimensions.</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Dimension</th><th>Categories</th><th>Description</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Operations</strong> (what the mind does)</td><td>Cognition, Memory, Divergent Production, Convergent Production, Evaluation</td><td>The type of mental process performed on the content</td></tr>
+                                    <tr><td><strong>Contents</strong> (what the mind processes)</td><td>Figural, Symbolic, Semantic, Behavioural</td><td>The type of material processed — visual shapes, symbols, words/ideas, or social behaviour</td></tr>
+                                    <tr><td><strong>Products</strong> (what results)</td><td>Units, Classes, Relations, Systems, Transformations, Implications</td><td>The form in which information is processed and stored</td></tr>
+                                </tbody>
+                            </table>
+                            <ul class="key-points-list">
+                                <li><strong>Total abilities:</strong> 5 × 4 × 6 = <strong>120 factors</strong> in original model; revised to 150 and later 180</li>
+                                <li><strong>Key contribution:</strong> Distinguished <strong>Convergent Production</strong> (one correct answer — traditional IQ) from <strong>Divergent Production</strong> (many possible answers — creativity). This operationalised creativity as a measurable cognitive ability</li>
+                                <li><strong>Educational importance:</strong> Reminded educators that IQ tests only measure a narrow subset of human intellectual abilities (mainly cognition and convergent production)</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="mi">
+                        <h2 class="section-heading"><span class="section-number">6</span>Gardner's Theory of Multiple Intelligences (MI) — 1983</h2>
+                        <div class="section-content">
+                            <p>Howard Gardner (Harvard, 1983 — <em>Frames of Mind</em>) rejected the unitary concept of intelligence measured by IQ tests and proposed that humans have <strong>8 (originally 7) relatively independent intelligences</strong>, each linked to specific brain regions and valued differently across cultures.</p>
+                            <p class="sub-heading">Gardner's 8 Intelligences</p>
+                            <div class="mi-grid">
+                                <div class="mi-card">
+                                    <div class="mi-icon">📝</div>
+                                    <div class="mi-name">Linguistic</div>
+                                    <div class="mi-body">Words, language, writing, storytelling. High in: poets, journalists, lawyers. Example: Shakespeare, J.K. Rowling</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">🔢</div>
+                                    <div class="mi-name">Logical-Mathematical</div>
+                                    <div class="mi-body">Numbers, logic, reasoning, patterns. High in: scientists, programmers, mathematicians. Example: Einstein, Newton</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">🎵</div>
+                                    <div class="mi-name">Musical</div>
+                                    <div class="mi-body">Pitch, rhythm, melody, tone. High in: musicians, composers. Example: Mozart, A.R. Rahman</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">🗺️</div>
+                                    <div class="mi-name">Spatial</div>
+                                    <div class="mi-body">Visualising 3D space, navigation, art, design. High in: architects, pilots, surgeons. Example: Leonardo da Vinci</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">🤸</div>
+                                    <div class="mi-name">Bodily-Kinesthetic</div>
+                                    <div class="mi-body">Body control, coordination, skilled movement. High in: athletes, dancers, surgeons. Example: M.S. Dhoni, P.T. Usha</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">👥</div>
+                                    <div class="mi-name">Interpersonal</div>
+                                    <div class="mi-body">Understanding and interacting with others. High in: teachers, politicians, counsellors. Example: Mahatma Gandhi</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">🧘</div>
+                                    <div class="mi-name">Intrapersonal</div>
+                                    <div class="mi-body">Self-awareness, emotional regulation, self-reflection. High in: philosophers, psychologists, monks. Example: Swami Vivekananda</div>
+                                </div>
+                                <div class="mi-card">
+                                    <div class="mi-icon">🌿</div>
+                                    <div class="mi-name">Naturalist</div>
+                                    <div class="mi-body">Recognising and classifying natural objects, animals, plants. High in: biologists, farmers, environmentalists. Example: Charles Darwin (added 1999)</div>
+                                </div>
+                            </div>
+                            <div class="insight-box">
+                                <p><strong>Educational Implications of MI Theory:</strong> Every child is intelligent in a different way. Instruction should use multiple modes (visual, musical, kinesthetic, interpersonal) rather than relying only on verbal-linguistic delivery. Assessment should capture diverse abilities, not only paper-pencil tests. NEP 2020's emphasis on arts integration, sports, vocational education, and project-based learning reflects MI principles.</p>
+                            </div>
+                            <p class="sub-heading">Criteria Gardner used to qualify an intelligence</p>
+                            <ul class="key-points-list">
+                                <li>Potential isolation by brain damage (specific brain region)</li>
+                                <li>Existence of idiot savants and prodigies (extreme highs without general intelligence)</li>
+                                <li>An identifiable core operation or set of operations</li>
+                                <li>Evolutionary plausibility and a developmental history</li>
+                                <li>Support from experimental psychological tasks</li>
+                                <li>Support from psychometric findings</li>
+                                <li>Susceptibility to encoding in a symbol system</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="triarchic">
+                        <h2 class="section-heading"><span class="section-number">7</span>Sternberg's Triarchic Theory — 1985</h2>
+                        <div class="section-content">
+                            <p>Robert Sternberg (Yale, 1985 — <em>Beyond IQ</em>) proposed that intelligence has three distinct components — <em>analytical</em>, <em>creative</em>, and <em>practical</em> — and that traditional IQ tests measure only the first.</p>
+                            <div class="theory-grid">
+                                <div class="theory-card blue">
+                                    <div class="th-meta">COMPONENT 1</div>
+                                    <div class="th-name">🔬 Analytical Intelligence (Componential)</div>
+                                    <div class="th-body">
+                                        The ability to analyse, compare, evaluate, judge, and contrast. Measured by traditional IQ tests.<br><br>
+                                        <strong>Sub-components:</strong> Metacomponents (planning, monitoring), Performance components (executing), Knowledge-acquisition components (learning new things)<br><br>
+                                        <em>Example:</em> Solving a logic puzzle; deriving a physics formula from first principles
+                                    </div>
+                                </div>
+                                <div class="theory-card purple">
+                                    <div class="th-meta">COMPONENT 2</div>
+                                    <div class="th-name">💡 Creative Intelligence (Experiential)</div>
+                                    <div class="th-body">
+                                        The ability to deal with novel situations and automatise repeated tasks. Involves insight and creativity in approaching unfamiliar problems.<br><br>
+                                        <strong>Key skills:</strong> Insight, synthesis, generating new ideas, combining information in novel ways<br><br>
+                                        <em>Example:</em> Devising an original experimental design; writing an innovative research proposal
+                                    </div>
+                                </div>
+                                <div class="theory-card green">
+                                    <div class="th-meta">COMPONENT 3</div>
+                                    <div class="th-name">🌍 Practical Intelligence (Contextual)</div>
+                                    <div class="th-body">
+                                        The ability to adapt to, shape, and select real-world environments — "street smarts." Not measured by standard IQ tests.<br><br>
+                                        <strong>Key skills:</strong> Adapting to the environment; changing the environment to fit one's needs; selecting a new environment when necessary<br><br>
+                                        <em>Example:</em> A student who manages peers skillfully; a mechanic who instinctively diagnoses a problem
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="insight-box">
+                                <p><strong>Sternberg's WICS model (2003 — Wisdom, Intelligence, Creativity Synthesised):</strong> Extended the Triarchic Theory to emphasise that great leaders and successful individuals need all three intelligences working together, plus wisdom — the application of intelligence and creativity for the common good.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="vygotsky">
+                        <h2 class="section-heading"><span class="section-number">8</span>Vygotsky and the Zone of Proximal Development (ZPD)</h2>
+                        <div class="section-content">
+                            <p>Lev Vygotsky (1896–1934) did not propose a "theory of intelligence" in the psychometric sense, but his sociocultural theory profoundly changed how intelligence is conceptualised in education — as a socially mediated, dynamic potential rather than a fixed individual trait.</p>
+                            <p class="sub-heading">Key Concepts</p>
+                            <ul class="key-points-list">
+                                <li><strong>Zone of Proximal Development (ZPD):</strong> The distance between what a learner can do independently and what they can do with expert guidance. ZPD = potential intelligencce. IQ tests measure only the lower boundary (actual level); ZPD captures learning potential</li>
+                                <li><strong>Scaffolding (Wood, Bruner &amp; Ross 1976):</strong> Temporary support provided by a more capable other (teacher, peer) to enable the learner to operate within their ZPD. Support is gradually withdrawn as the learner becomes competent</li>
+                                <li><strong>More Knowledgeable Other (MKO):</strong> The teacher, peer, or even technology that provides guided support within the ZPD</li>
+                                <li><strong>Dynamic Assessment:</strong> Measures learning potential (not current status) by measuring how much a child improves with structured guidance — directly based on ZPD</li>
+                            </ul>
+                            <div class="insight-box">
+                                <p><strong>Vygotsky vs. Piaget on Intelligence:</strong> Piaget viewed intelligence as individually constructed through active interaction with the physical environment (schemas, assimilation, accommodation). Vygotsky viewed intelligence as socially constructed through language, culture, and collaboration. Both are important frameworks for TRB — Piaget for cognitive stages; Vygotsky for social learning and ZPD.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading"><span class="section-number">9</span>Quick Comparison Table</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Theorist</th><th>Year</th><th>Theory Name</th><th>Key Claim</th><th>Key Concept</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Spearman</td><td>1904</td><td>Two-Factor Theory</td><td>One general factor (g) + specific factors (s)</td><td>g and s factors; factor analysis</td></tr>
+                                    <tr><td>Thurstone</td><td>1938</td><td>Primary Mental Abilities</td><td>7 independent abilities, no single g</td><td>V W N S M P R — 7 PMAs</td></tr>
+                                    <tr><td>Thorndike</td><td>1920</td><td>Multi-Factor (SCA)</td><td>Thousands of S-R bonds; Social, Concrete, Abstract</td><td>No hierarchy; many equal bonds</td></tr>
+                                    <tr><td>Cattell</td><td>1963</td><td>Fluid-Crystallised</td><td>g splits into Gf (novel reasoning) and Gc (accumulated knowledge)</td><td>Gf declines; Gc grows with education</td></tr>
+                                    <tr><td>Guilford</td><td>1967</td><td>Structure of Intellect</td><td>3 dimensions × 150 factors; divergent ≠ convergent</td><td>Operations × Contents × Products</td></tr>
+                                    <tr><td>Gardner</td><td>1983</td><td>Multiple Intelligences</td><td>8 independent intelligences, each neurologically distinct</td><td>Linguistic, Logical, Musical, Spatial, Kinesthetic, Interpersonal, Intrapersonal, Naturalist</td></tr>
+                                    <tr><td>Sternberg</td><td>1985</td><td>Triarchic Theory</td><td>Analytical + Creative + Practical intelligences</td><td>IQ tests miss Creative and Practical components</td></tr>
+                                    <tr><td>Vygotsky</td><td>1930s</td><td>Sociocultural / ZPD</td><td>Intelligence is social and dynamic — ZPD = learning potential</td><td>ZPD, Scaffolding, MKO, Dynamic Assessment</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q1. Gardner added which intelligence to his original 7, bringing the total to 8, in 1999?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) Spiritual Intelligence</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) Existential Intelligence</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) Moral Intelligence</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) Naturalist Intelligence</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Gardner originally proposed 7 intelligences in 1983 (Linguistic, Logical-Mathematical, Musical, Spatial, Bodily-Kinesthetic, Interpersonal, Intrapersonal). In 1999 (<em>Intelligence Reframed</em>) he added <strong>Naturalist Intelligence</strong> — the ability to recognise, classify, and interact with living things and natural phenomena. He considered but provisionally excluded Existential and Spiritual intelligences.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q2. According to Cattell's theory, which type of intelligence peaks in early adulthood and then declines with age?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) Crystallised Intelligence (Gc)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) Fluid Intelligence (Gf)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) General Intelligence (g)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) Social Intelligence</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Fluid Intelligence (Gf)</strong> peaks in late teens to early 20s and then declines with neurological ageing (reduced processing speed, working memory). It is biologically determined and relies on brain efficiency. Crystallised Intelligence (Gc), in contrast, increases with education and experience and remains relatively stable into old age.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q3. In Guilford's Structure of Intellect (SOI), the ability to generate multiple creative solutions from a single starting point is called:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Convergent Production</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Evaluation</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Divergent Production</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Cognition</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Divergent Production</strong> (Guilford, 1967) is the generation of multiple, varied, and original responses from a given stimulus — the cognitive basis of creativity. <strong>Convergent Production</strong> is the search for a single, logically correct answer — what IQ tests predominantly measure. This distinction is critical: Guilford showed creativity and traditional intelligence are separable cognitive operations.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q4. Sternberg's "Practical Intelligence" in the Triarchic Theory corresponds to which sub-theory?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) Contextual sub-theory</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) Componential sub-theory</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) Experiential sub-theory</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) Synthetic sub-theory</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Sternberg's Triarchic Theory has three sub-theories: Componential (Analytical) = Experiential (Creative) = Contextual (Practical). Practical Intelligence (contextual) = adapting to, shaping, and selecting real-world environments — "street smarts." Componential (Analytical) is measured by IQ tests. Experiential (Creative) involves novelty and insight.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q5. Thurstone's Primary Mental Abilities (PMA) theory identified how many independent abilities?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) 5</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) 6</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) 7</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) 8</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Thurstone (1938) proposed <strong>7 Primary Mental Abilities</strong>: Verbal Comprehension (V), Word Fluency (W), Number (N), Spatial (S), Memory (M), Perceptual Speed (P), Reasoning/Induction (R). Memory aid: VWN-SMPR. Note: Gardner's MI has 8; Sternberg's Triarchic has 3; Guilford's SOI has 150 factors. 7 = Thurstone's PMA.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit VI topics in TRB pattern.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit VI</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>30 MCQs</strong></span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit6&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span><span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VI</h3>
+                        <div class="related-topics-grid">
+                            <a href="iq-eq-assessment.html" class="related-topic-card">
+                                <span class="related-icon">📊</span>
+                                <span class="related-title">IQ and EQ Assessment</span>
+                            </a>
+                            <a href="psychological-attributes.html" class="related-topic-card">
+                                <span class="related-icon">🧬</span>
+                                <span class="related-title">Psychological Attributes</span>
+                            </a>
+                            <a href="learning-disabilities.html" class="related-topic-card">
+                                <span class="related-icon">📖</span>
+                                <span class="related-title">Learning Disabilities</span>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit VI Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="psychological-attributes.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧬</span><span class="sidebar-topic-name">Psychological Attributes</span></a>
+                                <a href="maslow-hierarchy.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔺</span><span class="sidebar-topic-name">Maslow's Hierarchy</span></a>
+                                <a href="theories-of-intelligence.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">🧩</span><span class="sidebar-topic-name">Theories of Intelligence</span></a>
+                                <a href="iq-eq-assessment.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📊</span><span class="sidebar-topic-name">IQ and EQ Assessment</span></a>
+                                <a href="learning-disabilities.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📖</span><span class="sidebar-topic-name">Learning Disabilities</span></a>
+                                <a href="personality-theories.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌀</span><span class="sidebar-topic-name">Personality Theories</span></a>
+                                <a href="mental-health-hygiene.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧘</span><span class="sidebar-topic-name">Mental Health &amp; Hygiene</span></a>
+                                <a href="guidance-counselling.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🤝</span><span class="sidebar-topic-name">Guidance &amp; Counselling</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

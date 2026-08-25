@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>PG TRB Physics — Assessment Arena</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/exam-engine/exam.html">
+    <meta name="description" content="Free PG TRB Physics mock exam — timed full-length practice with instant scoring, solutions, and performance analysis.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/exam.css?v=6">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body class="exam-page">
+    <script src="../../js/darkmode.js"></script>
+
+    <!-- ── Top Info Bar ──────────────────────────────── -->
+    <div class="exam-infobar">
+        <span>Examination: PG TRB Physics — Mock Exam Portal</span>
+        <span class="infobar-sep">|</span>
+        <span id="arena-scope-bar">General Mock Test (Timed Exam)</span>
+        <span class="infobar-sep">|</span>
+        <span>Free Practice · No Login Required</span>
+    </div>
+
+    <!-- ── Exam Header ───────────────────────────────── -->
+    <header class="exam-header">
+        <div class="exam-header-brand">
+            <div class="exam-brand-icon">⚛</div>
+            <div>
+                <div class="exam-brand-title">TRB Physics</div>
+                <div class="exam-brand-sub">Tamil Nadu PG TRB Mock Portal</div>
+            </div>
+        </div>
+
+        <div class="exam-header-center" id="arena-title">
+            PG TRB Physics — Full Length Mock Exam
+        </div>
+
+        <!-- Timer (hidden in practice mode by JS via id="timer-side-card") -->
+        <div class="exam-timer-wrap" id="timer-side-card">
+            <div class="timer-label-text">Time Left</div>
+            <div id="clock-display" class="exam-clock">00:00:00</div>
+            <div id="timer-status-label" class="timer-sub">Remaining Time</div>
+        </div>
+    </header>
+
+    <!-- Hidden JS-compatibility stubs -->
+    <span id="arena-category" style="display:none;">Assessment Arena</span>
+    <p    id="arena-intro"    style="display:none;"></p>
+
+    <!-- ══════════════════════════════════════════════
+         ACTIVE EXAM INTERFACE
+    ══════════════════════════════════════════════ -->
+    <div class="exam-interface" id="active-exam-layout">
+
+        <!-- ── LEFT SIDEBAR ──────────────────────── -->
+        <aside class="exam-sidebar">
+
+            <!-- Summary panel -->
+            <div class="summary-panel">
+                <div class="summary-title">Summary</div>
+
+                <div class="summary-row summary-total">
+                    <span class="summary-label">Total Questions</span>
+                    <span class="summary-count" id="total-q-display">—</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="legend-dot legend-answered"></span>
+                    <span class="summary-label">Answered</span>
+                    <span class="summary-count" id="count-answered">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="legend-dot legend-flagged-answered"></span>
+                    <span class="summary-label">Answered, Bookmarked</span>
+                    <span class="summary-count" id="count-flagged-ans">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="legend-dot legend-flagged"></span>
+                    <span class="summary-label">Not Answered, Bookmarked</span>
+                    <span class="summary-count" id="count-flagged">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="legend-dot legend-unanswered"></span>
+                    <span class="summary-label">Not Answered</span>
+                    <span class="summary-count" id="count-unanswered">—</span>
+                </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-row">
+                    <span style="font-size:13px;color:#475569;font-weight:600;" id="progress-numerical-label">Answered: 0 / —</span>
+                    <span style="font-size:13px;color:#2563eb;font-weight:700;" id="progress-percent-label">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill-exam" id="progress-fill-display"></div>
+                </div>
+            </div>
+
+            <!-- Section label -->
+            <div class="section-label-bar">Section 1 — Physics</div>
+
+            <!-- Question navigation grid -->
+            <div class="grid-container" id="grid-navigation-box">
+                <!-- Buttons injected by JS -->
+            </div>
+
+            <!-- Submit button at bottom of sidebar -->
+            <div class="sidebar-submit-wrap">
+                <button class="sidebar-submit-btn" id="btn-main-submit" onclick="promptSubmit()">
+                    ✓ Submit Mock Exam
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- ── RIGHT QUESTION AREA ────────────────── -->
+        <main class="exam-content">
+
+            <!-- Top bar -->
+            <div class="content-topbar">
+                <span class="topbar-scope" id="arena-scope">General Mock Test (Timed Exam)</span>
+                <button class="bookmark-btn" id="btn-flag-question" onclick="toggleFlag()">
+                    ☆ Bookmark this Question
+                </button>
+            </div>
+
+            <!-- Question meta bar -->
+            <div class="question-meta-bar">
+                <span class="q-num-label" id="question-index-label">Question No. 1</span>
+                <div class="q-badges-row">
+                    <span class="q-badge badge-unit"  id="badge-unit-label">Unit I</span>
+                    <span class="q-badge badge-topic" id="badge-topic-label">Topic</span>
+                    <span class="q-badge badge-diff"  id="badge-diff-label">Medium</span>
+                </div>
+                <span class="marks-label">Marks: 1</span>
+            </div>
+
+            <!-- Question text -->
+            <div class="question-text-wrap">
+                <div class="question-text" id="question-text-box">
+                    Loading assessment arena…
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="options-list" id="options-list-box">
+                <!-- Option cards injected by JS -->
+            </div>
+
+            <!-- Bottom navigation -->
+            <div class="question-nav-bar">
+                <button class="nav-btn btn-prev" id="btn-prev-question" onclick="navigatePrev()">
+                    ← Previous
+                </button>
+                <div class="nav-right-group">
+                    <button class="nav-btn btn-clear" id="btn-clear-selection" onclick="clearSelection()">
+                        ⌫ Clear Response
+                    </button>
+                    <button class="nav-btn btn-next" id="btn-next-question" onclick="navigateNext()">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+    </div><!-- #active-exam-layout -->
+
+    <!-- ══════════════════════════════════════════════
+         RESULTS PORTAL  (shown after submit)
+    ══════════════════════════════════════════════ -->
+    <div class="results-page" id="results-portal-layout" style="display: none;">
+        <div class="results-inner">
+
+            <h2 class="results-heading">
+                📊 Assessment Analytics Dashboard
+            </h2>
+
+            <div class="metrics-row" id="metrics-summary-cards"></div>
+
+            <div class="analytics-section">
+                <h3 class="analytics-title">📚 Performance Breakdown by Subject Area</h3>
+                <div class="analytics-list" id="analytics-list-box"></div>
+            </div>
+
+            <div class="results-action-row">
+                <a href="index.html" class="res-btn res-btn-blue">
+                    🔄 Return to Portal
+                </a>
+                <button class="res-btn res-btn-outline"
+                    onclick="window.scrollTo({top: document.getElementById('review-solutions-heading').offsetTop - 20, behavior:'smooth'})">
+                    🔍 Review Solutions Below
+                </button>
+            </div>
+
+            <div class="solutions-review-section">
+                <h3 class="analytics-title" id="review-solutions-heading"
+                    style="font-size:18px; border-bottom:1px dashed #e2e8f0; padding-bottom:10px;">
+                    📝 Detailed Solutions &amp; Mathematical Explanations
+                </h3>
+                <div id="solutions-review-list"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/engine.js?v=7"></script>
+
+    <!-- ══════════════════════════════════════════════
+         FLOATING SCIENTIFIC CALCULATOR
+    ══════════════════════════════════════════════ -->
+    <div id="calc-fab" onclick="toggleCalc()" title="Scientific Calculator">🔢<span style="font-size:10px;font-weight:700;letter-spacing:0.5px;line-height:1;display:block;margin-top:2px;">CALC</span></div>
+
+    <div id="calc-panel">
+      <div id="calc-header">
+        <span>Scientific Calculator</span>
+        <button id="calc-close-btn" onclick="toggleCalc()">✕</button>
+      </div>
+      <div id="calc-display-wrap">
+        <div id="calc-expr"></div>
+        <div id="calc-screen">0</div>
+      </div>
+      <div id="calc-angle-row">
+        <button class="calc-ang-btn active" id="btn-deg" onclick="setAngle('deg')">DEG</button>
+        <button class="calc-ang-btn" id="btn-rad" onclick="setAngle('rad')">RAD</button>
+      </div>
+      <div id="calc-keys">
+        <button class="cb cb-fn"  onclick="ci('sin(')">sin</button>
+        <button class="cb cb-fn"  onclick="ci('cos(')">cos</button>
+        <button class="cb cb-fn"  onclick="ci('tan(')">tan</button>
+        <button class="cb cb-fn"  onclick="ci('log(')">log</button>
+        <button class="cb cb-fn"  onclick="ci('ln(')">ln</button>
+        <button class="cb cb-fn"  onclick="ci('sqrt(')">√</button>
+        <button class="cb cb-fn"  onclick="ci('^')">xʸ</button>
+        <button class="cb cb-fn"  onclick="ci('π')">π</button>
+        <button class="cb cb-br"  onclick="ci('(')"> ( </button>
+        <button class="cb cb-br"  onclick="ci(')')"> ) </button>
+        <button class="cb cb-op"  onclick="ci('e')">e</button>
+        <button class="cb cb-del" onclick="cdel()">⌫</button>
+        <button class="cb cb-clr" onclick="cclear()">C</button>
+        <button class="cb cb-num" onclick="ci('7')">7</button>
+        <button class="cb cb-num" onclick="ci('8')">8</button>
+        <button class="cb cb-num" onclick="ci('9')">9</button>
+        <button class="cb cb-op"  onclick="ci('÷')">÷</button>
+        <button class="cb cb-num" onclick="ci('4')">4</button>
+        <button class="cb cb-num" onclick="ci('5')">5</button>
+        <button class="cb cb-num" onclick="ci('6')">6</button>
+        <button class="cb cb-op"  onclick="ci('×')">×</button>
+        <button class="cb cb-num" onclick="ci('1')">1</button>
+        <button class="cb cb-num" onclick="ci('2')">2</button>
+        <button class="cb cb-num" onclick="ci('3')">3</button>
+        <button class="cb cb-op"  onclick="ci('−')">−</button>
+        <button class="cb cb-num" onclick="ci('0')">0</button>
+        <button class="cb cb-num" onclick="ci('.')">.</button>
+        <button class="cb cb-op"  onclick="ci('+')">+</button>
+        <button class="cb cb-eq"  onclick="ceval()">=</button>
+      </div>
+    </div>
+
+    <style>
+    #calc-fab {
+      position: fixed; bottom: 70px; right: 32px; transform: none;
+      width: 60px; height: 60px;
+      background: #059669; color: #fff;
+      border-radius: 14px; font-size: 22px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: pointer; z-index: 9999; user-select: none;
+      box-shadow: 0 4px 16px rgba(5,150,105,.5);
+      transition: background .2s, transform .15s;
+    }
+    #calc-fab:hover { background: #047857; transform: scale(1.08); }
+
+    #calc-panel {
+      position: fixed; bottom: 140px; right: 32px;
+      width: 280px; border-radius: 16px; overflow: hidden;
+      background: #1e293b; z-index: 9998; display: none;
+      flex-direction: column;
+      box-shadow: 0 8px 36px rgba(0,0,0,.55);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    #calc-panel.open { display: flex; }
+
+    #calc-header {
+      background: #059669; color: #fff;
+      padding: 9px 14px; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #calc-close-btn {
+      background: none; border: none; color: #fff;
+      font-size: 16px; cursor: pointer; line-height: 1;
+      opacity: .8; padding: 0 2px;
+    }
+    #calc-close-btn:hover { opacity: 1; }
+
+    #calc-display-wrap {
+      background: #0f172a; padding: 10px 14px 8px; text-align: right;
+    }
+    #calc-expr {
+      color: #64748b; font-size: 11px; min-height: 14px;
+      margin-bottom: 3px; word-break: break-all;
+    }
+    #calc-screen {
+      color: #f0fdf4; font-size: 26px; font-weight: 700;
+      word-break: break-all; line-height: 1.2;
+    }
+
+    #calc-angle-row {
+      display: flex; gap: 6px; padding: 6px 10px 2px;
+      background: #1e293b;
+    }
+    .calc-ang-btn {
+      flex: 1; padding: 4px; background: #334155;
+      color: #94a3b8; border: none; border-radius: 6px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .calc-ang-btn.active { background: #059669; color: #fff; }
+
+    #calc-keys {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 5px; padding: 8px 10px 12px; background: #1e293b;
+    }
+    .cb {
+      padding: 10px 4px; border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: filter .12s, transform .1s;
+    }
+    .cb:active { transform: scale(.91); filter: brightness(.8); }
+    .cb-fn  { background: #1e3a5f; color: #7dd3fc; }
+    .cb-br  { background: #334155; color: #e2e8f0; }
+    .cb-op  { background: #334155; color: #a3e635; }
+    .cb-del { background: #5b21b6; color: #ddd6fe; }
+    .cb-clr { background: #991b1b; color: #fca5a5; }
+    .cb-num { background: #475569; color: #f1f5f9; }
+    .cb-eq  { background: #059669; color: #fff; font-size: 16px; }
+    </style>
+
+    <script>
+    (function(){
+      var expr = '', angleMode = 'deg', wasResult = false;
+
+      function updDisp(){
+        document.getElementById('calc-screen').textContent = expr || '0';
+        document.getElementById('calc-expr').textContent  = wasResult ? 'Result' : '';
+      }
+
+      window.toggleCalc = function(){
+        document.getElementById('calc-panel').classList.toggle('open');
+      };
+
+      window.setAngle = function(m){
+        angleMode = m;
+        document.getElementById('btn-deg').classList.toggle('active', m==='deg');
+        document.getElementById('btn-rad').classList.toggle('active', m==='rad');
+      };
+
+      window.ci = function(v){
+        if(wasResult && /^[0-9.]$/.test(v)){ expr = ''; }
+        wasResult = false;
+        expr += v;
+        updDisp();
+      };
+
+      window.cdel = function(){
+        expr = expr.slice(0,-1);
+        wasResult = false;
+        updDisp();
+      };
+
+      window.cclear = function(){
+        expr = ''; wasResult = false;
+        document.getElementById('calc-screen').textContent = '0';
+        document.getElementById('calc-expr').textContent  = '';
+      };
+
+      window.ceval = function(){
+        try {
+          var e = expr
+            .replace(/÷/g,'/')
+            .replace(/×/g,'*')
+            .replace(/−/g,'-')
+            .replace(/π/g,'(Math.PI)')
+            .replace(/\^/g,'**');
+
+          var TO_RAD = Math.PI / 180;
+          var sinF = angleMode==='deg' ? function(x){ return Math.sin(x*TO_RAD); } : Math.sin;
+          var cosF = angleMode==='deg' ? function(x){ return Math.cos(x*TO_RAD); } : Math.cos;
+          var tanF = angleMode==='deg' ? function(x){ return Math.tan(x*TO_RAD); } : Math.tan;
+          var logF = Math.log10, lnF = Math.log, sqrtF = Math.sqrt, eC = Math.E;
+
+          // remap function names
+          e = e.replace(/\bsin\b/g,'sinF').replace(/\bcos\b/g,'cosF')
+               .replace(/\btan\b/g,'tanF').replace(/\blog\b/g,'logF')
+               .replace(/\bln\b/g,'lnF').replace(/\bsqrt\b/g,'sqrtF')
+               .replace(/\be\b/g,'eC');
+
+          var result = new Function('sinF','cosF','tanF','logF','lnF','sqrtF','eC',
+            '"use strict";return('+e+')')(sinF,cosF,tanF,logF,lnF,sqrtF,eC);
+
+          if(!isFinite(result)) throw 0;
+          result = parseFloat(result.toPrecision(12));
+          document.getElementById('calc-expr').textContent = expr + ' =';
+          expr = String(result);
+          wasResult = true;
+          document.getElementById('calc-screen').textContent = expr;
+        } catch(err){
+          document.getElementById('calc-screen').textContent = 'Error';
+          document.getElementById('calc-expr').textContent = expr;
+          expr = ''; wasResult = false;
+        }
+      };
+    })();
+    </script>
+
+    <script src="../../js/search.js"></script>
+</body>
+</html>

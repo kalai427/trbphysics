@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Quantum Harmonic Oscillator for PG TRB Physics — energy levels, wave functions, ladder operators, zero-point energy, Hermite polynomials, and applications in molecular vibrations and phonons.">
+    <meta name="keywords" content="Quantum Harmonic Oscillator, energy levels, ladder operators, zero-point energy, Hermite polynomials, TRB Physics, phonons">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Quantum Harmonic Oscillator - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/harmonic-oscillator.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Quantum Harmonic Oscillator</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-harmonic-oscillator.svg" alt="Quantum Harmonic Oscillator — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Quantum Harmonic Oscillator</h1>
+                        <p class="topic-intro">
+                            The quantum harmonic oscillator (QHO) is one of the most important models in all of physics.
+                            Any potential near a stable equilibrium is approximately parabolic, making the QHO the universal
+                            model for vibrations. Its exact energy levels $E_n = (n+\frac{1}{2})\hbar\omega$ — equally spaced
+                            by $\hbar\omega$ — underlie molecular IR spectra, phonons in solids, and photons in quantum field theory.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Derivation Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Energy Levels and Wave Functions</a></li>
+                                    <li><a href="#concept-2">2.2 Ladder Operators</a></li>
+                                    <li><a href="#concept-3">2.3 Zero-Point Energy and Classical Limit</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation via Ladder Operators</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Definition &amp; Overview</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    The <strong>quantum harmonic oscillator</strong> describes a particle of mass $m$ subject to a restoring force $F = -m\omega^2 x$, giving potential energy $V(x) = \frac{1}{2}m\omega^2x^2$. Its Hamiltonian is:
+                                    $$\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2$$
+                                    with exact energy eigenvalues $E_n = \left(n+\dfrac{1}{2}\right)\hbar\omega$, $n = 0, 1, 2, \ldots$
+                                </p>
+                            </div>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Why QHO is universal:</strong> Near any potential minimum $x_0$, Taylor expansion gives $V(x) \approx V(x_0) + \frac{1}{2}V''(x_0)(x-x_0)^2$. The quadratic term is a harmonic oscillator with $\omega = \sqrt{V''(x_0)/m}$. So QHO is the first (and often exact) approximation to <em>any</em> bounded quantum system near equilibrium.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Energy Levels and Wave Functions</h3>
+                                <p><strong>Energy eigenvalues:</strong>
+                                    $$E_n = \left(n + \frac{1}{2}\right)\hbar\omega, \quad n = 0, 1, 2, \ldots$$
+                                </p>
+                                <ul class="styled-list">
+                                    <li>Ground state ($n=0$): $E_0 = \hbar\omega/2$ — the zero-point energy</li>
+                                    <li>Levels equally spaced by $\hbar\omega$</li>
+                                    <li>Infinite bound states (parabolic well extends to $\pm\infty$)</li>
+                                </ul>
+                                <p><strong>Normalised wave functions:</strong>
+                                    $$\psi_n(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}\,H_n(\xi)\,e^{-\xi^2/2}, \quad \xi = \sqrt{\frac{m\omega}{\hbar}}\,x$$
+                                </p>
+                                <p>where $H_n(\xi)$ are Hermite polynomials: $H_0=1$, $H_1=2\xi$, $H_2=4\xi^2-2$, $H_3=8\xi^3-12\xi$.</p>
+                                <ul class="styled-list">
+                                    <li>$\psi_0$ — Gaussian (no nodes); $\psi_1$ — odd, 1 node; $\psi_2$ — even, 2 nodes</li>
+                                    <li>State $n$ has exactly $n$ nodes</li>
+                                    <li>Even $n$ → even $\psi_n$; Odd $n$ → odd $\psi_n$ (parity)</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Ladder Operators (Creation &amp; Annihilation)</h3>
+                                <p>Define:</p>
+                                $$\hat{a} = \sqrt{\frac{m\omega}{2\hbar}}\hat{x} + \frac{i\hat{p}}{\sqrt{2m\omega\hbar}} \quad\text{(annihilation / lowering)}$$
+                                $$\hat{a}^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\hat{x} - \frac{i\hat{p}}{\sqrt{2m\omega\hbar}} \quad\text{(creation / raising)}$$
+                                <p><strong>Key relations:</strong></p>
+                                <ul class="styled-list">
+                                    <li>$[\hat{a},\hat{a}^\dagger] = 1$</li>
+                                    <li>$\hat{H} = \hbar\omega(\hat{N}+\frac{1}{2})$ where number operator $\hat{N} = \hat{a}^\dagger\hat{a}$</li>
+                                    <li>$\hat{a}|n\rangle = \sqrt{n}|n-1\rangle$ (lowers by one quantum)</li>
+                                    <li>$\hat{a}^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$ (raises by one quantum)</li>
+                                    <li>Ground state: $\hat{a}|0\rangle = 0$</li>
+                                </ul>
+                                <p>Position and momentum in terms of ladder operators:</p>
+                                $$\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a}+\hat{a}^\dagger), \qquad \hat{p} = i\sqrt{\frac{m\omega\hbar}{2}}(\hat{a}^\dagger - \hat{a})$$
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Matrix elements (TRB favourite):</strong> $\langle n|\hat{x}|n'\rangle = \sqrt{\hbar/2m\omega}(\sqrt{n'}\,\delta_{n,n'-1}+\sqrt{n'+1}\,\delta_{n,n'+1})$ — non-zero only for $|n-n'|=1$. This gives selection rule $\Delta n = \pm 1$ for electric-dipole transitions.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Zero-Point Energy and Classical Limit</h3>
+                                <p>
+                                    <strong>Zero-point energy</strong> $E_0 = \hbar\omega/2$ cannot be removed even at $T = 0$ K. Its origin: if $E=0$, then $p=0$ exactly, but then $\Delta x$ could be anything — contradiction with $\Delta x\cdot\Delta p \geq \hbar/2$.
+                                </p>
+                                <p>Physical consequences: liquid He-4 stays liquid at 1 atm at 0 K; vacuum fluctuations in QFT; Casimir effect.</p>
+                                <p>
+                                    <strong>Uncertainty product in state $|n\rangle$:</strong>
+                                    $$\Delta x = \sqrt{\langle x^2\rangle} = \sqrt{\frac{(2n+1)\hbar}{2m\omega}}, \quad \Delta p = \sqrt{\frac{(2n+1)m\omega\hbar}{2}}$$
+                                    $$\Delta x \cdot \Delta p = \left(n+\frac{1}{2}\right)\hbar \geq \frac{\hbar}{2}$$
+                                    Ground state ($n=0$) is the minimum uncertainty state: $\Delta x\cdot\Delta p = \hbar/2$.
+                                </p>
+                                <p>
+                                    <strong>Classical limit:</strong> For $n \gg 1$, $|\psi_n|^2$ approaches the classical distribution (peaks near turning points). The energy levels become quasi-continuous — correspondence principle.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Energy levels</td><td class="formula-cell"><span class="formula">$E_n = (n+\frac{1}{2})\hbar\omega$</span></td><td>$n=0,1,2,\ldots$; equally spaced by $\hbar\omega$</td></tr>
+                                        <tr><td>2</td><td>Zero-point energy</td><td class="formula-cell"><span class="formula">$E_0 = \hbar\omega/2$</span></td><td>Minimum energy even at $T=0$</td></tr>
+                                        <tr><td>3</td><td>Hamiltonian</td><td class="formula-cell"><span class="formula">$\hat{H} = \hbar\omega(\hat{N}+\frac{1}{2})$</span></td><td>$\hat{N}=\hat{a}^\dagger\hat{a}$ (number operator)</td></tr>
+                                        <tr><td>4</td><td>Commutator</td><td class="formula-cell"><span class="formula">$[\hat{a},\hat{a}^\dagger]=1$</span></td><td>Fundamental; derives all QHO results</td></tr>
+                                        <tr><td>5</td><td>Lowering action</td><td class="formula-cell"><span class="formula">$\hat{a}|n\rangle = \sqrt{n}|n-1\rangle$</span></td><td>Removes one energy quantum</td></tr>
+                                        <tr><td>6</td><td>Raising action</td><td class="formula-cell"><span class="formula">$\hat{a}^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$</span></td><td>Adds one energy quantum</td></tr>
+                                        <tr><td>7</td><td>$\hat{x}$ in ladder ops</td><td class="formula-cell"><span class="formula">$\hat{x} = \sqrt{\hbar/2m\omega}(\hat{a}+\hat{a}^\dagger)$</span></td><td>Used to find matrix elements</td></tr>
+                                        <tr><td>8</td><td>Uncertainty product</td><td class="formula-cell"><span class="formula">$\Delta x\cdot\Delta p = (n+\frac{1}{2})\hbar$</span></td><td>Minimum $\hbar/2$ at $n=0$</td></tr>
+                                        <tr><td>9</td><td>Classical turning point</td><td class="formula-cell"><span class="formula">$x_n = \pm\sqrt{(2n+1)\hbar/m\omega}$</span></td><td>Where $V(x_n) = E_n$</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>QHO vs Particle in Box comparison (TRB):</strong><br>
+                                    Box: $E_n = n^2h^2/8mL^2$ (ratio $1:4:9:16$), $n=1,2,3,\ldots$<br>
+                                    QHO: $E_n = (n+\frac{1}{2})\hbar\omega$ (equally spaced), $n=0,1,2,\ldots$<br>
+                                    Both have zero-point energy but different functional forms.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Derivation via Ladder Operators</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $E_n = (n+\frac{1}{2})\hbar\omega$ using $\hat{a}$, $\hat{a}^\dagger$</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — Define operators and compute $\hat{H}$:</span>
+                                        <p>Let $\hat{a} = \frac{1}{\sqrt{2m\omega\hbar}}(m\omega\hat{x}+i\hat{p})$, $\hat{a}^\dagger = \frac{1}{\sqrt{2m\omega\hbar}}(m\omega\hat{x}-i\hat{p})$.</p>
+                                        <p>Then: $\hat{a}^\dagger\hat{a} = \frac{1}{2m\omega\hbar}(m^2\omega^2\hat{x}^2+\hat{p}^2-im\omega[\hat{x},\hat{p}]) = \frac{\hat{H}}{\hbar\omega} - \frac{1}{2}$</p>
+                                        <div class="equation">$$\hat{H} = \hbar\omega\left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right) = \hbar\omega\left(\hat{N}+\frac{1}{2}\right)$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Show $[\hat{H},\hat{a}^\dagger] = +\hbar\omega\hat{a}^\dagger$:</span>
+                                        <p>$[\hat{H},\hat{a}^\dagger] = \hbar\omega[\hat{N},\hat{a}^\dagger] = \hbar\omega[\hat{a}^\dagger\hat{a},\hat{a}^\dagger] = \hbar\omega\hat{a}^\dagger[\hat{a},\hat{a}^\dagger] = \hbar\omega\hat{a}^\dagger$</p>
+                                        <p>So if $\hat{H}|\psi\rangle = E|\psi\rangle$, then $\hat{H}(\hat{a}^\dagger|\psi\rangle) = (E+\hbar\omega)(\hat{a}^\dagger|\psi\rangle)$ — raises energy by $\hbar\omega$.</p>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Ground state from $\hat{a}|0\rangle = 0$:</span>
+                                        <p>Energy is bounded below, so there exists a state $|0\rangle$ such that $\hat{a}|0\rangle = 0$.</p>
+                                        <div class="equation">$$\hat{H}|0\rangle = \hbar\omega\!\left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right)\!|0\rangle = \frac{\hbar\omega}{2}|0\rangle \implies E_0 = \frac{\hbar\omega}{2}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4 — General level:</span>
+                                        <p>$|n\rangle = \dfrac{(\hat{a}^\dagger)^n}{\sqrt{n!}}|0\rangle$ is an eigenstate with eigenvalue:</p>
+                                        <div class="equation">$$\boxed{E_n = \left(n+\frac{1}{2}\right)\hbar\omega}$$</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The vibrational frequency of the HCl molecule is $\nu = 8.66\times10^{13}$ Hz. Find (a) the zero-point energy and (b) the spacing between adjacent energy levels in eV.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>$\hbar\omega = h\nu = 6.626\times10^{-34}\times8.66\times10^{13} = 5.74\times10^{-20}$ J</p>
+                                        <p>In eV: $5.74\times10^{-20}/(1.6\times10^{-19}) = 0.359$ eV</p>
+                                        <p>(a) Zero-point energy: $E_0 = \hbar\omega/2 = 0.179$ eV</p>
+                                        <p>(b) Level spacing: $\Delta E = \hbar\omega = 0.359$ eV</p>
+                                        <p>Photon wavelength for $n=1\to0$: $\lambda = hc/\hbar\omega = 3.46\,\mu$m (mid-infrared)</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Zero-point energy $= 0.179$ eV; Spacing $= 0.359$ eV. HCl IR absorption is at $3.46\,\mu$m — confirmed by experiment.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>For a QHO in the $n$-th eigenstate, find $\langle x\rangle$, $\langle p\rangle$, $\langle x^2\rangle$, $\langle p^2\rangle$, and verify $\langle H\rangle = E_n$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Using $\hat{x} = \sqrt{\hbar/2m\omega}(\hat{a}+\hat{a}^\dagger)$ and orthogonality $\langle n|n'\rangle = \delta_{nn'}$:</p>
+                                        <p>$\langle x\rangle = \sqrt{\hbar/2m\omega}\langle n|\hat{a}+\hat{a}^\dagger|n\rangle = \sqrt{\hbar/2m\omega}(\sqrt{n}\langle n|n-1\rangle + \sqrt{n+1}\langle n|n+1\rangle) = 0$</p>
+                                        <p>Similarly $\langle p\rangle = 0$</p>
+                                        <p>$\langle x^2\rangle = \frac{\hbar}{2m\omega}\langle n|(\hat{a}+\hat{a}^\dagger)^2|n\rangle = \frac{\hbar}{2m\omega}(2n+1) = \frac{(2n+1)\hbar}{2m\omega}$</p>
+                                        <p>$\langle p^2\rangle = \frac{m\omega\hbar(2n+1)}{2}$</p>
+                                        <p>$\langle H\rangle = \langle p^2\rangle/2m + \frac{1}{2}m\omega^2\langle x^2\rangle = \frac{(2n+1)\hbar\omega}{4} + \frac{(2n+1)\hbar\omega}{4} = (n+\frac{1}{2})\hbar\omega = E_n$ ✓</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\langle x\rangle = \langle p\rangle = 0$; $\langle x^2\rangle = (2n+1)\hbar/2m\omega$; $\langle p^2\rangle = (2n+1)m\omega\hbar/2$; $\langle H\rangle = E_n$ confirmed.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A QHO is in state $\Psi = \frac{1}{\sqrt{2}}(\psi_0 + \psi_1)$ at $t=0$. Find $\langle x\rangle(t)$ for all $t > 0$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Include time evolution: $\Psi(x,t) = \frac{1}{\sqrt{2}}(\psi_0 e^{-i\omega t/2} + \psi_1 e^{-3i\omega t/2})$</p>
+                                        <p>$\langle x\rangle(t) = \langle\Psi(t)|\hat{x}|\Psi(t)\rangle$</p>
+                                        <p>$= \frac{1}{2}\left[\langle\psi_0|\hat{x}|\psi_0\rangle + \langle\psi_1|\hat{x}|\psi_1\rangle + e^{i\omega t}\langle\psi_0|\hat{x}|\psi_1\rangle + e^{-i\omega t}\langle\psi_1|\hat{x}|\psi_0\rangle\right]$</p>
+                                        <p>Diagonal terms vanish ($\langle n|\hat{x}|n\rangle = 0$).</p>
+                                        <p>$\langle\psi_0|\hat{x}|\psi_1\rangle = \sqrt{\hbar/2m\omega}\langle 0|\hat{a}|1\rangle = \sqrt{\hbar/2m\omega}\cdot\sqrt{1} = \sqrt{\hbar/2m\omega}$</p>
+                                        <p>$\langle x\rangle(t) = \frac{1}{2}\cdot 2\sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t) = \sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t)$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\langle x\rangle(t) = \sqrt{\hbar/2m\omega}\cos(\omega t)$ — oscillates at classical frequency $\omega$ (Ehrenfest's theorem: the average position follows the classical equation of motion).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Molecular Vibrations (IR Spectroscopy)</h4>
+                                    <p>Diatomic molecules vibrate as QHOs. IR absorption at frequency $\nu = \omega/2\pi$ identifies molecular bonds. CO₂ greenhouse effect is due to IR-active vibrational modes.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">❄️</div>
+                                    <h4>Phonons in Solids</h4>
+                                    <p>Lattice vibrations are quantised as phonons — each normal mode is a QHO. Phonons explain specific heat (Einstein model 1907), thermal conductivity, and electron-phonon coupling in superconductors.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💡</div>
+                                    <h4>Quantum Field Theory</h4>
+                                    <p>Each EM field mode is a QHO. Photons are energy quanta ($\hbar\omega$) of these modes. The ladder operators $\hat{a}^\dagger$ and $\hat{a}$ create and destroy photons. Zero-point energy of all modes = vacuum energy.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Ion Trap Quantum Computing</h4>
+                                    <p>Ions trapped in harmonic potentials are cooled to the QHO ground state ($n=0$) using laser sideband cooling. Qubit operations use transitions between QHO levels — key platform for quantum computers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>$E_n = (n+\frac{1}{2})\hbar\omega$, equally spaced by $\hbar\omega$; $n=0,1,2,\ldots$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Zero-point energy $E_0 = \hbar\omega/2$ — minimum energy even at $T=0$; arises from uncertainty principle</span></li>
+                                    <li><span class="check-icon">✓</span><span>$\hat{a}|n\rangle = \sqrt{n}|n-1\rangle$; $\hat{a}^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$; $[\hat{a},\hat{a}^\dagger]=1$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Ground state $\psi_0$ is Gaussian — the minimum uncertainty state $\Delta x\cdot\Delta p = \hbar/2$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Selection rule: $\Delta n = \pm 1$ (only adjacent level transitions allowed for electric-dipole)</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>Energy:</strong> "$E_n = (n+\frac{1}{2})\hbar\omega$ — add a half, then $n$ on top."</p>
+                                <p><strong>Ladder factors:</strong> "$\hat{a}^\dagger$ raises: prefactor $\sqrt{n+1}$ (next state). $\hat{a}$ lowers: prefactor $\sqrt{n}$ (current state)."</p>
+                                <p><strong>QHO vs Box:</strong> "Box needs $n\geq1$ and gives $n^2$. QHO allows $n=0$ and gives $n+\frac{1}{2}$."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">How does QHO differ from the particle in a box?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Key differences: (1) Energy: Box $E_n \propto n^2$ (non-uniform); QHO $E_n \propto (n+\frac{1}{2})$ (uniform). (2) Quantum number: Box $n \geq 1$; QHO $n \geq 0$. (3) Potential: Box has infinite vertical walls; QHO has parabolic well (extends to $\pm\infty$). (4) Wave functions: Box uses $\sin(n\pi x/L)$; QHO uses Hermite-Gaussian. Both have zero-point energy.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why are the QHO energy levels equally spaced?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Because $\hat{H} = \hbar\omega(\hat{N}+\frac{1}{2})$ and $\hat{N}$ has integer eigenvalues $0, 1, 2, \ldots$ The ladder operators add/remove exactly one quantum $\hbar\omega$ each time: $[\hat{H},\hat{a}^\dagger] = +\hbar\omega\hat{a}^\dagger$ and $[\hat{H},\hat{a}] = -\hbar\omega\hat{a}$. This is a consequence of the parabolic potential — unique to QHO. Any anharmonic correction breaks the equal spacing.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the virial theorem for QHO?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>For any energy eigenstate $|n\rangle$: $\langle T\rangle = \langle V\rangle = E_n/2$. This is the quantum virial theorem for a quadratic potential. Proof: $\langle T\rangle = \langle p^2\rangle/2m = (n+\frac{1}{2})\hbar\omega/2 = E_n/2$; similarly $\langle V\rangle = \frac{1}{2}m\omega^2\langle x^2\rangle = (n+\frac{1}{2})\hbar\omega/2 = E_n/2$. Total: $\langle T\rangle + \langle V\rangle = E_n$ ✓.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What are Hermite polynomials and why do they appear in QHO?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Hermite polynomials $H_n(\xi)$ are solutions to the Hermite differential equation $H_n'' - 2\xi H_n' + 2nH_n = 0$. They arise naturally when the QHO TISE is written in dimensionless coordinates $\xi = \sqrt{m\omega/\hbar}\,x$ and the Gaussian factor $e^{-\xi^2/2}$ is extracted. The first few: $H_0=1$, $H_1=2\xi$, $H_2=4\xi^2-2$, $H_3=8\xi^3-12\xi$. The $n$-th Hermite polynomial has degree $n$ and $n$ real roots — corresponding to the $n$ nodes of $\psi_n$.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including the Quantum Harmonic Oscillator.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">A harmonic oscillator has $\omega = 2\times10^{14}$ rad/s. Find (a) the zero-point energy in eV, (b) energy of the 3rd excited state, (c) the temperature at which $k_BT = \hbar\omega$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\hbar\omega = 1.055\times10^{-34}\times2\times10^{14}$ J; 3rd excited state = $n=3$, $E_3 = (3+\frac{1}{2})\hbar\omega$; $T = \hbar\omega/k_B$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Using ladder operators, show that $\langle n|\hat{x}^2|n\rangle = (2n+1)\hbar/2m\omega$ and hence find $\Delta x$ for state $|n\rangle$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\hat{x}^2 = \frac{\hbar}{2m\omega}(\hat{a}+\hat{a}^\dagger)^2 = \frac{\hbar}{2m\omega}(\hat{a}^2 + \hat{a}^{\dagger2}+2\hat{N}+1)$. Only $\langle n|(2\hat{N}+1)|n\rangle = 2n+1$ survives.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Evaluate $\langle 1|\hat{x}|2\rangle$ and $\langle 2|\hat{x}|1\rangle$ using ladder operators. Show they are equal (Hermitian operator).</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\langle 1|\hat{x}|2\rangle = \sqrt{\hbar/2m\omega}\langle 1|(\hat{a}+\hat{a}^\dagger)|2\rangle = \sqrt{\hbar/2m\omega}(\sqrt{2}\langle 1|1\rangle + \sqrt{3}\langle 1|3\rangle) = \sqrt{\hbar/m\omega}$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A particle in a QHO is in state $|\psi\rangle = c_0|0\rangle + c_1|1\rangle$ with $|c_0|^2 + |c_1|^2 = 1$. Find $\langle E\rangle$ and $(\Delta E)^2$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\langle E\rangle = |c_0|^2 E_0 + |c_1|^2 E_1$; $\langle E^2\rangle = |c_0|^2 E_0^2 + |c_1|^2 E_1^2$; $(\Delta E)^2 = \langle E^2\rangle - \langle E\rangle^2 = |c_0|^2|c_1|^2(E_1-E_0)^2 = |c_0|^2|c_1|^2(\hbar\omega)^2$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For the 3D isotropic harmonic oscillator, the energy is $E = (n_x+n_y+n_z+\frac{3}{2})\hbar\omega$. Find the degeneracy of the ground state and first excited state.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>Ground: $n_x=n_y=n_z=0$ → non-degenerate ($g=1$). First excited: $n_x+n_y+n_z=1$ → three ways $(1,0,0),(0,1,0),(0,0,1)$ → $g=3$.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Energy levels: En = (n+1/2) hbar omega (equally spaced, zero-point energy hbar omega/2)</li>
+                                        <li>Raising/lowering operators: a_dag|n> = sqrt(n+1)|n+1>, a|n> = sqrt(n)|n-1></li>
+                                        <li>Position operator: x = sqrt(hbar/(2momega))(a + a_dag)</li>
+                                        <li>Momentum operator: p = i sqrt(m hbar omega/2)(a_dag - a)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Energy levels using algebraic method</li>
+                                        <li>TRB 2020: Matrix elements of x and p operators</li>
+                                        <li>TRB 2018: Wave functions in terms of Hermite polynomials</li>
+                                        <li>NET Dec 2021: Coherent states of harmonic oscillator</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Zero-point energy</h4>
+                                    <p>QHO has hbar omega/2 ground state energy - this is a quantum effect with no classical analog</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>E equally spaced</h4>
+                                    <p>Unlike particle in box (n^2 dependence), QHO energy levels are equally spaced: hbar omega</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>a and a_dag</h4>
+                                    <p>Think of a as 'annihilation' (destroys one quantum) and a_dag as 'creation' (adds one quantum)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$E_n = \left(n + \frac{1}{2}\right)\hbar\omega$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$a|n\rangle = \sqrt{n}|n-1\rangle$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$a^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="particle-in-box.html" class="related-topic-card">
+                                <span class="related-icon">📦</span>
+                                <span class="related-title">Particle in a Box</span>
+                            </a>
+                            <a href="hydrogen-atom.html" class="related-topic-card">
+                                <span class="related-icon">⚛️</span>
+                                <span class="related-title">Hydrogen Atom</span>
+                            </a>
+                            <a href="operators.html" class="related-topic-card">
+                                <span class="related-icon">Ô</span>
+                                <span class="related-title">Operators in QM</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

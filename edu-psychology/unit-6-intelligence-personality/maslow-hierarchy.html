@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Maslow's Hierarchy of Needs — five levels, educational implications, criticisms, and connection to student motivation. Full notes for PG TRB Paper II Unit VI.">
+    <meta name="keywords" content="Maslow Hierarchy of Needs, Motivation, Self-Actualisation, Educational Psychology, PG TRB Paper II, Unit VI">
+    <title>Maslow's Hierarchy of Needs — Unit VI | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-6-intelligence-personality/maslow-hierarchy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .sub-heading{font-size:1.05rem;font-weight:700;color:#065f46;margin:1.4rem 0 0.5rem;border-left:4px solid #059669;padding-left:.7rem;}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        /* Maslow pyramid */
+        .pyramid-container{margin:1.5rem 0;display:flex;flex-direction:column;align-items:center;gap:0;}
+        .pyramid-level{border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:.7rem 1rem;margin:3px 0;transition:transform .2s;}
+        .pyramid-level:hover{transform:scale(1.02);}
+        .pyr-1{width:55%;background:linear-gradient(135deg,#dc2626,#b91c1c);}
+        .pyr-2{width:65%;background:linear-gradient(135deg,#ea580c,#c2410c);}
+        .pyr-3{width:75%;background:linear-gradient(135deg,#ca8a04,#a16207);}
+        .pyr-4{width:87%;background:linear-gradient(135deg,#059669,#047857);}
+        .pyr-5{width:100%;background:linear-gradient(135deg,#1d4ed8,#1e40af);}
+        .pyr-name{font-size:.95rem;margin-bottom:.15rem;}
+        .pyr-examples{font-size:.75rem;font-weight:400;opacity:.92;}
+        .pyr-label{font-size:.7rem;background:rgba(255,255,255,.2);border-radius:4px;padding:.1rem .4rem;margin-top:.2rem;}
+        /* Need type badge */
+        .need-type{display:inline-flex;gap:.5rem;margin:.5rem 0;}
+        .nt-badge{padding:.2rem .7rem;border-radius:20px;font-size:.78rem;font-weight:700;}
+        .deficiency{background:#fee2e2;color:#b91c1c;}
+        .growth{background:#d1fae5;color:#065f46;}
+        /* MCQ */
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit VI: Intelligence &amp; Personality</a></li>
+                <li class="current" aria-current="page">Maslow's Hierarchy of Needs</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit VI: Intelligence and Personality</span>
+                            <span class="topic-reading-time">📖 14 min read</span>
+                        </div>
+                        <h1 class="topic-title">🔺 Maslow's Hierarchy of Needs</h1>
+                        <p class="topic-intro">Abraham Maslow's motivational theory (1943) proposes that human needs are arranged in a five-level hierarchy — from basic physiological needs at the base to self-actualisation at the peak. Understanding this hierarchy is essential for creating a classroom environment where all students can learn optimally. Core topic for PG TRB Paper II Unit VI.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">Unit VI</span>
+                            <span class="tag">High Weightage</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#overview">1. Overview and Background</a></li>
+                            <li><a href="#pyramid">2. The Five-Level Hierarchy</a></li>
+                            <li><a href="#deficiency-growth">3. Deficiency vs. Growth Needs</a></li>
+                            <li><a href="#self-act">4. Self-Actualisation</a></li>
+                            <li><a href="#education">5. Educational Implications</a></li>
+                            <li><a href="#extensions">6. Extensions: 7-Level and 8-Level Models</a></li>
+                            <li><a href="#criticisms">7. Criticisms and Limitations</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="overview">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview and Background</h2>
+                        <div class="section-content">
+                            <p>Abraham Harold Maslow (1908–1970), an American psychologist at Brandeis University, published his motivational theory in the paper <em>"A Theory of Human Motivation"</em> in <strong>Psychological Review (1943)</strong>. Later expanded in <em>Motivation and Personality</em> (1954), his hierarchy became the most cited theory of motivation in educational and organisational psychology.</p>
+                            <div class="insight-box">
+                                <p><strong>Core Premise:</strong> Human needs are <em>hierarchical</em> and <em>prepotent</em> — lower-order needs must be substantially satisfied before higher-order needs motivate behaviour. A student who is hungry, unsafe, or unloved cannot effectively engage with learning. Teachers must therefore address the full spectrum of student needs, not just cognitive ones.</p>
+                            </div>
+                            <ul class="key-points-list">
+                                <li><strong>Humanistic foundation:</strong> Maslow's theory belongs to the <strong>humanistic psychology</strong> movement — it views humans as inherently positive and growth-oriented, in contrast to Freudian (deficit-focused) or behaviourist (stimulus-response) frameworks</li>
+                                <li><strong>Holistic view:</strong> Maslow studied psychologically healthy, fully-functioning individuals — including Abraham Lincoln, Albert Einstein, and Eleanor Roosevelt — to identify the characteristics of the self-actualised person</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyramid">
+                        <h2 class="section-heading"><span class="section-number">2</span>The Five-Level Hierarchy</h2>
+                        <div class="section-content">
+                            <div class="pyramid-container">
+                                <div class="pyramid-level pyr-1">
+                                    <div class="pyr-name">🌟 Self-Actualisation</div>
+                                    <div class="pyr-examples">Creativity, purpose, peak experiences, realising full potential</div>
+                                    <div class="pyr-label">Growth Need (Being Need)</div>
+                                </div>
+                                <div class="pyramid-level pyr-2">
+                                    <div class="pyr-name">🌸 Esteem Needs</div>
+                                    <div class="pyr-examples">Self-esteem, achievement, recognition, status, respect from others</div>
+                                    <div class="pyr-label">Deficiency Need (D-Need)</div>
+                                </div>
+                                <div class="pyramid-level pyr-3">
+                                    <div class="pyr-name">👥 Love and Belonging Needs</div>
+                                    <div class="pyr-examples">Friendship, intimacy, family, sense of belonging, acceptance</div>
+                                    <div class="pyr-label">Deficiency Need (D-Need)</div>
+                                </div>
+                                <div class="pyramid-level pyr-4">
+                                    <div class="pyr-name">🔒 Safety Needs</div>
+                                    <div class="pyr-examples">Physical safety, security, order, stability, freedom from fear</div>
+                                    <div class="pyr-label">Deficiency Need (D-Need)</div>
+                                </div>
+                                <div class="pyramid-level pyr-5">
+                                    <div class="pyr-name">🍎 Physiological Needs</div>
+                                    <div class="pyr-examples">Food, water, shelter, warmth, sleep, air, clothing</div>
+                                    <div class="pyr-label">Deficiency Need (D-Need)</div>
+                                </div>
+                            </div>
+                            <table class="comp-table" style="margin-top:1.2rem;">
+                                <thead><tr><th>Level</th><th>Need Category</th><th>Examples</th><th>School Connection</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1 (Base)</td><td><strong>Physiological</strong></td><td>Food, water, sleep, shelter, warmth, clothing</td><td>Mid-Day Meal scheme; adequate ventilation; rest time</td></tr>
+                                    <tr><td>2</td><td><strong>Safety</strong></td><td>Physical security, predictable routine, absence of danger/fear</td><td>Safe school environment; anti-bullying; stable school schedule</td></tr>
+                                    <tr><td>3</td><td><strong>Love &amp; Belonging</strong></td><td>Peer relationships, teacher–student bond, group acceptance</td><td>Cooperative learning; warm classroom climate; inclusive practices</td></tr>
+                                    <tr><td>4</td><td><strong>Esteem</strong></td><td>Self-respect, achievement recognition, status, confidence</td><td>Praise and awards; leadership roles; achievement boards</td></tr>
+                                    <tr><td>5 (Peak)</td><td><strong>Self-Actualisation</strong></td><td>Creativity, problem-solving, purpose, realising full potential</td><td>Open-ended projects; student-led inquiry; HOTS tasks</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="deficiency-growth">
+                        <h2 class="section-heading"><span class="section-number">3</span>Deficiency Needs vs. Growth Needs</h2>
+                        <div class="section-content">
+                            <div class="need-type">
+                                <span class="nt-badge deficiency">D-Needs (Deficiency Needs)</span>
+                                <span class="nt-badge growth">B-Needs (Being / Growth Needs)</span>
+                            </div>
+                            <table class="comp-table">
+                                <thead><tr><th>Aspect</th><th>Deficiency Needs (D-Needs)</th><th>Growth Needs (B-Needs)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Levels covered</td><td>Physiological, Safety, Love &amp; Belonging, Esteem (Levels 1–4)</td><td>Self-Actualisation (Level 5); Cognitive, Aesthetic in extended model</td></tr>
+                                    <tr><td>Motivation source</td><td>Motivated by a deficit — something is lacking</td><td>Motivated by desire to grow, even when basic needs are met</td></tr>
+                                    <tr><td>When satisfied</td><td>Motivation decreases when need is met</td><td>Motivation increases; the more you get, the more you want</td></tr>
+                                    <tr><td>Orientation</td><td>Homeostatic — reduce discomfort</td><td>Expansive — transcend limitations, fulfil potential</td></tr>
+                                    <tr><td>Classroom example</td><td>Student eating school lunch; wearing uniform without embarrassment</td><td>Student pursuing independent research purely for personal growth</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="self-act">
+                        <h2 class="section-heading"><span class="section-number">4</span>Self-Actualisation</h2>
+                        <div class="section-content">
+                            <p>Self-actualisation is the pinnacle of Maslow's hierarchy — the process of <em>"becoming everything one is capable of becoming."</em> Maslow estimated that fewer than 1% of adults reach full self-actualisation, though individuals may experience temporary <strong>peak experiences</strong> — moments of profound joy, creativity, or insight — at any point in life.</p>
+                            <p class="sub-heading">Characteristics of Self-Actualised Persons (Maslow's List)</p>
+                            <ul class="key-points-list">
+                                <li>Accurate perception of reality; comfortable with uncertainty</li>
+                                <li>Spontaneity; problem-centred rather than self-centred</li>
+                                <li>Need for privacy and independence</li>
+                                <li>Continued freshness of appreciation; peak experiences</li>
+                                <li>Feeling of deep empathy and kinship with humanity</li>
+                                <li>Democratic character structure; resistance to enculturation</li>
+                                <li>Highly creative; playful yet profound sense of humour</li>
+                                <li>Deep interpersonal relationships; acceptance of self, others, and nature</li>
+                            </ul>
+                            <div class="insight-box">
+                                <p><strong>Peak Experiences:</strong> Maslow described peak experiences as moments of intense joy, wonder, awe, or ecstasy — feeling at one with the universe, temporarily transcending normal limits. In education, they occur when students are fully absorbed in a challenging, meaningful task — what Csikszentmihalyi (1990) later called <strong>Flow</strong>.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="education">
+                        <h2 class="section-heading"><span class="section-number">5</span>Educational Implications</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Need Level</th><th>Teacher's Responsibility</th><th>Policy/Programme Link</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Physiological</strong></td><td>Ensure adequate ventilation, lighting, water, seating. Support nutrition. Avoid scheduling critical lessons when students are fatigued.</td><td>PM POSHAN (Mid-Day Meal Scheme); RTE — free education; ICDS for early childhood nutrition</td></tr>
+                                    <tr><td><strong>Safety</strong></td><td>Maintain predictable, orderly classroom. Eliminate bullying, physical punishment. Create psychological safety — students must feel safe to answer wrongly without ridicule.</td><td>RTE 2009 Section 17: Prohibition of physical punishment; POCSO Act 2012</td></tr>
+                                    <tr><td><strong>Love &amp; Belonging</strong></td><td>Build positive teacher–student relationships. Use cooperative learning. Include every student; celebrate diversity. Involve parents meaningfully.</td><td>Inclusive Education (RPWD Act 2016); NEP 2020 holistic development; school counsellor services</td></tr>
+                                    <tr><td><strong>Esteem</strong></td><td>Provide achievable challenges; recognise effort, not just results. Give leadership roles. Avoid public shaming. Use portfolio and process-based assessment.</td><td>CCE under RTE; National Means-cum-Merit Scholarship; NMMS</td></tr>
+                                    <tr><td><strong>Self-Actualisation</strong></td><td>Offer open-ended, creative, inquiry-based tasks. Allow student choice and autonomy. Encourage original thinking. Provide mentorship for gifted students.</td><td>NEP 2020 — critical thinking, project work, arts integration; Atal Innovation Mission; NCC, NSS</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="insight-box">
+                                <p><strong>Key Principle:</strong> A child who comes to school hungry, afraid, or isolated cannot learn effectively no matter how skilled the teacher is. Maslow's theory reminds teachers that cognitive instruction alone is insufficient — the whole child must be supported. This underpins India's holistic school policies under NEP 2020.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extensions">
+                        <h2 class="section-heading"><span class="section-number">6</span>Extensions: 7-Level and 8-Level Models</h2>
+                        <div class="section-content">
+                            <p>In later work (1960s–70s), Maslow himself proposed extensions to the original 5-level model. These are sometimes examined in competitive tests.</p>
+                            <table class="comp-table">
+                                <thead><tr><th>Level</th><th>8-Level Extended Model</th><th>Type</th></tr></thead>
+                                <tbody>
+                                    <tr><td>8 (Peak)</td><td><strong>Transcendence Needs</strong> — helping others achieve self-actualisation; spiritual experiences; sense of cosmic unity</td><td>Growth Need</td></tr>
+                                    <tr><td>7</td><td><strong>Self-Actualisation</strong> — realising full personal potential</td><td>Growth Need</td></tr>
+                                    <tr><td>6</td><td><strong>Aesthetic Needs</strong> — beauty, order, symmetry, art, music</td><td>Growth Need</td></tr>
+                                    <tr><td>5</td><td><strong>Cognitive Needs</strong> — knowledge, meaning, curiosity, understanding</td><td>Growth Need</td></tr>
+                                    <tr><td>4</td><td><strong>Esteem Needs</strong></td><td>Deficiency Need</td></tr>
+                                    <tr><td>3</td><td><strong>Love &amp; Belonging</strong></td><td>Deficiency Need</td></tr>
+                                    <tr><td>2</td><td><strong>Safety Needs</strong></td><td>Deficiency Need</td></tr>
+                                    <tr><td>1</td><td><strong>Physiological Needs</strong></td><td>Deficiency Need</td></tr>
+                                </tbody>
+                            </table>
+                            <p>For TRB: the <strong>5-level model</strong> is most tested. In the extended models, Cognitive and Aesthetic are between Esteem and Self-Actualisation; Transcendence is above Self-Actualisation.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="criticisms">
+                        <h2 class="section-heading"><span class="section-number">7</span>Criticisms and Limitations</h2>
+                        <div class="section-content">
+                            <ul class="key-points-list">
+                                <li><strong>Rigid hierarchy not always observed:</strong> People sometimes prioritise higher needs over lower ones — artists who sacrifice food for creative expression; martyrs who sacrifice safety for purpose</li>
+                                <li><strong>Cultural bias:</strong> Reflects Western, individualistic values. In collectivist cultures (India, China), belonging needs are often prioritised alongside or before physiological needs</li>
+                                <li><strong>Methodological weakness:</strong> Maslow's identification of self-actualised individuals was subjective and not empirically validated; he studied a self-selected sample of famous Western figures</li>
+                                <li><strong>Measurement difficulty:</strong> Self-actualisation and peak experiences are difficult to operationally define and measure</li>
+                                <li><strong>No empirical support for prepotency:</strong> Research has not consistently confirmed that lower needs must be fully satisfied before higher needs emerge</li>
+                                <li><strong>Ignores unconscious motives:</strong> Maslow's conscious, rational model neglects the unconscious drives emphasised by Freud and others</li>
+                            </ul>
+                            <div class="insight-box">
+                                <p><strong>Despite criticisms, Maslow's theory remains hugely influential</strong> in education, management (McGregor's Theory X and Y), nursing (Henderson's 14 Needs), counselling, and positive psychology. For TRB: know both the model AND at least 2–3 criticisms.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q1. In which year did Abraham Maslow first publish his theory of the hierarchy of needs?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) 1938</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) 1950</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) 1943</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) 1954</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Maslow first published "A Theory of Human Motivation" in <em>Psychological Review</em> in <strong>1943</strong>. He later expanded the theory in <em>Motivation and Personality</em> (1954) — sometimes mistakenly cited. 1938 = Thurstone's PMA; 1950 = Erikson's psychosocial stages.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q2. Which of the following needs are classified as Deficiency Needs (D-Needs) in Maslow's original 5-level model?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) Physiological, Safety, Love &amp; Belonging, and Esteem needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) Safety, Love &amp; Belonging, Esteem, and Self-Actualisation</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) Only Physiological and Safety needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) All five levels are Deficiency Needs</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 In Maslow's 5-level model, Levels 1–4 (Physiological, Safety, Love &amp; Belonging, Esteem) are Deficiency Needs (D-Needs). Only Level 5 (Self-Actualisation) is a Growth Need (B-Need / Being Need) — motivated by desire to grow, not by deficiency.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q3. A student refuses to answer questions in class out of fear of ridicule by peers. Which level of Maslow's hierarchy is MOST directly unfulfilled?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Physiological needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Safety needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Love and belonging needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Esteem needs</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Fear of ridicule when answering incorrectly directly threatens <strong>esteem needs</strong> — specifically self-esteem and the need for status/recognition from others. The student's behaviour (refusing to answer) protects their self-image. Love/belonging would be if the student were entirely excluded from the peer group.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q4. In the 8-level extended model of Maslow's hierarchy, which two needs are added between Esteem and Self-Actualisation?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) Spiritual and Transcendence needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) Cognitive needs and Aesthetic needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) Moral and Creative needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) Autonomy and Competence needs</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 In the 8-level model: Level 5 = <strong>Cognitive Needs</strong> (knowledge, meaning, curiosity) and Level 6 = <strong>Aesthetic Needs</strong> (beauty, order, art), inserted between Esteem (4) and Self-Actualisation (7). Transcendence is Level 8, above Self-Actualisation. Autonomy and Competence are from Self-Determination Theory (Deci &amp; Ryan), not Maslow.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q5. Mid-Day Meal Scheme (PM POSHAN) in Indian schools addresses which level of Maslow's hierarchy MOST directly?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) Safety needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) Esteem needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) Physiological needs</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) Love and belonging needs</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 PM POSHAN directly addresses <strong>physiological needs</strong> — specifically hunger/nutrition. A hungry child cannot concentrate. By ensuring daily nutritious meals, the programme addresses the base of Maslow's hierarchy, enabling students to progress toward safety, belonging, esteem, and eventually self-actualisation through learning.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit VI topics in TRB pattern.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit VI</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>30 MCQs</strong></span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit6&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span><span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit VI</h3>
+                        <div class="related-topics-grid">
+                            <a href="psychological-attributes.html" class="related-topic-card">
+                                <span class="related-icon">🧬</span>
+                                <span class="related-title">Psychological Attributes</span>
+                            </a>
+                            <a href="personality-theories.html" class="related-topic-card">
+                                <span class="related-icon">🌀</span>
+                                <span class="related-title">Personality Theories</span>
+                            </a>
+                            <a href="mental-health-hygiene.html" class="related-topic-card">
+                                <span class="related-icon">🧘</span>
+                                <span class="related-title">Mental Health &amp; Hygiene</span>
+                            </a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit VI Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="psychological-attributes.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧬</span><span class="sidebar-topic-name">Psychological Attributes</span></a>
+                                <a href="maslow-hierarchy.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">🔺</span><span class="sidebar-topic-name">Maslow's Hierarchy</span></a>
+                                <a href="theories-of-intelligence.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧩</span><span class="sidebar-topic-name">Theories of Intelligence</span></a>
+                                <a href="iq-eq-assessment.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📊</span><span class="sidebar-topic-name">IQ and EQ Assessment</span></a>
+                                <a href="learning-disabilities.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📖</span><span class="sidebar-topic-name">Learning Disabilities</span></a>
+                                <a href="personality-theories.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌀</span><span class="sidebar-topic-name">Personality Theories</span></a>
+                                <a href="mental-health-hygiene.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧘</span><span class="sidebar-topic-name">Mental Health &amp; Hygiene</span></a>
+                                <a href="guidance-counselling.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🤝</span><span class="sidebar-topic-name">Guidance &amp; Counselling</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>

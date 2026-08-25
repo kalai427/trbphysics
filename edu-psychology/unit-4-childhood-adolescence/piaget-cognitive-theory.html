@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Piaget's Cognitive Development Theory — four stages (Sensorimotor, Pre-operational, Concrete Operational, Formal Operational), schemas, assimilation, accommodation, equilibration, object permanence, conservation, and educational implications for PG TRB Paper II Unit IV.">
+    <meta name="keywords" content="Piaget Cognitive Development, Four Stages, Schemas, Assimilation, Accommodation, Equilibration, PG TRB Paper II, Unit IV, Educational Psychology">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Piaget's Cognitive Development Theory | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-4-childhood-adolescence/piaget-cognitive-theory.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+
+    <style>
+        .topic-category{color:#059669;}
+        .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;}
+        .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;}
+        .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+
+        /* Stage timeline strip */
+        .stage-timeline{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+            gap:.75rem;
+            margin:1.25rem 0 1.75rem;
+            position:relative;
+        }
+        .stage-box{
+            background:rgba(5,150,105,.06);
+            border:1px solid rgba(5,150,105,.22);
+            border-radius:10px;
+            padding:.85rem .8rem;
+            text-align:center;
+        }
+        .stage-box .sb-num{
+            font-size:1.5rem;font-weight:800;color:#059669;display:block;margin-bottom:.15rem;
+        }
+        .stage-box .sb-name{font-weight:700;font-size:.87rem;color:var(--text-primary,#111827);display:block;margin-bottom:.15rem;}
+        .stage-box .sb-age{font-size:.8rem;color:#059669;font-weight:600;display:block;margin-bottom:.1rem;}
+        .stage-box .sb-key{font-size:.77rem;color:var(--text-muted,#6b7280);line-height:1.35;}
+
+        /* Process cards — assimilation / accommodation / etc. */
+        .process-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:.75rem;
+            margin:1rem 0;
+        }
+        .process-card{
+            border:1px solid rgba(5,150,105,.2);
+            border-radius:8px;
+            padding:.85rem .95rem;
+            background:rgba(5,150,105,.04);
+        }
+        .process-card .pc-title{font-weight:700;color:#059669;font-size:.9rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.3rem;}
+        .process-card p{margin:0;font-size:.84rem;line-height:1.55;color:var(--text-secondary,#374151);}
+
+        /* Insight box */
+        .insight-box{
+            background:linear-gradient(135deg,rgba(5,150,105,.07),rgba(13,148,136,.05));
+            border-left:4px solid #059669;
+            border-radius:0 8px 8px 0;
+            padding:1rem 1.25rem;
+            margin:1.25rem 0;
+            font-size:.92rem;
+            line-height:1.65;
+            color:var(--text-secondary,#374151);
+        }
+        .insight-box strong{color:#059669;}
+
+        /* Concept chips */
+        .concept-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;}
+        .concept-chip{
+            background:rgba(5,150,105,.1);
+            color:#059669;
+            border:1px solid rgba(5,150,105,.25);
+            border-radius:20px;
+            padding:.28rem .75rem;
+            font-size:.8rem;font-weight:600;
+        }
+
+        /* Stage detail row */
+        .stage-detail-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
+            gap:.75rem;
+            margin:1rem 0;
+        }
+        .stage-detail-card{
+            border:1px solid rgba(5,150,105,.2);
+            border-radius:8px;
+            padding:.8rem .9rem;
+            background:rgba(5,150,105,.04);
+        }
+        .stage-detail-card .sdc-title{font-weight:700;color:#059669;font-size:.87rem;margin-bottom:.35rem;}
+        .stage-detail-card ul{margin:0;padding-left:1.1rem;font-size:.83rem;line-height:1.55;}
+        .stage-detail-card ul li{margin-bottom:.2rem;}
+
+        /* Comparison / summary table */
+        .comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.87rem;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .85rem;text-align:left;}
+        .comp-table td{padding:.55rem .85rem;border-bottom:1px solid rgba(5,150,105,.15);vertical-align:top;line-height:1.5;}
+        .comp-table tr:last-child td{border-bottom:none;}
+        .comp-table tr:nth-child(even) td{background:rgba(5,150,105,.04);}
+
+        /* Criticism box */
+        .criticism-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:.75rem;
+            margin:1rem 0;
+        }
+        .criticism-card{
+            border:1px solid rgba(239,68,68,.2);
+            border-radius:8px;
+            padding:.8rem .9rem;
+            background:rgba(239,68,68,.03);
+        }
+        .criticism-card .cc-title{font-weight:700;color:#dc2626;font-size:.87rem;margin-bottom:.35rem;}
+        .criticism-card p{margin:0;font-size:.83rem;line-height:1.55;color:var(--text-secondary,#374151);}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit IV: Childhood and Adolescence</a></li>
+                <li class="current" aria-current="page">Piaget's Cognitive Development Theory</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Childhood and Adolescence</span>
+                            <span class="topic-reading-time">📖 20 min read</span>
+                        </div>
+                        <h1 class="topic-title">🧩 Piaget's Cognitive Development Theory</h1>
+                        <p class="topic-intro">Jean Piaget (1896–1980) proposed the most influential theory of cognitive development. Through meticulous observation of children — including his own — he revealed that children are not simply "little adults" but active constructors of knowledge who progress through universal, invariant stages of intellectual growth.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">Very High Weightage</span>
+                            <span class="tag">Unit IV</span>
+                        </div>
+                    </header>
+
+                    <!-- Four stage overview -->
+                    <div class="stage-timeline">
+                        <div class="stage-box">
+                            <span class="sb-num">Ⅰ</span>
+                            <span class="sb-name">Sensorimotor</span>
+                            <span class="sb-age">0 – 2 Years</span>
+                            <span class="sb-key">Object permanence; circular reactions; goal-directed action</span>
+                        </div>
+                        <div class="stage-box">
+                            <span class="sb-num">Ⅱ</span>
+                            <span class="sb-name">Pre-operational</span>
+                            <span class="sb-age">2 – 7 Years</span>
+                            <span class="sb-key">Symbolic thought; egocentrism; animism; no conservation</span>
+                        </div>
+                        <div class="stage-box">
+                            <span class="sb-num">Ⅲ</span>
+                            <span class="sb-name">Concrete Operational</span>
+                            <span class="sb-age">7 – 11 Years</span>
+                            <span class="sb-key">Conservation; reversibility; decentration; classification</span>
+                        </div>
+                        <div class="stage-box">
+                            <span class="sb-num">Ⅳ</span>
+                            <span class="sb-name">Formal Operational</span>
+                            <span class="sb-age">12+ Years</span>
+                            <span class="sb-key">Abstract reasoning; hypothetico-deductive; propositional thought</span>
+                        </div>
+                    </div>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#background">1. Background and Core Assumptions</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts — Schema, Assimilation, Accommodation, Equilibration</a></li>
+                            <li><a href="#sensorimotor">3. Stage I — Sensorimotor (0–2 Years)</a></li>
+                            <li><a href="#preoperational">4. Stage II — Pre-operational (2–7 Years)</a></li>
+                            <li><a href="#concrete">5. Stage III — Concrete Operational (7–11 Years)</a></li>
+                            <li><a href="#formal">6. Stage IV — Formal Operational (12+ Years)</a></li>
+                            <li><a href="#educational">7. Educational Implications</a></li>
+                            <li><a href="#criticisms">8. Criticisms and Limitations</a></li>
+                            <li><a href="#comparison">9. Master Summary Table</a></li>
+                            <li><a href="#practice">Practice Questions</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- SECTION 1 -->
+                    <section class="content-section" id="background">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Background and Core Assumptions
+                        </h2>
+                        <div class="section-content">
+                            <p>Jean Piaget was a Swiss developmental psychologist and epistemologist who devoted his life to understanding how knowledge develops in the human mind. Originally trained as a biologist, Piaget brought a biological perspective to cognition — he saw intellectual development as a form of adaptation to the environment, parallel to biological evolution. His approach is called <strong>Constructivism</strong>: the idea that children actively construct their own understanding rather than passively receiving information from adults.</p>
+
+                            <ul class="key-points-list">
+                                <li><strong>Genetic Epistemology:</strong> Piaget's discipline — the study of the origins (genesis) of knowledge. He asked: "How does the child come to know the world?"</li>
+                                <li><strong>Active learner:</strong> Children are intrinsically motivated explorers who learn through direct interaction with the environment — touching, manipulating, experimenting.</li>
+                                <li><strong>Constructivism:</strong> Knowledge is not transmitted from teacher to child — it is built (constructed) by the child through experience. This has profound implications for teaching.</li>
+                                <li><strong>Stages are universal and invariant:</strong> All children pass through the four stages in the same fixed order. No stage can be skipped. However, the age of arrival may vary across cultures and individuals.</li>
+                                <li><strong>Stages are qualitatively different:</strong> Each stage represents a fundamentally different way of thinking, not merely more of the same. A 4-year-old and a 10-year-old don't just have different amounts of knowledge — they think in structurally different ways.</li>
+                                <li><strong>Nature + Nurture:</strong> Development is driven by an interaction between biological maturation and environmental experience. Neither alone is sufficient.</li>
+                            </ul>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Piaget's approach = <strong>Constructivism</strong> and <strong>Genetic Epistemology</strong>. His stages are <strong>universal, invariant, and qualitatively different</strong>. The biological analogy: just as organisms adapt to their environment, cognitive structures adapt to the intellectual environment through assimilation and accommodation.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2 -->
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts — Schema, Assimilation, Accommodation, Equilibration
+                        </h2>
+                        <div class="section-content">
+                            <p>Before understanding the stages, it is essential to master Piaget's four fundamental concepts. These are the mechanisms that drive all cognitive development. They form the most tested vocabulary in PG TRB questions on Piaget.</p>
+
+                            <div class="process-grid">
+                                <div class="process-card">
+                                    <div class="pc-title">🗂️ Schema (Scheme)</div>
+                                    <p>A mental structure or organised pattern of thought/behaviour used to understand and respond to the world. Schemas are the basic units of knowledge. A baby has a "sucking schema"; a child develops a "dog schema"; an adult has complex schemas for mathematics, social situations, etc. Schemas grow in number and complexity throughout development.</p>
+                                </div>
+                                <div class="process-card">
+                                    <div class="pc-title">⬅️ Assimilation</div>
+                                    <p>The process of incorporating new information into an existing schema. The child interprets new experiences through their current framework. Example: a child with a "dog schema" sees a cat and calls it a "dog" — they are assimilating the new animal into an existing schema. The schema is NOT changed.</p>
+                                </div>
+                                <div class="process-card">
+                                    <div class="pc-title">🔄 Accommodation</div>
+                                    <p>The process of modifying an existing schema — or creating a new one — to fit new information that cannot be assimilated. Example: told "that's a cat, not a dog," the child modifies their schema to distinguish cats from dogs. The schema IS changed. Accommodation drives cognitive growth.</p>
+                                </div>
+                                <div class="process-card">
+                                    <div class="pc-title">⚖️ Equilibration</div>
+                                    <p>The self-regulating motivational force that drives development forward. When a child encounters information that cannot be assimilated, they experience <strong>disequilibrium</strong> (cognitive discomfort/conflict). This motivates them to accommodate and restore <strong>equilibrium</strong> (cognitive balance). Stage transitions occur through equilibration. It is Piaget's answer to what motivates cognitive development.</p>
+                                </div>
+                                <div class="process-card">
+                                    <div class="pc-title">📈 Adaptation</div>
+                                    <p>The broader process encompassing both assimilation and accommodation. Just as organisms biologically adapt to their environment, children intellectually adapt to the cognitive environment. Adaptation = Assimilation + Accommodation working in balance.</p>
+                                </div>
+                                <div class="process-card">
+                                    <div class="pc-title">🌐 Organisation</div>
+                                    <p>The tendency to integrate and coordinate schemas into coherent systems. Children don't just accumulate individual schemas — they organise them into increasingly complex, interrelated cognitive structures. Organisation gives the cognitive system its coherence and efficiency.</p>
+                                </div>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> The distinction between <strong>Assimilation</strong> (fitting new info into existing schema — no change) and <strong>Accommodation</strong> (changing the schema to fit new info) is a guaranteed MCQ. <strong>Disequilibrium</strong> is the state that motivates change; <strong>Equilibration</strong> is the process of restoring balance. Key formula: <strong>Adaptation = Assimilation + Accommodation</strong>.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3 -->
+                    <section class="content-section" id="sensorimotor">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Stage I — Sensorimotor (0–2 Years)
+                        </h2>
+                        <div class="section-content">
+                            <p>In the sensorimotor stage, the infant's intelligence is entirely action-based. There is no internal representation or symbolic thought — the infant understands the world only through direct sensory experience (seeing, touching, hearing, tasting) and motor actions. The stage is divided into <strong>six sub-stages</strong> that describe how infants progress from simple reflexes to deliberate, goal-directed action and the beginnings of representational thought.</p>
+
+                            <div class="stage-detail-grid">
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">Sub-stage 1: Simple Reflexes (0–1 month)</div>
+                                    <ul><li>Behaviour dominated by inborn reflexes (sucking, grasping, rooting)</li><li>Reflexes are the first schemas</li></ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">Sub-stage 2: Primary Circular Reactions (1–4 months)</div>
+                                    <ul><li>Infant accidentally discovers an action that is pleasurable and repeats it</li><li>Centred on own body (e.g., repeatedly sucking thumb)</li></ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">Sub-stage 3: Secondary Circular Reactions (4–8 months)</div>
+                                    <ul><li>Actions extend to objects in the environment</li><li>Infant shakes a rattle repeatedly because the sound is interesting</li></ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">Sub-stage 4: Coordination of Schemas (8–12 months)</div>
+                                    <ul><li>First truly intentional, goal-directed behaviour</li><li>Combines two schemas to reach a goal (pushes obstacle away to grasp toy)</li><li><strong>Object permanence begins to develop</strong> (~8–9 months)</li></ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">Sub-stage 5: Tertiary Circular Reactions (12–18 months)</div>
+                                    <ul><li>Deliberate experimentation — "little scientist"</li><li>Varies actions to see different outcomes; trial-and-error problem solving</li></ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">Sub-stage 6: Mental Combinations (18–24 months)</div>
+                                    <ul><li>Beginnings of symbolic thought — can solve problems mentally before acting</li><li>Deferred imitation appears (imitates an action seen earlier)</li><li>Object permanence fully achieved</li></ul>
+                                </div>
+                            </div>
+
+                            <p><strong>Object Permanence:</strong> The most important achievement of the sensorimotor stage. Before ~8–9 months, if an object is hidden from the infant's view, they act as if it no longer exists ("out of sight, out of mind"). Around 8–9 months, they begin to search for hidden objects. Object permanence is fully established by ~18–24 months. It is the cognitive foundation for all later representational thought, language, and symbolic play.</p>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">👶 Sensorimotor (0–2 years)</span>
+                                <span class="concept-chip">🔍 Object Permanence</span>
+                                <span class="concept-chip">🔄 Circular Reactions (Primary / Secondary / Tertiary)</span>
+                                <span class="concept-chip">🎯 Goal-Directed Action (Sub-stage 4)</span>
+                                <span class="concept-chip">🧪 Little Scientist (Sub-stage 5)</span>
+                                <span class="concept-chip">🧠 Mental Representation (Sub-stage 6)</span>
+                                <span class="concept-chip">🎭 Deferred Imitation</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> <strong>Object permanence</strong> = the hallmark achievement of the sensorimotor stage, developing at ~8–9 months and complete by 18–24 months. <strong>Six sub-stages</strong> — know the sequence: Reflexes → Primary CR → Secondary CR → Coordination of Schemas → Tertiary CR → Mental Combinations. <strong>Deferred imitation</strong> appears in Sub-stage 6 (18–24 months) and signals the dawn of symbolic thought.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4 -->
+                    <section class="content-section" id="preoperational">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Stage II — Pre-operational (2–7 Years)
+                        </h2>
+                        <div class="section-content">
+                            <p>In the pre-operational stage, the child develops the capacity for symbolic thought — the ability to use words, images, and gestures to represent objects and events. This makes language, pretend play, and drawing possible. However, the child cannot yet perform mental <em>operations</em> — logical, reversible mental transformations — hence the name "pre-operational." This stage has two sub-stages: the <strong>Symbolic/Preconceptual sub-stage</strong> (2–4 years) and the <strong>Intuitive sub-stage</strong> (4–7 years).</p>
+
+                            <p><strong>Key Characteristics and Limitations:</strong></p>
+                            <div class="stage-detail-grid">
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">🎭 Symbolic Function / Semiotic Function</div>
+                                    <ul>
+                                        <li>Using one thing to represent another: words represent objects, drawings represent scenes, a stick becomes a horse</li>
+                                        <li>Enables language, pretend play, and mental imagery</li>
+                                        <li>Key achievement of this stage — contrasts sharply with sensorimotor stage</li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">👁️ Egocentrism</div>
+                                    <ul>
+                                        <li>Inability to see the world from another person's perspective</li>
+                                        <li>Demonstrated by Piaget's <strong>Three-Mountain Task</strong>: child shows another person what <em>the child</em> sees, not what the other person sees</li>
+                                        <li>Not selfishness — a cognitive limitation, not a moral failing</li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">🌊 Lack of Conservation</div>
+                                    <ul>
+                                        <li>Cannot understand that quantity remains constant despite changes in appearance</li>
+                                        <li>Classic experiment: same amount of water poured into a tall thin glass appears "more" than in a short wide glass</li>
+                                        <li>Caused by <strong>centration</strong> (focusing on one dimension) and <strong>irreversibility</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">🔵 Centration</div>
+                                    <ul>
+                                        <li>Focusing on only one aspect of a situation at a time, ignoring all others</li>
+                                        <li>In the water task, child centres on height and ignores width</li>
+                                        <li>Overcome in the concrete operational stage by decentration</li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">🌲 Animism</div>
+                                    <ul>
+                                        <li>Attributing life, consciousness, and feelings to inanimate objects</li>
+                                        <li>"The sun is happy today"; "the chair hurt me on purpose"</li>
+                                        <li>Reflects the child's limited differentiation between living and non-living</li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">⛓️ Irreversibility</div>
+                                    <ul>
+                                        <li>Cannot mentally reverse a sequence of events to their starting point</li>
+                                        <li>If shown clay being rolled into a sausage, cannot mentally "un-roll" it to see it's the same amount</li>
+                                        <li>Reversibility is the key cognitive achievement of the next stage</li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">🔗 Transductive Reasoning</div>
+                                    <ul>
+                                        <li>Reasoning from particular to particular — not inductive (particular to general) or deductive (general to particular)</li>
+                                        <li>"I didn't nap, so it must not be afternoon" — linking two unrelated events causally</li>
+                                        <li>Magical, illogical causal thinking</li>
+                                    </ul>
+                                </div>
+                                <div class="stage-detail-card">
+                                    <div class="sdc-title">🧍 Intuitive Sub-stage (4–7 yrs)</div>
+                                    <ul>
+                                        <li>Child begins to ask "why" questions — reflects growing curiosity about causal relations</li>
+                                        <li>Can classify objects intuitively but cannot explain the logical basis of the classification</li>
+                                        <li>Beginning to grasp simple cause-effect but still heavily intuition-based</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🎭 Symbolic/Semiotic Function</span>
+                                <span class="concept-chip">👁️ Egocentrism</span>
+                                <span class="concept-chip">🌊 No Conservation</span>
+                                <span class="concept-chip">🔵 Centration</span>
+                                <span class="concept-chip">🌲 Animism</span>
+                                <span class="concept-chip">⛓️ Irreversibility</span>
+                                <span class="concept-chip">🔗 Transductive Reasoning</span>
+                                <span class="concept-chip">⛰️ Three-Mountain Task</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Pre-operational stage has <strong>two sub-stages</strong>: Preconceptual (2–4) and Intuitive (4–7). The 7 key limitations: <strong>Egocentrism, No Conservation, Centration, Animism, Irreversibility, Transductive Reasoning, Artificialism</strong>. The <strong>Three-Mountain Task</strong> demonstrates egocentrism. The <strong>water glass experiment</strong> demonstrates lack of conservation. Piaget's daughter Jacqueline provided many of his classic observations.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5 -->
+                    <section class="content-section" id="concrete">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Stage III — Concrete Operational (7–11 Years)
+                        </h2>
+                        <div class="section-content">
+                            <p>The concrete operational stage marks a major cognitive leap. The child can now perform logical mental operations — but only with concrete, tangible, real-world objects or situations, not with purely abstract propositions. The hallmark achievement is <strong>conservation</strong>. This stage corresponds to the primary school years and defines what children at this age can and cannot learn in classrooms.</p>
+
+                            <ul class="key-points-list">
+                                <li><strong>Conservation:</strong> Understanding that quantity (number, mass, volume, length, area) is unchanged by perceptual transformation. Conservation of number comes first (~6–7 years), then mass (~7–8), then volume (~9–11). Piaget called the gradual acquisition of different types of conservation across time <em>horizontal décalage</em>.</li>
+                                <li><strong>Reversibility:</strong> Can mentally reverse an operation to return to the starting point. Knows that pouring water back will restore the original amount. Directly enables arithmetic understanding (addition ↔ subtraction, multiplication ↔ division).</li>
+                                <li><strong>Decentration:</strong> Can consider multiple dimensions simultaneously. In the water task, the child can consider both height AND width at once — and see that the two dimensions compensate for each other.</li>
+                                <li><strong>Classification:</strong> Can sort objects by multiple criteria simultaneously. Understands class inclusion — that dogs are a sub-class of animals and that there can be more animals than dogs in a group.</li>
+                                <li><strong>Seriation:</strong> Can arrange objects along a quantitative dimension (length, height, weight) in correct order. Can also do transitive inference: "If A &gt; B and B &gt; C, then A &gt; C."</li>
+                                <li><strong>Spatial Reasoning:</strong> Can understand maps, scale, and spatial relationships. Can give directions using landmarks. Improved mental rotation ability.</li>
+                                <li><strong>Decline of Egocentrism:</strong> Takes others' perspectives more easily. Better at communication and cooperative play.</li>
+                            </ul>
+
+                            <p><strong>Conservation Experiments (most tested):</strong></p>
+                            <table class="comp-table">
+                                <thead>
+                                    <tr><th>Type of Conservation</th><th>Age Achieved</th><th>Piaget's Test</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Number</td><td>6–7 years</td><td>Two rows of equal coins — one row spread out; child judges which has more</td></tr>
+                                    <tr><td>Mass / Substance</td><td>7–8 years</td><td>Two equal clay balls — one rolled into a sausage; child judges which has more clay</td></tr>
+                                    <tr><td>Length</td><td>7–8 years</td><td>Two equal sticks — one moved forward; child judges which is longer</td></tr>
+                                    <tr><td>Liquid / Volume (displacement)</td><td>9–11 years</td><td>Equal water in two identical glasses — poured into different-shaped glasses</td></tr>
+                                    <tr><td>Area</td><td>9–10 years</td><td>Equal pieces of paper with same blocks — blocks rearranged; judge which has more space</td></tr>
+                                </tbody>
+                            </table>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">⚖️ Conservation</span>
+                                <span class="concept-chip">🔄 Reversibility</span>
+                                <span class="concept-chip">🔵 Decentration</span>
+                                <span class="concept-chip">📐 Classification</span>
+                                <span class="concept-chip">📏 Seriation</span>
+                                <span class="concept-chip">🔀 Transitive Inference</span>
+                                <span class="concept-chip">📊 Horizontal Décalage</span>
+                                <span class="concept-chip">🗺️ Spatial Reasoning</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Concrete operational stage's hallmark = <strong>Conservation</strong>. Conservation is acquired in order: Number (6–7) → Mass (7–8) → Length (7–8) → Volume (9–11). This sequence called <strong>Horizontal Décalage</strong>. <strong>Reversibility + Decentration</strong> together explain why conservation is now possible. The limitation: operations only work on concrete, real objects — NOT on hypothetical "what if" statements.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 6 -->
+                    <section class="content-section" id="formal">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Stage IV — Formal Operational (12+ Years)
+                        </h2>
+                        <div class="section-content">
+                            <p>The formal operational stage is the pinnacle of Piaget's developmental model. The individual can now think systematically about abstract possibilities — not just concrete realities. This enables advanced mathematics, scientific reasoning, philosophical inquiry, and hypothetical thinking. Piaget and Inhelder demonstrated this stage using the <strong>Pendulum Task</strong>: formal operational thinkers systematically and scientifically vary one factor at a time to identify what determines the pendulum's swing rate.</p>
+
+                            <ul class="key-points-list">
+                                <li><strong>Hypothetico-deductive reasoning:</strong> Can generate hypotheses and systematically test them. In the pendulum task, a formal thinker does not randomly try things — they hold other variables constant and vary just one (length, weight, angle, force) to isolate the cause.</li>
+                                <li><strong>Propositional thought:</strong> Can evaluate logical propositions ("If all A are B, and C is an A, then...") without needing concrete objects. Can reason purely from verbal or symbolic statements.</li>
+                                <li><strong>Abstract thinking:</strong> Can think about ideas, justice, love, infinity, freedom — concepts that have no physical, touchable referent.</li>
+                                <li><strong>Possibility before reality:</strong> Unlike the concrete thinker who starts with reality and considers possibilities, the formal thinker starts with the full range of logical possibilities and then checks which ones exist in reality.</li>
+                                <li><strong>Combinatorial reasoning:</strong> Can systematically enumerate all possible combinations of elements. Essential for probability and advanced maths.</li>
+                                <li><strong>Metacognition:</strong> Can think about their own thought processes. "I think, therefore I am" becomes meaningful — adolescents often become absorbed in self-reflection and philosophical questioning.</li>
+                                <li><strong>Adolescent Egocentrism (Elkind):</strong> A new form of egocentrism emerges — not Piaget's, but Elkind's (1967): <em>Imaginary Audience</em> (others are constantly watching) and <em>Personal Fable</em> (I am unique and invincible). Both are products of the newly developed capacity for other-perspective-taking applied imperfectly.</li>
+                            </ul>
+
+                            <p><strong>Not Universal:</strong> Piaget originally believed all adolescents achieve formal operations. Later research (cross-cultural and developmental) showed that many adolescents and adults — even in Western societies — do not consistently demonstrate formal operational thinking in all domains. Domain familiarity and education strongly influence whether formal operations appear.</p>
+
+                            <div class="concept-strip">
+                                <span class="concept-chip">🧪 Hypothetico-deductive Reasoning</span>
+                                <span class="concept-chip">📝 Propositional Thought</span>
+                                <span class="concept-chip">🔭 Abstract Thinking</span>
+                                <span class="concept-chip">♾️ Possibility Before Reality</span>
+                                <span class="concept-chip">🎲 Combinatorial Reasoning</span>
+                                <span class="concept-chip">🤔 Metacognition</span>
+                                <span class="concept-chip">⚗️ Pendulum Task</span>
+                                <span class="concept-chip">👥 Adolescent Egocentrism (Elkind)</span>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Formal operational = <strong>Abstract, hypothetical, systematic reasoning</strong>. Key test = <strong>Pendulum Task</strong> (Piaget and Inhelder). Key concepts: <strong>Hypothetico-deductive reasoning</strong> and <strong>Propositional thought</strong>. Formal thinkers consider <strong>possibility before reality</strong> — the reverse of concrete thinkers. Not all adults reach formal operations in all domains — this is a common MCQ.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 7 -->
+                    <section class="content-section" id="educational">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Educational Implications of Piaget's Theory
+                        </h2>
+                        <div class="section-content">
+                            <p>Piaget himself was interested in education (he was director of the International Bureau of Education in Geneva). His theory has had an enormous impact on curriculum design, teaching methods, and assessment practices worldwide, including the Indian National Curriculum Framework (NCF 2005) and NEP 2020.</p>
+
+                            <ul class="key-points-list">
+                                <li><strong>Readiness:</strong> Teaching must be matched to the child's current stage of cognitive development. A concept requiring formal operational thinking (algebra, genetic heredity, government systems) cannot be successfully taught to a child in the concrete operational stage, no matter how well it is explained. <em>The teacher's role is to assess readiness and provide appropriately staged experiences.</em></li>
+                                <li><strong>Active learning / Discovery learning:</strong> Since children construct knowledge through action, passive listening is insufficient. Children must manipulate materials, conduct experiments, ask questions, and discover principles themselves. Piaget's model inspired Jerome Bruner's discovery learning approach.</li>
+                                <li><strong>Concrete materials first:</strong> For children in the concrete operational stage (primary school), learning should begin with physical manipulation of real objects before moving to pictures, then symbols. Maths manipulatives, science experiments, and hands-on activities are essential.</li>
+                                <li><strong>Social interaction and cognitive conflict:</strong> Exposure to peers' different perspectives creates disequilibrium, which drives accommodation and cognitive growth. Group discussion, debate, and collaborative problem-solving are important pedagogical tools.</li>
+                                <li><strong>Intrinsic motivation:</strong> The drive to explore and understand is natural in children. Teachers should support this curiosity rather than replace it with extrinsic rewards and rote drilling.</li>
+                                <li><strong>Curriculum sequencing:</strong> Curriculum should be spiralled — concepts are introduced concretely in early grades and revisited at deeper levels of abstraction in later grades as cognitive capacity develops (also endorsed by Bruner).</li>
+                                <li><strong>Assessment:</strong> Assessment should go beyond recall to probe the child's reasoning processes. The clinical interview method (Piaget's own technique) reveals what children actually understand rather than what they can recite.</li>
+                            </ul>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> Piaget's most important educational implication = <strong>Readiness</strong> (match instruction to developmental stage). His theory supports <strong>Active/Discovery Learning</strong> and <strong>Constructivist teaching</strong>. NCF 2005 explicitly draws on Piaget (and Vygotsky) to call for a shift from rote learning to child-centred, activity-based education. The term for Piaget-inspired teaching = <strong>Developmentally Appropriate Practice (DAP)</strong>.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 8 -->
+                    <section class="content-section" id="criticisms">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Criticisms and Limitations
+                        </h2>
+                        <div class="section-content">
+                            <p>Despite its enormous influence, Piaget's theory has been substantially revised and critiqued on several grounds. Understanding these criticisms is important for TRB as questions often ask about the limitations and for comparisons with Vygotsky's theory.</p>
+
+                            <div class="criticism-grid">
+                                <div class="criticism-card">
+                                    <div class="cc-title">Underestimated infant and young children's abilities</div>
+                                    <p>Later researchers (Baillargeon, Donaldson, Bower) using more sensitive methods found that children show conservation, object permanence, and perspective-taking at much earlier ages than Piaget claimed. Piaget's tasks were too language-dependent and complex for young children.</p>
+                                </div>
+                                <div class="criticism-card">
+                                    <div class="cc-title">Ignored social and cultural influences (Vygotsky)</div>
+                                    <p>Piaget focused on individual construction of knowledge while downplaying the role of social interaction, language, and culture. Vygotsky argued that cognitive development is fundamentally social — children develop through guided interaction with more capable partners (Zone of Proximal Development).</p>
+                                </div>
+                                <div class="criticism-card">
+                                    <div class="cc-title">Stages are not as discrete or universal as claimed</div>
+                                    <p>Development is more continuous than Piaget proposed. Children often show stage-inconsistent behaviour — performing at different levels in different domains. Cultural studies show that formal operations do not appear on the same timetable or even at all in some populations without Western-style schooling.</p>
+                                </div>
+                                <div class="criticism-card">
+                                    <div class="cc-title">Neglected information-processing capacities</div>
+                                    <p>Piaget did not account for factors such as memory capacity, processing speed, and attention in explaining cognitive change. Information-processing theorists argue that cognitive development is better explained by increases in working memory and processing efficiency.</p>
+                                </div>
+                                <div class="criticism-card">
+                                    <div class="cc-title">Research methodology: small, unrepresentative samples</div>
+                                    <p>Many of Piaget's findings were based on intensive observation of his own three children (Jacqueline, Lucienne, Laurent) and small groups of Swiss, middle-class children — raising questions about universality and cross-cultural validity.</p>
+                                </div>
+                                <div class="criticism-card">
+                                    <div class="cc-title">Underestimated the role of language and instruction</div>
+                                    <p>Piaget believed language follows thought and is not a primary driver of cognitive development. Vygotsky and others argued the opposite — that language is the primary tool of thought and cultural transmission of knowledge through instruction can advance cognitive development significantly.</p>
+                                </div>
+                            </div>
+
+                            <div class="insight-box">
+                                <strong>TRB Exam Tip:</strong> The most common criticism of Piaget in TRB questions = <strong>Vygotsky's social constructivism vs Piaget's individual constructivism</strong>. Piaget said child develops first, then uses language; <strong>Vygotsky said language drives thought</strong>. Piaget underestimated children; <strong>Baillargeon</strong> showed object permanence as early as 3.5 months using violation-of-expectation tasks — much earlier than Piaget's 8–9 months.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 9 -->
+                    <section class="content-section" id="comparison">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Master Summary Table — Piaget's Four Stages
+                        </h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Sensorimotor (0–2)</th>
+                                        <th>Pre-operational (2–7)</th>
+                                        <th>Concrete Operational (7–11)</th>
+                                        <th>Formal Operational (12+)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Mode of Thinking</strong></td>
+                                        <td>Action-based; no internal representation</td>
+                                        <td>Symbolic; egocentric; intuitive; pre-logical</td>
+                                        <td>Logical but tied to concrete reality</td>
+                                        <td>Abstract, hypothetical, systematic</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Key Achievement</strong></td>
+                                        <td>Object permanence; goal-directed action; deferred imitation</td>
+                                        <td>Symbolic/semiotic function; language; pretend play</td>
+                                        <td>Conservation; reversibility; decentration; seriation; classification</td>
+                                        <td>Hypothetico-deductive reasoning; propositional thought; metacognition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Key Limitation / Deficit</strong></td>
+                                        <td>No symbolic thought; no object permanence initially</td>
+                                        <td>Egocentrism; no conservation; centration; animism; irreversibility</td>
+                                        <td>Cannot reason about purely abstract/hypothetical propositions</td>
+                                        <td>Not universal; domain-specific; adolescent egocentrism</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Classic Piaget Task</strong></td>
+                                        <td>Object hiding (A-not-B error)</td>
+                                        <td>Three-mountain task; water-glass conservation task</td>
+                                        <td>Conservation tasks; class inclusion; seriation</td>
+                                        <td>Pendulum task; combinations task</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sub-stages</strong></td>
+                                        <td>6 sub-stages</td>
+                                        <td>Preconceptual (2–4) + Intuitive (4–7)</td>
+                                        <td>None (single stage)</td>
+                                        <td>None (single stage)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Corresponding Erikson Stage</strong></td>
+                                        <td>Trust vs Mistrust (0–1) + Autonomy vs Shame (1–3)</td>
+                                        <td>Initiative vs Guilt (3–6)</td>
+                                        <td>Industry vs Inferiority (6–12)</td>
+                                        <td>Identity vs Role Confusion (12–18)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Teaching Approach</strong></td>
+                                        <td>Sensory stimulation; safe exploration; responsive caregiving</td>
+                                        <td>Play-based; concrete materials; language-rich; storytelling</td>
+                                        <td>Hands-on experiments; manipulatives; group work; concrete problems first</td>
+                                        <td>Abstract problems; debate; inquiry; hypothetical reasoning; research projects</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="insight-box">
+                                <strong>Remember for TRB:</strong> Three pairs to memorise — <strong>Conservation / Reversibility / Decentration</strong> (all go together, all appear in Stage III). <strong>Object Permanence</strong> = Stage I. <strong>Hypothetico-deductive reasoning</strong> = Stage IV. <strong>Three-Mountain Task</strong> = Stage II (Egocentrism). <strong>Pendulum Task</strong> = Stage IV (Formal Operations). <strong>Horizontal Décalage</strong> = within-stage inconsistency in conservation (Stage III).
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PRACTICE -->
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">✎</span>
+                            Practice Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice MCQs on Piaget's Cognitive Development Theory for PG TRB Paper II preparation.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>Unit IV</strong> Focus</span>
+                                            <span class="quiz-stat"><strong>MCQ</strong> Format</span>
+                                            <span class="quiz-stat"><strong>TRB</strong> Pattern</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit4&mode=practice" class="quiz-start-btn">
+                                    <span>Launch Mock Exam</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="stages-of-development.html" class="related-topic-card">
+                                <span class="related-icon">👶</span>
+                                <span class="related-title">Stages of Development — Early &amp; Later Childhood, Adolescence</span>
+                            </a>
+                            <a href="erikson-kohlberg-theories.html" class="related-topic-card">
+                                <span class="related-icon">🔄</span>
+                                <span class="related-title">Erikson's and Kohlberg's Theories</span>
+                            </a>
+                            <a href="bruner-goleman-theories.html" class="related-topic-card">
+                                <span class="related-icon">💡</span>
+                                <span class="related-title">Bruner's and Goleman's Theories</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit IV Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="stages-of-development.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">👶</span>
+                                    <span class="sidebar-topic-name">Stages of Development — Early &amp; Later Childhood, Adolescence</span>
+                                </a>
+                                <a href="dimensions-of-development.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌱</span>
+                                    <span class="sidebar-topic-name">Dimensions of Development</span>
+                                </a>
+                                <a href="piaget-cognitive-theory.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🧩</span>
+                                    <span class="sidebar-topic-name">Piaget's Cognitive Development Theory</span>
+                                </a>
+                                <a href="erikson-kohlberg-theories.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Erikson's and Kohlberg's Theories</span>
+                                </a>
+                                <a href="bruner-goleman-theories.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💡</span>
+                                    <span class="sidebar-topic-name">Bruner's and Goleman's Theories</span>
+                                </a>
+                                <a href="individual-differences.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">👤</span>
+                                    <span class="sidebar-topic-name">Individual Differences in Learning</span>
+                                </a>
+                                <a href="diverse-learner-programmes.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌈</span>
+                                    <span class="sidebar-topic-name">Diverse Learner Programmes</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+</body>
+</html>

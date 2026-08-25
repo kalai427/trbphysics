@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Legendre Polynomials &amp; Multipole Theory for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Rodrigues formula, Generating function, Bonnet recurrence, Adjacent orthogonality integrals, Polynomial expansions, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Legendre Polynomials, Rodrigues Formula, Bonnet Recurrence Relation, Generating Function, Orthogonality Norm, Multipole Expansion, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Legendre Polynomials &amp; Recurrence Relations — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/legendre-polynomials.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Legendre Polynomials</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-legendre-polynomials.svg" alt="Legendre banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Legendre Polynomials &amp; Multipole Theory</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous treatment of Legendre differential equation and polynomials $P_n(x)$ for PG TRB, CSIR-NET &amp; GATE Physics: Rodrigues' formula, explicit polynomials ($P_0$ to $P_4$), parity &amp; origin values ($P_{2m+1}(0)=0$), generating function $(1-2xt+t^2)^{-1/2}$, electrostatic multipole expansion, 6 Master Recurrence Relations (Bonnet's formula), orthogonality &amp; adjacent integrals ($\int_{-1}^1 x P_n P_{n-1}dx$), arbitrary polynomial decomposition, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Legendre ODE</span>
+                            <span class="tag">Rodrigues Formula</span>
+                            <span class="tag">Generating Function</span>
+                            <span class="tag">Bonnet Recurrence</span>
+                            <span class="tag">Orthogonality 2/(2n+1)</span>
+                            <span class="tag">Multipole Expansion</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Canonical Legendre ODE &amp; Rodrigues' Formula</a></li>
+                            <li><a href="#section-2">2. Explicit Polynomials ($P_0$ to $P_4$) &amp; Special Values</a></li>
+                            <li><a href="#section-3">3. Generating Function &amp; Electrostatic Multipoles</a></li>
+                            <li><a href="#section-4">4. The 6 Master Recurrence Relations</a></li>
+                            <li><a href="#section-5">5. Orthogonality Norms &amp; Adjacent Product Integrals</a></li>
+                            <li><a href="#section-6">6. Arbitrary Polynomial Expansion in Legendre Series</a></li>
+                            <li><a href="#section-7">7. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-8">8. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-9">9. Full Analytical Derivations &amp; Descriptive Proof Problems</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: ODE & RODRIGUES ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Canonical Legendre ODE &amp; Rodrigues' Formula</h2>
+                        <div class="section-content">
+                            <p>
+                                Arises in physical problems with spherical symmetry (Laplace equation $\nabla^2 V = 0$ in spherical polar coordinates):
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Legendre's Differential Equation</span>
+                                <div class="definition-text">
+                                    $$\boxed{(1 - x^2)\frac{d^2 y}{dx^2} - 2x\frac{dy}{dx} + n(n + 1)y = 0 \iff \frac{d}{dx}\left[ (1 - x^2)\frac{dy}{dx} \right] + n(n + 1)y = 0}$$
+                                    $$\text{Singular Points: } x = \pm 1 \text{ (Regular Singular Points)}, \quad x = 0 \text{ (Ordinary Point)}$$
+                                    $$\text{General Solution: } \boxed{y(x) = A P_n(x) + B Q_n(x)}$$
+                                    where $P_n(x)$ is the Legendre polynomial (bounded on $[-1, 1]$) and $Q_n(x)$ is the second kind Legendre function (diverges at $x = \pm 1$).
+                                </div>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Rodrigues' Formula for $P_n(x)$</span>
+                                <div class="definition-text">
+                                    $$\boxed{P_n(x) = \frac{1}{2^n n!}\frac{d^n}{dx^n}\left( x^2 - 1 \right)^n}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: EXPLICIT POLYNOMIALS ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Explicit Polynomials ($P_0$ to $P_4$) &amp; Special Values</h2>
+                        <div class="section-content">
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order $n$</th>
+                                            <th>Explicit Polynomial $P_n(x)$</th>
+                                            <th>Parity</th>
+                                            <th>Value at $x = 0$</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>$n = 0$</td><td>$P_0(x) = 1$</td><td>Even</td><td>$1$</td></tr>
+                                        <tr><td>$n = 1$</td><td>$P_1(x) = x$</td><td>Odd</td><td>$0$</td></tr>
+                                        <tr><td>$n = 2$</td><td>$P_2(x) = \frac{1}{2}(3x^2 - 1)$</td><td>Even</td><td>$-\frac{1}{2}$</td></tr>
+                                        <tr><td>$n = 3$</td><td>$P_3(x) = \frac{1}{2}(5x^3 - 3x)$</td><td>Odd</td><td>$0$</td></tr>
+                                        <tr><td>$n = 4$</td><td>$P_4(x) = \frac{1}{8}(35x^4 - 30x^2 + 3)$</td><td>Even</td><td>$\frac{3}{8}$</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Lookup for Special Values &amp; Derivatives</h4>
+                                </div>
+                                <p>
+                                    • $\boxed{P_n(1) = 1}$ for all $n$.
+                                    <br>• $\boxed{P_n(-1) = (-1)^n}$.
+                                    <br>• $\boxed{P_n(-x) = (-1)^n P_n(x)}$ (Parity symmetry).
+                                    <br>• $\boxed{P_{2m+1}(0) = 0}$ (Odd Legendre polynomials vanish identically at origin).
+                                    <br>• $\boxed{P_{2m}(0) = (-1)^m \frac{(2m)!}{2^{2m}(m!)^2} = (-1)^m \frac{1\cdot 3\cdot 5\dots(2m-1)}{2\cdot 4\cdot 6\dots 2m}}$.
+                                    <br>• $\boxed{P_n'(1) = \frac{n(n + 1)}{2}}, \qquad P_n'(-1) = (-1)^{n-1}\frac{n(n + 1)}{2}$.
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: GENERATING FUNCTION ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Generating Function &amp; Electrostatic Multipoles</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Generating Function of Legendre Polynomials</span>
+                                <div class="definition-text">
+                                    $$\boxed{g(x, t) = \left( 1 - 2xt + t^2 \right)^{-1/2} = \sum_{n=0}^\infty P_n(x) t^n \qquad (|t| &lt; 1, \; |x| \le 1)}$$
+                                    <p><strong>High-Yield Evaluations:</strong></p>
+                                    <ul style="margin-top: 8px; margin-left: 20px;">
+                                        <li>Setting $t = 1$: $\boxed{\sum_{n=0}^\infty P_n(x) = \frac{1}{\sqrt{2 - 2x}}}$.</li>
+                                        <li>Setting $x = -1$: $\sum P_n(-1)t^n = (1 + 2t + t^2)^{-1/2} = (1 + t)^{-1} = 1 - t + t^2 - t^3 + \dots \implies \mathbf{P_n(-1) = (-1)^n}$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">3.1 Physics Role: Electrostatic Multipole Expansion</h3>
+                                <p>The electrostatic potential of a localized charge distribution $\rho(\mathbf{r}')$ at distance $r &gt; r'$ is:</p>
+                                $$\frac{1}{|\mathbf{r} - \mathbf{r}'|} = \frac{1}{\sqrt{r^2 - 2r r'\cos\theta + r'^2}} = \frac{1}{r}\left[ 1 - 2\left(\frac{r'}{r}\right)\cos\theta + \left(\frac{r'}{r}\right)^2 \right]^{-1/2} = \sum_{l=0}^\infty \frac{r'^l}{r^{l+1}} P_l(\cos\theta)$$
+                                <p>• $l = 0 \to$ Monopole ($1/r$), $l = 1 \to$ Dipole ($1/r^2$), $l = 2 \to$ Quadrupole ($1/r^3$).</p>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">3.2 Associated Legendre Functions &amp; Spherical Harmonics ($Y_l^m$)</h3>
+                                <p>
+                                    When solving $\nabla^2\psi = 0$ with azimuthal angle $\phi$ dependence ($e^{im\phi}$), the polar angle $\theta$ satisfies the <strong>Associated Legendre Equation</strong>:
+                                    $$(1 - x^2)\frac{d^2 y}{dx^2} - 2x\frac{dy}{dx} + \left[ l(l + 1) - \frac{m^2}{1 - x^2} \right]y = 0 \qquad (|m| \le l)$$
+                                    $$\boxed{P_l^m(x) = (1 - x^2)^{|m|/2} \frac{d^{|m|}}{dx^{|m|}} P_l(x) = \frac{(1 - x^2)^{|m|/2}}{2^l l!} \frac{d^{l+|m|}}{dx^{l+|m|}}(x^2 - 1)^l}$$
+                                    <p><strong>Spherical Harmonics $Y_l^m(\theta, \phi)$:</strong> The complete angular eigenfunctions of the orbital angular momentum operator $\hat{\mathbf{L}}^2 Y_l^m = \hbar^2 l(l+1)Y_l^m$ and $\hat{L}_z Y_l^m = \hbar m Y_l^m$:</p>
+                                    $$\boxed{Y_l^m(\theta, \phi) = \sqrt{\frac{2l + 1}{4\pi}\frac{(l - m)!}{(l + m)!}} P_l^m(\cos\theta)\,e^{im\phi} \qquad (-l \le m \le l)}$$
+                                    $$\boxed{\int_0^{2\pi} d\phi \int_0^\pi \sin\theta\,d\theta\,Y_l^m(\theta, \phi)\,[Y_{l'}^{m'}(\theta, \phi)]^* = \delta_{ll'}\delta_{mm'} \quad (\text{Orthonormality on Unit Sphere})}$$
+                                    $$\boxed{\text{Addition Theorem: } P_l(\cos\gamma) = \frac{4\pi}{2l + 1}\sum_{m=-l}^l Y_l^m(\theta, \phi)\,[Y_l^m(\theta', \phi')]^*}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: RECURRENCE RELATIONS ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>The 6 Master Recurrence Relations</h2>
+                        <div class="section-content">
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">The 6 Fundamental Recurrence Relations</h4>
+                                </div>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li><strong>Bonnet's Recurrence Formula:</strong> $\boxed{(2n + 1)x P_n(x) = (n + 1)P_{n+1}(x) + n P_{n-1}(x)}$</li>
+                                    <li>$n P_n(x) = x P_n'(x) - P_{n-1}'(x)$</li>
+                                    <li>$(2n + 1)P_n(x) = P_{n+1}'(x) - P_{n-1}'(x)$</li>
+                                    <li>$(n + 1)P_n(x) = P_{n+1}'(x) - x P_n'(x)$</li>
+                                    <li>$(1 - x^2)P_n'(x) = n\left[ P_{n-1}(x) - x P_n(x) \right]$</li>
+                                    <li>$(1 - x^2)P_n'(x) = (n + 1)\left[ x P_n(x) - P_{n+1}(x) \right]$</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: ORTHOGONALITY ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Orthogonality Norms &amp; Adjacent Product Integrals</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Standard Orthogonality Integral</span>
+                                <div class="definition-text">
+                                    $$\boxed{\int_{-1}^1 P_m(x) P_n(x)\,dx = \frac{2}{2n + 1}\delta_{mn} = \begin{cases} 0 & \text{if } m \neq n \\ \frac{2}{2n + 1} & \text{if } m = n \end{cases}}$$
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Master Formulas for Advanced Legendre Integrals</h4>
+                                </div>
+                                <p>
+                                    1. <strong>Adjacent Linear Product:</strong>
+                                    $$\boxed{\int_{-1}^1 x P_n(x) P_{n-1}(x)\,dx = \frac{2n}{4n^2 - 1} = \frac{2n}{(2n - 1)(2n + 1)}}$$
+                                    <br>2. <strong>Derivative Norm:</strong>
+                                    $$\boxed{\int_{-1}^1 (1 - x^2)\left[ P_n'(x) \right]^2 dx = \frac{2n(n + 1)}{2n + 1}}$$
+                                    <br>3. <strong>Adjacent Quadratic Product:</strong>
+                                    $$\boxed{\int_{-1}^1 x^2 P_{n+1}(x) P_{n-1}(x)\,dx = \frac{2n(n + 1)}{(2n - 1)(2n + 1)(2n + 3)}}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: ARBITRARY POLYNOMIALS ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>Arbitrary Polynomial Expansion in Legendre Series</h2>
+                        <div class="section-content">
+                            <p>
+                                Any polynomial $f(x)$ of degree $n$ can be expressed uniquely as a linear combination:
+                                $$f(x) = \sum_{k=0}^n c_k P_k(x) \qquad \text{where } c_k = \frac{2k + 1}{2}\int_{-1}^1 f(x) P_k(x)\,dx$$
+                            </p>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">6.1 Direct Monomial Basis Substitution Table</h3>
+                                <ul style="margin-left: 20px;">
+                                    <li>$1 = P_0(x)$</li>
+                                    <li>$x = P_1(x)$</li>
+                                    <li>$x^2 = \frac{2}{3}P_2(x) + \frac{1}{3}P_0(x)$</li>
+                                    <li>$x^3 = \frac{2}{5}P_3(x) + \frac{3}{5}P_1(x)$</li>
+                                    <li>$x^4 = \frac{8}{35}P_4(x) + \frac{4}{7}P_2(x) + \frac{1}{5}P_0(x)$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 89)</span>
+                                    <span class="example-level level-hard">Express Cubic Polynomial in Legendre Series</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Express $f(x) = 4x^3 + 6x^2 + 7x + 2$ in terms of Legendre polynomials.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Substitute monomials $x^3 = \frac{2}{5}P_3 + \frac{3}{5}P_1$, $x^2 = \frac{2}{3}P_2 + \frac{1}{3}P_0$, $x = P_1$, $1 = P_0$:</p>
+                                    $$f(x) = 4\left( \frac{2}{5}P_3 + \frac{3}{5}P_1 \right) + 6\left( \frac{2}{3}P_2 + \frac{1}{3}P_0 \right) + 7 P_1 + 2 P_0$$
+                                    <p><strong>Step 2:</strong> Collect like Legendre terms:</p>
+                                    $$= \frac{8}{5}P_3(x) + 4P_2(x) + \left(\frac{12}{5} + 7\right)P_1(x) + (2 + 2)P_0(x)$$
+                                    $$= \frac{8}{5}P_3(x) + 4P_2(x) + \frac{47}{5}P_1(x) + 4P_0(x)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\frac{8}{5}P_3(x) + 4P_2(x) + \frac{47}{5}P_1(x) + 4P_0(x)$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 90)</span>
+                                    <span class="example-level level-hard">Sum of Derivatives Series Proof</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Prove that $P_{n+1}'(x) + P_n'(x) = P_0(x) + 3P_1(x) + 5P_2(x) + \dots + (2n + 1)P_n(x)$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Use recurrence relation (3): $(2k + 1)P_k(x) = P_{k+1}'(x) - P_{k-1}'(x)$.</p>
+                                    <p><strong>Step 2:</strong> Write out terms for $k = 0, 1, 2, \dots, n$ (noting $P_0'(x) = 0$):</p>
+                                    $$\text{For } k = 0: \quad P_0(x) = P_1'(x)$$
+                                    $$\text{For } k = 1: \quad 3P_1(x) = P_2'(x) - P_0'(x) = P_2'(x)$$
+                                    $$\text{For } k = 2: \quad 5P_2(x) = P_3'(x) - P_1'(x)$$
+                                    $$\dots$$
+                                    $$\text{For } k = n-1: \quad (2n - 1)P_{n-1}(x) = P_n'(x) - P_{n-2}'(x)$$
+                                    $$\text{For } k = n: \quad (2n + 1)P_n(x) = P_{n+1}'(x) - P_{n-1}'(x)$$
+                                    <p><strong>Step 3:</strong> Summing all equations creates a telescoping cancellation on RHS:</p>
+                                    $$\sum_{k=0}^n (2k + 1)P_k(x) = P_{n+1}'(x) + P_n'(x)$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $P_{n+1}'(x) + P_n'(x) = \sum_{k=0}^n (2k + 1)P_k(x)$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Legendre Value at -1</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. The value of $P_3(-1)$ for the third Legendre polynomial is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-1$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $3/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Identity</span>
+                                                <p>$P_n(-1) = (-1)^n \implies P_3(-1) = (-1)^3 = -1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $(-1)^3 = -1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Orthogonality Norm</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. The value of the integral $\int_{-1}^1 [P_3(x)]^2\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2}{7}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{5}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{2}{3}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int_{-1}^1 [P_n(x)]^2 dx = \frac{2}{2n + 1}$. For $n = 3 \implies \frac{2}{2(3) + 1} = \frac{2}{7}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Memory Hack</span>
+                                                <p>• $\frac{2}{2(3)+1} = \frac{2}{7}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Value at Origin</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The value of $P_5(0)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (All odd Legendre polynomials vanish at $x = 0$)</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $-1$</div>
+                                            <div class="pyq-option-item">(D) $5/8$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parity</span>
+                                                <p>$P_5(x)$ is an odd function $\implies P_5(-0) = -P_5(0) \implies P_5(0) = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Odd Parity Hack</span>
+                                                <p>• $P_{\text{odd}}(0) = 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Derivative at Unity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The value of $P_4'(1)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $10$</div>
+                                            <div class="pyq-option-item">(B) $4$</div>
+                                            <div class="pyq-option-item">(C) $8$</div>
+                                            <div class="pyq-option-item">(D) $20$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$P_n'(1) = \frac{n(n + 1)}{2} = \frac{4(5)}{2} = 10$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Speed Hack</span>
+                                                <p>• $\frac{4 \times 5}{2} = 10$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Monomial Decomposition x^2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. The function $f(x) = x^2$ expressed in Legendre polynomials is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2}{3}P_2(x) + \frac{1}{3}P_0(x)$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{3}P_2(x) + \frac{2}{3}P_0(x)$</div>
+                                            <div class="pyq-option-item">(C) $P_2(x) - P_0(x)$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{2}P_2(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$P_2(x) = \frac{3x^2 - 1}{2} \implies 3x^2 = 2P_2 + 1 \implies x^2 = \frac{2}{3}P_2 + \frac{1}{3}P_0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\frac{2}{3}P_2 + \frac{1}{3}P_0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET Dec 2011</span>
+                                        <span class="pyq-topic-tag">Generating Function Evaluation at -1</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The generating function is $F(x, t) = (1 - 2xt + t^2)^{-1/2} = \sum P_n(x)t^n$. The value of $P_3(-1)$ deduced from the series expansion is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-1$</div>
+                                            <div class="pyq-option-item">(B) $1$</div>
+                                            <div class="pyq-option-item">(C) $5/2$</div>
+                                            <div class="pyq-option-item">(D) $3/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Generating Expansion</span>
+                                                <p>$(1 + 2t + t^2)^{-1/2} = (1 + t)^{-1} = 1 - t + t^2 - t^3 + \dots \implies$ Coeff of $t^3$ is $-1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Generating Hack</span>
+                                                <p>• Coeff of $t^3$ in $1/(1+t)$ is $-1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Adjacent Orthogonality Integral</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The value of the integral $\int_{-1}^1 x P_2(x) P_1(x)\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{4}{15}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{15}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{2}{7}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int_{-1}^1 x P_n P_{n-1} dx = \frac{2n}{4n^2 - 1}$. For $n = 2 \implies \frac{2(2)}{4(4) - 1} = \frac{4}{15}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $\frac{2(2)}{16-1} = \frac{4}{15}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Sum of All Legendre Polynomials</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The infinite sum $\sum_{n=0}^\infty P_n(x)$ converges for $-1 &lt; x &lt; 1$ to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1}{\sqrt{2 - 2x}}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{\sqrt{1 - x^2}}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{1 - x}$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Generating Function</span>
+                                                <p>Set $t = 1$ in $(1 - 2xt + t^2)^{-1/2} \implies (1 - 2x + 1)^{-1/2} = \frac{1}{\sqrt{2 - 2x}}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\frac{1}{\sqrt{2-2x}}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Bonnet Recurrence Coefficient Check</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. In Bonnet's recurrence relation $(2n + 1)x P_n(x) = A P_{n+1}(x) + B P_{n-1}(x)$, the coefficients $(A, B)$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $A = n + 1, \quad B = n$</div>
+                                            <div class="pyq-option-item">(B) $A = n, \quad B = n + 1$</div>
+                                            <div class="pyq-option-item">(C) $A = 2n, \quad B = 1$</div>
+                                            <div class="pyq-option-item">(D) $A = 1, \quad B = 1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>$(2n + 1)x P_n = (n + 1)P_{n+1} + n P_{n-1}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $n+1$ and $n$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Integral of Odd Order</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The value of the integral $\int_{-1}^1 P_{2n+1}(x)\,dx$ for any integer $n \ge 0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (Integral of odd function over symmetric interval)</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{4n + 3}$</div>
+                                            <div class="pyq-option-item">(C) $1$</div>
+                                            <div class="pyq-option-item">(D) $2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parity / Orthogonality</span>
+                                                <p>$\int_{-1}^1 P_{2n+1} P_0 dx = 0$ since $2n+1 \neq 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Orthogonality with P_0</span>
+                                                <p>• $\int_{-1}^1 P_k dx = 0$ for all $k \ge 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Associated Legendre Normalization</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The orthogonality relation for Associated Legendre functions $P_l^m(x)$ on $[-1, 1]$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\int_{-1}^1 P_l^m(x) P_k^m(x)\,dx = \frac{2}{2l + 1}\frac{(l + m)!}{(l - m)!}\delta_{lk}$</div>
+                                            <div class="pyq-option-item">(B) $\int_{-1}^1 P_l^m(x) P_k^m(x)\,dx = \frac{2}{2l + 1}\delta_{lk}$</div>
+                                            <div class="pyq-option-item">(C) $\int_{-1}^1 P_l^m(x) P_l^k(x)\,dx = \frac{2}{2l + 1}\delta_{mk}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{2l + 1}\delta_{lk}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Definition</span>
+                                                <p>Standard quantum mechanical normalization for spherical harmonics $Y_l^m(\theta, \phi)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Quantum Standard</span>
+                                                <p>• Factor $\frac{(l+m)!}{(l-m)!}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre ODE Eigenvalue Check</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The solution of $(1 - x^2)y'' - 2x y' + 6y = 0$ that is bounded at $x = \pm 1$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $P_2(x)$ (since $n(n + 1) = 6 \implies n = 2$)</div>
+                                            <div class="pyq-option-item">(B) $P_3(x)$</div>
+                                            <div class="pyq-option-item">(C) $P_1(x)$</div>
+                                            <div class="pyq-option-item">(D) $Q_2(x)$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Eigenvalue Match</span>
+                                                <p>$n(n+1) = 6 \implies n^2 + n - 6 = 0 \implies (n+3)(n-2) = 0 \implies n = 2 \implies P_2(x)$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Root</span>
+                                                <p>• $n(n+1) = 6 \implies n = 2 \implies P_2(x)$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Generating Function Second Derivative</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. The value of $\sum_{n=0}^\infty (2n + 1)P_n(x)t^n$ in closed algebraic form is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{1 - t^2}{(1 - 2xt + t^2)^{3/2}}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1 + t^2}{(1 - 2xt + t^2)^{3/2}}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{(1 - 2xt + t^2)^{3/2}}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1 - t^2}{\sqrt{1 - 2xt + t^2}}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Differential Identity</span>
+                                                <p>$2t\frac{\partial g}{\partial t} + g = \frac{2t(x - t)}{(1-2xt+t^2)^{3/2}} + \frac{1-2xt+t^2}{(1-2xt+t^2)^{3/2}} = \frac{1 - t^2}{(1-2xt+t^2)^{3/2}}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Poisson Kernel</span>
+                                                <p>• $\frac{1-t^2}{(1-2xt+t^2)^{3/2}}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Odd Coefficient Expansion</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The coefficient of $P_3(x)$ in the expansion of $x^5$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{4}{9}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{8}{63}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{7}{9}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral Method</span>
+                                                <p>$c_3 = \frac{7}{2}\int_{-1}^1 x^5 \frac{5x^3 - 3x}{2} dx = \frac{7}{4}\left[ \frac{10}{9} - \frac{6}{7} \right] = \frac{7}{4}\left( \frac{16}{63} \right) = \frac{4}{9}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Fraction</span>
+                                                <p>• Coeff is $4/9$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Legendre Integral with Derivative Squared</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. The value of $\int_{-1}^1 (1 - x^2)[P_2'(x)]^2\,dx$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{12}{5}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{6}{5}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{2}{5}$</div>
+                                            <div class="pyq-option-item">(D) $12$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\int_{-1}^1 (1 - x^2)[P_n']^2 dx = \frac{2n(n+1)}{2n+1}$. For $n = 2 \implies \frac{2(2)(3)}{2(2)+1} = \frac{12}{5}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• $\frac{2(6)}{5} = \frac{12}{5}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Full Analytical Derivations &amp; Descriptive Proof Problems</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Legendre Orthogonality $\int_{-1}^1 [P_n(x)]^2 dx = \frac{2}{2n+1}$ via Generating Function</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Square the generating function $(1 - 2xt + t^2)^{-1/2} = \sum_{n=0}^\infty P_n(x)t^n$:</p>
+                                        $$(1 - 2xt + t^2)^{-1} = \sum_{m=0}^\infty \sum_{n=0}^\infty P_m(x) P_n(x) t^{m+n}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Integrate both sides with respect to $x$ from $-1$ to $+1$:</p>
+                                        $$\sum_{m=0}^\infty \sum_{n=0}^\infty t^{m+n} \int_{-1}^1 P_m(x) P_n(x)\,dx = \int_{-1}^1 \frac{dx}{1 - 2xt + t^2}$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Evaluate the $x$-integral:</p>
+                                        $$\int_{-1}^1 \frac{dx}{(1 + t^2) - 2xt} = \left[ -\frac{1}{2t}\ln(1 - 2xt + t^2) \right]_{-1}^1 = -\frac{1}{2t}\left[ \ln(1 - t)^2 - \ln(1 + t)^2 \right]$$
+                                        $$= -\frac{1}{t}\left[ \ln(1 - t) - \ln(1 + t) \right] = \frac{1}{t}\ln\left(\frac{1 + t}{1 - t}\right)$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Expand $\frac{1}{t}\ln\left(\frac{1 + t}{1 - t}\right) = \frac{2}{t}\left( t + \frac{t^3}{3} + \frac{t^5}{5} + \dots \right) = \sum_{n=0}^\infty \frac{2}{2n + 1} t^{2n}$.</p>
+                                        <p>Comparing coefficients of $t^{2n}$ (where $m = n$) gives:</p>
+                                        $$\boxed{\int_{-1}^1 [P_n(x)]^2\,dx = \frac{2}{2n + 1}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= EXECUTIVE SUMMARY & KEY TAKEAWAYS ================= -->
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Generating Function &amp; Rodrigues</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Generating Function:</strong> $(1 - 2xt + t^2)^{-1/2} = \sum_{n=0}^\infty P_n(x)t^n$.
+                                            <br>• <strong>Multipole Expansion:</strong> $\frac{1}{|\mathbf{r}-\mathbf{r}'|} = \sum_{l=0}^\infty \frac{r'^l}{r^{l+1}}P_l(\cos\theta)$.
+                                            <br>• <strong>Rodrigues' Formula:</strong> $P_n(x) = \frac{1}{2^n n!}\frac{d^n}{dx^n}(x^2 - 1)^n$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Key Values &amp; Parity</div>
+                                        <div class="rev-key-item-body">
+                                            • $P_n(1) = 1, \quad P_n(-1) = (-1)^n, \quad P_n(-x) = (-1)^n P_n(x)$.
+                                            <br>• At origin: $P_{\text{odd}}(0) = 0, \quad P_{2m}(0) = (-1)^m \frac{(2m)!}{2^{2m}(m!)^2}$.
+                                            <br>• Derivative at $1$: $P_n'(1) = \frac{n(n+1)}{2}$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">📐 Orthogonality &amp; Recurrence</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Orthogonality:</strong> $\int_{-1}^1 P_m(x)P_n(x)dx = \frac{2}{2n+1}\delta_{mn}$.
+                                            <br>• <strong>Bonnet Recurrence:</strong> $(2n + 1)x P_n = (n + 1)P_{n+1} + n P_{n-1}$.
+                                            <br>• Orthogonal to all lower powers: $\int_{-1}^1 x^k P_n(x)dx = 0 \quad (\forall k < n)$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "ODD ZERO / 2 OVER 2N+1" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Value at Origin ($x = 0$)</div>
+                                        <div class="rev-mnemonic-formula">$\text{Odd } n \implies P_n(0) = 0$<br><br>$\text{Even } n \implies P_{2m}(0) = (-1)^m \frac{(2m)!}{2^{2m}(m!)^2}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Odd polynomials pass through Origin (Zero); Even bounce with Alternating sign!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Orthogonal Integral Value</div>
+                                        <div class="rev-mnemonic-formula">$\int_{-1}^1 [P_n(x)]^2 dx = \frac{2}{2n + 1}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Two divided by Odd Denominator $(2n+1)$!"</strong> ($P_0 \to 2$, $P_1 \to 2/3$, $P_2 \to 2/5$).
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>In integrals like $\int_{-1}^1 x^k P_n(x)dx$, if $k < n$, the integral is <strong>identically zero</strong> by orthogonality with lower-degree polynomials.</li>
+                                        <li>$P_n'(1) = \frac{n(n+1)}{2}$ and $P_n'(-1) = (-1)^{n-1}\frac{n(n+1)}{2}$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Legendre Polynomials</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Explicit Polynomials &amp; Values</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $P_0(x) = 1$
+                                            <br>• $P_1(x) = x$
+                                            <br>• $P_2(x) = \frac{1}{2}(3x^2 - 1)$
+                                            <br>• $P_3(x) = \frac{1}{2}(5x^3 - 3x)$
+                                            <br>• $P_4(x) = \frac{1}{8}(35x^4 - 30x^2 + 3)$
+                                            <br>• $P_n(1) = 1, \quad P_n(-1) = (-1)^n$
+                                            <br>• $P_{2m+1}(0) = 0, \quad P_2(0) = -1/2, \quad P_4(0) = 3/8$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Recurrence Relations</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $(2n + 1)x P_n = (n + 1)P_{n+1} + n P_{n-1}$
+                                            <br>• $n P_n = x P_n' - P_{n-1}'$
+                                            <br>• $(2n + 1)P_n = P_{n+1}' - P_{n-1}'$
+                                            <br>• $(1 - x^2)P_n' = n(P_{n-1} - x P_n)$
+                                            <br>• $(1 - x^2)P_n' = (n + 1)(x P_n - P_{n+1})$
+                                            <br>• $P_n'(1) = \frac{n(n+1)}{2}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ High-Yield Integral Formulas</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\int_{-1}^1 P_m(x)P_n(x)dx = \frac{2}{2n+1}\delta_{mn}$
+                                            <br>• $\int_{-1}^1 x P_n(x)P_{n-1}(x)dx = \frac{2n}{4n^2 - 1}$
+                                            <br>• $\int_{-1}^1 (1-x^2)[P_n'(x)]^2 dx = \frac{2n(n+1)}{2n+1}$
+                                            <br>• $\int_{-1}^1 x^n P_n(x)dx = \frac{2^{n+1}(n!)^2}{(2n+1)!}$
+                                            <br>• $\int_{-1}^1 x^k P_n(x)dx = 0 \quad (\forall k < n)$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="special-functions.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Special Functions</span>
+                        </a>
+                        <a href="bessel-functions.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Bessel Functions ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

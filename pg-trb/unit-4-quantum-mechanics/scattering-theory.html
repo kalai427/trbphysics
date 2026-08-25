@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Scattering Theory for PG TRB Physics — cross-section, partial waves, Born approximation, optical theorem, resonance, Breit-Wigner formula, and the quantum theory of potential scattering.">
+    <meta name="keywords" content="Scattering theory, cross-section, partial wave, Born approximation, optical theorem, Breit-Wigner, TRB Physics, scattering amplitude">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Scattering Theory - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/scattering-theory.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Scattering Theory</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-scattering-theory.svg" alt="Scattering Theory — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Scattering Theory</h1>
+                        <p class="topic-intro">
+                            Scattering experiments — from Rutherford's gold foil to modern particle colliders — reveal the structure of matter. Quantum scattering theory connects the measured differential cross-section $d\sigma/d\Omega$ to the scattering amplitude $f(\theta)$ which is computed from the potential using the Born approximation, partial wave expansion, or exact methods. Key results include the optical theorem, resonance (Breit-Wigner), and the Lippmann-Schwinger equation.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Calculation Heavy</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Overview &amp; Definitions</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Cross-Section and Scattering Amplitude</a></li>
+                                    <li><a href="#concept-2">2.2 Born Approximation</a></li>
+                                    <li><a href="#concept-3">2.3 Partial Wave Analysis</a></li>
+                                    <li><a href="#concept-4">2.4 Optical Theorem &amp; Resonance</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Born Approximation Derivation</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading"><span class="section-number">1</span>Overview &amp; Definitions</h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Setup</div>
+                                <p class="definition-text">
+                                    An incident plane wave $\psi_\text{inc} = e^{ikz}$ (along $z$) scatters off a potential $V(r)$ localised near the origin. The asymptotic wave function for $r\to\infty$ is:
+                                    $$\psi(\mathbf{r}) \xrightarrow{r\to\infty} e^{ikz} + f(\theta,\phi)\frac{e^{ikr}}{r}$$
+                                    where $f(\theta,\phi)$ is the <strong>scattering amplitude</strong> and $\theta$ is the polar angle from the beam axis.
+                                </p>
+                            </div>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Key link:</strong> The differential cross-section is $d\sigma/d\Omega = |f(\theta,\phi)|^2$ (probability flux ratio: scattered to incident). The total cross-section $\sigma = \int|f|^2 d\Omega$. The entire problem reduces to computing $f(\theta)$.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading"><span class="section-number">2</span>Key Concepts</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Cross-Section and Scattering Amplitude</h3>
+                                <p><strong>Differential cross-section:</strong>
+                                $$\frac{d\sigma}{d\Omega} = |f(\theta)|^2$$
+                                </p>
+                                <p><strong>Total cross-section:</strong>
+                                $$\sigma_\text{tot} = \int|f(\theta)|^2 d\Omega = \int_0^\pi|f(\theta)|^2 2\pi\sin\theta\,d\theta$$
+                                </p>
+                                <p><strong>Classical Rutherford cross-section</strong> (Coulomb scattering, $V = Ze^2/4\pi\epsilon_0 r$):
+                                $$\frac{d\sigma}{d\Omega} = \left(\frac{Z e^2}{4\pi\epsilon_0\cdot 4E}\right)^2\frac{1}{\sin^4(\theta/2)}$$
+                                Born approximation gives the <em>same</em> result quantum mechanically — a rare exact agreement.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Born Approximation</h3>
+                                <p>When $V$ is weak, first-order perturbation theory gives (Born approximation):
+                                $$f(\theta) = -\frac{m}{2\pi\hbar^2}\int V(\mathbf{r}')e^{-i\mathbf{q}\cdot\mathbf{r}'}d^3r' = -\frac{m}{2\pi\hbar^2}\tilde{V}(\mathbf{q})$$
+                                where $\mathbf{q} = \mathbf{k}_f - \mathbf{k}_i$ is the momentum transfer, $q = 2k\sin(\theta/2)$, and $\tilde{V}(\mathbf{q})$ is the Fourier transform of $V$.</p>
+                                <p><strong>Born approximation validity:</strong> $|V_\text{avg}| \ll E_k$ (potential energy much less than kinetic energy); equivalently $m|V|r_0/\hbar^2 \ll 1$ where $r_0$ is the range of $V$.</p>
+                                <p><strong>For a Yukawa potential</strong> $V(r) = V_0 e^{-\mu r}/r$:
+                                $$f(\theta) = -\frac{2mV_0}{\hbar^2(q^2+\mu^2)}, \quad \frac{d\sigma}{d\Omega} = \left(\frac{2mV_0}{\hbar^2}\right)^2\frac{1}{(q^2+\mu^2)^2}$$
+                                Setting $\mu\to0$ (Coulomb limit) recovers Rutherford's formula.</p>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Partial Wave Analysis</h3>
+                                <p>Expand the scattering amplitude in Legendre polynomials:
+                                $$f(\theta) = \sum_{l=0}^\infty (2l+1)a_l P_l(\cos\theta)$$
+                                where $a_l = (e^{2i\delta_l}-1)/(2ik) = e^{i\delta_l}\sin\delta_l/k$ and $\delta_l$ is the <strong>phase shift</strong> for partial wave $l$.</p>
+                                <p><strong>Total cross-section:</strong>
+                                $$\sigma = \frac{4\pi}{k^2}\sum_{l=0}^\infty(2l+1)\sin^2\delta_l$$
+                                </p>
+                                <p>Each partial wave contributes at most $4\pi(2l+1)/k^2$ (unitarity limit).</p>
+                                <p><strong>Hard sphere</strong> of radius $a$ (high energy limit): $\sigma \to 2\pi a^2$ (twice the classical value — forward diffraction).</p>
+                                <p><strong>Low energy (s-wave):</strong> $ka\ll1$ — only $l=0$ contributes; $\delta_0\approx -ka$; $\sigma = 4\pi a^2$ (four times classical — quantum diffraction).</p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Phase shift physical meaning:</strong> $\delta_l > 0$ means the potential is attractive (wave function pulled in, speeds up, emerges ahead of free wave). $\delta_l < 0$ means repulsive (wave pushed out, slows down, emerges behind). $|\delta_l| = \pi/2$ corresponds to a resonance.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-4">
+                                <h3 class="concept-title">2.4 Optical Theorem and Resonance</h3>
+                                <p><strong>Optical theorem:</strong>
+                                $$\sigma_\text{tot} = \frac{4\pi}{k}\,\text{Im}\,f(\theta=0)$$
+                                The total cross-section equals $4\pi/k$ times the imaginary part of the forward scattering amplitude. This is a consequence of unitarity (probability conservation).</p>
+                                <p><strong>Breit-Wigner resonance formula:</strong> Near an isolated resonance at energy $E_r$ with width $\Gamma$, the partial cross-section is:
+                                $$\sigma_l(E) = \frac{4\pi(2l+1)}{k^2}\frac{(\Gamma/2)^2}{(E-E_r)^2+(\Gamma/2)^2}$$
+                                This is a Lorentzian peak. Width $\Gamma = \hbar/\tau$ where $\tau$ is the lifetime of the resonance (quasi-bound state). The energy-time uncertainty gives $\Delta E\cdot\tau \approx \hbar$.</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading"><span class="section-number">3</span>Important Formulas</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula Name</th><th>Formula</th><th>Notes</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Asymptotic wave function</td><td class="formula-cell"><span class="formula">$\psi \to e^{ikz} + f(\theta)\frac{e^{ikr}}{r}$</span></td><td>$f$ = scattering amplitude</td></tr>
+                                        <tr><td>2</td><td>Differential cross-section</td><td class="formula-cell"><span class="formula">$d\sigma/d\Omega = |f(\theta)|^2$</span></td><td>Units: area per steradian</td></tr>
+                                        <tr><td>3</td><td>Born approximation</td><td class="formula-cell"><span class="formula">$f(\theta) = -\frac{m}{2\pi\hbar^2}\tilde{V}(\mathbf{q})$</span></td><td>$\mathbf{q} = \mathbf{k}_f-\mathbf{k}_i$; $q=2k\sin(\theta/2)$</td></tr>
+                                        <tr><td>4</td><td>Rutherford cross-section</td><td class="formula-cell"><span class="formula">$\frac{d\sigma}{d\Omega} = \left(\frac{Ze^2}{16\pi\epsilon_0 E}\right)^2\csc^4(\theta/2)$</span></td><td>Diverges forward; Born = classical</td></tr>
+                                        <tr><td>5</td><td>Partial wave total $\sigma$</td><td class="formula-cell"><span class="formula">$\sigma = \frac{4\pi}{k^2}\sum_{l}(2l+1)\sin^2\delta_l$</span></td><td>$\delta_l$ = phase shift for partial wave $l$</td></tr>
+                                        <tr><td>6</td><td>Optical theorem</td><td class="formula-cell"><span class="formula">$\sigma_\text{tot} = \frac{4\pi}{k}\text{Im}\,f(0)$</span></td><td>Follows from unitarity</td></tr>
+                                        <tr><td>7</td><td>Breit-Wigner formula</td><td class="formula-cell"><span class="formula">$\sigma_l \propto \Gamma^2/[(E-E_r)^2+(\Gamma/2)^2]$</span></td><td>Lorentzian; $\Gamma = \hbar/\tau$</td></tr>
+                                        <tr><td>8</td><td>Low-energy s-wave</td><td class="formula-cell"><span class="formula">$\sigma = 4\pi a_s^2$</span></td><td>$a_s$ = scattering length; isotropic</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Classical vs Quantum hard sphere (TRB comparison):</strong><br>
+                                    Classical: $\sigma_\text{cl} = \pi a^2$ (geometric shadow)<br>
+                                    QM low-energy: $\sigma = 4\pi a^2 = 4\sigma_\text{cl}$ (diffraction from all angles)<br>
+                                    QM high-energy: $\sigma = 2\pi a^2 = 2\sigma_\text{cl}$ (shadow + diffraction forward peak)
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading"><span class="section-number">4</span>Born Approximation Derivation</h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Born approximation from Green's function</h4>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1 — Lippmann-Schwinger equation:</span>
+                                        <p>The TISE $(\nabla^2+k^2)\psi = (2m/\hbar^2)V\psi$ is rewritten as an integral equation using the Green's function $G_0(\mathbf{r},\mathbf{r}') = -e^{ik|\mathbf{r}-\mathbf{r}'|}/4\pi|\mathbf{r}-\mathbf{r}'|$:</p>
+                                        <div class="equation">$$\psi(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} + \frac{2m}{\hbar^2}\int G_0(\mathbf{r},\mathbf{r}')V(\mathbf{r}')\psi(\mathbf{r}')d^3r'$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2 — Born approximation: replace $\psi(\mathbf{r}') \to e^{i\mathbf{k}\cdot\mathbf{r}'}$ (incident wave):</span>
+                                        <div class="equation">$$\psi(\mathbf{r}) \approx e^{ikz} - \frac{m}{2\pi\hbar^2}\int \frac{e^{ik|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}V(\mathbf{r}')e^{i\mathbf{k}_i\cdot\mathbf{r}'}d^3r'$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Far-field limit ($r\to\infty$):</span>
+                                        <p>$|\mathbf{r}-\mathbf{r}'| \approx r - \hat{r}\cdot\mathbf{r}'$, so $e^{ik|\mathbf{r}-\mathbf{r}'|}/|\mathbf{r}-\mathbf{r}'| \approx e^{ikr}e^{-i\mathbf{k}_f\cdot\mathbf{r}'}/r$ where $\mathbf{k}_f = k\hat{r}$.</p>
+                                        <div class="equation">$$f(\theta) = -\frac{m}{2\pi\hbar^2}\int e^{-i(\mathbf{k}_f-\mathbf{k}_i)\cdot\mathbf{r}'}V(\mathbf{r}')d^3r' = -\frac{m}{2\pi\hbar^2}\tilde{V}(\mathbf{q})$$</div>
+                                        <p>where $\mathbf{q} = \mathbf{k}_f - \mathbf{k}_i$ (momentum transfer) and $\tilde{V}(\mathbf{q})$ is the Fourier transform of $V$.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading"><span class="section-number">5</span>Solved Examples</h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Using the Born approximation, find $d\sigma/d\Omega$ for a spherically symmetric Yukawa potential $V(r) = V_0 e^{-\alpha r}/r$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Fourier transform of $V_0 e^{-\alpha r}/r$:</p>
+                                        <p>$\tilde{V}(q) = \int_0^\infty V_0\frac{e^{-\alpha r}}{r}e^{-iqr\cos\theta'}\cdot 2\pi r^2\,dr\,d(\cos\theta')$</p>
+                                        <p>After angular integral: $= 4\pi V_0\int_0^\infty e^{-\alpha r}\frac{\sin(qr)}{q}dr = \frac{4\pi V_0}{\alpha^2+q^2}$</p>
+                                        <p>$f(\theta) = -\frac{m}{2\pi\hbar^2}\cdot\frac{4\pi V_0}{\alpha^2+q^2} = -\frac{2mV_0}{\hbar^2(\alpha^2+q^2)}$</p>
+                                        <p>$\frac{d\sigma}{d\Omega} = |f|^2 = \frac{4m^2V_0^2}{\hbar^4(\alpha^2+q^2)^2}$, $\quad q = 2k\sin(\theta/2)$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $d\sigma/d\Omega = 4m^2V_0^2/\hbar^4(\alpha^2+4k^2\sin^2(\theta/2))^2$. Taking $\alpha\to0$ and $V_0 = Ze^2/4\pi\epsilon_0$ gives Rutherford's formula.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The phase shifts for scattering from a potential are $\delta_0 = \pi/3$, $\delta_1 = \pi/6$, and $\delta_l \approx 0$ for $l\geq2$. Find the total cross-section if $k = 1$ Å$^{-1}$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>$\sigma = \frac{4\pi}{k^2}\sum_l (2l+1)\sin^2\delta_l$</p>
+                                        <p>$l=0$: $(2\times0+1)\sin^2(\pi/3) = 1\times({\sqrt{3}}/{2})^2 = 3/4$</p>
+                                        <p>$l=1$: $(2\times1+1)\sin^2(\pi/6) = 3\times(1/2)^2 = 3/4$</p>
+                                        <p>$\sigma = \frac{4\pi}{(1\text{ Å}^{-1})^2}(3/4 + 3/4) = \frac{4\pi\times3/2}{1} = 6\pi$ Å$^2 = 18.85$ Å$^2 = 18.85\times10^{-20}$ m$^2$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\sigma = 6\pi$ Å$^2 \approx 18.8$ Å$^2$ (equivalent to $18.8\times10^{-20}$ m$^2$ or $1.88\times10^{-19}$ m$^2$).</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A resonance in neutron-nucleus scattering is observed at $E_r = 1.2$ eV with width $\Gamma = 0.08$ eV. Find the peak cross-section for $s$-wave ($l=0$) scattering at $E = E_r$, given $k = 10^{11}$ m$^{-1}$ at resonance. Also find the lifetime of the resonance state.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p>Breit-Wigner for $l=0$ at peak ($E=E_r$):</p>
+                                        <p>$\sigma_\text{peak} = \frac{4\pi(2\times0+1)}{k^2}\frac{(\Gamma/2)^2}{0+(\Gamma/2)^2} = \frac{4\pi}{k^2} = \frac{4\pi}{(10^{11})^2}$</p>
+                                        <p>$\sigma_\text{peak} = 4\pi\times10^{-22} = 1.257\times10^{-21}$ m$^2 = 1.257\times10^5$ barns</p>
+                                        <p>(1 barn = $10^{-28}$ m$^2$; this is a huge cross-section typical of resonances)</p>
+                                        <p>Lifetime: $\tau = \hbar/\Gamma = 1.055\times10^{-34}/(0.08\times1.6\times10^{-19}) = 8.24\times10^{-15}$ s</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> Peak $\sigma = 4\pi/k^2 \approx 1.26\times10^{-21}$ m$^2$ (unitarity limit for $l=0$); lifetime $\tau \approx 8.24\times10^{-15}$ s $= 8.24$ fs. Resonance cross-sections can be many orders of magnitude larger than geometric cross-sections.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading"><span class="section-number">6</span>Applications</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">⚛️</div>
+                                    <h4>Rutherford Scattering &amp; Nuclear Discovery</h4>
+                                    <p>Geiger-Marsden experiment (1909): alpha particles scattered by gold foil showed large-angle deflections — inconsistent with Thomson's plum pudding model. Rutherford's $\csc^4(\theta/2)$ formula (derived classically) identified the compact nucleus. Born approximation gives the same result quantum mechanically.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Electron Diffraction &amp; Crystal Structure</h4>
+                                    <p>X-ray/electron/neutron scattering from crystal lattices: Born approximation with periodic $V$ gives constructive interference (Bragg peaks) when $q = G$ (reciprocal lattice vector). The Fourier transform of $V$ directly gives the structure factor, used to determine atomic positions.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💥</div>
+                                    <h4>Particle Physics Colliders</h4>
+                                    <p>LHC proton-proton scattering: differential cross-sections measured by ATLAS/CMS reveal parton distribution functions, new resonances (Higgs boson discovered 2012), and search for new physics. The Breit-Wigner formula describes every resonance — $W$, $Z$, Higgs, heavy quark states — from width $\Gamma$ and mass $M$.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">☢️</div>
+                                    <h4>Nuclear Reactor Design</h4>
+                                    <p>Neutron-nucleus resonances (Breit-Wigner) govern neutron capture rates in reactor fuel (U-235, Pu-239). The $1/v$ law for s-wave thermal neutrons means slow neutrons have larger cross-sections — thermalized neutrons sustain chain reactions. Resonance capture in U-238 is a key neutron-poisoning mechanism.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading"><span class="section-number">7</span>Quick Summary</h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li><span class="check-icon">✓</span><span>$d\sigma/d\Omega = |f(\theta)|^2$; $\sigma = \int |f|^2 d\Omega$ — all scattering observables from $f(\theta)$</span></li>
+                                    <li><span class="check-icon">✓</span><span>Born approximation: $f \propto \tilde{V}(\mathbf{q})$ (Fourier transform); valid for weak potentials</span></li>
+                                    <li><span class="check-icon">✓</span><span>Partial waves: $\sigma = \frac{4\pi}{k^2}\sum_l(2l+1)\sin^2\delta_l$; low energy → only $l=0$ (s-wave)</span></li>
+                                    <li><span class="check-icon">✓</span><span>Optical theorem: $\sigma_\text{tot} = (4\pi/k)\,\text{Im}\,f(0)$ — unitarity connects forward scattering to total cross-section</span></li>
+                                    <li><span class="check-icon">✓</span><span>Breit-Wigner: Lorentzian peak at resonance $E_r$; width $\Gamma = \hbar/\tau$</span></li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header"><span class="tips-icon">🧠</span><h4>Memory Tips</h4></div>
+                                <p><strong>Cross-section = amplitude squared:</strong> "$d\sigma/d\Omega = |f|^2$ — same rule as quantum probability."</p>
+                                <p><strong>Born = Fourier:</strong> "Born says the scattering amplitude is the Fourier transform of the potential."</p>
+                                <p><strong>Hard sphere paradox:</strong> "QM low energy gives $4\pi a^2$ — 4× classical, not $\pi a^2$."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading"><span class="section-number">8</span>Frequently Asked Questions</h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why does the Rutherford cross-section diverge at $\theta=0$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The Coulomb potential $V \propto 1/r$ has infinite range — it extends to arbitrarily large $r$ and is never truly zero. Particles at large impact parameters ($b\to\infty$) are deflected by infinitesimally small angles ($\theta\to0$), and there are infinitely many such particles. The differential cross-section $d\sigma/d\Omega \propto \csc^4(\theta/2) \to \infty$ as $\theta\to0$. The total cross-section $\sigma = \int d\sigma$ diverges logarithmically. In practice, screening by electrons cuts off the Coulomb potential at large $r$, regularizing the divergence — Yukawa $\to$ Coulomb as $\alpha\to0$, but any finite $\alpha$ gives finite $\sigma$.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the physical meaning of the scattering length $a_s$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The s-wave phase shift $\delta_0 \to -ka_s$ as $k\to0$ (zero energy). The total cross-section $\sigma\to4\pi a_s^2$. The scattering length $a_s$ characterizes the low-energy scattering independently of potential details: $a_s > 0$ means the potential supports a bound state (or is attractive and barely misses one); $a_s < 0$ means repulsive or attractive without a bound state; $|a_s|\to\infty$ means a bound state is forming right at threshold (unitarity limit). In cold atom physics, magnetic Feshbach resonances tune $a_s$ from $-\infty$ to $+\infty$, allowing BEC-BCS crossover and strongly interacting Fermi gases.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What does the optical theorem connect physically?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The optical theorem $\sigma_\text{tot} = (4\pi/k)\,\text{Im}\,f(0)$ says: the total cross-section (including absorption) equals the imaginary part of the forward scattering amplitude. Physically, this is a statement of probability conservation: the scattered spherical wave must "remove" probability from the forward beam. The interference between the incident plane wave and the forward-scattered amplitude creates a "shadow" behind the scatterer — the deficit of probability in the shadow equals the total scattered/absorbed probability. This relation is exact and model-independent — a consequence of unitarity of the S-matrix.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">When is the Born approximation invalid?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The Born approximation fails when: (1) The potential is strong ($|V|$ comparable to or larger than $E_k$). (2) Near resonance — when the scattering length becomes large ($|a_s|\to\infty$), higher-order Born terms diverge. (3) At very low energies for long-range potentials ($V\propto1/r$ for $l=0$) where the unitarity limit is approached. (4) For bound-state problems — Born approximation always gives some scattering even at zero energy where the exact result may be infinite or zero. The criterion is $(2m/\hbar^2)|V|r_0^2 \ll 1$ where $r_0$ is the range. Strong nuclear potentials, Coulomb at low energies, and cold-atom resonances all violate this and require the exact partial-wave approach.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">9</span>Practice Problems</h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Scattering Theory.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Using the Born approximation, find the differential cross-section for scattering by a hard sphere of radius $a$ (treat as $V=V_0$ for $r&lt;a$, $V=0$ outside, $V_0\to\infty$). Show that at high energy $\sigma\to2\pi a^2$.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\tilde{V}(q) = V_0\cdot 4\pi\int_0^a r^2\frac{\sin(qr)}{qr}dr = 4\pi V_0[\sin(qa)-qa\cos(qa)]/q^3$. At high $k$: the integrand oscillates rapidly and averages out except near $q=0$, giving $\sigma\to2\pi a^2$.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For a square well $V(r) = -V_0$ for $r &lt; a$, $V=0$ outside, find the s-wave scattering length $a_s$ as a function of $V_0$ and show it diverges when a new bound state appears.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>For $l=0$: inside: $u'' + (k^2+2mV_0/\hbar^2)u = 0$ with $\kappa_0^2 = 2mV_0/\hbar^2$. Matching at $r=a$: $\tan(\kappa_0 a) = \kappa_0/k_\text{ext}$. As $k\to0$: $a_s = a - \tan(\kappa_0 a)/\kappa_0$. Diverges when $\kappa_0 a = \pi/2$ — new bound state at threshold.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">In Rutherford scattering, an alpha particle ($Z_1=2$, $K=5$ MeV) hits gold ($Z_2=79$). Find the distance of closest approach for head-on collision ($\theta=180°$).</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>At closest approach: $K = V(r_\text{min}) = Z_1Z_2e^2/4\pi\epsilon_0 r_\text{min}$. $r_\text{min} = Z_1Z_2e^2/4\pi\epsilon_0 K = 2\times79\times1.44\text{ MeV·fm}/5\text{ MeV} = 45.5$ fm.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The total cross-section for neutron scattering at 1 eV is $\sigma = 20$ barns. Using the optical theorem, find the imaginary part of the forward scattering amplitude. (Given: $k = 2.2\times10^{10}$ m$^{-1}$ at 1 eV for neutrons.)</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\text{Im}\,f(0) = k\sigma/4\pi = 2.2\times10^{10}\times20\times10^{-28}/4\pi = 3.5\times10^{-18}$ m.</p></details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A compound nucleus resonance has $E_r = 3.5$ MeV and $\Gamma_n = 100$ keV (neutron partial width), $\Gamma_\gamma = 10$ keV (gamma partial width). Find the total width $\Gamma$, the peak neutron cross-section, and the resonance lifetime.</p>
+                                        <details class="problem-hint"><summary>Show Hint</summary><p>$\Gamma = \Gamma_n + \Gamma_\gamma = 110$ keV. Peak cross-section (for elastic): $\sigma_\text{n,peak} = \frac{4\pi}{k^2}\frac{\Gamma_n^2/4}{\Gamma^2/4} = \frac{4\pi}{k^2}(\Gamma_n/\Gamma)^2$. Lifetime: $\tau = \hbar/\Gamma = 6.58\times10^{-22}/(110\times10^3\times1.6\times10^{-19}) \approx 3.7\times10^{-23}$ s.</p></details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>Scattering amplitude: f(theta, phi) determines differential cross-section dsigma/dOmega = |f|^2</li>
+                                        <li>Total cross-section: sigma_tot = integral |f|^2 dOmega</li>
+                                        <li>Born approximation: valid for weak potentials</li>
+                                        <li>Partial wave analysis: decompose into angular momentum states</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2021: Differential cross-section calculation</li>
+                                        <li>TRB 2019: Born approximation for scattering</li>
+                                        <li>TRB 2017: Rutherford scattering formula</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Cross-section = effective area</h4>
+                                    <p>Think of cross-section as the 'target area' the particle sees</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Rutherford: 1/sin^4(theta/2)</h4>
+                                    <p>Rutherford scattering goes as 1/sin^4(theta/2) - very forward-peaked</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\frac{d\sigma}{d\Omega} = |f(\theta,\phi)|^2$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\sigma_{tot} = \int |f|^2 \, d\Omega$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="perturbation-theory.html" class="related-topic-card">
+                                <span class="related-icon">δ</span>
+                                <span class="related-title">Perturbation Theory</span>
+                            </a>
+                            <a href="relativistic-qm.html" class="related-topic-card">
+                                <span class="related-icon">🚀</span>
+                                <span class="related-title">Relativistic QM</span>
+                            </a>
+                            <a href="operators.html" class="related-topic-card">
+                                <span class="related-icon">Ô</span>
+                                <span class="related-title">Operators in QM</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🌊</span><span class="sidebar-topic-name">Wave-Particle Duality</span></a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">ψ</span><span class="sidebar-topic-name">Schrödinger Equations</span></a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📦</span><span class="sidebar-topic-name">Particle in a Box</span></a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔄</span><span class="sidebar-topic-name">Quantum Harmonic Oscillator</span></a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚛️</span><span class="sidebar-topic-name">Hydrogen Atom</span></a>
+                                <a href="operators.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">Ô</span><span class="sidebar-topic-name">Operators in QM</span></a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">δ</span><span class="sidebar-topic-name">Perturbation Theory</span></a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">↑↓</span><span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span></a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🚀</span><span class="sidebar-topic-name">Relativistic QM</span></a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">💥</span><span class="sidebar-topic-name">Scattering Theory</span></a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

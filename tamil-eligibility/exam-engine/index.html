@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>தமிழ் மொழித் தகுதித் தேர்வு — Mock Exam Portal | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/tamil-eligibility/exam-engine/index.html">
+    <meta name="description" content="Free Tamil Language Eligibility Test (தமிழ் மொழித் தகுதித் தேர்வு) mock exam portal. Practice unit-wise or take a timed 30-question full mock matching the official PG TRB Part A pattern — 30 Qs, 50 marks, 30 minutes.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="css/exam.css?v=3">
+
+    <style>
+        .portal-hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #7f1d1d 100%);
+            padding: 60px 0 52px;
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .portal-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .portal-hero .container { position: relative; z-index: 1; }
+        .portal-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 999px; padding: 6px 18px;
+            font-size: 0.8rem; font-weight: 700;
+            color: #fecaca; margin-bottom: 1.2rem;
+        }
+        .portal-title {
+            font-family: 'Outfit', 'Noto Sans Tamil', sans-serif;
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 800; line-height: 1.2;
+            color: #fff; margin-bottom: 0.9rem;
+        }
+        .portal-title span { color: #fca5a5; }
+        .portal-subtitle {
+            font-size: 1rem; color: rgba(255,255,255,0.72);
+            max-width: 620px; line-height: 1.8;
+            margin: 0 auto 2.2rem;
+            font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+        }
+        .portal-stats { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .pstat {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px; padding: 14px 24px; min-width: 90px;
+        }
+        .pstat-num { font-family: 'Outfit', 'Noto Sans Tamil', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1; }
+        .pstat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 4px; font-weight: 600; }
+
+        .config-section { background: #fef2f2; padding: 48px 0 60px; }
+        .config-wrapper {
+            background: #fff; border: 1px solid #fecaca;
+            border-radius: 20px; padding: 36px;
+            box-shadow: 0 4px 24px rgba(185,28,28,0.08);
+        }
+        .config-section-title {
+            font-family: 'Outfit', 'Noto Sans Tamil', sans-serif;
+            font-size: 1.2rem; font-weight: 700;
+            color: #1e293b; margin-bottom: 24px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .config-section-title::after { content: ''; flex: 1; height: 1px; background: #fecaca; }
+        .config-grid-2 {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;
+        }
+        @media (max-width: 768px) { .config-grid-2 { grid-template-columns: 1fr; } }
+        .config-field label {
+            display: block; font-size: 0.8rem; font-weight: 700;
+            color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+        }
+        .config-select {
+            width: 100%; padding: 12px 14px; border: 1.5px solid #fecaca;
+            border-radius: 10px; font-size: 0.92rem; font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+            color: #1e293b; background: #fef2f2; outline: none; cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center;
+        }
+        .config-select:focus { border-color: #b91c1c; box-shadow: 0 0 0 3px rgba(185,28,28,0.12); }
+        .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .mode-btn {
+            border: 2px solid #e2e8f0; border-radius: 14px;
+            padding: 20px 12px 16px; text-align: center;
+            cursor: pointer; background: #fff;
+            transition: all 0.2s ease; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .mode-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+        .mode-btn-icon { font-size: 2rem; line-height: 1; margin-bottom: 10px; display: block; }
+        .mode-btn-title { font-family: 'Outfit', 'Noto Sans Tamil', sans-serif; font-size: 0.9rem; font-weight: 800; color: #334155; margin-bottom: 4px; display: block; }
+        .mode-btn-sub { font-size: 0.7rem; color: #94a3b8; line-height: 1.4; display: block; }
+        #mode-practice.active { border-color: #b91c1c; background: linear-gradient(160deg, #fef2f2 0%, #fee2e2 100%); box-shadow: 0 4px 16px rgba(185,28,28,0.18); }
+        #mode-practice.active .mode-btn-title { color: #991b1b; }
+        #mode-practice.active .mode-btn-sub { color: #dc2626; }
+        #mode-exam.active { border-color: #4f46e5; background: linear-gradient(160deg, #eef2ff 0%, #e0e7ff 100%); box-shadow: 0 4px 16px rgba(79,70,229,0.18); }
+        #mode-exam.active .mode-btn-title { color: #4338ca; }
+        #mode-exam.active .mode-btn-sub { color: #6366f1; }
+
+        .rules-box {
+            background: linear-gradient(135deg, #fef2f2, #eef2ff);
+            border: 1px solid #fca5a5; border-radius: 12px;
+            padding: 18px 22px; margin-top: 20px;
+        }
+        .rules-box h4 { font-family: 'Outfit', 'Noto Sans Tamil', sans-serif; font-size: 0.85rem; font-weight: 700; color: #991b1b; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .rules-box ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+        @media (max-width: 640px) { .rules-box ul { grid-template-columns: 1fr; } }
+        .rules-box ul li { font-size: 0.8rem; color: #7f1d1d; display: flex; align-items: flex-start; gap: 6px; }
+        .rules-box ul li::before { content: '✓'; font-weight: 700; flex-shrink: 0; color: #b91c1c; }
+
+        .launch-btn {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            width: 100%; margin-top: 28px;
+            background: linear-gradient(135deg, #b91c1c 0%, #4f46e5 100%);
+            border: none; border-radius: 12px; color: #fff;
+            padding: 17px 24px; font-family: 'Outfit', 'Noto Sans Tamil', sans-serif;
+            font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            transition: all 0.25s; box-shadow: 0 4px 18px rgba(185,28,28,0.3);
+            letter-spacing: 0.01em;
+        }
+        .launch-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(185,28,28,0.4); }
+        .launch-btn .btn-icon { font-size: 1.2rem; }
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../../edu-psychology/index.html">Edu Psychology</a></li>
+                    <li><a href="../../general-knowledge/index.html">General Knowledge</a></li>
+                    <li><a href="../index.html" class="active">Tamil Eligibility</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Tamil Language Eligibility Test</a></li>
+                <li class="current" aria-current="page">Mock Exam Portal</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="portal-hero">
+        <div class="container">
+            <div class="portal-badge">🎯 Free Mock Exam Engine</div>
+            <h1 class="portal-title">தமிழ் மொழித் தகுதித் தேர்வு<br><span>Mock Exam Portal</span></h1>
+            <p class="portal-subtitle">
+                Official-pattern MCQ practice for the compulsory Tamil Language Eligibility Test (Part A) —
+                30 questions, 50 marks, 30 minutes, qualifying at 20/50. Practice unit-wise with instant
+                feedback, or take the timed full mock that mirrors the real paper.
+            </p>
+            <div class="portal-stats">
+                <div class="pstat"><div class="pstat-num">7</div><div class="pstat-label">Units Covered</div></div>
+                <div class="pstat"><div class="pstat-num">201</div><div class="pstat-label">MCQ Questions</div></div>
+                <div class="pstat"><div class="pstat-num">2</div><div class="pstat-label">Exam Modes</div></div>
+                <div class="pstat"><div class="pstat-num">Free</div><div class="pstat-label">No Login Needed</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Config & Launch -->
+    <section class="config-section">
+        <div class="container">
+            <div class="config-wrapper">
+                <div class="config-section-title">⚙️ உங்கள் தேர்வை அமைக்கவும் — Configure Your Exam</div>
+
+                <form action="exam.html" method="GET">
+                    <div class="config-grid-2">
+                        <!-- Scope -->
+                        <div class="config-field">
+                            <label id="scope-label">📚 Select Unit</label>
+                            <select name="scope" id="scope-select" class="config-select">
+                                <option value="unit1">Unit I: மொழி — Language (13 Qs)</option>
+                                <option value="unit2">Unit II: இயற்கை, சுற்றுச்சூழல் — Nature &amp; Environment (22 Qs)</option>
+                                <option value="unit3">Unit III: பண்பாடு — Culture (25 Qs)</option>
+                                <option value="unit4">Unit IV: அறிவியல், தொழில்நுட்பம் — Science &amp; Technology (31 Qs)</option>
+                                <option value="unit5">Unit V: கல்வி — Education (39 Qs)</option>
+                                <option value="unit6">Unit VI: விதை நெல் நாகரிகம், நாடு, சமூகம் (41 Qs)</option>
+                                <option value="unit7">Unit VII: பெருவழி அறம், தத்துவம், சிந்தனை (30 Qs)</option>
+                            </select>
+                        </div>
+
+                        <!-- Duration -->
+                        <div class="config-field">
+                            <label>⏱️ Time Duration</label>
+                            <select name="duration" id="duration-select" class="config-select" disabled style="opacity:0.45;">
+                                <option value="30">30 min — Official Paper Duration</option>
+                            </select>
+                            <p id="duration-note" style="font-size:0.75rem;color:#94a3b8;margin-top:6px;">
+                                Duration is only enforced in Exam Mode (30 minutes — the real test's duration).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mode -->
+                    <div class="config-field">
+                        <label>⚡ Exam Mode</label>
+                        <div class="mode-toggle">
+                            <div id="mode-practice" class="mode-btn active" onclick="setMode('practice')">
+                                <span class="mode-btn-icon">📖</span>
+                                <span class="mode-btn-title">Practice Mode</span>
+                                <span class="mode-btn-sub">Untimed · Instant feedback after each question</span>
+                            </div>
+                            <div id="mode-exam" class="mode-btn" onclick="setMode('exam')">
+                                <span class="mode-btn-icon">🏆</span>
+                                <span class="mode-btn-title">Timed Mock Exam</span>
+                                <span class="mode-btn-sub">30 Qs · 30 min timer · Feedback at the end</span>
+                            </div>
+                        </div>
+                        <input type="hidden" name="mode" id="mode-input" value="practice">
+                    </div>
+
+                    <!-- Rules -->
+                    <div class="rules-box">
+                        <h4>📋 எப்படி செயல்படுகிறது — How It Works</h4>
+                        <ul>
+                            <li>All MCQs are single-choice with one correct answer</li>
+                            <li>Practice Mode shows explanation after each question</li>
+                            <li>Exam Mode auto-submits when the 30-minute timer expires</li>
+                            <li>Full performance analytics after submission</li>
+                            <li>Flag questions for later review during the exam</li>
+                            <li>Matches the official pattern: 30 Qs · 50 marks · 30 minutes</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="launch-btn">
+                        <span class="btn-icon">🚀</span>
+                        <span>Launch Exam Arena — தேர்வைத் தொடங்கு</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved. Free Tamil Language Eligibility Test preparation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const UNIT_OPTIONS = [
+            ['unit1',  'Unit I: மொழி — Language (13 Qs)'],
+            ['unit2',  'Unit II: இயற்கை, சுற்றுச்சூழல் — Nature & Environment (22 Qs)'],
+            ['unit3',  'Unit III: பண்பாடு — Culture (25 Qs)'],
+            ['unit4',  'Unit IV: அறிவியல், தொழில்நுட்பம் — Science & Technology (31 Qs)'],
+            ['unit5',  'Unit V: கல்வி — Education (39 Qs)'],
+            ['unit6',  'Unit VI: விதை நெல் நாகரிகம், நாடு, சமூகம் (41 Qs)'],
+            ['unit7',  'Unit VII: பெருவழி அறம், தத்துவம், சிந்தனை (30 Qs)'],
+        ];
+
+        function setMode(mode) {
+            document.getElementById('mode-input').value = mode;
+            document.getElementById('mode-practice').classList.toggle('active', mode === 'practice');
+            document.getElementById('mode-exam').classList.toggle('active', mode === 'exam');
+
+            const dur      = document.getElementById('duration-select');
+            const scopeSel = document.getElementById('scope-select');
+            const scopeLbl = document.getElementById('scope-label');
+
+            if (mode === 'practice') {
+                scopeLbl.textContent = '📚 Select Unit';
+                scopeSel.innerHTML = UNIT_OPTIONS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+                scopeSel.disabled = false;
+                scopeSel.style.opacity = '1';
+                dur.value = '30';
+                dur.disabled = true;
+                dur.style.opacity = '0.45';
+            } else {
+                scopeLbl.textContent = '📚 Syllabus Scope';
+                scopeSel.innerHTML = '<option value="all">Full Mock — 30 Qs (All 7 Units · Official Pattern)</option>';
+                scopeSel.disabled = true;
+                scopeSel.style.opacity = '0.7';
+                dur.disabled = false;
+                dur.style.opacity = '1';
+                dur.value = '30';
+            }
+        }
+
+        setMode('practice');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Curl of Vector Fields &amp; Irrotational Potentials for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Vorticity, 12 Golden vector identities, Vector Laplacian, Spherical and Cylindrical forms, 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Curl of Vector Field, Irrotational Field, Vorticity, Vector Potential, Stokes Theorem, Vector Laplacian, Helmholtz Decomposition, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Curl of Vector Fields &amp; Irrotational Fields — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/curl.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Curl</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-curl.svg" alt="Curl banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Curl of Vector Fields &amp; Irrotational Potentials</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on vector curl for PG TRB, CSIR-NET &amp; GATE Physics: physical interpretation of circulation density &amp; vorticity ($\nabla\times\mathbf{v} = 2\boldsymbol{\omega}$), irrotational condition ($\nabla\times\mathbf{F} = \mathbf{0} \iff \mathbf{F} = \nabla\phi$), 12 Golden Vector Identities, vector Laplacian $\nabla^2\mathbf{A} = \nabla(\nabla\cdot\mathbf{A}) - \nabla\times(\nabla\times\mathbf{A})$, Spherical Polar &amp; Cylindrical forms, 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 20 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Curl Operator</span>
+                            <span class="tag">Vorticity</span>
+                            <span class="tag">Irrotational Field</span>
+                            <span class="tag">Scalar Potential</span>
+                            <span class="tag">Vector Laplacian</span>
+                            <span class="tag">Curvilinear Curl</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Mathematical Definition &amp; Circulation Interpretation of $\nabla\times\mathbf{V}$</a></li>
+                            <li><a href="#section-2">2. Irrotational Fields &amp; Scalar Potential Reconstruction</a></li>
+                            <li><a href="#section-3">3. Vorticity &amp; Rigid Body Angular Velocity ($\nabla\times\mathbf{v} = 2\boldsymbol{\omega}$)</a></li>
+                            <li><a href="#section-4">4. The 12 Golden Vector Differential Identities</a></li>
+                            <li><a href="#section-5">5. Curl in Orthogonal Curvilinear Systems (Spherical &amp; Cylindrical)</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Vector Laplacian</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: DEFINITION ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Mathematical Definition &amp; Circulation Interpretation of $\nabla\times\mathbf{V}$</h2>
+                        <div class="section-content">
+                            <p>
+                                The <strong>Curl (Rotation)</strong> of a continuously differentiable vector point function $\mathbf{V}(x, y, z) = V_x\hat{\mathbf{i}} + V_y\hat{\mathbf{j}} + V_z\hat{\mathbf{k}}$ is a vector defined by the cross product of the del operator with $\mathbf{V}$:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Cartesian Determinant Formula for Curl</span>
+                                <div class="definition-text">
+                                    $$\boxed{\text{curl}\,\mathbf{V} = \nabla\times\mathbf{V} = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ V_x & V_y & V_z \end{vmatrix} = \left(\frac{\partial V_z}{\partial y} - \frac{\partial V_y}{\partial z}\right)\hat{\mathbf{i}} + \left(\frac{\partial V_x}{\partial z} - \frac{\partial V_z}{\partial x}\right)\hat{\mathbf{j}} + \left(\frac{\partial V_y}{\partial x} - \frac{\partial V_x}{\partial y}\right)\hat{\mathbf{k}}}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Coordinate-Free Integral Definition (Circulation Density)</h3>
+                                <p>
+                                    Physically, the component of $\nabla\times\mathbf{V}$ in any direction $\hat{\mathbf{n}}$ is the <strong>line integral (circulation)</strong> of $\mathbf{V}$ per unit enclosed area as the area $\Delta S \to 0$:
+                                </p>
+                                $$\boxed{(\nabla\times\mathbf{V})\cdot\hat{\mathbf{n}} = \lim_{\Delta S \to 0} \frac{1}{\Delta S} \oint_{\Delta C} \mathbf{V}\cdot d\mathbf{l}}$$
+                            </div>
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.2 Curl in General Orthogonal Curvilinear Coordinates $(u_1, u_2, u_3)$</h3>
+                                <p>
+                                    Using scale factors $h_1, h_2, h_3$:
+                                    $$\boxed{\nabla\times\mathbf{A} = \frac{1}{h_1 h_2 h_3}\begin{vmatrix} h_1\hat{\mathbf{e}}_1 & h_2\hat{\mathbf{e}}_2 & h_3\hat{\mathbf{e}}_3 \\ \frac{\partial}{\partial u_1} & \frac{\partial}{\partial u_2} & \frac{\partial}{\partial u_3} \\ h_1 A_1 & h_2 A_2 & h_3 A_3 \end{vmatrix}}$$
+                                </p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Spherical Polar $(r, \theta, \phi)$:</strong>
+                                        $$\boxed{\nabla\times\mathbf{A} = \frac{1}{r^2\sin\theta}\begin{vmatrix} \hat{\mathbf{r}} & r\hat{\boldsymbol{\theta}} & r\sin\theta\hat{\boldsymbol{\phi}} \\ \frac{\partial}{\partial r} & \frac{\partial}{\partial \theta} & \frac{\partial}{\partial \phi} \\ A_r & r A_\theta & r\sin\theta A_\phi \end{vmatrix}}$$
+                                    </li>
+                                    <li><strong>Cylindrical Polar $(\rho, \phi, z)$:</strong>
+                                        $$\boxed{\nabla\times\mathbf{A} = \frac{1}{\rho}\begin{vmatrix} \hat{\boldsymbol{\rho}} & \rho\hat{\boldsymbol{\phi}} & \hat{\mathbf{k}} \\ \frac{\partial}{\partial \rho} & \frac{\partial}{\partial \phi} & \frac{\partial}{\partial z} \\ A_\rho & \rho A_\phi & A_z \end{vmatrix}}$$
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: IRROTATIONAL FIELDS ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Irrotational Fields, Scalar Potentials &amp; Helmholtz Theorem</h2>
+                        <div class="section-content">
+                            <p>
+                                A vector field $\mathbf{F}$ is termed <strong>irrotational (or conservative)</strong> in a simply connected domain if its curl vanishes identically:
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">The Irrotational Equivalence Theorem</span>
+                                <div class="definition-text">
+                                    The following 4 statements are mathematically equivalent for a smooth field $\mathbf{F}$:
+                                    <ol style="margin-top: 8px; margin-left: 20px;">
+                                        <li>$\nabla\times\mathbf{F} = \mathbf{0}$ everywhere in domain $D$.</li>
+                                        <li>$\mathbf{F} = -\nabla\phi$ for some single-valued scalar potential function $\phi(x, y, z)$.</li>
+                                        <li>$\oint_C \mathbf{F}\cdot d\mathbf{l} = 0$ for every closed path $C$ in $D$.</li>
+                                        <li>$\int_A^B \mathbf{F}\cdot d\mathbf{l}$ is <strong>independent of the path</strong> connecting $A$ and $B$, depending only on endpoints $\phi(A) - \phi(B)$.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">The Fundamental Theorem of Vector Fields (Helmholtz Decomposition Theorem)</h4>
+                                </div>
+                                <p>
+                                    Any sufficiently smooth, rapidly decaying vector field $\mathbf{F}(\mathbf{r})$ in $\mathbb{R}^3$ can be <strong>uniquely decomposed</strong> into the sum of an irrotational (curl-free / longitudinal) field and a solenoidal (divergence-free / transverse) field:
+                                    $$\boxed{\mathbf{F}(\mathbf{r}) = -\nabla\phi(\mathbf{r}) + \nabla\times\mathbf{A}(\mathbf{r})}$$
+                                    $$\text{where } \nabla\times(-\nabla\phi) = \mathbf{0} \quad \text{and} \quad \nabla\cdot(\nabla\times\mathbf{A}) = 0$$
+                                    <p style="margin-top: 6px;">The scalar potential $\phi$ and vector potential $\mathbf{A}$ are generated by the divergence and curl sources:</p>
+                                    $$\phi(\mathbf{r}) = \frac{1}{4\pi}\int \frac{\nabla'\cdot\mathbf{F}(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}dV', \qquad \mathbf{A}(\mathbf{r}) = \frac{1}{4\pi}\int \frac{\nabla'\times\mathbf{F}(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}dV'$$
+                                </p>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box" style="margin-top: 15px;">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Central Force Potential Field Curl</h4>
+                                </div>
+                                <p>
+                                    For ANY arbitrary central radial field $\mathbf{F}(\mathbf{r}) = f(r)\mathbf{r}$:
+                                    $$\boxed{\nabla \times [f(r)\mathbf{r}] = \mathbf{0}}$$
+                                    <br>• All central forces (Newtonian gravity $\mathbf{F} = -\frac{G M m}{r^2}\hat{\mathbf{r}}$, Coulomb force $\mathbf{F} = \frac{q_1 q_2}{4\pi\epsilon_0 r^2}\hat{\mathbf{r}}$, 3D harmonic oscillator $\mathbf{F} = -k\mathbf{r}$) are <strong>strictly irrotational</strong> ($\nabla\times\mathbf{F} = \mathbf{0}$).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: VORTICITY ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Vorticity, Dynamics &amp; Electrodynamics Gauge Freedom</h2>
+                        <div class="section-content">
+                            <p>
+                                In fluid dynamics and classical mechanics, consider a body rotating with constant angular velocity $\boldsymbol{\omega} = \omega_x\hat{\mathbf{i}} + \omega_y\hat{\mathbf{j}} + \omega_z\hat{\mathbf{k}}$:
+                                $$\mathbf{v} = \boldsymbol{\omega} \times \mathbf{r} = (\omega_y z - \omega_z y)\hat{\mathbf{i}} + (\omega_z x - \omega_x z)\hat{\mathbf{j}} + (\omega_x y - \omega_y x)\hat{\mathbf{k}}$$
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 2</span>
+                                    <h4 class="golden-rule-title">The Vorticity Relation in Fluid Dynamics</h4>
+                                </div>
+                                <p>
+                                    Computing the curl:
+                                    $$\nabla\times\mathbf{v} = \nabla\times(\boldsymbol{\omega}\times\mathbf{r}) = 2\omega_x\hat{\mathbf{i}} + 2\omega_y\hat{\mathbf{j}} + 2\omega_z\hat{\mathbf{k}} = 2\boldsymbol{\omega}$$
+                                    $$\boxed{\nabla \times \mathbf{v} = 2\boldsymbol{\omega} \iff \boldsymbol{\omega} = \frac{1}{2}(\nabla\times\mathbf{v})}$$
+                                    <br>• The curl of fluid velocity $\boldsymbol{\zeta} = \nabla\times\mathbf{v}$ is called <strong>vorticity</strong> and equals exactly <strong>twice the local angular velocity</strong> of fluid rotation.
+                                </p>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">3.1 Electrodynamics Maxwell Equations &amp; Gauge Invariance</h3>
+                                <p>
+                                    In electrodynamics, curl governs dynamic induction and magnetic field generation:
+                                    <br>• <strong>Faraday's Law:</strong> $\nabla\times\mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}$.
+                                    <br>• <strong>Ampère-Maxwell Law:</strong> $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\epsilon_0\frac{\partial \mathbf{E}}{\partial t}$.
+                                </p>
+                                <p>Since $\nabla\cdot\mathbf{B} = 0$, there exists a magnetic vector potential $\mathbf{A}$ such that $\mathbf{B} = \nabla\times\mathbf{A}$. Substituting into Faraday's law yields:</p>
+                                $$\nabla\times\left( \mathbf{E} + \frac{\partial \mathbf{A}}{\partial t} \right) = \mathbf{0} \implies \boxed{\mathbf{E} = -\nabla V - \frac{\partial \mathbf{A}}{\partial t}}$$
+                                <p><strong>Gauge Transformation:</strong> Adding $\nabla\Lambda$ to $\mathbf{A}$ leaves observable fields $\mathbf{E}$ and $\mathbf{B}$ strictly invariant if $V \to V - \frac{\partial\Lambda}{\partial t}$:</p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Coulomb Gauge:</strong> $\nabla\cdot\mathbf{A} = 0 \implies \nabla^2 V = -\rho/\epsilon_0$ (instantaneous Poisson potential).</li>
+                                    <li><strong>Lorenz Gauge:</strong> $\nabla\cdot\mathbf{A} + \frac{1}{c^2}\frac{\partial V}{\partial t} = 0 \implies \Box \mathbf{A} = -\mu_0\mathbf{J}$ and $\Box V = -\rho/\epsilon_0$ (manifest relativistic covariance).</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: 12 GOLDEN IDENTITIES ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>The 12 Golden Vector Differential Identities</h2>
+                        <div class="section-content">
+                            <p>
+                                Memorize these 12 fundamental identities from the standard mathematical physics textbook:
+                            </p>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Identity</th>
+                                            <th>Mathematical Formula</th>
+                                            <th>Physics Application</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>1. Linearity of Grad</strong></td>
+                                            <td>$\nabla(\phi + \psi) = \nabla\phi + \nabla\psi$</td>
+                                            <td>Superposition of scalar potentials</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>2. Product Rule for Grad</strong></td>
+                                            <td>$\nabla(\phi\psi) = \phi\nabla\psi + \psi\nabla\phi$</td>
+                                            <td>Potential modulation</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>3. Linearity of Div</strong></td>
+                                            <td>$\nabla\cdot(\mathbf{A} + \mathbf{B}) = \nabla\cdot\mathbf{A} + \nabla\cdot\mathbf{B}$</td>
+                                            <td>Superposition of flux densities</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>4. Linearity of Curl</strong></td>
+                                            <td>$\nabla\times(\mathbf{A} + \mathbf{B}) = \nabla\times\mathbf{A} + \nabla\times\mathbf{B}$</td>
+                                            <td>Superposition of magnetic fields</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>5. Gradient of Dot Product</strong></td>
+                                            <td>$\nabla(\mathbf{A}\cdot\mathbf{B}) = \mathbf{A}\times(\nabla\times\mathbf{B}) + \mathbf{B}\times(\nabla\times\mathbf{A}) + (\mathbf{A}\cdot\nabla)\mathbf{B} + (\mathbf{B}\cdot\nabla)\mathbf{A}$</td>
+                                            <td>Kinetic energy gradient / convective acceleration</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>6. Divergence of Scaled Vector</strong></td>
+                                            <td>$\nabla\cdot(\phi\mathbf{A}) = \phi(\nabla\cdot\mathbf{A}) + \mathbf{A}\cdot\nabla\phi$</td>
+                                            <td>Continuity equation with variable density $\rho\mathbf{v}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>7. Curl of Scaled Vector</strong></td>
+                                            <td>$\nabla\times(\phi\mathbf{A}) = \phi(\nabla\times\mathbf{A}) + (\nabla\phi)\times\mathbf{A}$</td>
+                                            <td>Current density in inhomogeneous conductors</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>8. Divergence of Curl</strong></td>
+                                            <td>$\boxed{\nabla\cdot(\nabla\times\mathbf{A}) = 0}$</td>
+                                            <td>Existence of magnetic vector potential ($\nabla\cdot\mathbf{B}=0$)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>9. Curl of Gradient</strong></td>
+                                            <td>$\boxed{\nabla\times(\nabla\phi) = \mathbf{0}}$</td>
+                                            <td>Conservative fields are irrotational ($\nabla\times\mathbf{E}=0$ in statics)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>10. Div of Cross Product</strong></td>
+                                            <td>$\nabla\cdot(\mathbf{A}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{A}) - \mathbf{A}\cdot(\nabla\times\mathbf{B})$</td>
+                                            <td>Poynting theorem $\nabla\cdot\mathbf{S} = \nabla\cdot(\mathbf{E}\times\mathbf{H})$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>11. Curl of Cross Product</strong></td>
+                                            <td>$\nabla\times(\mathbf{A}\times\mathbf{B}) = (\mathbf{B}\cdot\nabla)\mathbf{A} - (\mathbf{A}\cdot\nabla)\mathbf{B} + \mathbf{A}(\nabla\cdot\mathbf{B}) - \mathbf{B}(\nabla\cdot\mathbf{A})$</td>
+                                            <td>MHD induction equation $\frac{\partial\mathbf{B}}{\partial t} = \nabla\times(\mathbf{v}\times\mathbf{B})$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>12. Double Curl (Vector Laplacian)</strong></td>
+                                            <td>$\boxed{\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}}$</td>
+                                            <td>Electromagnetic wave equation $\nabla^2\mathbf{A} - \frac{1}{c^2}\frac{\partial^2\mathbf{A}}{\partial t^2} = 0$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: CURVILINEAR CURL ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Curl in Orthogonal Curvilinear Systems</h2>
+                        <div class="section-content">
+                            <p>
+                                In general orthogonal coordinates $(u_1, u_2, u_3)$ with scale factors $h_1, h_2, h_3$:
+                                $$\nabla\times\mathbf{A} = \frac{1}{h_1 h_2 h_3}\begin{vmatrix} h_1\hat{\mathbf{u}}_1 & h_2\hat{\mathbf{u}}_2 & h_3\hat{\mathbf{u}}_3 \\ \frac{\partial}{\partial u_1} & \frac{\partial}{\partial u_2} & \frac{\partial}{\partial u_3} \\ h_1 A_1 & h_2 A_2 & h_3 A_3 \end{vmatrix}$$
+                            </p>
+
+                            <div class="definition-box">
+                                <span class="definition-label">Curvilinear Curl Formulas</span>
+                                <div class="definition-text">
+                                    <p><strong>1. Spherical Polar Coordinates $(r, \theta, \phi)$ ($h_r = 1, h_\theta = r, h_\phi = r\sin\theta$):</strong></p>
+                                    $$\boxed{\nabla\times\mathbf{A} = \frac{1}{r^2\sin\theta}\begin{vmatrix} \hat{\mathbf{r}} & r\hat{\boldsymbol{\theta}} & r\sin\theta\hat{\boldsymbol{\phi}} \\ \frac{\partial}{\partial r} & \frac{\partial}{\partial\theta} & \frac{\partial}{\partial\phi} \\ A_r & r A_\theta & r\sin\theta A_\phi \end{vmatrix}}$$
+                                    <p style="margin-top: 10px;"><strong>2. Cylindrical Polar Coordinates $(\rho, \phi, z)$ ($h_\rho = 1, h_\phi = \rho, h_z = 1$):</strong></p>
+                                    $$\boxed{\nabla\times\mathbf{A} = \frac{1}{\rho}\begin{vmatrix} \hat{\boldsymbol{\rho}} & \rho\hat{\boldsymbol{\phi}} & \hat{\mathbf{k}} \\ \frac{\partial}{\partial\rho} & \frac{\partial}{\partial\phi} & \frac{\partial}{\partial z} \\ A_\rho & \rho A_\phi & A_z \end{vmatrix}}$$
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 8)</span>
+                                    <span class="example-level level-hard">Fluid Motion Irrotationality &amp; Velocity Potential</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>A fluid motion is given by $\mathbf{v} = (y\sin z - \sin x)\hat{\mathbf{i}} + (x\sin z + 2yz)\hat{\mathbf{j}} + (xy\cos z + y^2)\hat{\mathbf{k}}$. Show that the motion is irrotational, and find the velocity potential $\phi(x, y, z)$ such that $\mathbf{v} = \nabla\phi$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Calculate the curl $\nabla\times\mathbf{v}$:</p>
+                                    $$\nabla\times\mathbf{v} = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \partial_x & \partial_y & \partial_z \\ y\sin z - \sin x & x\sin z + 2yz & xy\cos z + y^2 \end{vmatrix}$$
+                                    $$= \hat{\mathbf{i}}[\partial_y(xy\cos z + y^2) - \partial_z(x\sin z + 2yz)] - \hat{\mathbf{j}}[\partial_x(xy\cos z + y^2) - \partial_z(y\sin z - \sin x)] + \hat{\mathbf{k}}[\partial_x(x\sin z + 2yz) - \partial_y(y\sin z - \sin x)]$$
+                                    $$= \hat{\mathbf{i}}[(x\cos z + 2y) - (x\cos z + 2y)] - \hat{\mathbf{j}}[y\cos z - y\cos z] + \hat{\mathbf{k}}[\sin z - \sin z] = \mathbf{0}$$
+                                    <p>Since $\nabla\times\mathbf{v} = \mathbf{0}$, the fluid motion is <strong>irrotational</strong>.</p>
+                                    <p><strong>Step 2:</strong> Reconstruct scalar potential $\phi$ via $d\phi = \mathbf{v}\cdot d\mathbf{r}$:</p>
+                                    $$d\phi = (y\sin z - \sin x)dx + (x\sin z + 2yz)dy + (xy\cos z + y^2)dz$$
+                                    $$= (y\sin z dx + x\sin z dy + xy\cos z dz) - \sin x dx + (2yz dy + y^2 dz)$$
+                                    $$= d(xy\sin z) + d(\cos x) + d(y^2 z)$$
+                                    $$\boxed{\phi(x, y, z) = xy\sin z + \cos x + y^2 z + C}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Result:</strong> Irrotational with velocity potential $\phi = xy\sin z + \cos x + y^2 z + C$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 20 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Curl of Gradient Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. For any twice differentiable scalar function $\phi$, the curl of its gradient $\nabla \times (\nabla\phi)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{0}$ identically</div>
+                                            <div class="pyq-option-item">(B) $\nabla^2\phi$</div>
+                                            <div class="pyq-option-item">(C) $\phi$</div>
+                                            <div class="pyq-option-item">(D) $|\nabla\phi|^2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Direct Proof</span>
+                                                <p>Mixed partials cancel: $(\partial_{yz} - \partial_{zy})\phi = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Curl of grad is always zero vector $\mathbf{0}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Rigid Body Rotation Curl</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. If a body rotates with constant angular velocity $\boldsymbol{\omega}$, the curl of its linear velocity $\mathbf{v} = \boldsymbol{\omega} \times \mathbf{r}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2\boldsymbol{\omega}$</div>
+                                            <div class="pyq-option-item">(B) $\boldsymbol{\omega}$</div>
+                                            <div class="pyq-option-item">(C) $\mathbf{0}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{2}\boldsymbol{\omega}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Vector Expansion</span>
+                                                <p>$\nabla\times(\boldsymbol{\omega}\times\mathbf{r}) = \boldsymbol{\omega}(\nabla\cdot\mathbf{r}) - (\boldsymbol{\omega}\cdot\nabla)\mathbf{r} = 3\boldsymbol{\omega} - \boldsymbol{\omega} = 2\boldsymbol{\omega}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Formula</span>
+                                                <p>• Vorticity $= 2\boldsymbol{\omega}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Curl of Central Force Field</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The curl of any central radial force field $\mathbf{F} = f(r)\mathbf{r}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{0}$ identically</div>
+                                            <div class="pyq-option-item">(B) $f'(r)\mathbf{r}$</div>
+                                            <div class="pyq-option-item">(C) $3f(r)\mathbf{r}$</div>
+                                            <div class="pyq-option-item">(D) $2f(r)\hat{\mathbf{r}}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Product Rule</span>
+                                                <p>$\nabla\times(f(r)\mathbf{r}) = f(r)(\nabla\times\mathbf{r}) + (\nabla f(r))\times\mathbf{r} = \mathbf{0} + (f'(r)\hat{\mathbf{r}})\times(r\hat{\mathbf{r}}) = \mathbf{0}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Central Force Rule</span>
+                                                <p>• Central forces are always irrotational $\implies \mathbf{0}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Irrotational Field Parameter Check</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The vector field $\mathbf{F} = (x + 2y + az)\hat{\mathbf{i}} + (bx - 3y - z)\hat{\mathbf{j}} + (4x + cy + 2z)\hat{\mathbf{k}}$ is irrotational when $(a, b, c)$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $a = 4, \; b = 2, \; c = -1$</div>
+                                            <div class="pyq-option-item">(B) $a = 2, \; b = 4, \; c = 1$</div>
+                                            <div class="pyq-option-item">(C) $a = 1, \; b = 1, \; c = 1$</div>
+                                            <div class="pyq-option-item">(D) $a = -4, \; b = -2, \; c = 1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Equating Curl Components</span>
+                                                <p>$(\nabla\times\mathbf{F})_x = c - (-1) = c + 1 = 0 \implies c = -1$.</p>
+                                                <p>$(\nabla\times\mathbf{F})_y = a - 4 = 0 \implies a = 4$.</p>
+                                                <p>$(\nabla\times\mathbf{F})_z = b - 2 = 0 \implies b = 2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Equality</span>
+                                                <p>• $a = 4, b = 2, c = -1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Spherical Polar Curl</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. If $\mathbf{A} = r^2\hat{\mathbf{r}}$ in spherical coordinates, its curl $\nabla\times\mathbf{A}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{0}$</div>
+                                            <div class="pyq-option-item">(B) $2r\hat{\boldsymbol{\theta}}$</div>
+                                            <div class="pyq-option-item">(C) $2r\hat{\boldsymbol{\phi}}$</div>
+                                            <div class="pyq-option-item">(D) $4r\hat{\mathbf{r}}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Spherical Formula</span>
+                                                <p>Since $A_\theta = 0, A_\phi = 0$ and $A_r = r^2$ has no angular dependence, all cross partials vanish $\implies \mathbf{0}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Pure Radial Field</span>
+                                                <p>• Pure radial field has 0 curl $\implies \mathbf{0}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Double Curl Vector Identity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. The expansion for $\nabla \times (\nabla \times \mathbf{A})$ in vector calculus is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(B) $\nabla^2\mathbf{A} - \nabla(\nabla\cdot\mathbf{A})$</div>
+                                            <div class="pyq-option-item">(C) $\mathbf{0}$ identically</div>
+                                            <div class="pyq-option-item">(D) $\nabla(\nabla\times\mathbf{A})$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">BAC-CAB Operator</span>
+                                                <p>$\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - (\nabla\cdot\nabla)\mathbf{A} = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard Identity</span>
+                                                <p>• $\nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Work Done by Conservative Field</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The work done in moving a particle from $(0, 0, 0)$ to $(1, 1, 1)$ in the force field $\mathbf{F} = 2xy\hat{\mathbf{i}} + (x^2 + z)\hat{\mathbf{j}} + y\hat{\mathbf{k}}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $2$ units</div>
+                                            <div class="pyq-option-item">(B) $1$ unit</div>
+                                            <div class="pyq-option-item">(C) $0$</div>
+                                            <div class="pyq-option-item">(D) $3$ units</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Exact Potential Integration</span>
+                                                <p>$\mathbf{F} = \nabla(x^2 y + yz)$. Work $= [x^2 y + yz]_{(0,0,0)}^{(1,1,1)} = (1 + 1) - 0 = 2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Potential Evaluation</span>
+                                                <p>• $\phi(1,1,1) - \phi(0,0,0) = 2 - 0 = 2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Curl of Product of Scalar and Vector</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The vector identity $\nabla \times (\phi\mathbf{A})$ evaluates to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\phi(\nabla\times\mathbf{A}) + (\nabla\phi)\times\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(B) $\phi(\nabla\times\mathbf{A}) - (\nabla\phi)\times\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(C) $(\nabla\phi)\cdot\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(D) $\phi(\nabla\cdot\mathbf{A})\hat{\mathbf{n}}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Leibniz Rule</span>
+                                                <p>$\sum \hat{\mathbf{i}}\times\partial_x(\phi\mathbf{A}) = \phi\sum\hat{\mathbf{i}}\times\partial_x\mathbf{A} + \sum(\partial_x\phi\hat{\mathbf{i}})\times\mathbf{A} = \phi(\nabla\times\mathbf{A}) + (\nabla\phi)\times\mathbf{A}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\phi(\nabla\times\mathbf{A}) + (\nabla\phi)\times\mathbf{A}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Cylindrical Azimuthal Field Curl</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. For the magnetic field around a long straight wire $\mathbf{B} = \frac{\mu_0 I}{2\pi\rho}\hat{\boldsymbol{\phi}}$ ($\rho \neq 0$), the curl $\nabla\times\mathbf{B}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{0}$ (Ampere's law in vacuum outside wire)</div>
+                                            <div class="pyq-option-item">(B) $\frac{\mu_0 I}{2\pi\rho^2}\hat{\mathbf{k}}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\mu_0 I}{\pi}\hat{\boldsymbol{\rho}}$</div>
+                                            <div class="pyq-option-item">(D) $\infty$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Cylindrical Curl</span>
+                                                <p>$(\nabla\times\mathbf{B})_z = \frac{1}{\rho}\frac{\partial(\rho B_\phi)}{\partial\rho} = \frac{1}{\rho}\frac{\partial}{\partial\rho}\left(\rho \cdot \frac{\text{const}}{\rho}\right) = \frac{1}{\rho}\frac{\partial(\text{const})}{\partial\rho} = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Ampere's Law in Free Space</span>
+                                                <p>• $J=0$ outside wire $\implies \nabla\times\mathbf{B}=\mathbf{0}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Curl of Angular Momentum Vector</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. If $\mathbf{p}$ is a constant linear momentum vector, the curl of the angular momentum $\mathbf{L} = \mathbf{r} \times \mathbf{p}$ with respect to $\mathbf{r}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $-2\mathbf{p}$</div>
+                                            <div class="pyq-option-item">(B) $2\mathbf{p}$</div>
+                                            <div class="pyq-option-item">(C) $\mathbf{p}$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{0}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Cross Curl Formula</span>
+                                                <p>$\nabla\times(\mathbf{r}\times\mathbf{p}) = -\nabla\times(\mathbf{p}\times\mathbf{r}) = -2\mathbf{p}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Identity</span>
+                                                <p>• $\nabla\times(\mathbf{r}\times\mathbf{p}) = -2\mathbf{p}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Helmholtz Decomposition Theorem</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. According to the fundamental Helmholtz theorem of vector calculus, any sufficiently smooth vector field $\mathbf{F}(\mathbf{r})$ that vanishes at infinity can be uniquely decomposed as:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) An irrotational (curl-free) part plus a solenoidal (divergence-free) part: $\mathbf{F} = -\nabla\Phi + \nabla\times\mathbf{A}$</div>
+                                            <div class="pyq-option-item">(B) The sum of two gradient fields: $\mathbf{F} = \nabla\Phi_1 + \nabla\Phi_2$</div>
+                                            <div class="pyq-option-item">(C) A purely solenoidal field only</div>
+                                            <div class="pyq-option-item">(D) The product $\Phi\mathbf{A}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Helmholtz Theorem</span>
+                                                <p>Every vector field is determined by its divergence (sources) and its curl (vortices): $\mathbf{F} = -\nabla\Phi + \nabla\times\mathbf{A}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Physics Principle</span>
+                                                <p>• Longitudinal (curl=0) + Transverse (div=0). Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Coulomb Gauge Condition</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. In classical electrodynamics under the Coulomb gauge condition ($\nabla\cdot\mathbf{A} = 0$), the vector wave equation $\nabla\times(\nabla\times\mathbf{A}) = \mu_0\mathbf{J}$ reduces directly to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\nabla^2\mathbf{A} = -\mu_0\mathbf{J}$</div>
+                                            <div class="pyq-option-item">(B) $\nabla^2\mathbf{A} = \mathbf{0}$</div>
+                                            <div class="pyq-option-item">(C) $\nabla(\nabla\cdot\mathbf{A}) = \mu_0\mathbf{J}$</div>
+                                            <div class="pyq-option-item">(D) $\nabla^2\mathbf{A} = \mu_0\mathbf{J}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Vector Laplacian</span>
+                                                <p>$\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A} = \mathbf{0} - \nabla^2\mathbf{A} = -\nabla^2\mathbf{A} = \mu_0\mathbf{J} \implies \nabla^2\mathbf{A} = -\mu_0\mathbf{J}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Poisson Vector Form</span>
+                                                <p>• $-\nabla^2\mathbf{A} = \mu_0\mathbf{J} \implies \nabla^2\mathbf{A} = -\mu_0\mathbf{J}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Curl of Magnetic Vector Potential</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. If the vector potential for a uniform magnetic field $\mathbf{B} = B_0\hat{\mathbf{k}}$ is chosen as $\mathbf{A} = -\frac{1}{2}(\mathbf{r}\times\mathbf{B})$, then $\nabla\times\mathbf{A}$ equals:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathbf{B} = B_0\hat{\mathbf{k}}$</div>
+                                            <div class="pyq-option-item">(B) $2\mathbf{B}$</div>
+                                            <div class="pyq-option-item">(C) $-\mathbf{B}$</div>
+                                            <div class="pyq-option-item">(D) $\mathbf{0}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Curl Calculation</span>
+                                                <p>$\mathbf{A} = -\frac{1}{2}(y B_0\hat{\mathbf{i}} - x B_0\hat{\mathbf{j}}) = -\frac{B_0 y}{2}\hat{\mathbf{i}} + \frac{B_0 x}{2}\hat{\mathbf{j}}$. $\nabla\times\mathbf{A} = \left(\frac{B_0}{2} - \left(-\frac{B_0}{2}\right)\right)\hat{\mathbf{k}} = B_0\hat{\mathbf{k}} = \mathbf{B}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Symmetric Gauge Identity</span>
+                                                <p>• Standard symmetric gauge gives $\nabla\times\mathbf{A} = \mathbf{B}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Line Integral of Conservative Closed Curve</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. The line integral $\oint_C (e^x dx + 2y dy - dz)$ along the circular curve $x^2 + y^2 = 4, z = 2$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$</div>
+                                            <div class="pyq-option-item">(B) $4\pi$</div>
+                                            <div class="pyq-option-item">(C) $2\pi$</div>
+                                            <div class="pyq-option-item">(D) $8\pi$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Stokes' Theorem</span>
+                                                <p>$\mathbf{F} = e^x\hat{\mathbf{i}} + 2y\hat{\mathbf{j}} - \hat{\mathbf{k}} \implies \nabla\times\mathbf{F} = \mathbf{0}$. By Stokes' theorem, $\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}dS = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Exact Differential Form</span>
+                                                <p>• $d(e^x + y^2 - z)$ is exact $\implies$ Closed integral $= 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Maxwell's Faraday Curl Law</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. Maxwell's third equation $\nabla \times \mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}$ in differential form is the mathematical expression of:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Faraday's Law of Electromagnetic Induction</div>
+                                            <div class="pyq-option-item">(B) Ampere-Maxwell Law</div>
+                                            <div class="pyq-option-item">(C) Gauss's Electrostatic Law</div>
+                                            <div class="pyq-option-item">(D) Coulomb's Inverse Square Law</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Electrodynamics</span>
+                                                <p>$\oint \mathbf{E}\cdot d\mathbf{l} = -\frac{d\Phi_B}{dt}$ by Stokes theorem converts to $\nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Physics Match</span>
+                                                <p>• Faraday Induction Law. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Vector Laplacian</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of $\nabla \times (\nabla \times \mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$ via Levi-Civita Index Contraction</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>In index notation, the $i$-th component of the curl of curl is:</p>
+                                        $$[\nabla \times (\nabla \times \mathbf{A})]_i = \epsilon_{ijk} \partial_j (\nabla \times \mathbf{A})_k = \epsilon_{ijk} \partial_j (\epsilon_{klm} \partial_l A_m) = \epsilon_{kij} \epsilon_{klm} \partial_j \partial_l A_m$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Use the contraction identity $\epsilon_{kij} \epsilon_{klm} = \delta_{il} \delta_{jm} - \delta_{im} \delta_{jl}$:</p>
+                                        $$= (\delta_{il} \delta_{jm} - \delta_{im} \delta_{jl}) \partial_j \partial_l A_m = \partial_j \partial_i A_j - \partial_j \partial_j A_i$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Since partial derivatives commute ($\partial_j \partial_i = \partial_i \partial_j$):</p>
+                                        $$= \partial_i (\partial_j A_j) - (\partial_j \partial_j) A_i = \left[ \nabla(\nabla\cdot\mathbf{A}) \right]_i - \left[ \nabla^2\mathbf{A} \right]_i$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Combining all three Cartesian components yields the universal vector identity:</p>
+                                        $$\boxed{\nabla \times (\nabla \times \mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Proof of Curl in Cylindrical Coordinates</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Derive the formula for $\nabla \times \mathbf{A}$ in cylindrical coordinates $(\rho, \phi, z)$ using the line integral circulation definition.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Apply $(\nabla\times\mathbf{A})_z = \lim_{\Delta S_z \to 0} \frac{1}{\rho d\rho d\phi} \oint \mathbf{A}\cdot d\mathbf{l}$ around the infinitesimal rectangle in the $\rho-\phi$ plane with sides $d\rho$ and $\rho d\phi$.</p>
+                                    <p><strong>Step 2:</strong> Line integral along the 4 edges:</p>
+                                    $$\oint \mathbf{A}\cdot d\mathbf{l} = A_\rho(\rho, \phi) d\rho + A_\phi(\rho + d\rho, \phi)(\rho + d\rho)d\phi - A_\rho(\rho, \phi + d\phi)d\rho - A_\phi(\rho, \phi)\rho d\phi$$
+                                    $$= \frac{\partial(\rho A_\phi)}{\partial\rho} d\rho d\phi - \frac{\partial A_\rho}{\partial\phi} d\phi d\rho = \left[ \frac{\partial(\rho A_\phi)}{\partial\rho} - \frac{\partial A_\rho}{\partial\phi} \right] d\rho d\phi$$
+                                    <p><strong>Step 3:</strong> Dividing by area $dA_z = \rho d\rho d\phi$:</p>
+                                    $$(\nabla\times\mathbf{A})_z = \frac{1}{\rho}\left[ \frac{\partial(\rho A_\phi)}{\partial\rho} - \frac{\partial A_\rho}{\partial\phi} \right]$$
+                                    <p>Similarly, evaluating the circulations in the $\phi-z$ and $z-\rho$ planes gives the full determinant representation:</p>
+                                    $$\nabla\times\mathbf{A} = \frac{1}{\rho}\begin{vmatrix} \hat{\boldsymbol{\rho}} & \rho\hat{\boldsymbol{\phi}} & \hat{\mathbf{k}} \\ \partial_\rho & \partial_\phi & \partial_z \\ A_\rho & \rho A_\phi & A_z \end{vmatrix}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> Full cylindrical curl determinant. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🔄 Circulation &amp; Vorticity</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Definition:</strong> $(\nabla\times\mathbf{V})\cdot\hat{\mathbf{n}} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oint \mathbf{V}\cdot d\mathbf{l}$.
+                                            <br>• <strong>Rigid Rotation:</strong> Vorticity is $\nabla\times\mathbf{v} = 2\boldsymbol{\omega}$.
+                                            <br>• <strong>Irrotational Field:</strong> $\nabla\times\mathbf{F} = \mathbf{0} \iff \mathbf{F} = -\nabla\phi \iff \oint \mathbf{F}\cdot d\mathbf{r} = 0$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🧩 Helmholtz &amp; Null Identities</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Helmholtz:</strong> $\mathbf{F} = -\nabla\phi + \nabla\times\mathbf{A}$ (Irrotational + Solenoidal).
+                                            <br>• $\boxed{\nabla\times(\nabla\phi) = \mathbf{0}}$ (Curl of Grad is identically Zero).
+                                            <br>• $\boxed{\nabla\cdot(\nabla\times\mathbf{A}) = 0}$ (Div of Curl is identically Zero).
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Vector Laplacian &amp; Shortcuts</div>
+                                        <div class="rev-key-item-body">
+                                            • $\boxed{\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}}$ ("Grad of Div minus Laplacian").
+                                            <br>• Central forces $\nabla\times[f(r)\mathbf{r}] = \mathbf{0}$ (Always irrotational).
+                                            <br>• Constant vector: $\nabla\times(\mathbf{a}\times\mathbf{r}) = 2\mathbf{a}$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "ZERO DUO" &amp; "GRAD-DIV MINUS LAPLACIAN"</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. The Two Vanishing Operators (Zero Duo)</div>
+                                        <div class="rev-mnemonic-formula">$\text{Curl}(\text{Grad}) = \mathbf{0}, \qquad \text{Div}(\text{Curl}) = 0$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Continuous Gradient never Turns (Curl = 0); Vortex loops never Drain (Div = 0)!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Double Curl Expansion</div>
+                                        <div class="rev-mnemonic-formula">$\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Grad of Div minus Vector Laplacian!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>In finding scalar potential $\phi$, remember that if $\mathbf{F} = \nabla\phi$, then $W = \phi(B) - \phi(A)$. But if physical force $\mathbf{F} = -\nabla U$, then $W = U(A) - U(B)$. Check the negative sign convention carefully!</li>
+                                        <li>All central forces $\mathbf{F} = f(r)\mathbf{r}$ are strictly irrotational ($\nabla\times[f(r)\mathbf{r}] = \mathbf{0}$).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Curl of Vector Fields</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Canonical Curl Formulas</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Cartesian:</strong> $\nabla\times\mathbf{V} = \begin{vmatrix}\hat{\mathbf{i}} &amp; \hat{\mathbf{j}} &amp; \hat{\mathbf{k}}\\ \partial_x &amp; \partial_y &amp; \partial_z\\ V_x &amp; V_y &amp; V_z\end{vmatrix}$
+                                            <br>• <strong>Spherical:</strong> $\nabla\times\mathbf{A} = \frac{1}{r^2\sin\theta}\begin{vmatrix}\hat{\mathbf{r}} &amp; r\hat{\boldsymbol{\theta}} &amp; r\sin\theta\hat{\boldsymbol{\phi}}\\ \partial_r &amp; \partial_\theta &amp; \partial_\phi\\ A_r &amp; r A_\theta &amp; r\sin\theta A_\phi\end{vmatrix}$
+                                            <br>• <strong>Cylindrical:</strong> $\nabla\times\mathbf{A} = \frac{1}{\rho}\begin{vmatrix}\hat{\boldsymbol{\rho}} &amp; \rho\hat{\boldsymbol{\phi}} &amp; \hat{\mathbf{k}}\\ \partial_\rho &amp; \partial_\phi &amp; \partial_z\\ A_\rho &amp; \rho A_\phi &amp; A_z\end{vmatrix}$
+                                            <br>• <strong>Vorticity:</strong> $\nabla\times\mathbf{v} = 2\boldsymbol{\omega}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">12 Master Vector Identities</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\nabla\times(\nabla\phi) = \mathbf{0}$
+                                            <br>• $\nabla\cdot(\nabla\times\mathbf{A}) = 0$
+                                            <br>• $\nabla\cdot(\phi\mathbf{A}) = \phi(\nabla\cdot\mathbf{A}) + (\nabla\phi)\cdot\mathbf{A}$
+                                            <br>• $\nabla\times(\phi\mathbf{A}) = \phi(\nabla\times\mathbf{A}) + (\nabla\phi)\times\mathbf{A}$
+                                            <br>• $\nabla\cdot(\mathbf{A}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{A}) - \mathbf{A}\cdot(\nabla\times\mathbf{B})$
+                                            <br>• $\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Radial Field Curl Shortcuts</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\nabla\times\mathbf{r} = \mathbf{0}$
+                                            <br>• $\nabla\times[f(r)\mathbf{r}] = \mathbf{0}$ (All central forces)
+                                            <br>• $\nabla\times(\mathbf{a}\times\mathbf{r}) = 2\mathbf{a}$
+                                            <br>• $\nabla(\mathbf{a}\cdot\mathbf{r}) = \mathbf{a}$
+                                            <br>• $\nabla\cdot(\mathbf{a}\times\mathbf{r}) = 0$
+                                            <br>• $\mathbf{a}\times\mathbf{r}$ is Solenoidal ($\text{Div}=0$) but NOT Irrotational ($\text{Curl}=2\mathbf{a}$)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="divergence.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Divergence</span>
+                        </a>
+                        <a href="vector-theorems.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Vector Theorems ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

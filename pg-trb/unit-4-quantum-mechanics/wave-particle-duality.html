@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Wave-Particle Duality for PG TRB Physics — de Broglie hypothesis, Davisson-Germer experiment, phase and group velocity, Heisenberg uncertainty principle with formulas and solved examples.">
+    <meta name="keywords" content="Wave-Particle Duality, de Broglie, Davisson-Germer, TRB Physics, phase velocity, group velocity, uncertainty principle">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Wave-Particle Duality - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/wave-particle-duality.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Wave-Particle Duality</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-wave-particle-duality.svg" alt="Wave-Particle Duality — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 22 min read</span>
+                        </div>
+                        <h1 class="topic-title">Wave-Particle Duality</h1>
+                        <p class="topic-intro">
+                            Every quantum entity — electrons, neutrons, even atoms — exhibits both wave and particle properties.
+                            Louis de Broglie's 1924 hypothesis that matter has an associated wavelength $\lambda = h/p$
+                            was confirmed by the Davisson-Germer electron diffraction experiment (1927).
+                            This topic is foundational for all of quantum mechanics and carries high weightage in TRB Physics.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Numericals Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 de Broglie Hypothesis</a></li>
+                                    <li><a href="#concept-2">2.2 Davisson-Germer Experiment</a></li>
+                                    <li><a href="#concept-3">2.3 Phase and Group Velocity</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation of de Broglie Wavelength</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    <strong>Wave-Particle Duality</strong> — the principle that every quantum entity has both wave-like and particle-like properties. Light shows wave properties (interference, diffraction) and particle properties (photoelectric effect, Compton scattering). Similarly, matter (electrons, protons) shows particle properties (mass, charge) and wave properties (diffraction, interference).
+                                </p>
+                            </div>
+                            <p>
+                                The duality is not a contradiction — it reflects the inadequacy of classical wave and particle models to describe quantum objects. Which property manifests depends on the experimental setup: a double-slit arrangement reveals wave behaviour; a detector click reveals particle behaviour. This is the essence of Bohr's complementarity principle (1928).
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Historical Timeline:</strong> Planck (1900) energy quanta → Einstein (1905) photon → de Broglie (1924) matter waves → Davisson-Germer (1927) electron diffraction confirmed. Nobel Prizes: de Broglie (1929); Davisson &amp; G.P. Thomson (1937).
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 de Broglie Hypothesis</h3>
+                                <p>
+                                    De Broglie (1924) proposed: just as light (a wave) has particle-like momentum $p = h/\lambda$, any moving particle has an associated wavelength:
+                                </p>
+                                $$\lambda = \frac{h}{p} = \frac{h}{mv}$$
+                                <p>
+                                    For a particle of charge $q$ accelerated from rest through potential difference $V$, kinetic energy $qV = p^2/2m$, so:
+                                </p>
+                                $$\lambda = \frac{h}{\sqrt{2mqV}}$$
+                                <p>
+                                    <strong>Shortcut formulas (TRB favourite):</strong><br>
+                                    Electrons: $\lambda(\text{\AA}) = 12.27/\sqrt{V}$<br>
+                                    Protons: $\lambda(\text{\AA}) = 0.286/\sqrt{V}$<br>
+                                    Thermal neutrons at temperature $T$: $\lambda = h/\sqrt{3m_n k_B T}$
+                                </p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Key Point:</strong> For macroscopic objects the de Broglie wavelength is immeasurably small. A 1 g ball at 10 m/s has $\lambda \approx 6.6\times10^{-32}$ m — quantum effects are negligible. Only for electrons, protons, and neutrons is $\lambda$ comparable to atomic spacings (~Å), making diffraction observable.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Davisson-Germer Experiment (1927)</h3>
+                                <p>
+                                    Davisson and Germer at Bell Labs scattered electrons from a nickel crystal and observed a sharp diffraction peak — direct experimental proof of electron wave nature.
+                                </p>
+                                <p>
+                                    <strong>Key experimental parameters:</strong><br>
+                                    Accelerating voltage: $V = 54$ V &nbsp;|&nbsp; Ni lattice spacing: $d = 2.15$ Å &nbsp;|&nbsp; Diffraction peak at $\phi = 50°$ (angle from incident beam)
+                                </p>
+                                <p>
+                                    <strong>Verification:</strong> Using $n\lambda = d\sin\phi$ with $n = 1$:
+                                    $$\lambda_{expt} = 2.15 \times \sin 50° = 2.15 \times 0.766 = 1.65 \text{ \AA}$$
+                                    From de Broglie for 54 V: $\lambda_{theory} = 12.27/\sqrt{54} = 1.67$ Å — agreement within 1.2%.
+                                </p>
+                                <p>
+                                    <strong>G.P. Thomson (1927)</strong> independently confirmed by passing electrons through a thin gold foil — circular diffraction rings appeared (analogous to X-ray powder diffraction).
+                                </p>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>TRB Caution:</strong> Davisson-Germer uses $n\lambda = d\sin\phi$ where $\phi$ is the angle the scattered beam makes with the crystal surface (scattering angle from the beam direction). Bragg's law uses $2d\sin\theta = n\lambda$ where $\theta$ is the glancing angle. In D-G: $\phi = 50°$ corresponds to glancing angle $\theta = 65°$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Phase Velocity and Group Velocity</h3>
+                                <p>
+                                    A de Broglie "wave" for a particle is actually a <em>wave packet</em> — a superposition of waves with slightly different wave vectors $k$ and angular frequencies $\omega$.
+                                </p>
+                                <p>
+                                    <strong>Phase velocity</strong> $v_p$ — speed of individual wave crests:
+                                    $$v_p = \frac{\omega}{k} = \frac{E}{p} = \frac{\gamma m_0 c^2}{\gamma m_0 v} = \frac{c^2}{v}$$
+                                    Since $v &lt; c$ for any massive particle, $v_p > c$. This is superluminal but carries no energy or information.
+                                </p>
+                                <p>
+                                    <strong>Group velocity</strong> $v_g$ — speed of the wave packet envelope (the observable particle):
+                                    $$v_g = \frac{d\omega}{dk} = \frac{dE}{dp} = v \quad\text{(particle velocity)}$$
+                                    From $E^2 = p^2c^2 + m_0^2c^4$: $\quad dE/dp = pc^2/E = v$.
+                                </p>
+                                <p>
+                                    <strong>Product relation:</strong> $v_p \cdot v_g = \dfrac{c^2}{v} \times v = c^2$
+                                </p>
+                                <p>
+                                    <strong>Heisenberg Uncertainty Principle</strong> — the finite width of the wave packet implies:
+                                    $$\Delta x \cdot \Delta p_x \geq \frac{\hbar}{2}, \qquad \Delta E \cdot \Delta t \geq \frac{\hbar}{2}$$
+                                    This is an intrinsic quantum property, not a measurement limitation.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>de Broglie wavelength</td>
+                                            <td class="formula-cell"><span class="formula">$\lambda = h/p = h/mv$</span></td>
+                                            <td>General; $h = 6.626\times10^{-34}$ J·s</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Accelerated particle</td>
+                                            <td class="formula-cell"><span class="formula">$\lambda = h/\sqrt{2mqV}$</span></td>
+                                            <td>Charge $q$, mass $m$, potential $V$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Electrons (shortcut)</td>
+                                            <td class="formula-cell"><span class="formula">$\lambda(\text{\AA}) = 12.27/\sqrt{V}$</span></td>
+                                            <td>$V$ in volts — quick TRB formula</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Protons (shortcut)</td>
+                                            <td class="formula-cell"><span class="formula">$\lambda(\text{\AA}) = 0.286/\sqrt{V}$</span></td>
+                                            <td>$V$ in volts</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Thermal wavelength</td>
+                                            <td class="formula-cell"><span class="formula">$\lambda = h/\sqrt{3mk_BT}$</span></td>
+                                            <td>For particles at temperature $T$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Phase velocity</td>
+                                            <td class="formula-cell"><span class="formula">$v_p = \omega/k = c^2/v$</span></td>
+                                            <td>$> c$; carries no information</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Group velocity</td>
+                                            <td class="formula-cell"><span class="formula">$v_g = d\omega/dk = v$</span></td>
+                                            <td>Equals particle velocity</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Phase × Group</td>
+                                            <td class="formula-cell"><span class="formula">$v_p \cdot v_g = c^2$</span></td>
+                                            <td>Key relation for TRB</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Uncertainty principle</td>
+                                            <td class="formula-cell"><span class="formula">$\Delta x\cdot\Delta p \geq \hbar/2$</span></td>
+                                            <td>Also $\Delta E\cdot\Delta t \geq \hbar/2$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Remember:</strong> $\hbar = h/2\pi = 1.055\times10^{-34}$ J·s. TRB questions often use $\Delta x\cdot\Delta p \geq h/4\pi$ (equivalent to $\hbar/2$). The ratio $\lambda_e/\lambda_p = \sqrt{m_p/m_e} \approx 43$ for the same accelerating voltage.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivation of de Broglie Wavelength
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: $\lambda = h/p$ from Photon Analogy</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Starting point:</strong> Analogy between light (wave→particle) and matter (particle→wave).</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>For a photon, Einstein's energy: $E = h\nu = \hbar\omega$ and rest-mass zero gives $E = pc$.</p>
+                                        <div class="equation">$$p = \frac{E}{c} = \frac{h\nu}{c} = \frac{h}{\lambda} \implies \lambda = \frac{h}{p}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>de Broglie extended this to any particle with momentum $p = mv$:</p>
+                                        <div class="equation">$$\lambda = \frac{h}{p} = \frac{h}{mv}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3 — Accelerated particle:</span>
+                                        <p>Work done by field = kinetic energy: $qV = \frac{1}{2}mv^2 = \frac{p^2}{2m}$</p>
+                                        <p>$\Rightarrow p = \sqrt{2mqV}$</p>
+                                        <div class="equation">$$\boxed{\lambda = \frac{h}{\sqrt{2mqV}}}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4 — Electron shortcut:</span>
+                                        <p>Substituting $m_e = 9.11\times10^{-31}$ kg, $e = 1.6\times10^{-19}$ C, $h = 6.626\times10^{-34}$ J·s:</p>
+                                        <div class="equation">$$\lambda = \frac{6.626\times10^{-34}}{\sqrt{2\times9.11\times10^{-31}\times1.6\times10^{-19}\times V}} = \frac{12.27\times10^{-10}}{\sqrt{V}} \text{ m} = \frac{12.27}{\sqrt{V}} \text{ \AA}$$</div>
+                                    </div>
+                                    <p><strong>Hence derived.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Calculate the de Broglie wavelength of an electron accelerated through 100 V.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Using shortcut:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>$\lambda = \dfrac{12.27}{\sqrt{100}} = \dfrac{12.27}{10} = 1.227$ Å</p>
+                                    </div>
+                                    <p><strong>Full calculation check:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>$\lambda = \dfrac{h}{\sqrt{2m_eeV}} = \dfrac{6.626\times10^{-34}}{\sqrt{2\times9.11\times10^{-31}\times1.6\times10^{-19}\times100}}$</p>
+                                        <p>$= \dfrac{6.626\times10^{-34}}{5.399\times10^{-24}} = 1.227\times10^{-10}$ m</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\lambda = 1.227$ Å</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>In the Davisson-Germer experiment, electrons accelerated through 54 V are scattered from Ni crystal ($d = 2.15$ Å). A diffraction peak is observed at $\phi = 50°$. Verify that this confirms the de Broglie hypothesis.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Step 1 — Experimental wavelength:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>$\lambda_{expt} = d\sin\phi = 2.15 \times \sin50° = 2.15 \times 0.766 = \mathbf{1.65}$ Å</p>
+                                    </div>
+                                    <p><strong>Step 2 — de Broglie prediction for 54 V:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>$\lambda_{theory} = \dfrac{12.27}{\sqrt{54}} = \dfrac{12.27}{7.348} = \mathbf{1.67}$ Å</p>
+                                    </div>
+                                    <p><strong>Step 3 — Comparison:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>Percentage error $= \dfrac{1.67-1.65}{1.67}\times100 = 1.2\%$ — excellent agreement.</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Conclusion:</strong> Experimental and theoretical wavelengths agree to within 1.2%, confirming the wave nature of electrons.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Prove that for de Broglie waves, $v_p \cdot v_g = c^2$. Find the phase velocity of an electron moving at $v = 0.6c$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Part (a) — Proof:</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>Relativistic energy $E = \gamma m_0c^2$, momentum $p = \gamma m_0 v$</p>
+                                        <p>Phase velocity: $v_p = E/p = \gamma m_0c^2/(\gamma m_0 v) = c^2/v$</p>
+                                        <p>Group velocity: From $E^2 = p^2c^2 + m_0^2c^4$, differentiating: $v_g = dE/dp = pc^2/E = v$</p>
+                                        <p>$\therefore v_p \cdot v_g = (c^2/v)\cdot v = c^2$ &nbsp; ✓</p>
+                                    </div>
+                                    <p><strong>Part (b):</strong></p>
+                                    <div class="calculation-steps">
+                                        <p>$v_p = c^2/v = c^2/(0.6c) = c/0.6 = 5c/3 \approx 1.667c$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $v_p \cdot v_g = c^2$ (proved); $v_p = 5c/3$ for $v = 0.6c$ — superluminal phase velocity carries no physical information.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>Electron Microscope (TEM/SEM)</h4>
+                                    <p>Electrons at 100 keV have $\lambda \approx 0.004$ Å — 100,000× smaller than visible light. This enables atomic-resolution imaging of biological molecules and materials.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">⚛️</div>
+                                    <h4>Neutron Diffraction</h4>
+                                    <p>Thermal neutrons ($\lambda \sim 1$–2 Å) penetrate deeply and scatter from nuclei — ideal for locating hydrogen atoms and magnetic structure determination in crystals.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💻</div>
+                                    <h4>Semiconductor Lithography</h4>
+                                    <p>Electron-beam lithography exploits the short de Broglie wavelength to pattern features below 10 nm on silicon chips — essential for modern CPU fabrication.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔭</div>
+                                    <h4>Scanning Tunneling Microscope (STM)</h4>
+                                    <p>The STM uses quantum tunneling — a direct consequence of electron wave nature — to image individual atoms. Binnig and Rohrer received the 1986 Nobel Prize for this invention.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>$\lambda = h/p$ — de Broglie matter wavelength (1924); every particle has wave properties</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Quick formula: $\lambda(\text{\AA}) = 12.27/\sqrt{V}$ for electrons; $0.286/\sqrt{V}$ for protons</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Davisson-Germer (1927): 54 V electrons, Ni crystal, $d=2.15$Å, peak at 50°, $\lambda_{exp}=1.65$Å ≈ $\lambda_{theory}=1.67$Å</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Group velocity $v_g = v$ (particle velocity); Phase velocity $v_p = c^2/v$; Product $v_p \cdot v_g = c^2$</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Uncertainty: $\Delta x\cdot\Delta p \geq \hbar/2$; $\Delta E\cdot\Delta t \geq \hbar/2$ — fundamental, not instrumental</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>de Broglie analogy:</strong> "Photon: wave→particle ($p = h/\lambda$). Electron: particle→wave ($\lambda = h/p$)."
+                                </p>
+                                <p>
+                                    <strong>Davisson-Germer numbers:</strong> 54V | 50° | 2.15Å | 1.65Å — memorise all four.
+                                </p>
+                                <p>
+                                    <strong>Phase vs Group:</strong> "Phase is faster ($c^2/v$) but fictional. Group is slower ($v$) and real."
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Who received the Nobel Prize for wave-particle duality of matter?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Louis de Broglie received the 1929 Nobel Prize for his hypothesis. Clinton Davisson and George Paget Thomson shared the 1937 Nobel Prize for experimental confirmation via electron diffraction. Interesting note: J.J. Thomson (father) received the 1906 Nobel Prize for proving the electron is a particle; G.P. Thomson (son) won for proving it is a wave.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Does phase velocity $v_p > c$ violate special relativity?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>No. Special relativity prohibits <em>information and energy</em> from travelling faster than $c$, not wave crests. Phase velocity is the speed of crests of a monochromatic wave — a mathematical abstraction. Information and energy travel at the group velocity $v_g = v \leq c$. The product $v_p v_g = c^2$ ensures that when $v_g < c$, we have $v_p > c$, but no physical signal is transmitted superluminally.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between Heisenberg uncertainty and classical measurement error?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Classical measurement error arises from imperfect instruments and can, in principle, be reduced to zero with better equipment. Heisenberg uncertainty ($\Delta x\cdot\Delta p \geq \hbar/2$) is intrinsic to quantum particles — it exists even with perfect instruments and is a consequence of the wave nature of matter. A particle simply does not simultaneously possess a definite position and a definite momentum; measuring one disturbs the other in an irreducible way.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Which formula for $\lambda$ should I use in different exam scenarios?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>
+                                        • $\lambda = h/mv$ — when speed $v$ is given directly<br>
+                                        • $\lambda = h/\sqrt{2mqV}$ or $12.27/\sqrt{V}$ Å — electrons accelerated through $V$ volts<br>
+                                        • $\lambda = 0.286/\sqrt{V}$ Å — protons through $V$ volts<br>
+                                        • $\lambda = h/\sqrt{2mE_k}$ — when kinetic energy $E_k$ is given<br>
+                                        • $\lambda = h/\sqrt{3mk_BT}$ — thermal particles at temperature $T$
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including Wave-Particle Duality.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Calculate the de Broglie wavelength of a proton ($m_p = 1.67\times10^{-27}$ kg) accelerated through 500 V. Compare with an electron at the same voltage.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>For protons: $\lambda = 0.286/\sqrt{500}$ Å. Ratio $\lambda_e/\lambda_p = \sqrt{m_p/m_e} \approx 43$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">An electron has de Broglie wavelength $\lambda = 0.5$ Å. Find its (a) momentum, (b) kinetic energy in eV, and (c) velocity.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$p = h/\lambda$; $KE = p^2/2m_e$; $v = p/m_e$. If $v \ll c$, non-relativistic treatment suffices.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">In a Davisson-Germer type experiment, electrons are accelerated through 150 V. At what scattering angle $\phi$ will the first diffraction maximum appear for a crystal with $d = 2.0$ Å?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\lambda = 12.27/\sqrt{150}$ Å; then $\sin\phi = \lambda/d$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">The position of an electron is known with uncertainty $\Delta x = 0.1$ nm. Find the minimum uncertainty in its (a) momentum and (b) velocity.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\Delta p_{min} = \hbar/(2\Delta x)$; $\Delta v_{min} = \Delta p_{min}/m_e$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Find the de Broglie wavelength of a thermal neutron at $T = 300$ K. Comment on whether neutron diffraction from crystals is feasible.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\lambda = h/\sqrt{3m_n k_B T}$, $m_n = 1.675\times10^{-27}$ kg. Typical crystal spacing ~ 1–5 Å — compare.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>de Broglie: lambda = h/p (wavelength of matter wave)</li>
+                                        <li>Heisenberg: Delta_x Delta_p >= hbar/2</li>
+                                        <li>de Broglie wavelength of electron accelerated through V: lambda = 12.27/sqrt(V) Angstrom</li>
+                                        <li>Phase velocity: vp = E/p = c^2/v. Group velocity: vg = dE/dp = v (particle velocity)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Calculate de Broglie wavelength of electron</li>
+                                        <li>TRB 2020: Uncertainty principle problems</li>
+                                        <li>TRB 2018: Distinction between phase and group velocity</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>12.27 rule</h4>
+                                    <p>de Broglie wavelength of electron: lambda = 12.27/sqrt(V) Angstrom. Easy to remember</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Uncertainty not measurement error</h4>
+                                    <p>Heisenberg uncertainty is fundamental, not due to instrument limitations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$\lambda = \frac{h}{p}$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\lambda_{electron} = \frac{12.27}{\sqrt{V}} \text{ Angstrom}$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$\Delta x \Delta p \geq \frac{\hbar}{2}$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="schrodinger-equation.html" class="related-topic-card">
+                                <span class="related-icon">📗</span>
+                                <span class="related-title">Schrödinger Equation</span>
+                            </a>
+                            <a href="particle-in-box.html" class="related-topic-card">
+                                <span class="related-icon">📦</span>
+                                <span class="related-title">Particle in a Box</span>
+                            </a>
+                            <a href="operators.html" class="related-topic-card">
+                                <span class="related-icon">Ô</span>
+                                <span class="related-title">Operators in QM</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">🌊</span>
+                                    <span class="sidebar-topic-name">Wave-Particle Duality</span>
+                                </a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">ψ</span>
+                                    <span class="sidebar-topic-name">Schrödinger Equations</span>
+                                </a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📦</span>
+                                    <span class="sidebar-topic-name">Particle in a Box</span>
+                                </a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Quantum Harmonic Oscillator</span>
+                                </a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚛️</span>
+                                    <span class="sidebar-topic-name">Hydrogen Atom</span>
+                                </a>
+                                <a href="operators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">Ô</span>
+                                    <span class="sidebar-topic-name">Operators in QM</span>
+                                </a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">δ</span>
+                                    <span class="sidebar-topic-name">Perturbation Theory</span>
+                                </a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">↑↓</span>
+                                    <span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span>
+                                </a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🚀</span>
+                                    <span class="sidebar-topic-name">Relativistic QM</span>
+                                </a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💥</span>
+                                    <span class="sidebar-topic-name">Scattering Theory</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Schrödinger Equation for PG TRB Physics — time-dependent and time-independent forms, Born interpretation, normalization, probability current, expectation values with full derivations and solved examples.">
+    <meta name="keywords" content="Schrödinger Equation, TDSE, TISE, wave function, Born interpretation, TRB Physics, quantum mechanics">
+    <meta name="author" content="TRB Physics">
+    <meta name="robots" content="index, follow">
+    <title>Schrödinger Equation - Quantum Mechanics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-4-quantum-mechanics/schrodinger-equation.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit IV: Quantum Mechanics</a></li>
+                <li class="current" aria-current="page">Schrödinger Equation</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <header class="topic-header">
+                        <img class="topic-banner" src="images/banner-schrodinger-equation.svg" alt="Schrödinger Equation — Unit IV Quantum Mechanics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit IV: Quantum Mechanics</span>
+                            <span class="topic-reading-time">📖 24 min read</span>
+                        </div>
+                        <h1 class="topic-title">Schrödinger Equation</h1>
+                        <p class="topic-intro">
+                            The Schrödinger equation is the master equation of non-relativistic quantum mechanics, governing
+                            how the quantum state (wave function $\psi$) of a system evolves in time. Proposed by Erwin Schrödinger in 1926,
+                            it replaced classical Newton's laws for atomic and subatomic systems. The time-dependent form
+                            $i\hbar\,\partial\psi/\partial t = \hat{H}\psi$ and its time-independent counterpart $\hat{H}\psi = E\psi$
+                            are the foundation of all quantum mechanical calculations.
+                        </p>
+                        <div class="topic-tags">
+                            <span class="tag">TRB Important</span>
+                            <span class="tag">High Weightage</span>
+                            <span class="tag">Derivation Expected</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#key-concepts">2. Key Concepts</a>
+                                <ol class="toc-sublist">
+                                    <li><a href="#concept-1">2.1 Time-Dependent Schrödinger Equation</a></li>
+                                    <li><a href="#concept-2">2.2 Time-Independent Schrödinger Equation</a></li>
+                                    <li><a href="#concept-3">2.3 Born Interpretation and Normalization</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#formulas">3. Important Formulas</a></li>
+                            <li><a href="#derivations">4. Derivation of TDSE</a></li>
+                            <li><a href="#examples">5. Solved Examples</a></li>
+                            <li><a href="#applications">6. Applications</a></li>
+                            <li><a href="#summary">7. Quick Summary</a></li>
+                            <li><a href="#faqs">8. FAQs</a></li>
+                            <li><a href="#practice">9. Practice Problems</a></li>
+                        
+<li><a href="#trb-exam-tips">10. TRB Exam Tips</a></li>
+                            <li><a href="#pyq-analysis">11. Previous Year Question Analysis</a></li>
+                            <li><a href="#memory-tricks">12. Memory Tricks &amp; Mnemonics</a></li>
+                            <li><a href="#extra-formulas">13. Additional Formulas</a></li>
+                        </ol>
+                    </nav>
+
+
+                    <section class="content-section" id="definition">
+                        <h2 class="section-heading">
+                            <span class="section-number">1</span>
+                            Definition &amp; Overview
+                        </h2>
+                        <div class="section-content">
+                            <div class="definition-box">
+                                <div class="definition-label">Definition</div>
+                                <p class="definition-text">
+                                    The <strong>Schrödinger Equation</strong> is a linear partial differential equation that describes how the quantum state (wave function $\psi$) of a physical system changes over time. It plays the role in quantum mechanics that Newton's second law plays in classical mechanics.
+                                </p>
+                            </div>
+                            <p>
+                                The equation was formulated by Erwin Schrödinger in January 1926. Unlike Newton's law, the Schrödinger equation is linear — meaning superpositions of solutions are also solutions (the superposition principle). It is also deterministic — given $\psi$ at $t=0$, the equation uniquely determines $\psi$ at all future times. However, <em>measurement outcomes</em> are probabilistic (Born rule, 1926).
+                            </p>
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">💡</div>
+                                <div class="info-content">
+                                    <strong>Historical Context:</strong> Schrödinger developed his equation inspired by de Broglie's matter waves. Simultaneously, Heisenberg developed matrix mechanics (1925) — both approaches are mathematically equivalent (shown by Dirac). Schrödinger received the 1933 Nobel Prize jointly with Dirac.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="key-concepts">
+                        <h2 class="section-heading">
+                            <span class="section-number">2</span>
+                            Key Concepts
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="concept-block" id="concept-1">
+                                <h3 class="concept-title">2.1 Time-Dependent Schrödinger Equation (TDSE)</h3>
+                                <p>The most general form, valid for any quantum system:</p>
+                                $$i\hbar\frac{\partial\psi(\mathbf{r},t)}{\partial t} = \hat{H}\psi(\mathbf{r},t)$$
+                                <p>where $\hat{H}$ is the Hamiltonian operator. For a particle in potential $V(\mathbf{r},t)$:</p>
+                                $$\hat{H} = -\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r},t)$$
+                                <p>In 1D:</p>
+                                $$i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V(x,t)\psi$$
+                                <p>
+                                    <strong>Free particle solution</strong> ($V = 0$): Plane wave $\psi = A\,e^{i(kx - \omega t)}$ satisfies the TDSE with $E = \hbar\omega = \hbar^2k^2/2m$.
+                                </p>
+                                <div class="info-box info-box-blue">
+                                    <div class="info-icon">💡</div>
+                                    <div class="info-content">
+                                        <strong>Key Point:</strong> The TDSE is first-order in time but second-order in space. This is why it is a wave equation (unlike classical wave equations which are second order in both). The factor $i$ makes $\psi$ complex — the complex nature is essential, not a mathematical convenience.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-2">
+                                <h3 class="concept-title">2.2 Time-Independent Schrödinger Equation (TISE)</h3>
+                                <p>
+                                    When $V$ does not depend on time, we can separate variables: $\psi(\mathbf{r},t) = \phi(\mathbf{r})\cdot T(t)$.
+                                    Substituting into TDSE and dividing by $\phi T$:
+                                    $$\frac{i\hbar}{T}\frac{dT}{dt} = \frac{\hat{H}\phi}{\phi} = E \quad\text{(separation constant = energy)}$$
+                                </p>
+                                <p>The time part gives: $T(t) = e^{-iEt/\hbar}$</p>
+                                <p>The spatial part — the TISE:</p>
+                                $$\hat{H}\phi(\mathbf{r}) = E\phi(\mathbf{r})$$
+                                $$-\frac{\hbar^2}{2m}\frac{d^2\phi}{dx^2} + V(x)\phi = E\phi \quad\text{(1D)}$$
+                                <p>
+                                    Solutions $\phi_n(\mathbf{r})$ are <strong>energy eigenfunctions</strong> with eigenvalues $E_n$ (energy levels). The full time-dependent solution is:
+                                    $$\psi(\mathbf{r},t) = \sum_n c_n\,\phi_n(\mathbf{r})\,e^{-iE_nt/\hbar}$$
+                                </p>
+                                <p>
+                                    <strong>Stationary states:</strong> For an eigenstate, $|\psi|^2 = |\phi_n|^2$ is time-independent — hence the name "stationary state." The time factor $e^{-iEt/\hbar}$ cancels when computing $|\psi|^2 = \psi^*\psi$.
+                                </p>
+                                <div class="info-box info-box-yellow">
+                                    <div class="info-icon">⚠️</div>
+                                    <div class="info-content">
+                                        <strong>Boundary Conditions for $\phi$:</strong> (i) $\phi$ must be finite everywhere; (ii) $\phi$ must be continuous; (iii) $d\phi/dx$ must be continuous (except where $V = \infty$); (iv) $\phi \to 0$ as $x \to \pm\infty$ for bound states. These conditions quantise the energy levels.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="concept-block" id="concept-3">
+                                <h3 class="concept-title">2.3 Born Interpretation and Normalization</h3>
+                                <p>
+                                    Max Born (1926) postulated the probabilistic interpretation of $\psi$:
+                                </p>
+                                <p>
+                                    $|\psi(\mathbf{r},t)|^2\,d^3r$ = probability of finding the particle in volume $d^3r$ at position $\mathbf{r}$ at time $t$.
+                                </p>
+                                <p>
+                                    <strong>Normalization condition:</strong> Since the particle must be found somewhere,
+                                    $$\int_{-\infty}^{\infty}|\psi|^2\,dx = 1 \quad\text{(1D)}$$
+                                </p>
+                                <p>
+                                    <strong>Probability current density:</strong>
+                                    $$\mathbf{J} = \frac{\hbar}{2mi}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right)$$
+                                    This represents the flow of probability, analogous to electric current. It satisfies the continuity equation:
+                                    $$\frac{\partial|\psi|^2}{\partial t} + \nabla\cdot\mathbf{J} = 0 \quad\text{(probability conservation)}$$
+                                </p>
+                                <p>
+                                    <strong>Expectation values:</strong> The average value of an observable $A$ in state $\psi$:
+                                    $$\langle A\rangle = \int\psi^*\hat{A}\psi\,dx$$
+                                    For example: $\langle x\rangle = \int\psi^* x\,\psi\,dx$; $\quad\langle p\rangle = \int\psi^*\left(-i\hbar\dfrac{\partial}{\partial x}\right)\psi\,dx$
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="formulas">
+                        <h2 class="section-heading">
+                            <span class="section-number">3</span>
+                            Important Formulas
+                        </h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Formula Name</th>
+                                            <th>Formula</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>TDSE (1D)</td>
+                                            <td class="formula-cell"><span class="formula">$i\hbar\dfrac{\partial\psi}{\partial t} = -\dfrac{\hbar^2}{2m}\dfrac{\partial^2\psi}{\partial x^2} + V\psi$</span></td>
+                                            <td>General; $V = V(x,t)$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>TISE (1D)</td>
+                                            <td class="formula-cell"><span class="formula">$-\dfrac{\hbar^2}{2m}\dfrac{d^2\phi}{dx^2} + V\phi = E\phi$</span></td>
+                                            <td>$V = V(x)$ only</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Time factor</td>
+                                            <td class="formula-cell"><span class="formula">$T(t) = e^{-iEt/\hbar}$</span></td>
+                                            <td>Multiplied with $\phi(x)$ to get $\psi$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Normalization</td>
+                                            <td class="formula-cell"><span class="formula">$\int_{-\infty}^{\infty}|\psi|^2\,dx = 1$</span></td>
+                                            <td>Mandatory for physical wavefunctions</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Probability density</td>
+                                            <td class="formula-cell"><span class="formula">$P(x,t) = |\psi(x,t)|^2 = \psi^*\psi$</span></td>
+                                            <td>Born interpretation (1926)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Probability current (1D)</td>
+                                            <td class="formula-cell"><span class="formula">$J = \dfrac{\hbar}{2mi}\left(\psi^*\dfrac{\partial\psi}{\partial x} - \psi\dfrac{\partial\psi^*}{\partial x}\right)$</span></td>
+                                            <td>Units: m$^{-2}$s$^{-1}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Expectation of position</td>
+                                            <td class="formula-cell"><span class="formula">$\langle x\rangle = \int\psi^* x\,\psi\,dx$</span></td>
+                                            <td>Average position</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Expectation of momentum</td>
+                                            <td class="formula-cell"><span class="formula">$\langle p\rangle = \int\psi^*\!\left(-i\hbar\dfrac{\partial}{\partial x}\right)\!\psi\,dx$</span></td>
+                                            <td>Momentum operator $\hat{p} = -i\hbar\,\partial/\partial x$</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Continuity equation</td>
+                                            <td class="formula-cell"><span class="formula">$\dfrac{\partial|\psi|^2}{\partial t} + \dfrac{\partial J}{\partial x} = 0$</span></td>
+                                            <td>Probability conservation</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key operators for TRB:</strong> Position $\hat{x} = x$; Momentum $\hat{p} = -i\hbar\partial/\partial x$; Kinetic energy $\hat{T} = -\hbar^2/2m\,\partial^2/\partial x^2$; Energy $\hat{E} = i\hbar\,\partial/\partial t$; Hamiltonian $\hat{H} = \hat{T} + V$.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="derivations">
+                        <h2 class="section-heading">
+                            <span class="section-number">4</span>
+                            Derivation of TDSE
+                        </h2>
+                        <div class="section-content">
+                            <div class="derivation-box">
+                                <h4 class="derivation-title">Derivation: Time-Dependent Schrödinger Equation from de Broglie Waves</h4>
+                                <div class="derivation-steps">
+                                    <p><strong>Starting point:</strong> A free particle represented by a plane wave.</p>
+                                    <div class="step">
+                                        <span class="step-label">Step 1:</span>
+                                        <p>Write the plane wave for a free particle with momentum $p = \hbar k$ and energy $E = \hbar\omega$:</p>
+                                        <div class="equation">$$\psi(x,t) = A\,e^{i(kx - \omega t)}$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2:</span>
+                                        <p>Differentiate with respect to time:</p>
+                                        <div class="equation">$$\frac{\partial\psi}{\partial t} = -i\omega\psi \implies i\hbar\frac{\partial\psi}{\partial t} = \hbar\omega\psi = E\psi \quad\cdots(1)$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3:</span>
+                                        <p>Differentiate twice with respect to $x$:</p>
+                                        <div class="equation">$$\frac{\partial^2\psi}{\partial x^2} = -k^2\psi \implies -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} = \frac{\hbar^2k^2}{2m}\psi = \frac{p^2}{2m}\psi = KE\cdot\psi \quad\cdots(2)$$</div>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4:</span>
+                                        <p>Total energy $E = KE + V$. From (1) and (2):</p>
+                                        <div class="equation">$$i\hbar\frac{\partial\psi}{\partial t} = E\psi = (KE + V)\psi = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V\psi$$</div>
+                                    </div>
+                                    <p><strong>This is the 1D TDSE. Extended to 3D by replacing $\partial^2/\partial x^2$ with $\nabla^2$:</strong></p>
+                                    <div class="equation">$$\boxed{i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi + V(\mathbf{r},t)\psi}$$</div>
+                                    <p><strong>Note:</strong> This is a <em>postulate</em> — Schrödinger "guessed" this equation whose correctness is validated by its predictions agreeing with experiment.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="examples">
+                        <h2 class="section-heading">
+                            <span class="section-number">5</span>
+                            Solved Examples
+                        </h2>
+                        <div class="section-content">
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 1</span>
+                                    <span class="example-level level-easy">Easy</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Show that $\psi = Ae^{ikx}$ is a solution of the 1D TISE for $V = 0$, and find the corresponding energy $E$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>TISE for $V = 0$:</strong> $-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2} = E\psi$</p>
+                                    <div class="calculation-steps">
+                                        <p>Compute: $\dfrac{d^2}{dx^2}(Ae^{ikx}) = (ik)^2 Ae^{ikx} = -k^2\psi$</p>
+                                        <p>Substituting: $-\dfrac{\hbar^2}{2m}(-k^2\psi) = \dfrac{\hbar^2k^2}{2m}\psi = E\psi$</p>
+                                        <p>Therefore $E = \dfrac{\hbar^2k^2}{2m} = \dfrac{p^2}{2m}$ (kinetic energy for free particle) ✓</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $\psi = Ae^{ikx}$ satisfies TISE for $V=0$ with $E = \hbar^2k^2/2m$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 2</span>
+                                    <span class="example-level level-medium">Medium</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>The wave function of a particle is $\psi(x) = Ae^{-x^2/2a^2}$ for $-\infty &lt; x &lt; \infty$ (Gaussian). Normalise $\psi$ and find the normalization constant $A$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <p><strong>Normalization condition:</strong> $\int_{-\infty}^{\infty}|\psi|^2\,dx = 1$</p>
+                                    <div class="calculation-steps">
+                                        <p>$A^2\int_{-\infty}^{\infty}e^{-x^2/a^2}\,dx = 1$</p>
+                                        <p>Using Gaussian integral: $\int_{-\infty}^{\infty}e^{-x^2/a^2}dx = a\sqrt{\pi}$</p>
+                                        <p>$A^2 \cdot a\sqrt{\pi} = 1 \implies A^2 = \dfrac{1}{a\sqrt{\pi}}$</p>
+                                        <p>$A = \dfrac{1}{(\pi a^2)^{1/4}} = (\pi a^2)^{-1/4}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Answer:</strong> $A = (\pi a^2)^{-1/4}$. The normalised Gaussian is $\psi = (\pi a^2)^{-1/4}\,e^{-x^2/2a^2}$.</p>
+                                </div>
+                            </div>
+
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">Example 3</span>
+                                    <span class="example-level level-hard">Hard</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>For the normalised Gaussian $\psi = (\pi a^2)^{-1/4}e^{-x^2/2a^2}$, find $\langle x\rangle$, $\langle x^2\rangle$, $\langle p\rangle$, and $\langle p^2\rangle$. Then verify the uncertainty relation $\Delta x\cdot\Delta p \geq \hbar/2$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Solution:</h4>
+                                    <div class="calculation-steps">
+                                        <p><strong>$\langle x\rangle$:</strong> Integrand $\psi^* x\,\psi \propto x\,e^{-x^2/a^2}$ is odd $\Rightarrow$ $\langle x\rangle = 0$</p>
+                                        <p><strong>$\langle x^2\rangle$:</strong> $= (\pi a^2)^{-1/2}\int_{-\infty}^{\infty}x^2 e^{-x^2/a^2}dx = (\pi a^2)^{-1/2}\cdot\dfrac{a^3\sqrt{\pi}}{2} = \dfrac{a^2}{2}$</p>
+                                        <p>So $\Delta x = \sqrt{\langle x^2\rangle - \langle x\rangle^2} = a/\sqrt{2}$</p>
+                                        <p><strong>$\langle p\rangle$:</strong> $= -i\hbar(\pi a^2)^{-1/2}\int\!e^{-x^2/2a^2}\dfrac{d}{dx}e^{-x^2/2a^2}dx$</p>
+                                        <p>$= -i\hbar(\pi a^2)^{-1/2}\int\!\left(-\dfrac{x}{a^2}\right)e^{-x^2/a^2}dx = 0$ (odd integrand)</p>
+                                        <p><strong>$\langle p^2\rangle$:</strong> $= -\hbar^2(\pi a^2)^{-1/2}\int\!e^{-x^2/2a^2}\dfrac{d^2}{dx^2}e^{-x^2/2a^2}dx$</p>
+                                        <p>$= \hbar^2(\pi a^2)^{-1/2}\int\!\left(\dfrac{1}{a^2} - \dfrac{x^2}{a^4}\right)e^{-x^2/a^2}dx = \dfrac{\hbar^2}{2a^2}$</p>
+                                        <p>$\Delta p = \hbar/(a\sqrt{2})$</p>
+                                        <p><strong>Uncertainty product:</strong> $\Delta x\cdot\Delta p = \dfrac{a}{\sqrt{2}}\cdot\dfrac{\hbar}{a\sqrt{2}} = \dfrac{\hbar}{2}$</p>
+                                    </div>
+                                    <p class="example-answer"><strong>Result:</strong> $\Delta x\cdot\Delta p = \hbar/2$ — the Gaussian is the <em>minimum uncertainty state</em> (equality holds). This is the lowest possible uncertainty product; all other states have $\Delta x\cdot\Delta p > \hbar/2$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="applications">
+                        <h2 class="section-heading">
+                            <span class="section-number">6</span>
+                            Applications
+                        </h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+                                <div class="application-card">
+                                    <div class="application-icon">⚛️</div>
+                                    <h4>Atomic Structure</h4>
+                                    <p>Solving the TISE with Coulomb potential gives hydrogen atom energy levels ($E_n = -13.6/n^2$ eV) and orbital shapes ($s, p, d, f$) — explaining the periodic table.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">💡</div>
+                                    <h4>Semiconductor Devices</h4>
+                                    <p>The Schrödinger equation for electrons in periodic crystal potentials explains band gaps and distinguishes conductors, semiconductors, and insulators — the foundation of transistors and LEDs.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🔬</div>
+                                    <h4>MRI Scanning</h4>
+                                    <p>Nuclear Magnetic Resonance (NMR) used in MRI relies on the Schrödinger equation for nuclear spin states in magnetic fields — the energy splitting $\Delta E = \hbar\omega$ determines resonance frequency.</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">☢️</div>
+                                    <h4>Nuclear Tunneling</h4>
+                                    <p>Alpha decay and nuclear fusion in stars are explained by quantum tunneling through potential barriers — a direct solution of the TISE in classically forbidden regions where $E &lt; V$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="summary">
+                        <h2 class="section-heading">
+                            <span class="section-number">7</span>
+                            Quick Summary
+                        </h2>
+                        <div class="section-content">
+                            <div class="summary-box">
+                                <div class="summary-header">
+                                    <span class="summary-icon">📝</span>
+                                    <h3>Key Takeaways</h3>
+                                </div>
+                                <ul class="summary-list">
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>TDSE: $i\hbar\,\partial\psi/\partial t = \hat{H}\psi$ — the fundamental equation of quantum mechanics (Schrödinger, 1926)</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>TISE: $\hat{H}\phi = E\phi$ — applies when $V$ is time-independent; solutions are stationary states with energy eigenvalues $E_n$</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Born interpretation: $|\psi|^2$ is probability density — particle has no definite position, only probability of being found at each location</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Normalization $\int|\psi|^2\,dx = 1$ is mandatory; probability is conserved: $\partial|\psi|^2/\partial t + \partial J/\partial x = 0$</span>
+                                    </li>
+                                    <li>
+                                        <span class="check-icon">✓</span>
+                                        <span>Gaussian wave packet is the minimum uncertainty state: $\Delta x\cdot\Delta p = \hbar/2$ (equality in uncertainty principle)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="memory-tips-box">
+                                <div class="tips-header">
+                                    <span class="tips-icon">🧠</span>
+                                    <h4>Memory Tips</h4>
+                                </div>
+                                <p>
+                                    <strong>TDSE vs TISE:</strong> "Time-Dependent = $i\hbar\partial/\partial t$ on left. Time-Independent = just $E$ on right."
+                                </p>
+                                <p>
+                                    <strong>Born rule:</strong> "$\psi$ is complex (unphysical); $|\psi|^2$ is real (probability). Square the amplitude!"
+                                </p>
+                                <p>
+                                    <strong>Operators:</strong> $\hat{x} = x$ (multiply); $\hat{p} = -i\hbar\,d/dx$ (differentiate &amp; multiply by $-i\hbar$).
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="faqs">
+                        <h2 class="section-heading">
+                            <span class="section-number">8</span>
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="section-content">
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the physical significance of the wave function $\psi$?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>The wave function $\psi$ itself has no direct physical meaning — it is a complex-valued mathematical object. Its physical significance comes through the Born interpretation: $|\psi(x,t)|^2\,dx$ is the probability of finding the particle in the interval $[x, x+dx]$ at time $t$. Schrödinger himself initially interpreted $|\psi|^2$ as charge density, but Born's probabilistic interpretation (1926) proved correct.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">Why is the TISE sufficient for most quantum mechanics problems?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>When $V$ is time-independent, the TDSE factorises into TISE (which gives energy eigenfunctions $\phi_n$) and a simple time factor $e^{-iE_nt/\hbar}$. For observables, which depend on $|\psi|^2$, the time factor cancels: $|\psi_n|^2 = |\phi_n e^{-iE_nt/\hbar}|^2 = |\phi_n|^2$. So the probability distribution is time-independent ("stationary"), and solving TISE gives all physically relevant information about energy levels and orbital shapes.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What boundary conditions must $\psi$ satisfy?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>Four conditions: (1) $\psi$ must be finite everywhere — infinite $\psi$ is unphysical as it implies infinite probability density. (2) $\psi$ must be single-valued — each point in space has one probability. (3) $\psi$ must be continuous everywhere. (4) $d\psi/dx$ must be continuous, except at points where $V = \infty$ (like walls of infinite potential well). These conditions restrict allowed energies to discrete eigenvalues $E_n$, explaining quantisation.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <span class="faq-q-icon">Q</span>
+                                        <span class="faq-q-text">What is the difference between $\hat{H}$ (operator) and $E$ (eigenvalue)?</span>
+                                        <span class="faq-toggle">+</span>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p>$\hat{H}$ is the Hamiltonian operator: $\hat{H} = -\hbar^2/2m\,\nabla^2 + V(\mathbf{r})$ — it is a mathematical operation (differentiate twice, multiply by constants, add $V$). $E$ is an energy eigenvalue — a real number representing the energy of a stationary state. The equation $\hat{H}\phi = E\phi$ says "when the Hamiltonian acts on eigenfunction $\phi$, it returns $\phi$ multiplied by the constant $E$." This is an eigenvalue problem with infinitely many solutions $(\phi_n, E_n)$.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading">
+                            <span class="section-number">9</span>
+                            Practice Problems
+                        </h2>
+                        <div class="section-content">
+                            <div class="quiz-cta-box">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Test Your Knowledge</h3>
+                                        <p>Practice with MCQs based on Unit IV Quantum Mechanics including the Schrödinger Equation.</p>
+                                        <div class="quiz-stats">
+                                            <span class="quiz-stat"><strong>20</strong> Questions</span>
+                                            <span class="quiz-stat"><strong>30</strong> Minutes</span>
+                                            <span class="quiz-stat"><strong>Mixed</strong> Difficulty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../quiz.html?unit=unit-4" class="quiz-start-btn">
+                                    <span>Start Quiz</span>
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+
+                            <div class="practice-problems">
+                                <h4>Additional Practice Problems</h4>
+                                <ol class="problems-list">
+                                    <li>
+                                        <p class="problem-text">Show that $\psi(x,t) = Ae^{i(kx-\omega t)}$ satisfies the 1D TDSE for $V = 0$. What is the dispersion relation $\omega(k)$?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>Substitute into TDSE. You should get $\hbar\omega = \hbar^2k^2/2m$, i.e., $\omega = \hbar k^2/2m$ (dispersive).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Normalise $\psi(x) = A\sin(n\pi x/L)$ for $0 \leq x \leq L$ (zero elsewhere). Find $A$.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$\int_0^L \sin^2(n\pi x/L)\,dx = L/2$. So $A^2 \cdot L/2 = 1 \Rightarrow A = \sqrt{2/L}$.</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">For a particle with $\psi = \sqrt{2/L}\sin(2\pi x/L)$ in $[0,L]$, find $\langle x\rangle$ and $\langle x^2\rangle$.</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>By symmetry $\langle x\rangle = L/2$. Use $\int_0^L x^2\sin^2(2\pi x/L)\,dx$ (integration by parts twice).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">Write down the probability current $J$ for the plane wave $\psi = Ae^{ikx}$. What does it represent physically? What is $J$ for a standing wave $\psi = A\sin(kx)$?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>For plane wave: $J = \hbar k|A|^2/m = |A|^2 v$ (probability flux). For standing wave: $J = 0$ (equal left/right fluxes cancel).</p>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <p class="problem-text">A particle is described by $\psi = c_1\phi_1 e^{-iE_1t/\hbar} + c_2\phi_2 e^{-iE_2t/\hbar}$ where $\phi_1, \phi_2$ are energy eigenstates. Show that this is NOT a stationary state (unless $E_1 = E_2$). What is the condition on $c_1, c_2$ for normalisation?</p>
+                                        <details class="problem-hint">
+                                            <summary>Show Hint</summary>
+                                            <p>$|\psi|^2 = |c_1|^2|\phi_1|^2 + |c_2|^2|\phi_2|^2 + \text{cross terms}$. Cross terms oscillate at $(E_1-E_2)/\hbar$ — time-dependent. Normalisation: $|c_1|^2 + |c_2|^2 = 1$.</p>
+                                        </details>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section class="content-section" id="trb-exam-tips">
+                        <h2 class="section-heading"><span class="section-number">📌</span>TRB Exam Tips</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-yellow">
+                                <div class="info-icon">⚠️</div>
+                                <div class="info-content">
+                                    <strong>Key tips for TRB exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TDSE: i hbar dpsi/dt = H psi. TISE: H psi = E psi</li>
+                                        <li>Born interpretation: |psi|^2 = probability density</li>
+                                        <li>Normalization: integral of |psi|^2 d3r = 1 (total probability = 1)</li>
+                                        <li>Expectation value: <A> = integral psi* A_hat psi d3r</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="pyq-analysis">
+                        <h2 class="section-heading"><span class="section-number">📋</span>Previous Year Question Analysis</h2>
+                        <div class="section-content">
+                            <div class="info-box info-box-blue">
+                                <div class="info-icon">📊</div>
+                                <div class="info-content">
+                                    <strong>How this topic appears in TRB & NET exams:</strong>
+                                    <ul class="styled-list">
+                                        <li>TRB 2022: Write TDSE and derive TISE</li>
+                                        <li>TRB 2020: Born interpretation and normalization</li>
+                                        <li>TRB 2018: Expectation value calculation</li>
+                                        <li>NET Dec 2021: Wave packet evolution and group velocity</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="memory-tricks">
+                        <h2 class="section-heading"><span class="section-number">🧠</span>Memory Tricks &amp; Mnemonics</h2>
+                        <div class="section-content">
+                            <div class="applications-grid">
+
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>TDSE to TISE</h4>
+                                    <p>If V doesn't depend on time, separate variables: psi(r,t) = phi(r) exp(-iEt/hbar) -> TISE</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Normalization</h4>
+                                    <p>Always normalize your wave function first before calculating expectation values</p>
+                                </div>
+                                <div class="application-card">
+                                    <div class="application-icon">🧠</div>
+                                    <h4>Probability current</h4>
+                                    <p>j = (hbar/2mi)(psi* grad psi - psi grad psi*) - conservation of probability</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="extra-formulas">
+                        <h2 class="section-heading"><span class="section-number">📐</span>Additional Formulas to Remember</h2>
+                        <div class="section-content">
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr><th>S.No</th><th>Formula</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td class="formula-cell"><span class="formula">$$i\hbar\frac{\partial\psi}{\partial t} = \hat{H}\psi$$</span></td></tr>
+                                        <tr><td>2</td><td class="formula-cell"><span class="formula">$$\hat{H}\psi = E\psi$$</span></td></tr>
+                                        <tr><td>3</td><td class="formula-cell"><span class="formula">$$\langle A \rangle = \int \psi^* \hat{A} \psi \, d^3r$$</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+<section class="related-topics">
+                        <h3>Related Topics in Unit IV</h3>
+                        <div class="related-topics-grid">
+                            <a href="wave-particle-duality.html" class="related-topic-card">
+                                <span class="related-icon">🌊</span>
+                                <span class="related-title">Wave-Particle Duality</span>
+                            </a>
+                            <a href="particle-in-box.html" class="related-topic-card">
+                                <span class="related-icon">📦</span>
+                                <span class="related-title">Particle in a Box</span>
+                            </a>
+                            <a href="operators.html" class="related-topic-card">
+                                <span class="related-icon">Ô</span>
+                                <span class="related-title">Operators in QM</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 In This Unit</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="wave-particle-duality.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🌊</span>
+                                    <span class="sidebar-topic-name">Wave-Particle Duality</span>
+                                </a>
+                                <a href="schrodinger-equation.html" class="sidebar-topic-card active">
+                                    <span class="sidebar-topic-icon">ψ</span>
+                                    <span class="sidebar-topic-name">Schrödinger Equations</span>
+                                </a>
+                                <a href="particle-in-box.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">📦</span>
+                                    <span class="sidebar-topic-name">Particle in a Box</span>
+                                </a>
+                                <a href="harmonic-oscillator.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🔄</span>
+                                    <span class="sidebar-topic-name">Quantum Harmonic Oscillator</span>
+                                </a>
+                                <a href="hydrogen-atom.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">⚛️</span>
+                                    <span class="sidebar-topic-name">Hydrogen Atom</span>
+                                </a>
+                                <a href="operators.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">Ô</span>
+                                    <span class="sidebar-topic-name">Operators in QM</span>
+                                </a>
+                                <a href="perturbation-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">δ</span>
+                                    <span class="sidebar-topic-name">Perturbation Theory</span>
+                                </a>
+                                <a href="spin-stern-gerlach.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">↑↓</span>
+                                    <span class="sidebar-topic-name">Spin &amp; Stern-Gerlach</span>
+                                </a>
+                                <a href="relativistic-qm.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">🚀</span>
+                                    <span class="sidebar-topic-name">Relativistic QM</span>
+                                </a>
+                                <a href="scattering-theory.html" class="sidebar-topic-card">
+                                    <span class="sidebar-topic-icon">💥</span>
+                                    <span class="sidebar-topic-name">Scattering Theory</span>
+                                </a>
+                            </div>
+                        </div>                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-nav">
+        <button class="float-btn prev-section" title="Previous Section" aria-label="Go to previous section"><span>↑</span></button>
+        <button class="float-btn next-section" title="Next Section" aria-label="Go to next section"><span>↓</span></button>
+        <button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRB Physics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

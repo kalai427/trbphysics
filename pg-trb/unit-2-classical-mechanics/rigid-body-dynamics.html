@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Rigid Body Dynamics — High-Yield PG TRB Physics Coaching Module. Inertia tensor, Principal axes, Moment of inertia theorems, Tops classification, PYQs & MCQs.">
+    <meta name="keywords" content="Rigid Body Dynamics, Inertia Tensor, Principal Moments of Inertia, Principal Axes, Spherical Top, Symmetric Top, Parallel Axis Theorem, TRB Physics, Classical Mechanics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Rigid Body Dynamics &amp; Inertia Tensor — Coaching Study Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-2-classical-mechanics/rigid-body-dynamics.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit II: Classical Mechanics</a></li>
+                <li class="current" aria-current="page">Rigid Body Dynamics</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #7c3aed;">
+                        <img class="topic-banner" src="images/banner-rigid-body-dynamics.svg" alt="Rigid Body Dynamics topic banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit II Coaching Study Module</span>
+                            <span class="topic-reading-time">⏱️ High-Yield Prep</span>
+                        </div>
+                        <h1 class="topic-title">Rigid Body Dynamics, Inertia Tensor &amp; Principal Axes</h1>
+                        <p class="topic-intro">
+                            Master rigid body rotational dynamics for PG TRB Physics: Inertia tensor matrix $I_{ij}$, products of inertia, principal moments of inertia, principal axes diagonalisation, spherical/symmetric tops classification, and parallel/perpendicular axis theorems.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">3 – 4 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">High Yield</div>
+                                    <div class="coaching-meta-lbl">Exam Priority</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 45 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs</div>
+                                    <div class="coaching-meta-lbl">Graded Drill Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Inertia Tensor</span>
+                            <span class="tag">Principal Axes</span>
+                            <span class="tag">Tops Classification</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Coaching Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#inertia-tensor">1. The Inertia Tensor ($3\times3$ Matrix Representation)</a></li>
+                            <li><a href="#principal-axes">2. Principal Moments of Inertia &amp; Principal Axes</a></li>
+                            <li><a href="#tops-classification">3. Classification of Rigid Rotators (Spherical, Symmetric, Asymmetric)</a></li>
+                            <li><a href="#angular-momentum-ke">4. Angular Momentum &amp; Rotational Kinetic Energy</a></li>
+                            <li><a href="#pyq-drill">5. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#mcq-drill">6. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
+                            <li><a href="#rapid-revision">7. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: INERTIA TENSOR ================= -->
+                    <section class="content-section" id="inertia-tensor">
+                        <h2 class="section-heading"><span class="section-number">1</span>The Inertia Tensor ($3\times3$ Symmetric Matrix)</h2>
+                        <div class="section-content">
+                            <p>
+                                In general 3D rotational motion about a fixed point or center of mass, angular momentum $\mathbf{L}$ is related to angular velocity $\boldsymbol{\omega}$ through a second-rank symmetric tensor, the <strong>Inertia Tensor $\mathbf{I}$</strong>:
+                            </p>
+                            $$\mathbf{L} = \mathbf{I}\boldsymbol{\omega} \iff \begin{pmatrix} L_x \\ L_y \\ L_z \end{pmatrix} = \begin{pmatrix} I_{xx} & I_{xy} & I_{xz} \\ I_{yx} & I_{yy} & I_{yz} \\ I_{zx} & I_{zy} & I_{zz} \end{pmatrix}\begin{pmatrix} \omega_x \\ \omega_y \\ \omega_z \end{pmatrix}$$
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">1.1 Components of the Inertia Tensor</h3>
+                                <ul class="styled-list">
+                                    <li><strong>Moments of Inertia (Diagonal Elements):</strong>
+                                    $$I_{xx} = \sum_i m_i (y_i^2 + z_i^2) = \int \rho(y^2+z^2)\,dV$$
+                                    $$I_{yy} = \sum_i m_i (x_i^2 + z_i^2) = \int \rho(x^2+z^2)\,dV$$
+                                    $$I_{zz} = \sum_i m_i (x_i^2 + y_i^2) = \int \rho(x^2+y^2)\,dV$$</li>
+                                    <li><strong>Products of Inertia (Off-Diagonal Elements):</strong>
+                                    $$I_{xy} = I_{yx} = -\sum_i m_i x_i y_i = -\int \rho x y\,dV$$
+                                    $$I_{yz} = I_{zy} = -\sum_i m_i y_i z_i = -\int \rho y z\,dV$$
+                                    $$I_{zx} = I_{xz} = -\sum_i m_i z_i x_i = -\int \rho z x\,dV$$</li>
+                                </ul>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Standard Moments of Inertia Flash Card</h4>
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Thin Rod (length $L$, center):</strong> $I = \frac{1}{12}ML^2$; <strong>(end):</strong> $I = \frac{1}{3}ML^2$</li>
+                                    <li><strong>Circular Ring (radius $R$, central axis):</strong> $I = MR^2$; <strong>(diameter):</strong> $I = \frac{1}{2}MR^2$</li>
+                                    <li><strong>Circular Disc (radius $R$, central axis):</strong> $I = \frac{1}{2}MR^2$; <strong>(diameter):</strong> $I = \frac{1}{4}MR^2$</li>
+                                    <li><strong>Solid Cylinder (radius $R$, length $L$, central axis):</strong> $I_z = \frac{1}{2}MR^2$; $I_x = I_y = \frac{1}{4}MR^2 + \frac{1}{12}ML^2$</li>
+                                    <li><strong>Solid Sphere (radius $R$, diameter):</strong> $I = \frac{2}{5}MR^2$</li>
+                                    <li><strong>Hollow Spherical Shell (radius $R$, diameter):</strong> $I = \frac{2}{3}MR^2$</li>
+                                    <li><strong>Solid Cube (side $a$, center of face axis):</strong> $I = \frac{1}{6}Ma^2$; <strong>(corner axis):</strong> $I = \frac{2}{3}Ma^2$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: PRINCIPAL AXES ================= -->
+                    <section class="content-section" id="principal-axes">
+                        <h2 class="section-heading"><span class="section-number">2</span>Principal Moments of Inertia &amp; Principal Axes</h2>
+                        <div class="section-content">
+                            <p>
+                                By rotating the coordinate axes to coincide with the symmetry axes of the rigid body, the inertia tensor can always be <strong>diagonalized</strong>. These special orthogonal axes are called the <strong>Principal Axes of Inertia</strong>.
+                            </p>
+
+                            <!-- Golden Rule Box -->
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Principal Axes Properties</h4>
+                                </div>
+                                <p>Along the principal axes:</p>
+                                <div class="equation">
+                                    $$\mathbf{I}_{\text{diag}} = \begin{pmatrix} I_1 & 0 & 0 \\ 0 & I_2 & 0 \\ 0 & 0 & I_3 \end{pmatrix}$$
+                                </div>
+                                <ul class="styled-list">
+                                    <li>All products of inertia vanish identically: $I_{xy} = I_{yz} = I_{zx} = 0$.</li>
+                                    <li>The eigenvalues $I_1, I_2, I_3$ are obtained by solving the secular equation:
+                                    $$\det(\mathbf{I} - I\mathbf{E}) = \begin{vmatrix} I_{xx}-I & I_{xy} & I_{xz} \\ I_{yx} & I_{yy}-I & I_{yz} \\ I_{zx} & I_{zy} & I_{zz}-I \end{vmatrix} = 0$$</li>
+                                    <li><strong>Triangular Inequality for Moments of Inertia:</strong> The sum of any two principal moments of inertia is always greater than or equal to the third:
+                                    $$\boxed{I_1 + I_2 \ge I_3, \qquad I_2 + I_3 \ge I_1, \qquad I_3 + I_1 \ge I_2}$$</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: TOPS CLASSIFICATION ================= -->
+                    <section class="content-section" id="tops-classification">
+                        <h2 class="section-heading"><span class="section-number">3</span>Classification of Rigid Rotators</h2>
+                        <div class="section-content">
+
+                            <!-- Physics Diagram Card: Tops Classification -->
+                            <div class="physics-diagram-card">
+                                <svg viewBox="0 0 760 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:12px;">
+                                    <defs>
+                                        <radialGradient id="sphereGrad" cx="35%" cy="35%" r="65%">
+                                            <stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#1d4ed8"/>
+                                        </radialGradient>
+                                        <linearGradient id="prolateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#be185d"/>
+                                        </linearGradient>
+                                        <linearGradient id="oblateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#ca8a04"/>
+                                        </linearGradient>
+                                        <linearGradient id="asymGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#ddd6fe"/><stop offset="100%" stop-color="#6d28d9"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Top 1: Spherical Top -->
+                                    <g transform="translate(15, 15)">
+                                        <rect x="0" y="0" width="170" height="200" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <circle cx="85" cy="75" r="40" fill="url(#sphereGrad)" stroke="#1e40af" stroke-width="1.5"/>
+                                        <text x="85" y="140" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">Spherical Top</text>
+                                        <text x="85" y="160" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">I₁ = I₂ = I₃</text>
+                                        <text x="85" y="180" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Sphere, Cube, CH₄</text>
+                                    </g>
+
+                                    <!-- Top 2: Prolate Symmetric Top -->
+                                    <g transform="translate(200, 15)">
+                                        <rect x="0" y="0" width="170" height="200" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <ellipse cx="85" cy="75" rx="25" ry="46" fill="url(#prolateGrad)" stroke="#9d174d" stroke-width="1.5"/>
+                                        <line x1="85" y1="20" x2="85" y2="130" stroke="#831843" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                        <text x="85" y="140" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#831843" text-anchor="middle">Prolate Top</text>
+                                        <text x="85" y="160" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">I₁ = I₂ &gt; I₃ (Cigar)</text>
+                                        <text x="85" y="180" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">CH₃Cl, Football</text>
+                                    </g>
+
+                                    <!-- Top 3: Oblate Symmetric Top -->
+                                    <g transform="translate(385, 15)">
+                                        <rect x="0" y="0" width="170" height="200" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <ellipse cx="85" cy="75" rx="50" ry="24" fill="url(#oblateGrad)" stroke="#a16207" stroke-width="1.5"/>
+                                        <line x1="85" y1="35" x2="85" y2="115" stroke="#713f12" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                        <text x="85" y="140" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#713f12" text-anchor="middle">Oblate Top</text>
+                                        <text x="85" y="160" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ca8a04" text-anchor="middle">I₁ = I₂ &lt; I₃ (Disc)</text>
+                                        <text x="85" y="180" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Planar Disc, Benzene</text>
+                                    </g>
+
+                                    <!-- Top 4: Asymmetric Top -->
+                                    <g transform="translate(570, 15)">
+                                        <rect x="0" y="0" width="170" height="200" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                                        <!-- Triaxial Ellipsoid representation -->
+                                        <ellipse cx="85" cy="75" rx="44" ry="32" fill="url(#asymGrad)" stroke="#5b21b6" stroke-width="1.5" transform="rotate(-15 85 75)"/>
+                                        <text x="85" y="140" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#4c1d95" text-anchor="middle">Asymmetric Top</text>
+                                        <text x="85" y="160" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">I₁ &ne; I₂ &ne; I₃</text>
+                                        <text x="85" y="180" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">H₂O, Water molecule</text>
+                                    </g>
+                                </svg>
+                                <div class="diagram-caption">
+                                    <strong>Figure 5.1:</strong> Geometric &amp; Inertial Classification of Rigid Rotators based on Principal Moments ($I_1, I_2, I_3$).
+                                </div>
+                            </div>
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Rotator Type</th>
+                                            <th>Principal Moments Relation</th>
+                                            <th>Physical Symmetry &amp; Examples</th>
+                                            <th>TRB Key Exam Point</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Spherical Top</strong></td>
+                                            <td>$I_1 = I_2 = I_3 = I_0$</td>
+                                            <td>High symmetry: Sphere, Cube, Tetrahedral molecules ($CH_4, CCl_4, SF_6$)</td>
+                                            <td>$\mathbf{L} = I_0 \boldsymbol{\omega} \implies \mathbf{L}$ is <strong>ALWAYS PARALLEL</strong> to $\boldsymbol{\omega}$ along any direction!</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Symmetric Top (Prolate)</strong></td>
+                                            <td>$I_1 = I_2 > I_3$</td>
+                                            <td>Cigar-shaped body, $CH_3Cl$, football</td>
+                                            <td>$I_3$ is the figure (symmetry) axis</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Symmetric Top (Oblate)</strong></td>
+                                            <td>$I_1 = I_2 < I_3$</td>
+                                            <td>Pancake/disc-shaped body, planar benzene ($C_6H_6$), planetary disc</td>
+                                            <td>Flat planar symmetric objects</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Asymmetric Top</strong></td>
+                                            <td>$I_1 \neq I_2 \neq I_3$</td>
+                                            <td>General triaxial ellipsoid, $H_2O$, $SO_2$ molecule</td>
+                                            <td>All 3 principal moments are distinct</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Linear Rotor</strong></td>
+                                            <td>$I_1 = I_2, \quad I_3 = 0$</td>
+                                            <td>Diatomic molecule ($N_2, O_2, CO$), thin collinear rod</td>
+                                            <td>Zero moment along the internuclear axis</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: ANGULAR MOMENTUM & KINETIC ENERGY ================= -->
+                    <section class="content-section" id="angular-momentum-ke">
+                        <h2 class="section-heading"><span class="section-number">4</span>Angular Momentum &amp; Rotational Kinetic Energy</h2>
+                        <div class="section-content">
+
+                            <div class="concept-block">
+                                <h3 class="concept-title">4.1 Rotational Kinetic Energy</h3>
+                                <p>In terms of principal moments of inertia and angular velocities along principal axes:</p>
+                                $$\boxed{T_{\text{rot}} = \frac{1}{2}\boldsymbol{\omega}\cdot\mathbf{L} = \frac{1}{2}(I_1 \omega_1^2 + I_2 \omega_2^2 + I_3 \omega_3^2) = \frac{L_1^2}{2I_1} + \frac{L_2^2}{2I_2} + \frac{L_3^2}{2I_3}}$$
+                            </div>
+
+                            <!-- Trap Alert Box -->
+                            <div class="trap-box">
+                                <div class="trap-header">
+                                    <span class="trap-badge">⚠️ Common TRB Trap 1</span>
+                                    <h4 class="trap-title">Is $\mathbf{L}$ always parallel to $\boldsymbol{\omega}$?</h4>
+                                </div>
+                                <p style="margin: 0; font-weight: 600; color: #991b1b;">
+                                    • For a general rigid body, $\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$ is <strong>NOT parallel to $\boldsymbol{\omega}$</strong>.<br>
+                                    • $\mathbf{L} \parallel \boldsymbol{\omega}$ if and only if:<br>
+                                    &nbsp;&nbsp;1. The rotation axis is one of the <strong>Principal Axes</strong> ($\boldsymbol{\omega} = \omega_1 \hat{\mathbf{e}}_1 \implies \mathbf{L} = I_1 \omega_1 \hat{\mathbf{e}}_1$).<br>
+                                    &nbsp;&nbsp;2. The body is a <strong>Spherical Top</strong> ($I_1 = I_2 = I_3$).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: PYQ DRILL ================= -->
+                    <section class="content-section" id="pyq-drill">
+                        <h2 class="section-heading"><span class="section-number">5</span>🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</h2>
+                        <div class="section-content">
+
+                            <!-- PYQ 1 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2019</span>
+                                    <span class="pyq-topic-tag">Spherical Top</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q1. For which of the following rigid rotators is the angular momentum vector $\mathbf{L}$ always parallel to the angular velocity vector $\boldsymbol{\omega}$ for ANY axis of rotation?
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item correct">(A) Spherical top ($I_1 = I_2 = I_3$)</div>
+                                        <div class="pyq-option-item">(B) Prolate symmetric top ($I_1 = I_2 > I_3$)</div>
+                                        <div class="pyq-option-item">(C) Oblate symmetric top ($I_1 = I_2 < I_3$)</div>
+                                        <div class="pyq-option-item">(D) Asymmetric top ($I_1 \neq I_2 \neq I_3$)</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Mathematical Proof</span>
+                                            <p>$\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$. When $I_1 = I_2 = I_3 = I_0$, the tensor is proportional to identity $\mathbf{I} = I_0 \mathbf{E}$.</p>
+                                            <p>$\mathbf{L} = I_0 \mathbf{E}\boldsymbol{\omega} = I_0 \boldsymbol{\omega} \implies \mathbf{L} \parallel \boldsymbol{\omega}$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ 5-Sec Memory Rule</span>
+                                            <p>• Only a **Spherical Top** has isotropic inertia tensor $\implies \mathbf{L} \parallel \boldsymbol{\omega}$ in all directions.</p>
+                                            <p>• Option (A).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 2 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2017</span>
+                                    <span class="pyq-topic-tag">Inertia Tensor</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q2. The inertia tensor of a rigid body is a tensor of rank:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) Rank 0 (scalar)</div>
+                                        <div class="pyq-option-item">(B) Rank 1 (vector)</div>
+                                        <div class="pyq-option-item correct">(C) Rank 2 (symmetric matrix)</div>
+                                        <div class="pyq-option-item">(D) Rank 3</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Concept</span>
+                                            <p>The inertia tensor connects two vectors ($\mathbf{L}$ and $\boldsymbol{\omega}$) through $L_i = \sum_j I_{ij}\omega_j$. It transforms under coordinate rotation as $I'_{ij} = \sum_{k,l} a_{ik}a_{jl}I_{kl}$, which defines a second-rank tensor.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Standard Result</span>
+                                            <p>• $3\times3$ matrix representation $\implies$ Rank 2 tensor.</p>
+                                            <p>• Option (C).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PYQ 3 -->
+                            <div class="pyq-card">
+                                <div class="pyq-card-header">
+                                    <span class="pyq-exam-tag">📌 TRB Physics 2012 / Poly TRB</span>
+                                    <span class="pyq-topic-tag">Moment of Inertia of Cube</span>
+                                </div>
+                                <div class="pyq-body">
+                                    <div class="pyq-question-text">
+                                        Q3. The principal moment of inertia of a uniform solid cube of mass $M$ and side $a$ about an axis passing through its center of mass perpendicular to any face is:
+                                    </div>
+                                    <div class="pyq-options-grid">
+                                        <div class="pyq-option-item">(A) $\frac{1}{12}Ma^2$</div>
+                                        <div class="pyq-option-item correct">(B) $\frac{1}{6}Ma^2$</div>
+                                        <div class="pyq-option-item">(C) $\frac{2}{3}Ma^2$</div>
+                                        <div class="pyq-option-item">(D) $\frac{1}{3}Ma^2$</div>
+                                    </div>
+
+                                    <div class="method-dual-grid">
+                                        <div class="method-col">
+                                            <span class="method-label">Integration Proof</span>
+                                            <p>$I_z = \int_{-a/2}^{a/2}\int_{-a/2}^{a/2}\int_{-a/2}^{a/2} \rho(x^2+y^2)dxdydz = M\frac{a^2+a^2}{12} = \frac{1}{6}Ma^2$.</p>
+                                        </div>
+                                        <div class="method-col shortcut">
+                                            <span class="method-label">⚡ Direct Memory Result</span>
+                                            <p>• Cube center: $I_x = I_y = I_z = \frac{1}{6}Ma^2$ (Solid Cube is a Spherical Top!).</p>
+                                            <p>• Option (B).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: GRADED MCQ DRILL ================= -->
+                    <section class="content-section" id="mcq-drill">
+                        <h2 class="section-heading"><span class="section-number">6</span>📝 3-Tier Graded MCQ Practice Drill (15 High-Probability Questions)</h2>
+                        <div class="section-content">
+
+                            <!-- TIER 1 -->
+                            <div class="concept-block" style="border-left: 4px solid #3b82f6;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 1: Speed Formula &amp; Tensor Properties (5 MCQs)</h3>
+                                    <span class="tier-badge tier-1">Speed: 25s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list">
+                                        <li>
+                                            <p class="problem-text"><strong>Q1.</strong> A rigid body in 3D space with one point fixed has how many degrees of freedom?</p>
+                                            <p>(A) 1 &nbsp;&nbsp; (B) 3 &nbsp;&nbsp; (C) 6 &nbsp;&nbsp; (D) 2</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) 3</strong><br>A free rigid body has 6 DOF (3 translation + 3 rotation). Fixing one point eliminates the 3 translational degrees of freedom, leaving exactly 3 rotational degrees of freedom (Euler angles).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q2.</strong> The product of inertia $I_{xy}$ for a system of particles is defined as:</p>
+                                            <p>(A) $\sum m_i(x_i^2+y_i^2)$ &nbsp;&nbsp; (B) $-\sum m_i x_i y_i$ &nbsp;&nbsp; (C) $\sum m_i x_i^2$ &nbsp;&nbsp; (D) $\sum m_i(y_i+z_i)$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $-\sum m_i x_i y_i$</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q3.</strong> A methane molecule ($CH_4$) with tetrahedral symmetry is classified dynamically as a:</p>
+                                            <p>(A) Spherical top &nbsp;&nbsp; (B) Prolate symmetric top &nbsp;&nbsp; (C) Oblate symmetric top &nbsp;&nbsp; (D) Asymmetric top</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Spherical top</strong><br>Molecules with tetrahedral ($T_d$) or octahedral ($O_h$) symmetry have $I_1 = I_2 = I_3 = I_0$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q4.</strong> The perpendicular axis theorem $I_z = I_x + I_y$ is strictly valid for:</p>
+                                            <p>(A) Any 3D solid body &nbsp;&nbsp; (B) Planar 2D laminas only &nbsp;&nbsp; (C) Solid spheres &nbsp;&nbsp; (D) Cylinders</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) Planar 2D laminas only</strong><br>In a 2D planar lamina lying in the $xy$-plane, $z = 0$, so $I_z = \sum m(x^2+y^2) = \sum my^2 + \sum mx^2 = I_x + I_y$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q5.</strong> For a prolate symmetric top, the relationship between principal moments is:</p>
+                                            <p>(A) $I_1 = I_2 = I_3$ &nbsp;&nbsp; (B) $I_1 = I_2 > I_3$ &nbsp;&nbsp; (C) $I_1 = I_2 < I_3$ &nbsp;&nbsp; (D) $I_1 \neq I_2 \neq I_3$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $I_1 = I_2 > I_3$</strong> (Cigar-shaped body).</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 2 -->
+                            <div class="concept-block" style="border-left: 4px solid #f59e0b; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 2: Diagonalisation &amp; Moments of Inertia (5 MCQs)</h3>
+                                    <span class="tier-badge tier-2">Speed: 45s each</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="6">
+                                        <li>
+                                            <p class="problem-text"><strong>Q6.</strong> The inertia tensor of a body is $\mathbf{I} = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix} \text{kg}\cdot\text{m}^2$. The principal moments of inertia are:</p>
+                                            <p>(A) $1, 3, 4$ &nbsp;&nbsp; (B) $2, 2, 4$ &nbsp;&nbsp; (C) $0, 2, 4$ &nbsp;&nbsp; (D) $1, 2, 3$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $1, 3, 4$</strong><br>Eigenvalues: $I_3 = 4$. For $2\times2$ block $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$: $(2-I)^2 - 1 = 0 \implies 2-I = \pm 1 \implies I = 3 \text{ or } 1$. Principal moments: $1, 3, 4$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q7.</strong> A planar lamina has principal moments $I_1 = 5\text{ kg}\cdot\text{m}^2$ and $I_2 = 3\text{ kg}\cdot\text{m}^2$ in its plane. The third principal moment perpendicular to the plane $I_3$ is:</p>
+                                            <p>(A) $2\text{ kg}\cdot\text{m}^2$ &nbsp;&nbsp; (B) $8\text{ kg}\cdot\text{m}^2$ &nbsp;&nbsp; (C) $15\text{ kg}\cdot\text{m}^2$ &nbsp;&nbsp; (D) $4\text{ kg}\cdot\text{m}^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $8\text{ kg}\cdot\text{m}^2$</strong><br>By perpendicular axis theorem for planar lamina: $I_3 = I_1 + I_2 = 5 + 3 = 8\text{ kg}\cdot\text{m}^2$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q8.</strong> The ratio of the moment of inertia of a solid sphere to that of a hollow spherical shell of the same mass and radius about their diameters is:</p>
+                                            <p>(A) $3/5$ &nbsp;&nbsp; (B) $5/3$ &nbsp;&nbsp; (C) $2/3$ &nbsp;&nbsp; (D) $1/2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $3/5$</strong><br>$\frac{I_{\text{solid}}}{I_{\text{hollow}}} = \frac{\frac{2}{5}MR^2}{\frac{2}{3}MR^2} = \frac{3}{5}$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q9.</strong> A uniform circular disc of mass $M$ and radius $R$ rolls without slipping with speed $v$. Its total kinetic energy is:</p>
+                                            <p>(A) $\frac{1}{2}Mv^2$ &nbsp;&nbsp; (B) $\frac{3}{4}Mv^2$ &nbsp;&nbsp; (C) $Mv^2$ &nbsp;&nbsp; (D) $\frac{7}{10}Mv^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (B) $\frac{3}{4}Mv^2$</strong><br>$T_{\text{total}} = T_{\text{trans}} + T_{\text{rot}} = \frac{1}{2}Mv^2 + \frac{1}{2}I\omega^2 = \frac{1}{2}Mv^2 + \frac{1}{2}\left(\frac{1}{2}MR^2\right)\left(\frac{v}{R}\right)^2 = \frac{3}{4}Mv^2$.</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q10.</strong> For a water molecule ($H_2O$), the three principal moments of inertia are all unequal ($I_A \neq I_B \neq I_C$). It is classified as an:</p>
+                                            <p>(A) Spherical top &nbsp;&nbsp; (B) Symmetric top &nbsp;&nbsp; (C) Asymmetric top &nbsp;&nbsp; (D) Linear rotor</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (C) Asymmetric top</strong></p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- TIER 3 -->
+                            <div class="concept-block" style="border-left: 4px solid #ef4444; margin-top:25px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 class="concept-title" style="margin:0;">Tier 3: Assertion-Reason &amp; Inequalities (5 MCQs)</h3>
+                                    <span class="tier-badge tier-3">High Distinction</span>
+                                </div>
+
+                                <div class="practice-problems">
+                                    <ol class="problems-list" start="11">
+                                        <li>
+                                            <p class="problem-text"><strong>Q11.</strong><br>
+                                            <strong>Assertion (A):</strong> For a spherical top, the angular momentum vector is always parallel to the angular velocity vector.<br>
+                                            <strong>Reason (R):</strong> In a spherical top, all three principal moments of inertia are equal, so the inertia tensor is a scalar multiple of the identity matrix.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q12.</strong><br>
+                                            <strong>Assertion (A):</strong> The principal moments of inertia $I_1, I_2, I_3$ of any physical rigid body always satisfy $I_1 + I_2 \ge I_3$.<br>
+                                            <strong>Reason (R):</strong> $I_1 + I_2 - I_3 = \sum m(y^2+z^2) + \sum m(x^2+z^2) - \sum m(x^2+y^2) = 2\sum m z^2 \ge 0$.
+                                            </p>
+                                            <p>(A) Both A and R are true, and R is the correct explanation of A.<br>
+                                               (B) Both A and R are true, but R is NOT the correct explanation of A.<br>
+                                               (C) A is true, but R is false.<br>
+                                               (D) A is false, but R is true.</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) Both A and R are true, and R is the correct explanation of A.</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q13.</strong> Match List-I (Rigid Body Top) with List-II (Example):<br>
+                                            <table style="width:100%; font-size:0.9rem; margin-top:8px;">
+                                                <tr><td><strong>List-I</strong></td><td><strong>List-II</strong></td></tr>
+                                                <tr><td>a. Spherical top</td><td>1. $CH_3Cl$ (cigar shaped)</td></tr>
+                                                <tr><td>b. Prolate symmetric top</td><td>2. $CH_4$ (methane)</td></tr>
+                                                <tr><td>c. Oblate symmetric top</td><td>3. $H_2O$ (water)</td></tr>
+                                                <tr><td>d. Asymmetric top</td><td>4. Planar Benzene ($C_6H_6$)</td></tr>
+                                            </table>
+                                            </p>
+                                            <p>(A) a-2, b-1, c-4, d-3 &nbsp;&nbsp; (B) a-1, b-2, c-3, d-4 &nbsp;&nbsp; (C) a-2, b-4, c-1, d-3 &nbsp;&nbsp; (D) a-4, b-3, c-2, d-1</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) a-2, b-1, c-4, d-3</strong></p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q14.</strong> For an asymmetric top rotating about one of its principal axes with no external torque, rotation is STABLE about:</p>
+                                            <p>(A) The axis of maximum moment of inertia and axis of minimum moment of inertia<br>
+                                               (B) The intermediate axis only<br>
+                                               (C) All three axes equally<br>
+                                               (D) None of the axes</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A)</strong><br>Tennis Racket Theorem (Dzhanibekov effect): Rotation is stable about axes of maximum ($I_3$) and minimum ($I_1$) moment of inertia, and unstable about the intermediate axis ($I_2$).</p></details>
+                                        </li>
+                                        <li>
+                                            <p class="problem-text"><strong>Q15.</strong> A uniform solid cube of mass $M$ and side $a$ rotates about its body diagonal. Its moment of inertia is:</p>
+                                            <p>(A) $\frac{1}{6}Ma^2$ &nbsp;&nbsp; (B) $\frac{1}{12}Ma^2$ &nbsp;&nbsp; (C) $\frac{1}{3}Ma^2$ &nbsp;&nbsp; (D) $\frac{2}{3}Ma^2$</p>
+                                            <details class="problem-hint"><summary>Show Answer &amp; Reason</summary><p><strong>Correct Answer: (A) $\frac{1}{6}Ma^2$</strong><br>Since a uniform solid cube is a Spherical Top ($I_1 = I_2 = I_3 = \frac{1}{6}Ma^2$), its moment of inertia about ANY axis passing through its center of mass (including body diagonals, face diagonals, or edges) is EXACTLY $\frac{1}{6}Ma^2$!</p></details>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: RAPID REVISION ================= -->
+                    <section class="content-section" id="rapid-revision">
+                        <h2 class="section-heading"><span class="section-number">7</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                        <div class="section-content">
+
+                            <div class="printable-sheet">
+                                <div class="print-btn-bar">
+                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                                </div>
+
+                                <div class="printable-sheet-header">
+                                    <h3 class="printable-sheet-title">RIGID BODY DYNAMICS — REVISION CHEAT SHEET</h3>
+                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                </div>
+
+                                <div class="formula-table-wrapper">
+                                    <table class="formula-table" style="font-size: 0.875rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Concept</th>
+                                                <th>Core Formula / Relation</th>
+                                                <th>Key Exam Takeaway</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Inertia Tensor</strong></td>
+                                                <td>$\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$ ($3\times3$ symmetric matrix)</td>
+                                                <td>$I_{ij} = I_{ji}$; Rank 2 tensor</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Moments of Inertia</strong></td>
+                                                <td>$I_{xx} = \sum m(y^2+z^2)$, $I_{yy} = \sum m(x^2+z^2)$, $I_{zz} = \sum m(x^2+y^2)$</td>
+                                                <td>Diagonal elements (always positive)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Products of Inertia</strong></td>
+                                                <td>$I_{xy} = -\sum mxy, \quad I_{yz} = -\sum myz, \quad I_{zx} = -\sum mzx$</td>
+                                                <td>Vanish along Principal Axes</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Spherical Top</strong></td>
+                                                <td>$I_1 = I_2 = I_3 = I_0$</td>
+                                                <td>Cube, Sphere, $CH_4$; $\mathbf{L} \parallel \boldsymbol{\omega}$ in all directions</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Symmetric Top</strong></td>
+                                                <td>Prolate: $I_1 = I_2 > I_3$; Oblate: $I_1 = I_2 < I_3$</td>
+                                                <td>Prolate: cigar; Oblate: disc/pancake</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Asymmetric Top</strong></td>
+                                                <td>$I_1 \neq I_2 \neq I_3$</td>
+                                                <td>$H_2O$; Stable around $I_{\min}, I_{\max}$; unstable around $I_{\text{mid}}$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Rotational KE</strong></td>
+                                                <td>$T_{\text{rot}} = \frac{1}{2}(I_1\omega_1^2 + I_2\omega_2^2 + I_3\omega_3^2) = \sum \frac{L_i^2}{2I_i}$</td>
+                                                <td>Quadratic in angular velocities</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Perpendicular Axis</strong></td>
+                                                <td>$I_z = I_x + I_y$</td>
+                                                <td>Valid ONLY for 2D Planar Laminas</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Parallel Axis</strong></td>
+                                                <td>$I = I_{\text{cm}} + M d^2$</td>
+                                                <td>Valid for any 3D body ($d$ from CM)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit II Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="constraints-coordinates.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔗</span>
+                                <span class="sidebar-topic-name">Constraints &amp; Coordinates</span>
+                            </a>
+                            <a href="conservation-laws.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚖️</span>
+                                <span class="sidebar-topic-name">Conservation Laws</span>
+                            </a>
+                            <a href="lagrangian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℒ</span>
+                                <span class="sidebar-topic-name">Lagrangian Mechanics</span>
+                            </a>
+                            <a href="hamiltonian-mechanics.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">ℋ</span>
+                                <span class="sidebar-topic-name">Hamiltonian Mechanics</span>
+                            </a>
+                            <a href="rigid-body-dynamics.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">🎯</span>
+                                <span class="sidebar-topic-name">Rigid Body Dynamics</span>
+                            </a>
+                            <a href="euler-equations.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🔄</span>
+                                <span class="sidebar-topic-name">Euler Equations</span>
+                            </a>
+                            <a href="applications.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">⚙️</span>
+                                <span class="sidebar-topic-name">Applications</span>
+                            </a>
+                            <a href="special-relativity.html" class="sidebar-topic-card">
+                                <span class="sidebar-topic-icon">🚀</span>
+                                <span class="sidebar-topic-name">Special Relativity</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit II.</p>
+                        <a href="../quiz.html?unit=unit-2" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit II Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

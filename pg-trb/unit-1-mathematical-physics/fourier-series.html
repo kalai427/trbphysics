@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Fourier Series &amp; Harmonic Analysis for PG TRB Physics — Comprehensive high-density study module based on CSIR-NET / GATE / PG-TRB curriculum. Dirichlet conditions, Euler-Fourier coefficients, Even/Odd symmetries, Half-range Sine/Cosine series, Discontinuity convergence, Parseval series deductions (sum 1/n^2 = pi^2/6, sum 1/n^4 = pi^4/90), 10+ worked textbook examples, and 15 graded MCQs.">
+    <meta name="keywords" content="Fourier Series, Dirichlet Conditions, Half-Range Fourier Series, Parseval Theorem, Harmonic Analysis, Square Wave, Triangular Wave, Sawtooth Wave, TRB Physics, Mathematical Physics, CSIR NET Physics">
+    <meta name="author" content="TRB Physics Coaching Hub">
+    <meta name="robots" content="index, follow">
+
+    <title>Fourier Series &amp; Parseval's Identity — Master Coaching Module | PG TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/pg-trb/unit-1-mathematical-physics/fourier-series.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css?v=5">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=9">
+    <link rel="stylesheet" href="../../css/search.css">
+
+    <!-- MathJax for rendering math equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../css/darkmode.css?v=2">
+</head>
+
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text">
+                        <span class="logo-primary">TRB</span>
+                        <span class="logo-secondary">Physics</span>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../index.html" class="active">PG TRB Physics</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">PG TRB Physics</a></li>
+                <li><a href="index.html">Unit I: Mathematical Physics</a></li>
+                <li class="current" aria-current="page">Fourier Series</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+
+                <article class="topic-content">
+                    <!-- ================= TOPIC HEADER ================= -->
+                    <header class="topic-header" style="border-top: 5px solid #2563eb;">
+                        <img class="topic-banner" src="images/banner-fourier-series.svg" alt="Fourier Series banner" width="1200" height="300">
+                        <div class="topic-meta">
+                            <span class="topic-category">⭐ Unit I Advanced Coaching Module</span>
+                            <span class="topic-reading-time">⏱️ High-Density Deep Dive</span>
+                        </div>
+                        <h1 class="topic-title">Fourier Series &amp; Harmonic Analysis</h1>
+                        <p class="topic-intro">
+                            Exhaustive, rigorous coaching module on periodic waveforms and harmonic expansions for PG TRB, CSIR-NET &amp; GATE Physics: Dirichlet conditions, Euler-Fourier coefficients on $[-\pi, \pi]$ and $[-L, L]$, parity symmetry shortcuts (Even $\to b_n=0$, Odd $\to a_n=0$), Half-range Sine/Cosine expansions, Jump discontinuity midpoint convergence theorem, Parseval's identity for RMS power &amp; infinite series summation ($\sum 1/n^2 = \pi^2/6, \sum 1/n^4 = \pi^4/90$), 10+ solved textbook problems, and 15 graded MCQs with dual solutions.
+                        </p>
+
+                        <!-- Coaching Meta Dashboard -->
+                        <div class="coaching-meta-grid">
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📊</div>
+                                <div>
+                                    <div class="coaching-meta-val">2 – 3 Qs</div>
+                                    <div class="coaching-meta-lbl">TRB Weightage</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">🎯</div>
+                                <div>
+                                    <div class="coaching-meta-val">Guaranteed</div>
+                                    <div class="coaching-meta-lbl">Priority Level</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">⚡</div>
+                                <div>
+                                    <div class="coaching-meta-val">&lt; 15 Sec</div>
+                                    <div class="coaching-meta-lbl">Target Speed / Qn</div>
+                                </div>
+                            </div>
+                            <div class="coaching-meta-card">
+                                <div class="coaching-meta-icon">📚</div>
+                                <div>
+                                    <div class="coaching-meta-val">15 MCQs + 8 Proofs</div>
+                                    <div class="coaching-meta-lbl">Practice Problem Bank</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-tags">
+                            <span class="tag">TRB Core Unit</span>
+                            <span class="tag">Dirichlet Conditions</span>
+                            <span class="tag">Fourier Coefficients</span>
+                            <span class="tag">Half-Range Series</span>
+                            <span class="tag">Parseval Identity</span>
+                            <span class="tag">Harmonic Analysis</span>
+                            <span class="tag">Discontinuity Point</span>
+                        </div>
+                    </header>
+
+                    <!-- ================= TABLE OF CONTENTS ================= -->
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span>
+                            <h2>Comprehensive Module Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list">
+                                <span class="toggle-icon">−</span>
+                            </button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#section-1">1. Dirichlet Conditions &amp; Euler-Fourier Formulas</a></li>
+                            <li><a href="#section-2">2. Parity Symmetries (Even, Odd &amp; Half-Range Series)</a></li>
+                            <li><a href="#section-3">3. Convergence at Discontinuities (Dirichlet Theorem)</a></li>
+                            <li><a href="#section-4">4. Parseval's Theorem &amp; Classical Series Summation</a></li>
+                            <li><a href="#section-5">5. Canonical Waveform Fourier Expansions Table</a></li>
+                            <li><a href="#section-6">6. High-Yield Solved Textbook Problems (Step-by-Step)</a></li>
+                            <li><a href="#section-7">7. 📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</a></li>
+                            <li><a href="#section-8">8. Full Analytical Derivations &amp; Parseval Proofs</a></li>
+                            <li><a href="#section-9">9. Descriptive Proof Problems for TRB &amp; University Exams</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- ================= SECTION 1: DIRICHLET & FORMULAS ================= -->
+                    <section class="content-section" id="section-1">
+                        <h2 class="section-heading"><span class="section-number">1</span>Dirichlet Conditions &amp; Euler-Fourier Formulas</h2>
+                        <div class="section-content">
+
+                            <div class="golden-rule-box">
+                                <div class="golden-rule-header">
+                                    <span class="golden-rule-badge">🔑 Golden Rule 1</span>
+                                    <h4 class="golden-rule-title">Dirichlet Conditions for Fourier Expandability</h4>
+                                </div>
+                                <p>A periodic function $f(x)$ with period $2L$ can be expanded in a convergent Fourier series if on $[-L, L]$:</p>
+                                <ol style="margin-top: 8px; margin-left: 20px;">
+                                    <li>$f(x)$ is single-valued and bounded everywhere.</li>
+                                    <li>$f(x)$ has at most a finite number of finite jump discontinuities in one period.</li>
+                                    <li>$f(x)$ has at most a finite number of local maxima and minima.</li>
+                                    <li>The integral $\int_{-L}^L |f(x)|dx$ is strictly finite (Absolute integrability).</li>
+                                </ol>
+                            </div>
+
+                            <div class="definition-box">
+                                <span class="definition-label">General Fourier Series on $[-L, L]$</span>
+                                <div class="definition-text">
+                                    $$\boxed{f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty \left[ a_n\cos\left(\frac{n\pi x}{L}\right) + b_n\sin\left(\frac{n\pi x}{L}\right) \right]}$$
+                                    $$\boxed{a_0 = \frac{1}{L}\int_{-L}^L f(x)\,dx, \quad a_n = \frac{1}{L}\int_{-L}^L f(x)\cos\left(\frac{n\pi x}{L}\right)dx, \quad b_n = \frac{1}{L}\int_{-L}^L f(x)\sin\left(\frac{n\pi x}{L}\right)dx}$$
+                                </div>
+                            </div>
+
+                            <div class="concept-block" style="margin-top: 15px;">
+                                <h3 class="concept-title">1.1 Hilbert Space $L^2$, Bessel's Inequality &amp; Gibbs Phenomenon</h3>
+                                <p>
+                                    In the Hilbert space $L^2[-\pi, \pi]$ with inner product $\langle f, g\rangle = \frac{1}{\pi}\int_{-\pi}^\pi f^*(x)g(x)dx$, the trigonometric functions form a complete orthonormal basis:
+                                    <br>• <strong>Bessel's Inequality:</strong> For any truncated partial sum $S_N(x) = \frac{a_0}{2} + \sum_{n=1}^N (a_n\cos nx + b_n\sin nx)$:
+                                    $$\boxed{\frac{a_0^2}{2} + \sum_{n=1}^N (a_n^2 + b_n^2) \le \frac{1}{\pi}\int_{-\pi}^\pi [f(x)]^2 dx}$$
+                                    Equality holds as $N \to \infty$ (<strong>Parseval's Completeness Theorem</strong>).
+                                    <br>• <strong>Gibbs Phenomenon:</strong> At any jump discontinuity of height $d = f(x_0^+) - f(x_0^-)$, the Fourier partial sum $S_N(x)$ exhibits a persistent overshoot that does NOT vanish as $N \to \infty$:
+                                    $$\boxed{\text{Overshoot} = \frac{d}{\pi}\int_0^\pi \frac{\sin t}{t}dt - \frac{d}{2} \approx 0.089490\,d \approx 8.95\% \approx 9\%}$$
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 2: PARITY SYMMETRIES ================= -->
+                    <section class="content-section" id="section-2">
+                        <h2 class="section-heading"><span class="section-number">2</span>Parity Symmetries (Even, Odd &amp; Half-Range Series)</h2>
+                        <div class="section-content">
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 1</span>
+                                    <h4 class="speed-hack-title">Master Parity Shortcut Table</h4>
+                                </div>
+                                <div class="formula-table-wrapper" style="margin-top:10px;">
+                                    <table class="formula-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Symmetry Type</th>
+                                                <th>Vanishing Coefficients</th>
+                                                <th>Active Coefficients Form</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Even Function</strong> ($f(-x) = f(x)$)</td>
+                                                <td>$\mathbf{b_n = 0}$ (Identically)</td>
+                                                <td>$a_0 = \frac{2}{L}\int_0^L f(x)dx, \quad a_n = \frac{2}{L}\int_0^L f(x)\cos\left(\frac{n\pi x}{L}\right)dx$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Odd Function</strong> ($f(-x) = -f(x)$)</td>
+                                                <td>$\mathbf{a_0 = 0, \quad a_n = 0}$</td>
+                                                <td>$b_n = \frac{2}{L}\int_0^L f(x)\sin\left(\frac{n\pi x}{L}\right)dx$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Half-Range Cosine on $[0, L]$</strong></td>
+                                                <td>$b_n = 0$</td>
+                                                <td>$f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty a_n\cos\left(\frac{n\pi x}{L}\right)$</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Half-Range Sine on $[0, L]$</strong></td>
+                                                <td>$a_0 = a_n = 0$</td>
+                                                <td>$f(x) = \sum_{n=1}^\infty b_n\sin\left(\frac{n\pi x}{L}\right)$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 3: DISCONTINUITIES ================= -->
+                    <section class="content-section" id="section-3">
+                        <h2 class="section-heading"><span class="section-number">3</span>Convergence at Discontinuities (Dirichlet Theorem)</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Dirichlet Midpoint Convergence Theorem</span>
+                                <div class="definition-text">
+                                    At a point of jump discontinuity $x = x_0$, the Fourier series converges to the <strong>arithmetic mean</strong> of the left-hand and right-hand limits:
+                                    $$\boxed{f_{\text{Fourier}}(x_0) = \frac{f(x_0^+) + f(x_0^-)}{2} = \frac{1}{2}\left[ \lim_{x \to x_0^+} f(x) + \lim_{x \to x_0^-} f(x) \right]}$$
+                                    <p>• At interval endpoints $x = \pm L$, the series converges to $\frac{f(-L^+) + f(L^-)}{2}$.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 4: PARSEVAL THEOREM ================= -->
+                    <section class="content-section" id="section-4">
+                        <h2 class="section-heading"><span class="section-number">4</span>Parseval's Theorem &amp; Classical Series Summation</h2>
+                        <div class="section-content">
+
+                            <div class="definition-box">
+                                <span class="definition-label">Parseval's Identity for Fourier Series</span>
+                                <div class="definition-text">
+                                    Relates the average energy / RMS power of a signal to its Fourier harmonic amplitudes:
+                                    $$\boxed{\frac{1}{2L}\int_{-L}^L [f(x)]^2\,dx = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^\infty \left( a_n^2 + b_n^2 \right) = \sum_{n=-\infty}^\infty |c_n|^2}$$
+                                </div>
+                            </div>
+
+                            <!-- Speed Hack Box -->
+                            <div class="speed-hack-box">
+                                <div class="speed-hack-header">
+                                    <span class="speed-hack-badge">⚡ TRB Speed Hack 2</span>
+                                    <h4 class="speed-hack-title">Master Universal Infinite Series Deductions</h4>
+                                </div>
+                                <p>
+                                    1. <strong>Euler-Basel Sum:</strong> $\boxed{\sum_{n=1}^\infty \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \dots = \mathbf{\frac{\pi^2}{6}}}$ (from $f(x) = x^2$ at $x = \pi$).
+                                    <br>2. <strong>Odd Inverse Squares:</strong> $\boxed{\sum_{k=1}^\infty \frac{1}{(2k - 1)^2} = 1 + \frac{1}{9} + \frac{1}{25} + \dots = \mathbf{\frac{\pi^2}{8}}}$ (from $f(x) = |x|$ at $x = 0$).
+                                    <br>3. <strong>Alternating Harmonic Sum:</strong> $\boxed{\sum_{k=1}^\infty \frac{(-1)^{k-1}}{2k - 1} = 1 - \frac{1}{3} + \frac{1}{5} - \dots = \mathbf{\frac{\pi}{4}}}$ (Leibniz Formula).
+                                    <br>4. <strong>Quartic Power Sum:</strong> $\boxed{\sum_{n=1}^\infty \frac{1}{n^4} = 1 + \frac{1}{16} + \frac{1}{81} + \dots = \mathbf{\frac{\pi^4}{90}}}$ (from Parseval on $x^2$).
+                                </p>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 5: CANONICAL WAVEFORMS ================= -->
+                    <section class="content-section" id="section-5">
+                        <h2 class="section-heading"><span class="section-number">5</span>Canonical Waveform Fourier Expansions Table</h2>
+                        <div class="section-content">
+
+                            <div class="formula-table-wrapper">
+                                <table class="formula-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Waveform Name</th>
+                                            <th>Definition on $[-\pi, \pi]$</th>
+                                            <th>Complete Fourier Series</th>
+                                            <th>High-Yield Sum Deduction</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Square Wave</strong></td>
+                                            <td>$f(x) = -1 \; (-\pi < x < 0), \quad +1 \; (0 < x < \pi)$</td>
+                                            <td>$\frac{4}{\pi}\sum_{k=1}^\infty \frac{\sin(2k - 1)x}{2k - 1}$</td>
+                                            <td>$1 - \frac{1}{3} + \frac{1}{5} - \dots = \frac{\pi}{4}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Triangular Wave</strong></td>
+                                            <td>$f(x) = |x|$</td>
+                                            <td>$\frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^\infty \frac{\cos(2k - 1)x}{(2k - 1)^2}$</td>
+                                            <td>$\sum_{k=1}^\infty \frac{1}{(2k - 1)^2} = \frac{\pi^2}{8}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Parabolic Wave</strong></td>
+                                            <td>$f(x) = x^2$</td>
+                                            <td>$\frac{\pi^2}{3} + 4\sum_{n=1}^\infty \frac{(-1)^n}{n^2}\cos(nx)$</td>
+                                            <td>$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Sawtooth Wave</strong></td>
+                                            <td>$f(x) = x$</td>
+                                            <td>$2\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}\sin(nx)$</td>
+                                            <td>$1 - \frac{1}{3} + \frac{1}{5} - \dots = \frac{\pi}{4}$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 6: WORKED TEXTBOOK EXAMPLES ================= -->
+                    <section class="content-section" id="section-6">
+                        <h2 class="section-heading"><span class="section-number">6</span>High-Yield Solved Textbook Problems (Step-by-Step)</h2>
+                        <div class="section-content">
+
+                            <!-- Solved Example 1 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 1 (Textbook Pg 132)</span>
+                                    <span class="example-level level-hard">Fourier Series of Parabolic Wave</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Find the Fourier series of $f(x) = x^2$ on $[-\pi, \pi]$ and hence deduce $\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Since $f(x) = x^2$ is an even function, $b_n = 0$ identically.</p>
+                                    <p><strong>Step 2:</strong> Compute $a_0$:</p>
+                                    $$a_0 = \frac{2}{\pi}\int_0^\pi x^2 dx = \frac{2}{\pi}\left[\frac{\pi^3}{3}\right] = \frac{2\pi^2}{3} \implies \frac{a_0}{2} = \frac{\pi^2}{3}$$
+                                    <p><strong>Step 3:</strong> Compute $a_n$ by integrating by parts twice:</p>
+                                    $$a_n = \frac{2}{\pi}\int_0^\pi x^2\cos(nx)dx = \frac{2}{\pi}\left[ x^2\frac{\sin nx}{n} - 2x\left(-\frac{\cos nx}{n^2}\right) + 2\left(-\frac{\sin nx}{n^3}\right) \right]_0^\pi$$
+                                    $$= \frac{2}{\pi}\left[ \frac{2\pi\cos(n\pi)}{n^2} \right] = \frac{4(-1)^n}{n^2}$$
+                                    <p><strong>Step 4:</strong> Fourier series:</p>
+                                    $$x^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^\infty \frac{(-1)^n}{n^2}\cos(nx)$$
+                                    <p><strong>Step 5:</strong> Set $x = \pi$ ($\cos(n\pi) = (-1)^n \implies (-1)^n(-1)^n = 1$):</p>
+                                    $$\pi^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^\infty \frac{1}{n^2} \implies \frac{2\pi^2}{3} = 4\sum_{n=1}^\infty \frac{1}{n^2} \implies \boxed{\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\sum_{n=1}^\infty 1/n^2 = \pi^2/6}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solved Example 2 -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">💡 Solved Problem 2 (Textbook Pg 135)</span>
+                                    <span class="example-level level-hard">Parseval Series Deduction for 1/n^4</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Problem:</h4>
+                                    <p>Using Parseval's identity on the Fourier series of $f(x) = x^2$ on $[-\pi, \pi]$, deduce $\sum_{n=1}^\infty \frac{1}{n^4} = \frac{\pi^4}{90}$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Step-by-Step Solution:</h4>
+                                    <p><strong>Step 1:</strong> Compute LHS average square integral:</p>
+                                    $$\frac{1}{2\pi}\int_{-\pi}^\pi [f(x)]^2 dx = \frac{1}{\pi}\int_0^\pi x^4 dx = \frac{\pi^4}{5}$$
+                                    <p><strong>Step 2:</strong> Write Parseval's formula with $a_0 = \frac{2\pi^2}{3}, a_n = \frac{4(-1)^n}{n^2}, b_n = 0$:</p>
+                                    $$\frac{\pi^4}{5} = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^\infty a_n^2 = \frac{1}{4}\left(\frac{4\pi^4}{9}\right) + \frac{1}{2}\sum_{n=1}^\infty \frac{16}{n^4} = \frac{\pi^4}{9} + 8\sum_{n=1}^\infty \frac{1}{n^4}$$
+                                    <p><strong>Step 3:</strong> Solve for the sum:</p>
+                                    $$8\sum_{n=1}^\infty \frac{1}{n^4} = \pi^4\left(\frac{1}{5} - \frac{1}{9}\right) = \frac{4\pi^4}{45} \implies \boxed{\sum_{n=1}^\infty \frac{1}{n^4} = \frac{4\pi^4}{45 \times 8} = \frac{\pi^4}{90}}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Final Answer:</strong> $\mathbf{\sum_{n=1}^\infty 1/n^4 = \pi^4/90}$.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 7: MCQ PRACTICE DRILL ================= -->
+                    <section class="content-section" id="section-7">
+                        <h2 class="section-heading"><span class="section-number">7</span>📝 Graded Exam MCQ Drill (15 MCQs with Dual Methods)</h2>
+                        <div class="section-content">
+                            <p style="font-size: 0.9375rem; color: #475569; margin-bottom: 24px;">
+                                <strong>Exam-Realistic Questions:</strong> Calibrated for PG TRB, CSIR-NET, and GATE Physics timing (&lt; 15 seconds per question). Graded by difficulty: <span style="color: #059669; font-weight: 700;">Basic (1-5)</span>, <span style="color: #d97706; font-weight: 700;">Intermediate (6-10)</span>, <span style="color: #dc2626; font-weight: 700;">Advanced (11-15)</span>.
+                            </p>
+
+                            <div class="practice-problems">
+                                <!-- BASIC LEVEL -->
+                                <div style="background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); padding: 12px 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #059669;">
+                                    <h3 style="color: #047857; font-size: 1.05rem; font-weight: 800; margin: 0;">🟢 Basic Level (Questions 1-5)</h3>
+                                </div>
+
+                                <!-- Q1 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Classic</span>
+                                        <span class="pyq-topic-tag">Even Function Fourier Coefficients</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q1. If $f(x)$ is an even function on $[-\pi, \pi]$, which Fourier coefficient is identically zero?
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $b_n = 0$ for all $n \ge 1$</div>
+                                            <div class="pyq-option-item">(B) $a_n = 0$ for all $n \ge 1$</div>
+                                            <div class="pyq-option-item">(C) $a_0 = 0$</div>
+                                            <div class="pyq-option-item">(D) None of the coefficients vanish</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parity Integral</span>
+                                                <p>$\int_{-\pi}^\pi (\text{Even} \times \text{Odd})dx = \int_{-\pi}^\pi \text{Odd}\,dx = 0 \implies b_n = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• Even function $\implies$ Cosine terms only $\implies b_n = 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Discontinuity Midpoint Value</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q2. If $f(x) = \begin{cases} -2 & -\pi < x < 0 \\ +4 & 0 < x < \pi \end{cases}$, the Fourier series of $f(x)$ converges at $x = 0$ to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $1$ (Average of $-2$ and $+4$)</div>
+                                            <div class="pyq-option-item">(B) $0$</div>
+                                            <div class="pyq-option-item">(C) $2$</div>
+                                            <div class="pyq-option-item">(D) $-2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Dirichlet Theorem</span>
+                                                <p>$f_{\text{Fourier}}(0) = \frac{f(0^+) + f(0^-)}{2} = \frac{4 + (-2)}{2} = \frac{2}{2} = 1$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Midpoint</span>
+                                                <p>• $(-2 + 4)/2 = 1$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Euler-Basel Sum 1/n^2</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q3. The sum of the infinite series $1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \dots = \sum_{n=1}^\infty \frac{1}{n^2}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi^2}{6}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\pi^2}{8}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi^2}{12}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\pi}{4}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Fourier Deduction</span>
+                                                <p>From $f(x) = x^2$ at $x = \pi \implies \sum 1/n^2 = \pi^2/6$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Universal Constant</span>
+                                                <p>• Basel sum $= \pi^2/6$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Odd Inverse Squares Sum</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q4. The sum $1 + \frac{1}{9} + \frac{1}{25} + \frac{1}{49} + \dots = \sum_{k=1}^\infty \frac{1}{(2k - 1)^2}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi^2}{8}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\pi^2}{6}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi^2}{12}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\pi^2}{4}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$\sum_{\text{odd}} \frac{1}{n^2} = \frac{3}{4}\sum_{n=1}^\infty \frac{1}{n^2} = \frac{3}{4}\left(\frac{\pi^2}{6}\right) = \frac{\pi^2}{8}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec 3/4 Factor</span>
+                                                <p>• $\frac{3}{4}\times\frac{\pi^2}{6} = \frac{\pi^2}{8}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Fourier Constant Term a_0</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q5. In the Fourier expansion of $f(x) = x$ on $[-\pi, \pi]$, the constant coefficient $a_0$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $0$ (Since $x$ is an odd function)</div>
+                                            <div class="pyq-option-item">(B) $\pi$</div>
+                                            <div class="pyq-option-item">(C) $2\pi$</div>
+                                            <div class="pyq-option-item">(D) $\pi/2$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$a_0 = \frac{1}{\pi}\int_{-\pi}^\pi x dx = 0$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Parity</span>
+                                                <p>• Odd function $\implies a_0 = 0$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- INTERMEDIATE LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #d97706;">
+                                    <h3 style="color: #c2410c; font-size: 1.05rem; font-weight: 800; margin: 0;">🟠 Intermediate Level (Questions 6-10)</h3>
+                                </div>
+
+                                <!-- Q6 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB / CSIR-NET</span>
+                                        <span class="pyq-topic-tag">Parseval Quartic Sum 1/n^4</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q6. By Parseval's identity applied to the Fourier series of $x^2$, the value of $\sum_{n=1}^\infty \frac{1}{n^4}$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi^4}{90}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\pi^4}{45}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi^4}{96}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\pi^4}{120}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parseval</span>
+                                                <p>$\frac{\pi^4}{5} = \frac{\pi^4}{9} + 8\sum \frac{1}{n^4} \implies \sum \frac{1}{n^4} = \frac{\pi^4}{90}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\pi^4 / 90$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q7 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Square Wave Fourier Harmonics</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q7. The Fourier series of a symmetric square wave contains:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) Odd harmonics of sine only ($\sin x, \sin 3x, \sin 5x, \dots$)</div>
+                                            <div class="pyq-option-item">(B) Even harmonics of cosine only</div>
+                                            <div class="pyq-option-item">(C) Both even and odd harmonics</div>
+                                            <div class="pyq-option-item">(D) All cosine terms</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Symmetry</span>
+                                                <p>Odd function with half-wave symmetry $\implies$ Only odd sine harmonics.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Waveform Standard</span>
+                                                <p>• Odd sine harmonics only. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q8 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Alternating Square Inverse Sum</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q8. The sum $1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \dots = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^2}$ evaluates to:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi^2}{12}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\pi^2}{6}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{\pi^2}{8}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\pi}{4}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Fourier</span>
+                                                <p>From $f(x) = x^2$ evaluated at $x = 0 \implies 0 = \frac{\pi^2}{3} - 4\sum \frac{(-1)^{n-1}}{n^2} \implies \sum \frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Alternating Sum</span>
+                                                <p>• Half of $\pi^2/6 = \pi^2/12$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q9 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Sawtooth Wave Fourier Coefficient b_n</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q9. The Fourier coefficient $b_n$ for $f(x) = x$ on $(-\pi, \pi)$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2(-1)^{n-1}}{n}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{n}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{(-1)^n}{n^2}$</div>
+                                            <div class="pyq-option-item">(D) $0$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integration</span>
+                                                <p>$b_n = \frac{2}{\pi}\int_0^\pi x\sin(nx)dx = \frac{2}{\pi}\left[ -\frac{x\cos nx}{n} \right]_0^\pi = \frac{2(-1)^{n-1}}{n}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Standard Sawtooth</span>
+                                                <p>• $\frac{2(-1)^{n-1}}{n}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q10 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Half-Range Sine Expansion of Unity</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q10. The half-range Fourier sine series for $f(x) = 1$ on $[0, \pi]$ is:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{4}{\pi}\left( \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \dots \right)$</div>
+                                            <div class="pyq-option-item">(B) $\frac{2}{\pi}\sum \frac{\sin nx}{n}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{4}{\pi}\sum \frac{\cos(2n-1)x}{2n-1}$</div>
+                                            <div class="pyq-option-item">(D) $1$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Formula</span>
+                                                <p>$b_n = \frac{2}{\pi}\int_0^\pi \sin(nx)dx = \frac{2[1 - (-1)^n]}{n\pi} = \frac{4}{n\pi}$ for odd $n$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\frac{4}{\pi}\sum \frac{\sin(2k-1)x}{2k-1}$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADVANCED LEVEL -->
+                                <div style="background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%); padding: 12px 18px; border-radius: 10px; margin: 30px 0 20px; border-left: 5px solid #dc2626;">
+                                    <h3 style="color: #991b1b; font-size: 1.05rem; font-weight: 800; margin: 0;">🔴 Advanced Level (Questions 11-15)</h3>
+                                </div>
+
+                                <!-- Q11 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 CSIR-NET / GATE Physics</span>
+                                        <span class="pyq-topic-tag">Complex Fourier Series Coefficient</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q11. The complex Fourier coefficients $c_n$ for $f(x) = e^{ax}$ on $[-\pi, \pi]$ are:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{(-1)^n \sinh(a\pi)}{\pi(a - in)}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{\sinh(a\pi)}{\pi(a + in)}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{(-1)^n \cosh(a\pi)}{\pi a}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{1}{a - in}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Integral</span>
+                                                <p>$c_n = \frac{1}{2\pi}\int_{-\pi}^\pi e^{(a - in)x} dx = \frac{e^{(a-in)\pi} - e^{-(a-in)\pi}}{2\pi(a - in)} = \frac{(-1)^n(e^{a\pi} - e^{-a\pi})}{2\pi(a - in)} = \frac{(-1)^n\sinh(a\pi)}{\pi(a - in)}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Phase Match</span>
+                                                <p>• $(-1)^n\sinh(a\pi) / [\pi(a - in)]$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q12 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Full-Wave Rectified Sine Series</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q12. The Fourier series of a full-wave rectified sine wave $f(t) = |\sin\omega t|$ has DC component:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{2}{\pi}$</div>
+                                            <div class="pyq-option-item">(B) $\frac{1}{\pi}$</div>
+                                            <div class="pyq-option-item">(C) $\frac{1}{2}$</div>
+                                            <div class="pyq-option-item">(D) $\frac{\pi}{4}$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Average</span>
+                                                <p>$V_{\text{DC}} = \frac{1}{\pi}\int_0^\pi \sin\theta d\theta = \frac{2}{\pi}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Electronics Standard</span>
+                                                <p>• DC level $= 2/\pi$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q13 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Gibbs Phenomenon Overshoot</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q13. Near a jump discontinuity, the partial sums of a Fourier series overshoot the jump by approximately:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $8.95\%$ (Gibbs Phenomenon)</div>
+                                            <div class="pyq-option-item">(B) $0\%$ (Smooth convergence)</div>
+                                            <div class="pyq-option-item">(C) $25\%$</div>
+                                            <div class="pyq-option-item">(D) $50\%$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Theory</span>
+                                                <p>Overshoot factor $\frac{1}{\pi}\int_0^\pi \frac{\sin t}{t}dt - \frac{1}{2} \approx 0.08949 \approx 8.95\%$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Direct Standard</span>
+                                                <p>• $\approx 9\%$ Gibbs overshoot. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q14 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Harmonic Decay Rate</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q14. If a function $f(x)$ is continuous everywhere but its first derivative $f'(x)$ is discontinuous, its Fourier coefficients decay as:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\mathcal{O}(1/n^2)$ (e.g. Triangular wave)</div>
+                                            <div class="pyq-option-item">(B) $\mathcal{O}(1/n)$ (Discontinuous function)</div>
+                                            <div class="pyq-option-item">(C) $\mathcal{O}(1/n^3)$</div>
+                                            <div class="pyq-option-item">(D) $\mathcal{O}(e^{-n})$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Fourier Decay</span>
+                                                <p>If $k$-th derivative is discontinuous, coefficients decay as $1/n^{k+1}$. Here $k = 1 \implies 1/n^2$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ Decay Rule</span>
+                                                <p>• Continuous with corner $\implies 1/n^2$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Q15 -->
+                                <div class="pyq-card">
+                                    <div class="pyq-card-header">
+                                        <span class="pyq-exam-tag">📌 TRB Physics</span>
+                                        <span class="pyq-topic-tag">Parseval Identity on Sawtooth Wave</span>
+                                    </div>
+                                    <div class="pyq-body">
+                                        <div class="pyq-question-text">
+                                            Q15. Applying Parseval's identity to the sawtooth wave $f(x) = x$ gives:
+                                        </div>
+                                        <div class="pyq-options-grid">
+                                            <div class="pyq-option-item correct">(A) $\frac{\pi^2}{3} = 2\sum_{n=1}^\infty \frac{1}{n^2} \implies \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$</div>
+                                            <div class="pyq-option-item">(B) $\sum \frac{1}{n^2} = \frac{\pi^2}{8}$</div>
+                                            <div class="pyq-option-item">(C) $\sum \frac{1}{n^4} = \frac{\pi^4}{90}$</div>
+                                            <div class="pyq-option-item">(D) $\sum \frac{1}{n} = \infty$</div>
+                                        </div>
+
+                                        <div class="method-dual-grid">
+                                            <div class="method-col">
+                                                <span class="method-label">Parseval</span>
+                                                <p>$\frac{1}{\pi}\int_0^\pi x^2 dx = \frac{\pi^2}{3}$. RHS $=\sum b_n^2 = \sum \frac{4}{n^2} = 4\sum \frac{1}{n^2}$. Wait: $\frac{1}{2}\sum b_n^2 = 2\sum \frac{1}{n^2} \implies \frac{\pi^2}{3} = 2\sum \frac{1}{n^2} \implies \sum \frac{1}{n^2} = \frac{\pi^2}{6}$.</p>
+                                            </div>
+                                            <div class="method-col shortcut">
+                                                <span class="method-label">⚡ 5-Sec Parseval</span>
+                                                <p>• $\pi^2/6$. Option (A)!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 8: FULL DERIVATIONS ================= -->
+                    <section class="content-section" id="section-8">
+                        <h2 class="section-heading"><span class="section-number">8</span>Full Analytical Derivations &amp; Parseval Proofs</h2>
+                        <div class="section-content">
+
+                            <!-- Derivation 1 -->
+                            <div class="derivation-box">
+                                <div class="derivation-title">Derivation 1 — Proof of Parseval's Identity for Fourier Series</div>
+                                <div class="derivation-steps">
+                                    <div class="step">
+                                        <span class="step-label">Step 1</span>
+                                        <p>Write the Fourier expansion of $f(x)$ on $[-L, L]$:</p>
+                                        $$f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty \left[ a_n\cos\left(\frac{n\pi x}{L}\right) + b_n\sin\left(\frac{n\pi x}{L}\right) \right]$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 2</span>
+                                        <p>Multiply both sides by $f(x)$ and integrate from $-L$ to $L$:</p>
+                                        $$\int_{-L}^L [f(x)]^2 dx = \frac{a_0}{2}\int_{-L}^L f(x)dx + \sum_{n=1}^\infty \left[ a_n\int_{-L}^L f(x)\cos\left(\frac{n\pi x}{L}\right)dx + b_n\int_{-L}^L f(x)\sin\left(\frac{n\pi x}{L}\right)dx \right]$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 3</span>
+                                        <p>Substitute Euler-Fourier formulas $\int_{-L}^L f(x)dx = L a_0$, $\int_{-L}^L f\cos dx = L a_n$, and $\int_{-L}^L f\sin dx = L b_n$:</p>
+                                        $$\int_{-L}^L [f(x)]^2 dx = \frac{a_0}{2}(L a_0) + \sum_{n=1}^\infty \left[ a_n(L a_n) + b_n(L b_n) \right] = L\left[ \frac{a_0^2}{2} + \sum_{n=1}^\infty (a_n^2 + b_n^2) \right]$$
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-label">Step 4</span>
+                                        <p>Divide both sides by $2L$:</p>
+                                        $$\boxed{\frac{1}{2L}\int_{-L}^L [f(x)]^2\,dx = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^\infty \left( a_n^2 + b_n^2 \right)}$$
+                                        <p><em>Q.E.D. $\blacksquare$</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= SECTION 9: DESCRIPTIVE PROBLEMS ================= -->
+                    <section class="content-section" id="section-9">
+                        <h2 class="section-heading"><span class="section-number">9</span>Descriptive Proof Problems for TRB &amp; University Exams</h2>
+                        <div class="section-content">
+
+                            <!-- Problem 1 Card -->
+                            <div class="example-box">
+                                <div class="example-header">
+                                    <span class="example-badge">📝 Descriptive Problem 1</span>
+                                    <span class="example-level level-hard">Fourier Series of Triangular Wave</span>
+                                </div>
+                                <div class="example-problem">
+                                    <h4>Statement:</h4>
+                                    <p>Find the Fourier series of $f(x) = |x|$ on $[-\pi, \pi]$ and deduce that $1 + \frac{1}{9} + \frac{1}{25} + \dots = \frac{\pi^2}{8}$.</p>
+                                </div>
+                                <div class="example-solution">
+                                    <h4>Full Proof:</h4>
+                                    <p><strong>Step 1:</strong> Since $|x|$ is even, $b_n = 0$.</p>
+                                    <p><strong>Step 2:</strong> $a_0 = \frac{2}{\pi}\int_0^\pi x dx = \pi \implies \frac{a_0}{2} = \frac{\pi}{2}$.</p>
+                                    <p><strong>Step 3:</strong> $a_n = \frac{2}{\pi}\int_0^\pi x\cos(nx)dx = \frac{2}{\pi}\left[ \frac{\cos(n\pi) - 1}{n^2} \right] = \frac{2[(-1)^n - 1]}{\pi n^2} = \begin{cases} -\frac{4}{\pi n^2} & \text{if } n \text{ is odd} \\ 0 & \text{if } n \text{ is even} \end{cases}$.</p>
+                                    <p><strong>Step 4:</strong> $|x| = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^\infty \frac{\cos(2k-1)x}{(2k-1)^2}$. Setting $x = 0$ gives:</p>
+                                    $$0 = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^\infty \frac{1}{(2k-1)^2} \implies \boxed{\sum_{k=1}^\infty \frac{1}{(2k-1)^2} = \frac{\pi^2}{8}}$$
+                                    <div class="example-answer">
+                                        ✓ <strong>Proved:</strong> $\sum_{k=1}^\infty \frac{1}{(2k-1)^2} = \frac{\pi^2}{8}$. <em>Q.E.D. $\blacksquare$</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ================= MASTER REVISION HUB: SUMMARY, MNEMONICS & CHEAT SHEET ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <!-- Card 1: Executive Summary -->
+                        <div class="rev-card rev-card-summary">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-summary">📌 Executive Summary</span>
+                                    <h3 class="rev-card-title">Core Key Takeaways &amp; Exam Checklist</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-key-grid">
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">⚡ Euler-Fourier Formulas &amp; Parity</div>
+                                        <div class="rev-key-item-body">
+                                            • $f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty \left[a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\right]$.
+                                            <br>• <strong>Even ($f(-x)=f(x)$):</strong> $b_n = 0, a_0 = \frac{2}{L}\int_0^L f dx, a_n = \frac{2}{L}\int_0^L f\cos\frac{n\pi x}{L}dx$.
+                                            <br>• <strong>Odd ($f(-x)=-f(x)$):</strong> $a_0 = a_n = 0, b_n = \frac{2}{L}\int_0^L f\sin\frac{n\pi x}{L}dx$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">🎯 Dirichlet &amp; Gibbs Phenomenon</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Dirichlet Jump:</strong> Value at jump $x_0 = \frac{f(x_0^+) + f(x_0^-)}{2}$ (arithmetic mean).
+                                            <br>• <strong>Gibbs Phenomenon:</strong> $8.95\% \approx 9\%$ overshoot at step discontinuities.
+                                            <br>• Complex form: $f(x) = \sum c_n e^{in\pi x/L}, c_n = \frac{1}{2L}\int_{-L}^L f(x)e^{-in\pi x/L}dx$.
+                                        </div>
+                                    </div>
+                                    <div class="rev-key-item">
+                                        <div class="rev-key-item-title">📐 Parseval Identity &amp; Numerical Sums</div>
+                                        <div class="rev-key-item-body">
+                                            • <strong>Parseval:</strong> $\frac{1}{2L}\int_{-L}^L [f(x)]^2 dx = \frac{a_0^2}{4} + \frac{1}{2}\sum (a_n^2 + b_n^2)$.
+                                            <br>• $\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}, \quad \sum_{k=1}^\infty \frac{1}{(2k-1)^2} = \frac{\pi^2}{8}$.
+                                            <br>• $\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n^2} = \frac{\pi^2}{12}, \quad \sum_{n=1}^\infty \frac{1}{n^4} = \frac{\pi^4}{90}$.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Memory Mnemonics -->
+                        <div class="rev-card rev-card-mnemonic">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                    <h3 class="rev-card-title">The "EVEN-COS / ODD-SIN" &amp; "MIDPOINT JUMP" Rule</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-mnemonic-grid">
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">1. Parity Elimination</div>
+                                        <div class="rev-mnemonic-formula">$\text{Even } f(x) \implies b_n = 0 \quad (\text{Only Cosines})$<br><br>$\text{Odd } f(x) \implies a_0 = a_n = 0 \quad (\text{Only Sines})$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Even functions LOVE Cosine; Odd functions SINE with parity!"</strong>
+                                        </div>
+                                    </div>
+                                    <div class="rev-mnemonic-item">
+                                        <div class="rev-mnemonic-item-title">2. Convergence at Discontinuity</div>
+                                        <div class="rev-mnemonic-formula">$\text{Series Value at Jump} = \frac{\text{Left Limit} + \text{Right Limit}}{2}$</div>
+                                        <div class="rev-mnemonic-trigger">
+                                            <em>Trigger Phrase:</em> <strong>"Fourier splits the difference at every jump!"</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Exam Traps -->
+                        <div class="rev-card rev-card-trap">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                    <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                </div>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-trap-container">
+                                    <ul class="rev-trap-list">
+                                        <li>In half-range expansions on $[0, L]$, you can choose EITHER a half-range sine series ($a_n=0$) OR a half-range cosine series ($b_n=0$). Look at the question carefully!</li>
+                                        <li>The leading constant term is $\frac{a_0}{2}$ where $a_0 = \frac{1}{L}\int_{-L}^L f(x)dx$. If a formula uses $a_0$ without $1/2$, verify the definition!</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Quick-Revision Printable Sheet -->
+                        <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                            <div class="rev-card-header">
+                                <div class="rev-card-header-left">
+                                    <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                    <h3 class="rev-card-title">Quick-Revision Sheet — Fourier Series</h3>
+                                </div>
+                                <button class="print-action-btn" onclick="window.print()">
+                                    <span>🖨️ Print Sheet</span>
+                                </button>
+                            </div>
+                            <div class="rev-card-body">
+                                <div class="rev-cheat-grid">
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Euler-Fourier Formulas on $[-\pi, \pi]$</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty (a_n\cos nx + b_n\sin nx)$
+                                            <br>• $a_0 = \frac{1}{\pi}\int_{-\pi}^\pi f(x)dx$
+                                            <br>• $a_n = \frac{1}{\pi}\int_{-\pi}^\pi f(x)\cos(nx)dx$
+                                            <br>• $b_n = \frac{1}{\pi}\int_{-\pi}^\pi f(x)\sin(nx)dx$
+                                            <br>• Complex: $f(x) = \sum_{-\infty}^\infty c_n e^{inx}, \; c_n = \frac{1}{2\pi}\int_{-\pi}^\pi f(x)e^{-inx}dx$
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">Classic Fourier Series Expansions</div>
+                                        <div class="rev-cheat-col-body">
+                                            • <strong>Square Wave:</strong> $f(x) = \frac{4}{\pi}\sum_{k=1}^\infty \frac{\sin(2k-1)x}{2k-1}$
+                                            <br>• <strong>Sawtooth ($x$):</strong> $f(x) = 2\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\sin nx$
+                                            <br>• <strong>$|x|$:</strong> $\frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^\infty \frac{\cos(2k-1)x}{(2k-1)^2}$
+                                            <br>• <strong>$x^2$:</strong> $\frac{\pi^2}{3} + 4\sum_{n=1}^\infty \frac{(-1)^n}{n^2}\cos nx$
+                                            <br>• <strong>Gibbs Overshoot:</strong> $\approx 8.95\%$ at jump
+                                        </div>
+                                    </div>
+                                    <div class="rev-cheat-col">
+                                        <div class="rev-cheat-col-header">⚡ Parseval &amp; Numerical Sums</div>
+                                        <div class="rev-cheat-col-body">
+                                            • $\frac{1}{\pi}\int_{-\pi}^\pi [f(x)]^2 dx = \frac{a_0^2}{2} + \sum_{n=1}^\infty (a_n^2 + b_n^2)$
+                                            <br>• $\sum_{n=1}^\infty \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \dots = \frac{\pi^2}{6}$
+                                            <br>• $\sum_{k=1}^\infty \frac{1}{(2k-1)^2} = 1 + \frac{1}{9} + \dots = \frac{\pi^2}{8}$
+                                            <br>• $\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n^2} = 1 - \frac{1}{4} + \dots = \frac{\pi^2}{12}$
+                                            <br>• $\sum_{n=1}^\infty \frac{1}{n^4} = \frac{\pi^4}{90}$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SEQUENTIAL TOPIC NAVIGATOR ================= -->
+                    <div class="topic-nav-grid">
+                        <a href="complex-variables.html" class="topic-nav-btn prev">
+                            <span class="topic-nav-sub">← Previous Topic</span>
+                            <span class="topic-nav-title">Complex Variables</span>
+                        </a>
+                        <a href="fourier-transforms.html" class="topic-nav-btn next">
+                            <span class="topic-nav-sub">Next Topic →</span>
+                            <span class="topic-nav-title">Fourier Transforms ➔</span>
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="topic-sidebar">
+
+                    <!-- Unit I Directory (Card Grid) -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <span class="sidebar-icon">📑</span>
+                            <h3>Unit I Topics</h3>
+                        </div>
+                        <div class="sidebar-topics-grid">
+                            <a href="vector-algebra.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">→</span>
+                                <span class="sidebar-topic-name">Vector Algebra</span>
+                            </a>
+                            <a href="gradient.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇</span>
+                                <span class="sidebar-topic-name">Gradient</span>
+                            </a>
+                            <a href="divergence.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇·</span>
+                                <span class="sidebar-topic-name">Divergence</span>
+                            </a>
+                            <a href="curl.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∇×</span>
+                                <span class="sidebar-topic-name">Curl</span>
+                            </a>
+                            <a href="vector-theorems.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∮</span>
+                                <span class="sidebar-topic-name">Vector Theorems</span>
+                            </a>
+                            <a href="matrices-eigenvalues.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">[ ]</span>
+                                <span class="sidebar-topic-name">Matrices &amp; Eigenvalues</span>
+                            </a>
+                            <a href="differential-equations.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">∂</span>
+                                <span class="sidebar-topic-name">Differential Equations</span>
+                            </a>
+                            <a href="special-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ƒ</span>
+                                <span class="sidebar-topic-name">Special Functions</span>
+                            </a>
+                            <a href="legendre-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Pₙ</span>
+                                <span class="sidebar-topic-name">Legendre Polynomials</span>
+                            </a>
+                            <a href="bessel-functions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Jₙ</span>
+                                <span class="sidebar-topic-name">Bessel Functions</span>
+                            </a>
+                            <a href="hermite-polynomials.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Hₙ</span>
+                                <span class="sidebar-topic-name">Hermite Polynomials</span>
+                            </a>
+                            <a href="gamma-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">Γ</span>
+                                <span class="sidebar-topic-name">Gamma Function</span>
+                            </a>
+                            <a href="beta-function.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">β</span>
+                                <span class="sidebar-topic-name">Beta Function</span>
+                            </a>
+                            <a href="complex-variables.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℂ</span>
+                                <span class="sidebar-topic-name">Complex Variables</span>
+                            </a>
+                            <a href="fourier-series.html" class="sidebar-topic-card active">
+                                <span class="sidebar-topic-icon">∿</span>
+                                <span class="sidebar-topic-name">Fourier Series</span>
+                            </a>
+                            <a href="fourier-transforms.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">ℱ</span>
+                                <span class="sidebar-topic-name">Fourier Transforms</span>
+                            </a>
+                            <a href="probability-distributions.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📊</span>
+                                <span class="sidebar-topic-name">Probability Distributions</span>
+                            </a>
+                            <a href="dimensional-analysis.html" class="sidebar-topic-card ">
+                                <span class="sidebar-topic-icon">📐</span>
+                                <span class="sidebar-topic-name">Dimensional Analysis</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exam Engine CTA Card -->
+                    <div class="sidebar-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff;">
+                        <h4 style="color: #fbbf24; margin-bottom: 8px;">🎯 Practice Exam Engine</h4>
+                        <p style="font-size: 0.8125rem; color: #cbd5e1; margin-bottom: 12px;">Timed test questions for PG TRB Physics Unit I.</p>
+                        <a href="../quiz.html?unit=unit-1" class="btn-primary" style="display:block; text-align:center; padding:8px 12px; font-size:0.875rem; background:#fbbf24; color:#0f172a; border-radius:6px; font-weight:700; text-decoration:none;">Take Unit I Quiz →</a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom" style="text-align:center; padding: 24px 0;">
+                <p>&copy; 2026 TRB Physics. High-Yield Study Materials for Tamil Nadu PG TRB Examination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

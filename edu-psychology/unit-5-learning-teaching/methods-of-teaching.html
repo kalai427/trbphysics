@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Methods of Teaching — Lecture, Discussion, Demonstration, Project, Problem-solving, Cooperative Learning, Inductive and Deductive methods with merits and limitations. PG TRB Paper II Unit V.">
+    <meta name="keywords" content="Methods of Teaching, Lecture Method, Discussion Method, Project Method, Demonstration, Cooperative Learning, PG TRB Paper II, Unit V">
+    <title>Methods of Teaching — Unit V | TRB Physics</title>
+    <link rel="canonical" href="https://trbphysics.in/edu-psychology/unit-5-learning-teaching/methods-of-teaching.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=3">
+    <link rel="stylesheet" href="../../css/components.css?v=8">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <style>
+        .topic-category{color:#059669;} .section-number{background:linear-gradient(135deg,#059669,#0d9488);}
+        .tag{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.25);}
+        .toc-card{border-left:4px solid #059669;} .toc-list a:hover{color:#059669;}
+        .key-points-list li::marker{color:#059669;} .key-points-list{padding-left:1.4rem;}
+        .key-points-list li{margin-bottom:.45rem;line-height:1.6;}
+        .related-topic-card:hover{border-color:#059669;}
+        .sidebar-topic-card.active{background:rgba(5,150,105,.12);border-color:#059669;}
+        .sidebar-topic-card.active .sidebar-topic-name{color:#059669;}
+        .quiz-start-btn{background:linear-gradient(135deg,#059669,#0d9488);}
+        .insight-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+        .insight-box p{margin:0;font-size:.9rem;color:#1e3a2f;line-height:1.7;}
+        .comp-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:1rem 0;}
+        .comp-table th{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;padding:.6rem .8rem;text-align:left;}
+        .comp-table td{padding:.55rem .8rem;border-bottom:1px solid #d1fae5;vertical-align:top;}
+        .comp-table tr:nth-child(even) td{background:#f0fdf4;}
+        .method-card{border-radius:13px;padding:1.1rem 1.3rem;margin:.9rem 0;border:1.5px solid #6ee7b7;background:#fff;}
+        .mc-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.7rem;}
+        .mc-icon{font-size:1.6rem;flex-shrink:0;}
+        .mc-title{font-weight:800;color:#065f46;font-size:.98rem;}
+        .mc-sub{font-size:.8rem;color:#6b7280;margin-top:.1rem;}
+        .mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;font-size:.82rem;}
+        .mc-col-h{font-weight:700;color:#065f46;margin-bottom:.3rem;font-size:.82rem;}
+        .mc-col ul{padding-left:1.1rem;margin:0;}
+        .mc-col ul li{margin-bottom:.25rem;line-height:1.55;color:#374151;}
+        .mc-col ul li::marker{color:#059669;}
+        .ind-ded{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;}
+        .id-card{border-radius:12px;padding:1rem 1.1rem;border:1.5px solid;}
+        .id-card.ind{border-color:#059669;background:#ecfdf5;}
+        .id-card.ded{border-color:#2563eb;background:#eff6ff;}
+        .id-title{font-weight:800;font-size:.92rem;margin-bottom:.4rem;}
+        .id-card.ind .id-title{color:#065f46;}
+        .id-card.ded .id-title{color:#1d4ed8;}
+        .id-body{font-size:.82rem;color:#374151;line-height:1.65;}
+        .mcq-container{display:flex;flex-direction:column;gap:1.4rem;}
+        .mcq-item{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:1.2rem 1.4rem;}
+        .mcq-question{font-weight:600;color:#1e3a2f;margin-bottom:.8rem;line-height:1.5;}
+        .mcq-options{display:flex;flex-direction:column;gap:.45rem;}
+        .mcq-opt{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border-radius:7px;border:1.5px solid #d1fae5;background:#fff;font-size:.92rem;transition:background .15s;}
+        .mcq-opt:hover{background:#ecfdf5;}
+        .mcq-opt input{margin-top:2px;accent-color:#059669;}
+        .mcq-opt.correct{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600;}
+        .mcq-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+        .mcq-opt.show-correct{background:#d1fae5;border-color:#059669;}
+        .mcq-explanation{display:none;margin-top:.75rem;padding:.7rem .9rem;background:#ecfdf5;border-left:3px solid #059669;border-radius:6px;font-size:.88rem;color:#1e3a2f;line-height:1.6;}
+        .mcq-explanation.visible{display:block;}
+        .mcq-check-btn{margin-top:.7rem;padding:.4rem 1rem;background:#059669;color:#fff;border:none;border-radius:6px;font-size:.85rem;cursor:pointer;font-weight:600;}
+        .mcq-score-bar{margin-top:1.2rem;padding:1rem 1.4rem;background:#064e3b;color:#fff;border-radius:10px;font-size:1rem;font-weight:600;display:none;}
+        .mcq-submit-row{margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;}
+        .mcq-submit-btn{padding:.55rem 1.4rem;background:#047857;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;}
+        .mcq-submit-btn:hover{background:#065f46;}
+        .mcq-reset-btn{padding:.55rem 1.1rem;background:#fff;color:#047857;border:2px solid #047857;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;}
+        @media(max-width:600px){.mc-grid{grid-template-columns:1fr;}.ind-ded{grid-template-columns:1fr;}}
+    </style>
+    <link rel="stylesheet" href="../../css/darkmode.css">
+</head>
+<body>
+    <script src="../../js/darkmode.js"></script>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../index.html" class="logo">
+                    <div class="logo-icon"><span class="atom-symbol">⚛</span></div>
+                    <div class="logo-text"><span class="logo-primary">TRB</span><span class="logo-secondary">Physics</span></div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../pg-trb/index.html">PG TRB Physics</a></li>
+                    <li><a href="../index.html" class="active">Edu Psychology</a></li>
+                    <li><a href="../../resources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../index.html">Educational Psychology</a></li>
+                <li><a href="index.html">Unit V: Learning &amp; Teaching</a></li>
+                <li class="current" aria-current="page">Methods of Teaching</li>
+            </ol>
+        </div>
+    </nav>
+    <main class="topic-page">
+        <div class="container">
+            <div class="topic-layout">
+                <article class="topic-content">
+                    <header class="topic-header">
+                        <div class="topic-meta">
+                            <span class="topic-category">Unit V: Learning and Teaching</span>
+                            <span class="topic-reading-time">📖 13 min read</span>
+                        </div>
+                        <h1 class="topic-title">📋 Methods of Teaching</h1>
+                        <p class="topic-intro">Teaching methods are the systematic procedures and techniques teachers use to deliver instruction and facilitate learning. Each method has specific strengths, limitations, and contexts where it is most effective. PG TRB Paper II tests both the theoretical basis of each method and the ability to select appropriate methods for given classroom situations.</p>
+                        <div class="topic-tags">
+                            <span class="tag">PG TRB Paper II</span>
+                            <span class="tag">Unit V</span>
+                            <span class="tag">High Weightage</span>
+                        </div>
+                    </header>
+
+                    <nav class="toc-card" aria-label="Table of Contents">
+                        <div class="toc-header">
+                            <span class="toc-icon">📑</span><h2>Table of Contents</h2>
+                            <button class="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span class="toggle-icon">−</span></button>
+                        </div>
+                        <ol class="toc-list" id="toc-list">
+                            <li><a href="#classification">1. Classification of Teaching Methods</a></li>
+                            <li><a href="#inductive-deductive">2. Inductive vs Deductive Methods</a></li>
+                            <li><a href="#lecture">3. Lecture Method</a></li>
+                            <li><a href="#discussion">4. Discussion Method</a></li>
+                            <li><a href="#demonstration">5. Demonstration Method</a></li>
+                            <li><a href="#project">6. Project Method</a></li>
+                            <li><a href="#problem">7. Problem-Solving Method</a></li>
+                            <li><a href="#cooperative">8. Cooperative Learning</a></li>
+                            <li><a href="#other">9. Other Important Methods</a></li>
+                            <li><a href="#compare">10. Comparison Summary</a></li>
+                            <li><a href="#practice">Practice MCQs</a></li>
+                        </ol>
+                    </nav>
+
+                    <section class="content-section" id="classification">
+                        <h2 class="section-heading"><span class="section-number">1</span>Classification of Teaching Methods</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Basis</th><th>Types</th><th>Examples</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>By learner activity</strong></td><td>Active vs Passive</td><td>Active: Project, Discussion, Problem-solving; Passive: Lecture, Demonstration (observer role)</td></tr>
+                                    <tr><td><strong>By reasoning direction</strong></td><td>Inductive vs Deductive</td><td>Inductive: Science observation → generalisation; Deductive: State rule → apply to examples</td></tr>
+                                    <tr><td><strong>By teacher-student role</strong></td><td>Teacher-centred vs Student-centred</td><td>Teacher-centred: Lecture, Demonstration; Student-centred: Project, Cooperative Learning, Discovery</td></tr>
+                                    <tr><td><strong>By social structure</strong></td><td>Individual vs Group</td><td>Individual: Programmed instruction, self-study; Group: Cooperative learning, seminar, debate</td></tr>
+                                    <tr><td><strong>By concreteness</strong></td><td>Concrete → Abstract</td><td>Most concrete: Laboratory, field trip; Most abstract: Lecture, reading</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="inductive-deductive">
+                        <h2 class="section-heading"><span class="section-number">2</span>Inductive vs Deductive Methods</h2>
+                        <div class="section-content">
+                            <div class="ind-ded">
+                                <div class="id-card ind">
+                                    <div class="id-title">🔬 Inductive Method</div>
+                                    <div class="id-body">
+                                        <strong>Direction:</strong> Specific → General (examples → rule)<br><br>
+                                        <strong>Process:</strong> Students observe specific examples, conduct experiments, or analyse cases → discover the underlying principle/rule themselves.<br><br>
+                                        <strong>Example:</strong> Students measure the period of several pendulums of different lengths → discover the relationship T ∝ √L (Pendulum Law) themselves.<br><br>
+                                        <strong>Merits:</strong> Develops inquiry skills; encourages discovery; understanding is deeper and better retained; aligns with constructivism.<br><br>
+                                        <strong>Limitations:</strong> Time-consuming; requires adequate materials; may not work for all content types; students may miss the generalisation without guidance.
+                                    </div>
+                                </div>
+                                <div class="id-card ded">
+                                    <div class="id-title">📐 Deductive Method</div>
+                                    <div class="id-body">
+                                        <strong>Direction:</strong> General → Specific (rule → examples)<br><br>
+                                        <strong>Process:</strong> Teacher states the principle/rule first → students apply it to specific cases or problems.<br><br>
+                                        <strong>Example:</strong> Teacher explains Newton's Second Law (F = ma) → students solve numerical problems applying it.<br><br>
+                                        <strong>Merits:</strong> Time-efficient; suits large content coverage; effective for well-established principles; appropriate for advanced learners.<br><br>
+                                        <strong>Limitations:</strong> May be rote without understanding; assumes prior readiness; less engaging; doesn't develop discovery skills.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="insight-box">
+                                <p><strong>TRB fact:</strong> The <em>Analytic Method</em> (breaking a complex problem into parts — Analysis → Synthesis) is a subset of inductive thinking. The <em>Synthetic Method</em> (starting from known principles and building up to the solution) is deductive. In mathematics teaching: Analytic = "what do I need to know to prove this?" (working backwards); Synthetic = "given these axioms, prove the result" (working forwards).</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="lecture">
+                        <h2 class="section-heading"><span class="section-number">3</span>Lecture Method</h2>
+                        <div class="section-content">
+                            <div class="method-card">
+                                <div class="mc-header"><div class="mc-icon">🎤</div><div><div class="mc-title">Lecture Method</div><div class="mc-sub">Teacher-centred · Deductive · Passive learner · Large groups</div></div></div>
+                                <p style="font-size:.84rem;color:#374151;line-height:1.7;margin-bottom:.75rem;">The most widely used method — the teacher verbally presents information in an organised, systematic manner. Students listen, take notes, and receive organised content efficiently. Effective for introducing new content to large groups, summarising complex topics, and providing expert synthesis that students cannot easily assemble themselves.</p>
+                                <div class="mc-grid">
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">✅ Merits</div>
+                                        <ul>
+                                            <li>Time-efficient — covers large amounts of content quickly</li>
+                                            <li>Economical — one teacher, many students</li>
+                                            <li>Flexible — can be adapted on the spot</li>
+                                            <li>Expert synthesis unavailable in textbooks</li>
+                                            <li>Suits auditory learners</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">❌ Limitations</div>
+                                        <ul>
+                                            <li>Passive learners — little active engagement</li>
+                                            <li>Attention wanes after 10–15 minutes</li>
+                                            <li>No check on individual understanding</li>
+                                            <li>Does not develop critical thinking</li>
+                                            <li>One-way communication</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="discussion">
+                        <h2 class="section-heading"><span class="section-number">4</span>Discussion Method</h2>
+                        <div class="section-content">
+                            <div class="method-card">
+                                <div class="mc-header"><div class="mc-icon">💬</div><div><div class="mc-title">Discussion Method</div><div class="mc-sub">Student-centred · Active · Higher-order thinking · Small–medium groups</div></div></div>
+                                <p style="font-size:.84rem;color:#374151;line-height:1.7;margin-bottom:.75rem;">Students and teacher explore a topic through organised verbal exchange — questioning, sharing perspectives, debating ideas, and building on each other's contributions. Includes formats: buzz groups (2–3 students, quick discussion), panel discussion, seminar, symposium, debate, Socratic seminar.</p>
+                                <div class="mc-grid">
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">✅ Merits</div>
+                                        <ul>
+                                            <li>Develops critical thinking and analysis</li>
+                                            <li>Active participation — high engagement</li>
+                                            <li>Multiple perspectives broaden understanding</li>
+                                            <li>Develops communication and argumentation skills</li>
+                                            <li>Social learning — aligns with Vygotsky's ZPD</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">❌ Limitations</div>
+                                        <ul>
+                                            <li>Time-consuming</li>
+                                            <li>May be dominated by a few students</li>
+                                            <li>Risk of going off-topic</li>
+                                            <li>Not suitable for factual/procedural content</li>
+                                            <li>Requires facilitation skill from teacher</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="demonstration">
+                        <h2 class="section-heading"><span class="section-number">5</span>Demonstration Method</h2>
+                        <div class="section-content">
+                            <div class="method-card">
+                                <div class="mc-header"><div class="mc-icon">🔭</div><div><div class="mc-title">Demonstration Method</div><div class="mc-sub">Visual · "Show then do" · Psychomotor skills · Science</div></div></div>
+                                <p style="font-size:.84rem;color:#374151;line-height:1.7;margin-bottom:.75rem;">The teacher (or expert student) shows how something is done — a procedure, an experiment, a skill — while explaining the steps verbally. Students observe, then imitate. Follows "I do → We do → You do" sequence (Gradual Release of Responsibility Model). Most effective for psychomotor skills, laboratory procedures, and complex problem-solving sequences.</p>
+                                <div class="mc-grid">
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">✅ Merits</div>
+                                        <ul>
+                                            <li>Concrete and visual — reduces abstract confusion</li>
+                                            <li>Efficient for procedural / skill teaching</li>
+                                            <li>Reduces equipment waste (teacher demos first)</li>
+                                            <li>Combines visual and auditory channels</li>
+                                            <li>Motivating — students can see the "real thing"</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">❌ Limitations</div>
+                                        <ul>
+                                            <li>Passive if students only observe (no practice)</li>
+                                            <li>Visibility problem in large classes</li>
+                                            <li>Does not develop inquiry skills</li>
+                                            <li>Depends heavily on teacher's skill</li>
+                                            <li>Limited transfer if no student practice follows</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="project">
+                        <h2 class="section-heading"><span class="section-number">6</span>Project Method</h2>
+                        <div class="section-content">
+                            <div class="method-card">
+                                <div class="mc-header"><div class="mc-icon">🏗️</div><div><div class="mc-title">Project Method</div><div class="mc-sub">William Heard Kilpatrick (1918) · Dewey-influenced · "Learning by doing" · Student-centred</div></div></div>
+                                <p style="font-size:.84rem;color:#374151;line-height:1.7;margin-bottom:.75rem;">Students plan and carry out a purposeful activity (a "project") in a natural, real-world context, solving a genuine problem. Rooted in John Dewey's pragmatist philosophy — "learning by doing." Kilpatrick (1918) formalised the method. Types of projects: Construction (build something), Appreciation (enjoy aesthetic experience), Problem-solving (solve a problem), Drill/Practice (master a skill).</p>
+                                <p style="font-size:.84rem;color:#374151;font-weight:600;margin-bottom:.3rem;">Kilpatrick's Steps of the Project Method:</p>
+                                <ol class="key-points-list" style="padding-left:1.6rem;">
+                                    <li><strong>Purposing:</strong> Students identify and formulate the purpose / goal of the project</li>
+                                    <li><strong>Planning:</strong> Students and teacher plan the steps, resources, and timeline</li>
+                                    <li><strong>Executing:</strong> Students carry out the project — research, build, create, investigate</li>
+                                    <li><strong>Evaluating:</strong> Students and teacher assess the outcomes, learning, and process</li>
+                                </ol>
+                                <div class="mc-grid" style="margin-top:.7rem;">
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">✅ Merits</div>
+                                        <ul>
+                                            <li>Intrinsically motivated — purposeful activity</li>
+                                            <li>Integrates multiple subjects and skills</li>
+                                            <li>Develops problem-solving, creativity, teamwork</li>
+                                            <li>Real-world relevance — meaningful learning</li>
+                                            <li>Active, hands-on, kinesthetic engagement</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">❌ Limitations</div>
+                                        <ul>
+                                            <li>Time-consuming and resource-intensive</li>
+                                            <li>Difficult to cover set curriculum through projects alone</li>
+                                            <li>Unequal contribution in group projects</li>
+                                            <li>Hard to assess individual learning</li>
+                                            <li>Requires high level of teacher facilitation skill</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="problem">
+                        <h2 class="section-heading"><span class="section-number">7</span>Problem-Solving Method</h2>
+                        <div class="section-content">
+                            <div class="method-card">
+                                <div class="mc-header"><div class="mc-icon">🧩</div><div><div class="mc-title">Problem-Solving Method</div><div class="mc-sub">Dewey's 5 Steps · Higher-order thinking · Scientific method · Active</div></div></div>
+                                <p style="font-size:.84rem;color:#374151;line-height:1.7;margin-bottom:.75rem;">Students are confronted with a real problem that creates cognitive dissonance — a need to think. They use reflective thinking (Dewey) to analyse and resolve it. Based on John Dewey's <em>How We Think</em> (1910). The steps mirror the scientific method.</p>
+                                <p style="font-size:.84rem;color:#374151;font-weight:600;margin-bottom:.3rem;">Dewey's Five Steps of Reflective Thinking:</p>
+                                <ol class="key-points-list" style="padding-left:1.6rem;">
+                                    <li><strong>Felt difficulty:</strong> Recognition of a problem — a perplexing situation that disturbs normal activity</li>
+                                    <li><strong>Defining the problem:</strong> Clearly identifying what exactly the problem is</li>
+                                    <li><strong>Suggesting solutions (Hypotheses):</strong> Generating possible solutions / hypotheses</li>
+                                    <li><strong>Reasoning / Testing hypotheses:</strong> Evaluating hypotheses logically or experimentally</li>
+                                    <li><strong>Verification / Conclusion:</strong> Testing the best hypothesis and drawing a conclusion</li>
+                                </ol>
+                                <div class="mc-grid" style="margin-top:.7rem;">
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">✅ Merits</div>
+                                        <ul>
+                                            <li>Develops higher-order thinking (Bloom's Analyse/Evaluate/Create)</li>
+                                            <li>Promotes scientific and critical thinking habits</li>
+                                            <li>Intrinsically motivating — genuine challenge</li>
+                                            <li>Encourages transfer of learning</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mc-col">
+                                        <div class="mc-col-h">❌ Limitations</div>
+                                        <ul>
+                                            <li>Requires able, motivated learners</li>
+                                            <li>Time-consuming — not suited for all content</li>
+                                            <li>May frustrate low-ability students</li>
+                                            <li>Difficult to sequence within a fixed timetable</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="cooperative">
+                        <h2 class="section-heading"><span class="section-number">8</span>Cooperative Learning</h2>
+                        <div class="section-content">
+                            <div class="method-card">
+                                <div class="mc-header"><div class="mc-icon">🤝</div><div><div class="mc-title">Cooperative Learning</div><div class="mc-sub">Johnson &amp; Johnson · Vygotsky's ZPD · 5 elements · Small heterogeneous groups</div></div></div>
+                                <p style="font-size:.84rem;color:#374151;line-height:1.7;margin-bottom:.75rem;">Cooperative learning structures small heterogeneous groups (3–5 students) to work toward a shared learning goal where individual and group success are interdependent. Distinguished from ordinary "group work" by Johnson and Johnson's <strong>Five Essential Elements</strong>:</p>
+                                <ol class="key-points-list" style="padding-left:1.6rem;margin-bottom:.75rem;">
+                                    <li><strong>Positive Interdependence:</strong> Group members succeed only when everyone succeeds — "sink or swim together"</li>
+                                    <li><strong>Individual Accountability:</strong> Each member is responsible for their own learning and contribution — no free-riders</li>
+                                    <li><strong>Face-to-Face Promotive Interaction:</strong> Students help, encourage, and teach each other directly</li>
+                                    <li><strong>Interpersonal and Small Group Skills:</strong> Communication, leadership, conflict resolution, decision-making skills are explicitly taught</li>
+                                    <li><strong>Group Processing:</strong> Groups regularly reflect on how well they are working together and how to improve</li>
+                                </ol>
+                                <p style="font-size:.83rem;color:#374151;font-weight:600;">Key cooperative learning techniques:</p>
+                                <ul class="key-points-list" style="font-size:.82rem;">
+                                    <li><strong>STAD (Student Teams-Achievement Divisions):</strong> Slavin; teams earn points based on individual improvement scores; rewards group improvement</li>
+                                    <li><strong>Jigsaw:</strong> Aronson; each student becomes an "expert" on one part → teaches teammates; each piece essential for the whole</li>
+                                    <li><strong>Think-Pair-Share:</strong> Individual thinking → pair discussion → share with class; quick and versatile</li>
+                                    <li><strong>Numbered Heads Together:</strong> Kagan; each student has a number; any number can be called to report — ensures all prepare</li>
+                                    <li><strong>Group Investigation:</strong> Sharan; students select topics, investigate, and present to class</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="other">
+                        <h2 class="section-heading"><span class="section-number">9</span>Other Important Methods</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Method</th><th>Key Idea</th><th>Best Used For</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Heuristic Method (Armstrong)</strong></td><td>Student discovers truth by self-activity; teacher guides with questions ("heuristic" = find). Student acts like a scientist discovering knowledge.</td><td>Science education; inquiry-based lessons; developing independence</td></tr>
+                                    <tr><td><strong>Dalton Plan (Helen Parkhurst, 1920)</strong></td><td>Individualised contracts; students work at own pace; laboratory rooms for each subject; monthly assignments (jobs); no whole-class instruction</td><td>Individualised learning; self-paced progress; gifted learners</td></tr>
+                                    <tr><td><strong>Montessori Method</strong></td><td>Child-centred; prepared environment with self-correcting materials; child's natural development drives learning; teacher as observer/guide; multi-age grouping</td><td>Early childhood education; special needs; intrinsic motivation</td></tr>
+                                    <tr><td><strong>Programmed Instruction (Skinner)</strong></td><td>Content in small sequential frames; student responds to each frame; immediate feedback; self-paced; linear (Skinner) or branching (Crowder) programmes</td><td>Mastery learning of well-defined content; distance/self-study; remediation</td></tr>
+                                    <tr><td><strong>Role Play / Simulation</strong></td><td>Students enact real-life roles or scenarios; experiential; affective domain development; safe practice of real-world skills</td><td>Social skills, empathy, language, history, economics, medical training</td></tr>
+                                    <tr><td><strong>Socratic Method</strong></td><td>Teacher questions to expose contradictions in student thinking and guide toward truth; "midwife of ideas" — helps student give birth to their own knowledge</td><td>Philosophy, ethics, law; critical thinking; challenging assumptions</td></tr>
+                                    <tr><td><strong>Laboratory Method</strong></td><td>Students directly manipulate materials, conduct experiments, observe phenomena, collect and analyse data; hands-on scientific inquiry</td><td>Science subjects; psychomotor skills; developing experimental skills</td></tr>
+                                    <tr><td><strong>Field Trip / Excursion</strong></td><td>Learning in real-world context outside classroom; direct observation of phenomena, institutions, or natural environments</td><td>Geography, history, biology, social studies; contextual learning</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="compare">
+                        <h2 class="section-heading"><span class="section-number">10</span>Comparison Summary</h2>
+                        <div class="section-content">
+                            <table class="comp-table">
+                                <thead><tr><th>Method</th><th>Theorist / Origin</th><th>Learner Role</th><th>Best Bloom's Level</th><th>Class Size</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Lecture</td><td>Traditional</td><td>Passive receiver</td><td>Remember / Understand</td><td>Any (best large)</td></tr>
+                                    <tr><td>Discussion</td><td>Socrates; Dewey</td><td>Active participant</td><td>Analyse / Evaluate</td><td>Small–medium</td></tr>
+                                    <tr><td>Demonstration</td><td>Traditional</td><td>Observer then imitator</td><td>Apply (psychomotor)</td><td>Any</td></tr>
+                                    <tr><td>Project</td><td>Kilpatrick (1918)</td><td>Active creator</td><td>Create / Apply</td><td>Small groups</td></tr>
+                                    <tr><td>Problem-Solving</td><td>Dewey (1910)</td><td>Active investigator</td><td>Analyse / Evaluate</td><td>Individual / small</td></tr>
+                                    <tr><td>Cooperative Learning</td><td>Johnson &amp; Johnson</td><td>Active collaborator</td><td>Apply / Evaluate</td><td>Small (3–5)</td></tr>
+                                    <tr><td>Heuristic</td><td>Armstrong</td><td>Active discoverer</td><td>Analyse / Create</td><td>Individual</td></tr>
+                                    <tr><td>Programmed Instruction</td><td>Skinner</td><td>Self-paced responder</td><td>Remember / Apply</td><td>Individual</td></tr>
+                                    <tr><td>Laboratory</td><td>Scientific tradition</td><td>Active experimenter</td><td>Apply / Analyse</td><td>Small (pairs)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="content-section" id="practice">
+                        <h2 class="section-heading"><span class="section-number">📝</span>Practice MCQs</h2>
+                        <div class="section-content">
+                            <div class="mcq-container" id="mcqContainer">
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q1. The Project Method was formalised by William Heard Kilpatrick in 1918, based on John Dewey's philosophy. Which of the following correctly states Kilpatrick's four steps of the Project Method in order?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="0"> (A) Planning → Purposing → Executing → Evaluating</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="1"> (B) Purposing → Planning → Executing → Evaluating</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="2"> (C) Purposing → Executing → Planning → Evaluating</label>
+                                        <label class="mcq-opt"><input type="radio" name="q1" value="3"> (D) Planning → Executing → Evaluating → Purposing</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Kilpatrick's four steps: <strong>Purposing → Planning → Executing → Evaluating</strong>. The logical sequence begins with students identifying the purpose/goal (Purposing) — without a felt purpose, the project has no intrinsic motivation. Then collaborative planning, followed by execution, and finally evaluation of outcomes. This sequence reflects Dewey's "experience → reflection → new experience" cycle. Purposing always comes first because the project method's motivational power comes from student ownership of the goal.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="3">
+                                    <div class="mcq-question">Q2. In John Dewey's five steps of reflective thinking (Problem-Solving Method), the first step — the trigger that initiates the problem-solving process — is called:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="0"> (A) Defining the problem</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="1"> (B) Suggesting hypotheses</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="2"> (C) Verification</label>
+                                        <label class="mcq-opt"><input type="radio" name="q2" value="3"> (D) Felt difficulty</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Felt difficulty</strong> is Dewey's first step — the recognition of a perplexing situation that disturbs normal activity and demands resolution. It is the motivational trigger for the entire problem-solving process; without a "felt" (experienced, emotionally real) difficulty, there is no genuine problem-solving — only mechanical exercise. Dewey emphasised that the problem must be felt as real by the learner, not just presented as an academic exercise. The full sequence: (1) Felt Difficulty → (2) Define the Problem → (3) Suggest Hypotheses → (4) Reason/Test Hypotheses → (5) Verify/Conclude.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="0">
+                                    <div class="mcq-question">Q3. Which of the following is NOT one of Johnson and Johnson's Five Essential Elements of Cooperative Learning?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="0"> (A) Competitive interdependence (each group competes with other groups)</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="1"> (B) Positive interdependence</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="2"> (C) Individual accountability</label>
+                                        <label class="mcq-opt"><input type="radio" name="q3" value="3"> (D) Group processing</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 Johnson &amp; Johnson's Five Essential Elements are: (1) <strong>Positive Interdependence</strong>, (2) <strong>Individual Accountability</strong>, (3) <strong>Face-to-Face Promotive Interaction</strong>, (4) <strong>Interpersonal and Small Group Skills</strong>, (5) <strong>Group Processing</strong>. "Competitive interdependence" is NOT an element of cooperative learning — in fact, inter-group competition is used in some structures (like STAD) as a motivational tool, but it is not a core defining element. The essential feature is <em>positive</em> interdependence (within-group cooperation) — groups succeed together, not by defeating each other.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="2">
+                                    <div class="mcq-question">Q4. The Jigsaw cooperative learning technique was developed by Elliot Aronson. Which of the following best describes how it works?</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="0"> (A) Students compete in teams; team points are based on individual quiz improvement scores</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="1"> (B) Students think individually, then discuss with a partner, then share with the class</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="2"> (C) Each student becomes an expert on one part of the material and teaches it to teammates; all pieces are needed for the whole picture</label>
+                                        <label class="mcq-opt"><input type="radio" name="q4" value="3"> (D) Each student is assigned a number; the teacher calls a number and that student reports the group's answer</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Jigsaw</strong> (Aronson, 1978) — like a jigsaw puzzle, each student has one piece of the knowledge needed to complete the whole picture. Home groups split up; members join expert groups where they master one section of content. They return to their home group and teach their section — every piece is essential for the group's understanding. The metaphor is perfect: no one can complete the puzzle without everyone's piece. Option A = STAD (Slavin). Option B = Think-Pair-Share. Option D = Numbered Heads Together (Kagan).</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                                <div class="mcq-item" data-correct="1">
+                                    <div class="mcq-question">Q5. A science teacher asks students to observe and measure the boiling points of several liquids at different altitudes, then asks them to derive the relationship between altitude and boiling point. This teaching approach exemplifies:</div>
+                                    <div class="mcq-options">
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="0"> (A) Deductive method — applying a known law to new observations</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="1"> (B) Inductive method — students observe specific cases and derive a general principle</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="2"> (C) Lecture method — teacher presents the content for students to absorb</label>
+                                        <label class="mcq-opt"><input type="radio" name="q5" value="3"> (D) Heuristic method — students work from known principles toward the solution</label>
+                                    </div>
+                                    <div class="mcq-explanation">💡 <strong>Inductive method</strong> — students observe specific cases (boiling points at different altitudes) and work upward to a general principle (as altitude increases, boiling point decreases — because atmospheric pressure decreases). The direction is: specific observations → general rule. This is the opposite of the deductive method (general rule → specific application). The heuristic method (Armstrong) is related but emphasises student self-discovery through guided inquiry without necessarily having a laboratory data-collection phase. Inductive reasoning is the foundation of the scientific method and is particularly suited to natural science teaching.</div>
+                                    <button class="mcq-check-btn">Check Answer</button>
+                                </div>
+
+                            </div>
+                            <div class="mcq-submit-row">
+                                <button class="mcq-submit-btn" id="mcqSubmitBtn">Submit All</button>
+                                <button class="mcq-reset-btn" id="mcqResetBtn">Reset</button>
+                            </div>
+                            <div class="mcq-score-bar" id="mcqScore"></div>
+                            <div class="quiz-cta-box" style="margin-top:1.5rem;">
+                                <div class="quiz-cta-content">
+                                    <div class="quiz-icon">🎯</div>
+                                    <div class="quiz-info">
+                                        <h3>Full Mock Exam</h3>
+                                        <p>30+ MCQs on all Unit V topics in TRB pattern.</p>
+                                        <div class="quiz-stats"><span class="quiz-stat"><strong>Unit V</strong> Focus</span><span class="quiz-stat"><strong>30 MCQs</strong></span><span class="quiz-stat"><strong>TRB</strong> Pattern</span></div>
+                                    </div>
+                                </div>
+                                <a href="../exam-engine/index.html?scope=unit5&mode=practice" class="quiz-start-btn"><span>Launch Mock Exam</span><span class="btn-arrow">→</span></a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="related-topics">
+                        <h3>Related Topics in Unit V</h3>
+                        <div class="related-topics-grid">
+                            <a href="models-of-teaching.html" class="related-topic-card"><span class="related-icon">🏗️</span><span class="related-title">Models of Teaching</span></a>
+                            <a href="micro-teaching-lesson-planning.html" class="related-topic-card"><span class="related-icon">🎙️</span><span class="related-title">Micro-Teaching &amp; Lesson Planning</span></a>
+                            <a href="learning-teaching-styles.html" class="related-topic-card"><span class="related-icon">🎨</span><span class="related-title">Learning &amp; Teaching Styles</span></a>
+                        </div>
+                    </section>
+                </article>
+
+                <aside class="topic-sidebar">
+                    <div class="sidebar-sticky">
+                        <div class="sidebar-card">
+                            <h4>📚 Unit V Topics</h4>
+                            <div class="sidebar-topics-grid">
+                                <a href="learning-process.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">📘</span><span class="sidebar-topic-name">The Learning Process</span></a>
+                                <a href="memory-forgetting-curve.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🧠</span><span class="sidebar-topic-name">Memory &amp; Forgetting Curve</span></a>
+                                <a href="paradigms-behaviourism-constructivism.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">⚖️</span><span class="sidebar-topic-name">Behaviourism &amp; Constructivism</span></a>
+                                <a href="thorndike-pavlov-skinner.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔬</span><span class="sidebar-topic-name">Thorndike, Pavlov &amp; Skinner</span></a>
+                                <a href="kohler-gestalt-insight.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">💡</span><span class="sidebar-topic-name">Köhler &amp; Gestalt</span></a>
+                                <a href="transfer-of-learning.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🔁</span><span class="sidebar-topic-name">Transfer of Learning</span></a>
+                                <a href="micro-teaching-lesson-planning.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🎙️</span><span class="sidebar-topic-name">Micro-Teaching &amp; Lesson Planning</span></a>
+                                <a href="learning-teaching-styles.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🎨</span><span class="sidebar-topic-name">Learning &amp; Teaching Styles</span></a>
+                                <a href="methods-of-teaching.html" class="sidebar-topic-card active"><span class="sidebar-topic-icon">📋</span><span class="sidebar-topic-name">Methods of Teaching</span></a>
+                                <a href="models-of-teaching.html" class="sidebar-topic-card"><span class="sidebar-topic-icon">🏗️</span><span class="sidebar-topic-name">Models of Teaching</span></a>
+                            </div>
+                        </div>
+                        <div class="progress-indicator">
+                            <div class="progress-label">Reading Progress</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                            <div class="progress-percent">0%</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="floating-nav"><button class="float-btn scroll-top" title="Back to Top" aria-label="Scroll to top"><span>⬆</span></button></div>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 TRB Physics. All rights reserved.</p></div></div></footer>
+    <script src="../../js/main.js?v=4"></script>
+    <script src="../../js/topic-page.js?v=3"></script>
+    <script>
+    (function(){
+      function initMCQ(){
+        var container=document.getElementById('mcqContainer');if(!container)return;
+        var items=container.querySelectorAll('.mcq-item');
+        items.forEach(function(item){
+          var correct=parseInt(item.getAttribute('data-correct')),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation'),btn=item.querySelector('.mcq-check-btn');
+          if(btn)btn.addEventListener('click',function(){
+            var sel=item.querySelector('input:checked');if(!sel){alert('Please select an option.');return;}
+            var chosen=parseInt(sel.value);
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('correct');else if(i===chosen&&chosen!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');btn.disabled=true;
+          });
+        });
+        var subBtn=document.getElementById('mcqSubmitBtn'),resetBtn=document.getElementById('mcqResetBtn'),scoreBar=document.getElementById('mcqScore');
+        if(subBtn)subBtn.addEventListener('click',function(){
+          var score=0,total=items.length,attempted=0;
+          items.forEach(function(item){
+            var correct=parseInt(item.getAttribute('data-correct')),sel=item.querySelector('input:checked'),opts=item.querySelectorAll('.mcq-opt'),exp=item.querySelector('.mcq-explanation');
+            if(sel){attempted++;if(parseInt(sel.value)===correct)score++;}
+            opts.forEach(function(o,i){o.querySelector('input').disabled=true;if(i===correct)o.classList.add('show-correct');else if(sel&&i===parseInt(sel.value)&&parseInt(sel.value)!==correct)o.classList.add('wrong');});
+            if(exp)exp.classList.add('visible');var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=true;
+          });
+          if(scoreBar){scoreBar.style.display='block';scoreBar.textContent='✅ Score: '+score+' / '+total+' ('+attempted+' attempted)';}
+          subBtn.disabled=true;
+        });
+        if(resetBtn)resetBtn.addEventListener('click',function(){
+          items.forEach(function(item){
+            item.querySelectorAll('input').forEach(function(i){i.disabled=false;i.checked=false;});
+            item.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('correct','wrong','show-correct');});
+            var exp=item.querySelector('.mcq-explanation');if(exp)exp.classList.remove('visible');
+            var cb=item.querySelector('.mcq-check-btn');if(cb)cb.disabled=false;
+          });
+          if(scoreBar)scoreBar.style.display='none';if(subBtn)subBtn.disabled=false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',initMCQ);
+    })();
+    </script>
+</body>
+</html>
