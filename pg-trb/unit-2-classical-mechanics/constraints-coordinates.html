@@ -146,7 +146,7 @@
                             <li><a href="#config-phase-space">6. Configuration Space ($\mathcal{C}$) &amp; Phase Space Geometry</a></li>
                             <li><a href="#pyq-drill">7. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
                             <li><a href="#mcq-drill">8. 📝 3-Tier Graded MCQ Practice Drill (15 MCQs)</a></li>
-                            <li><a href="#rapid-revision">9. 🧠 1-Page Rapid Pre-Exam Revision Sheet</a></li>
+                            <li><a href="#revision-hub">9. 🧠 Master Revision Hub &amp; Exam Toolkit</a></li>
                         </ol>
                     </nav>
 
@@ -876,88 +876,141 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 9: RAPID REVISION ================= -->
-                    <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">9</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                    <!-- ================= SECTION 9: MASTER REVISION HUB ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <h2 class="section-heading"><span class="section-number">9</span>🧠 Master Revision Hub &amp; Exam Toolkit</h2>
                         <div class="section-content">
 
-                            <div class="printable-sheet">
-                                <div class="print-btn-bar">
-                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                            <!-- Card 1: Core Formulas & Key Takeaways -->
+                            <div class="rev-card rev-card-summary">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-summary">🎯 Core Takeaways</span>
+                                        <h3 class="rev-card-title">Essential Principles &amp; Master Relations</h3>
+                                    </div>
                                 </div>
-
-                                <div class="printable-sheet-header">
-                                    <h3 class="printable-sheet-title">CONSTRAINTS &amp; GENERALIZED COORDINATES — REVISION CHEAT SHEET</h3>
-                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                <div class="rev-card-body">
+                                    <div class="rev-key-grid">
+                                        <div class="rev-key-item">
+                                            <div class="rev-key-item-title">🔗 Constraints Classification</div>
+                                            <div class="rev-key-item-body">
+                                                • <strong>Holonomic:</strong> Algebraic equations $f(\mathbf{r}_1,\dots,\mathbf{r}_N,t)=0$. Integrable; directly reduces degrees of freedom.
+                                                <br>• <strong>Non-Holonomic:</strong> Non-integrable differentials ($\sum a_i dr_i + a_t dt = 0$) or inequalities ($r \le R$).
+                                                <br>• <strong>Scleronomic:</strong> $\partial f/\partial t = 0$ (stationary boundaries); <strong>Rheonomic:</strong> $\partial f/\partial t \neq 0$ (moving/rotating boundaries).
+                                            </div>
+                                        </div>
+                                        <div class="rev-key-item">
+                                            <div class="rev-key-item-title">📊 Degrees of Freedom Formula</div>
+                                            <div class="rev-key-item-body">
+                                                • $N$ particles with $k$ holonomic constraints: $\mathbf{f = 3N - k}$.
+                                                <br>• Free 3D rigid body: $f = 6$ (3 translation + 3 rotation).
+                                                <br>• Rigid body with 1 fixed point: $f = 3$ (Euler angles $\phi, \theta, \psi$).
+                                                <br>• Rigid body with 2 fixed points: $f = 1$ (rotation about fixed axis).
+                                            </div>
+                                        </div>
+                                        <div class="rev-key-item">
+                                            <div class="rev-key-item-title">⚡ Virtual Work &amp; D'Alembert</div>
+                                            <div class="rev-key-item-body">
+                                                • <strong>Virtual Displacement:</strong> $\delta\mathbf{r}_i = \sum_j \frac{\partial\mathbf{r}_i}{\partial q_j}\delta q_j$ at fixed time ($\delta t = 0$).
+                                                <br>• <strong>Forces of Constraint:</strong> Perform ZERO virtual work ($\sum \mathbf{F}_i^{\text{constraint}}\cdot\delta\mathbf{r}_i = 0$).
+                                                <br>• <strong>D'Alembert's Principle:</strong> $\sum_{i=1}^N (\mathbf{F}_i^{(a)} - \dot{\mathbf{p}}_i)\cdot\delta\mathbf{r}_i = 0$.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+                            </div>
 
-                                <div class="formula-table-wrapper">
-                                    <table class="formula-table" style="font-size: 0.875rem;">
-                                        <thead>
-                                            <tr>
-                                                <th>Concept</th>
-                                                <th>Key Formula / Condition</th>
-                                                <th>TRB Exam Note</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td><strong>Holonomic</strong></td>
-                                                <td>$f(\mathbf{r}_1, \dots, \mathbf{r}_N, t) = 0$</td>
-                                                <td>Algebraic equality; can be used to eliminate coordinates</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Non-holonomic</strong></td>
-                                                <td>Non-integrable differential or inequality $f \le 0$</td>
-                                                <td>Gas container, 2D rolling sphere, sliding off dome</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Scleronomic vs Rheonomic</strong></td>
-                                                <td>$\frac{\partial f}{\partial t} = 0$ (Sclero) vs $\frac{\partial f}{\partial t} \neq 0$ (Rheo)</td>
-                                                <td>Stationary boundary vs moving/rotating boundary</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Degrees of Freedom</strong></td>
-                                                <td>$f = 3N - k$</td>
-                                                <td>$N$ particles, $k$ independent holonomic constraints</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Rigid Body DOF</strong></td>
-                                                <td>2D Plane: $f = 3$; 3D Space: $f = 6$</td>
-                                                <td>3 translation + 3 Euler angles ($\phi, \theta, \psi$)</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Linear Molecule</strong></td>
-                                                <td>$f_{\text{vib}} = 3N - 5$</td>
-                                                <td>$CO_2$ ($N=3$) has $3(3)-5 = 4$ vibrational modes</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Non-linear Molecule</strong></td>
-                                                <td>$f_{\text{vib}} = 3N - 6$</td>
-                                                <td>$H_2O$ ($N=3$) has $3(3)-6 = 3$ vibrational modes</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Virtual Displacement</strong></td>
-                                                <td>$\delta t = 0 \implies \delta \mathbf{r}_i = \sum_j \frac{\partial \mathbf{r}_i}{\partial q_j}\delta q_j$</td>
-                                                <td>Occurs at a frozen instant of time</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Principle of Virtual Work</strong></td>
-                                                <td>$\sum_i \mathbf{F}_i^{(a)} \cdot \delta \mathbf{r}_i = 0 \iff Q_j = 0$</td>
-                                                <td>Static equilibrium condition</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>D'Alembert's Principle</strong></td>
-                                                <td>$\sum_i (\mathbf{F}_i^{(a)} - \dot{\mathbf{p}}_i)\cdot \delta\mathbf{r}_i = 0$</td>
-                                                <td>Transforms dynamics into statics; eliminates constraint forces</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Cancellation of Dots</strong></td>
-                                                <td>$\frac{\partial \mathbf{v}_i}{\partial \dot{q}_j} = \frac{\partial \mathbf{r}_i}{\partial q_j}$</td>
-                                                <td>Essential identity used in Euler-Lagrange derivation</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                            <!-- Card 2: Memory Mnemonics -->
+                            <div class="rev-card rev-card-mnemonic">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                        <h3 class="rev-card-title">The "H-A-N-D" &amp; "3N - k" Speed Triggers</h3>
+                                    </div>
+                                </div>
+                                <div class="rev-card-body">
+                                    <div class="rev-mnemonic-grid">
+                                        <div class="rev-mnemonic-item">
+                                            <div class="rev-mnemonic-item-title">1. Holonomic vs Non-Holonomic Mnemonic</div>
+                                            <div class="rev-mnemonic-formula">$\text{Holonomic} \longleftrightarrow \text{Algebraic Equations } f(\mathbf{r}, t) = 0$</div>
+                                            <div class="rev-mnemonic-trigger">
+                                                <em>Trigger Phrase:</em> <strong>"HOLA!" (Holonomic = Algebraic)</strong>. If you can write an exact equals sign between coordinates without velocity differentials, it is Holonomic.
+                                            </div>
+                                        </div>
+                                        <div class="rev-mnemonic-item">
+                                            <div class="rev-mnemonic-item-title">2. Sclero vs Rheo Time Mnemonic</div>
+                                            <div class="rev-mnemonic-formula">$\text{Scleronomic} = \text{Still (No explicit } t), \qquad \text{Rheonomic} = \text{Running (Explicit } t)$</div>
+                                            <div class="rev-mnemonic-trigger">
+                                                <em>Trigger Phrase:</em> <strong>"Sclero = Static clock, Rheo = Running clock!"</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Exam Traps -->
+                            <div class="rev-card rev-card-trap">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                        <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                    </div>
+                                </div>
+                                <div class="rev-card-body">
+                                    <div class="rev-trap-container">
+                                        <ul class="rev-trap-list">
+                                            <li><strong>Rolling Without Slipping:</strong> In 1D along an incline, rolling without slipping is <em>Holonomic</em> ($x = R\theta$). But in 2D on a plane, rolling without slipping is <strong>Non-Holonomic</strong> because the orientation constraint is non-integrable!</li>
+                                            <li><strong>Sphere Detachment Trap:</strong> A particle sliding down a smooth sphere of radius $R$ from rest at top detaches when $\cos\theta = \frac{2}{3} \implies h = \frac{2}{3}R$. The normal force $N = mg(3\cos\theta - 2) = 0$.</li>
+                                            <li><strong>Virtual vs Real Work:</strong> Real forces of constraint (like sliding friction) DO work in real time $dt$, but perform <strong>ZERO work</strong> in a virtual displacement $\delta\mathbf{r}$ ($dt = 0$).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Quick-Revision Printable Sheet (Matches Master Unit 1 Architecture) -->
+                            <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                        <h3 class="rev-card-title">Quick-Revision Sheet — Constraints &amp; Coordinates</h3>
+                                    </div>
+                                    <button class="print-action-btn" onclick="window.print()">
+                                        <span>🖨️ Print Sheet</span>
+                                    </button>
+                                </div>
+                                <div class="rev-card-body">
+                                    <div class="rev-cheat-grid">
+                                        <div class="rev-cheat-col">
+                                            <div class="rev-cheat-col-header">Constraint Classification</div>
+                                            <div class="rev-cheat-col-body">
+                                                • <strong>Holonomic:</strong> $f(r_i, t) = 0$ (Rigid rod, wire beads)
+                                                <br>• <strong>Non-Holonomic:</strong> $r \le a$ or non-integrable differentials
+                                                <br>• <strong>Scleronomic:</strong> $\partial f/\partial t = 0$ (Fixed surface)
+                                                <br>• <strong>Rheonomic:</strong> $\partial f/\partial t \neq 0$ (Bead on rotating wire)
+                                                <br>• <strong>Conservative:</strong> $\sum \mathbf{F}_i^{\text{const}}\cdot\delta\mathbf{r}_i = 0$
+                                            </div>
+                                        </div>
+                                        <div class="rev-cheat-col">
+                                            <div class="rev-cheat-col-header">Degrees of Freedom ($f = 3N - k$)</div>
+                                            <div class="rev-cheat-col-body">
+                                                • <strong>Free Rigid Body:</strong> $f = 6$ (3 trans + 3 rot)
+                                                <br>• <strong>Rigid Body 1 Fixed Pt:</strong> $f = 3$ (Euler angles)
+                                                <br>• <strong>Linear Triatomic ($CO_2$):</strong> $f_{\text{vib}} = 3(3)-5 = 4$
+                                                <br>• <strong>Non-Linear ($H_2O$):</strong> $f_{\text{vib}} = 3(3)-6 = 3$
+                                                <br>• <strong>Double Pendulum in 2D:</strong> $f = 2$ ($\theta_1, \theta_2$)
+                                            </div>
+                                        </div>
+                                        <div class="rev-cheat-col">
+                                            <div class="rev-cheat-col-header">⚡ Speed Formulas &amp; Identities</div>
+                                            <div class="rev-cheat-col-body">
+                                                • <strong>D'Alembert Eq:</strong> $\sum (\mathbf{F}_i^{(a)} - \dot{\mathbf{p}}_i)\cdot\delta\mathbf{r}_i = 0$
+                                                <br>• <strong>Dot Cancellation:</strong> $\frac{\partial\mathbf{v}_i}{\partial\dot{q}_j} = \frac{\partial\mathbf{r}_i}{\partial q_j}$
+                                                <br>• <strong>Sphere Detach:</strong> $\cos\theta = \frac{2}{3} \implies v = \sqrt{\frac{2}{3}gR}$
+                                                <br>• <strong>Generalized Force:</strong> $Q_j = \sum_i \mathbf{F}_i\cdot\frac{\partial\mathbf{r}_i}{\partial q_j}$
+                                                <br>• <strong>Configuration Space:</strong> $\dim = f$; <strong>Phase Space:</strong> $\dim = 2f$
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 

@@ -149,6 +149,7 @@
                             <li><a href="#action-angle">7. Action-Angle Variables &amp; Adiabatic Invariants</a></li>
                             <li><a href="#symplectic-matrix">8. Symplectic Matrix Structure of Phase Space</a></li>
                             <li><a href="#pyq-drill">9. 🎯 Tagged TRB Past Year Questions (PYQs) with Dual Solutions</a></li>
+                            <li><a href="#revision-hub">10. 🧠 Master Revision Hub &amp; Exam Toolkit</a></li>
                         </ol>
                     </nav>
 
@@ -890,78 +891,140 @@
                         </div>
                     </section>
 
-                    <!-- ================= SECTION 8: RAPID REVISION ================= -->
-                    <section class="content-section" id="rapid-revision">
-                        <h2 class="section-heading"><span class="section-number">8</span>🧠 1-Page Rapid Pre-Exam Revision Sheet</h2>
+                    <!-- ================= SECTION 10: MASTER REVISION HUB ================= -->
+                    <section class="content-section" id="revision-hub">
+                        <h2 class="section-heading"><span class="section-number">10</span>🧠 Master Revision Hub &amp; Exam Toolkit</h2>
                         <div class="section-content">
 
-                            <div class="printable-sheet">
-                                <div class="print-btn-bar">
-                                    <button class="btn-print" onclick="window.print()">🖨️ Print / Save Revision Sheet as PDF</button>
+                            <!-- Card 1: Core Formulas & Key Takeaways -->
+                            <div class="rev-card rev-card-summary">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-summary">🎯 Core Takeaways</span>
+                                        <h3 class="rev-card-title">Essential Principles &amp; Master Relations</h3>
+                                    </div>
                                 </div>
-
-                                <div class="printable-sheet-header">
-                                    <h3 class="printable-sheet-title">HAMILTONIAN MECHANICS &amp; POISSON BRACKETS — REVISION CHEAT SHEET</h3>
-                                    <p class="printable-sheet-sub">PG TRB Physics • Unit II Classical Mechanics</p>
+                                <div class="rev-card-body">
+                                    <div class="rev-key-grid">
+                                        <div class="rev-key-item">
+                                            <div class="rev-key-item-title">ℋ Canonical Formulation</div>
+                                            <div class="rev-key-item-body">
+                                                • Legendre Transformation: $\boxed{H(q,p,t) = \sum p_j\dot{q}_j - L}$.
+                                                <br>• Hamilton's Canonical Equations: $\mathbf{\dot{q}_j = +\frac{\partial H}{\partial p_j}, \quad \dot{p}_j = -\frac{\partial H}{\partial q_j}}$.
+                                                <br>• Time Evolution: $\frac{dH}{dt} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$. If $\partial L/\partial t = 0 \implies H = \text{const}$.
+                                            </div>
+                                        </div>
+                                        <div class="rev-key-item">
+                                            <div class="rev-key-item-title">🔄 Canonical Transformations</div>
+                                            <div class="rev-key-item-body">
+                                                • Fundamental PB Test: $[Q, P]_{q,p} = 1 \iff$ Transformation is Canonical.
+                                                <br>• Symplectic Matrix Invariant: $\mathbf{M}^T \mathbf{J} \mathbf{M} = \mathbf{J}$ with $\det\mathbf{M} = +1$.
+                                                <br>• Generating Function $F_2(q, P): p = \frac{\partial F_2}{\partial q}, Q = \frac{\partial F_2}{\partial P}$.
+                                            </div>
+                                        </div>
+                                        <div class="rev-key-item">
+                                            <div class="rev-key-item-title">🌊 Poisson Brackets &amp; Action-Angle</div>
+                                            <div class="rev-key-item-body">
+                                                • Equation of Motion: $\frac{df}{dt} = [f, H] + \frac{\partial f}{\partial t}$. Constant if $[f, H]=0$.
+                                                <br>• Hamilton-Jacobi Eq: $H(q, \partial S/\partial q, t) + \partial S/\partial t = 0$.
+                                                <br>• Action Variable: $J = \frac{1}{2\pi}\oint p\,dq \implies \text{Adiabatic Invariant } \frac{E}{\nu} = \text{const}$.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+                            </div>
 
-                                <div class="formula-table-wrapper">
-                                    <table class="formula-table" style="font-size: 0.875rem;">
-                                        <thead>
-                                            <tr>
-                                                <th>Concept</th>
-                                                <th>Core Formula / Relation</th>
-                                                <th>Key Exam Takeaway</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td><strong>Hamiltonian ($H$)</strong></td>
-                                                <td>$H = \sum p_j \dot{q}_j - L$</td>
-                                                <td>Legendre transformation $L(q,\dot{q}) \to H(q,p)$</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Canonical Eqns</strong></td>
-                                                <td>$\dot{q}_j = +\frac{\partial H}{\partial p_j}, \quad \dot{p}_j = -\frac{\partial H}{\partial q_j}$</td>
-                                                <td>$2f$ first-order differential equations</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Energy Conservation</strong></td>
-                                                <td>$H = T + V = E$ (if $T = T_2$); $\frac{dH}{dt} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$</td>
-                                                <td>$H = \text{const}$ if no explicit $t$ dependence</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Canonical Test</strong></td>
-                                                <td>$[Q, P]_{q, p} = 1$</td>
-                                                <td>Bilinear invariant / Fundamental PB condition</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Generating Functions</strong></td>
-                                                <td>$F_1(q,Q): p=\frac{\partial F_1}{\partial q}, P=-\frac{\partial F_1}{\partial Q}$<br>$F_2(q,P): p=\frac{\partial F_2}{\partial q}, Q=\frac{\partial F_2}{\partial P}$</td>
-                                                <td>$F_2 = qP$ gives Identity transformation</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Poisson Bracket Eqn</strong></td>
-                                                <td>$\frac{df}{dt} = [f, H] + \frac{\partial f}{\partial t}$</td>
-                                                <td>$f$ is conserved iff $[f, H] = 0$</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Poisson's Theorem</strong></td>
-                                                <td>$[f, H]=0, [g, H]=0 \implies [[f, g], H] = 0$</td>
-                                                <td>PB of constants of motion is constant</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Quantum Correspondence</strong></td>
-                                                <td>$[u, v]_{\text{PB}} \longleftrightarrow \frac{1}{i\hbar}[\hat{u}, \hat{v}]_{\text{QM}}$</td>
-                                                <td>Dirac correspondence principle</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Liouville's Theorem</strong></td>
-                                                <td>$\frac{d\rho}{dt} = \frac{\partial\rho}{\partial t} + [\rho, H] = 0$</td>
-                                                <td>Phase space volume is incompressible</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                            <!-- Card 2: Memory Mnemonics -->
+                            <div class="rev-card rev-card-mnemonic">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-mnemonic">🧠 Memory Mnemonic</span>
+                                        <h3 class="rev-card-title">The "Q-DOT PLUS / P-DOT MINUS" &amp; "F2 = qP" Rule</h3>
+                                    </div>
+                                </div>
+                                <div class="rev-card-body">
+                                    <div class="rev-mnemonic-grid">
+                                        <div class="rev-mnemonic-item">
+                                            <div class="rev-mnemonic-item-title">1. Hamilton's Equations Sign Rule</div>
+                                            <div class="rev-mnemonic-formula">$\dot{q} = +\frac{\partial H}{\partial p}, \qquad \dot{p} = -\frac{\partial H}{\partial q}$</div>
+                                            <div class="rev-mnemonic-trigger">
+                                                <em>Trigger Phrase:</em> <strong>"Position goes with Momentum Plus, Momentum goes with Position Minus!"</strong>
+                                            </div>
+                                        </div>
+                                        <div class="rev-mnemonic-item">
+                                            <div class="rev-mnemonic-item-title">2. Identity Generating Function</div>
+                                            <div class="rev-mnemonic-formula">$F_2(q, P) = q P \implies Q = q, \; P = p$</div>
+                                            <div class="rev-mnemonic-trigger">
+                                                <em>Trigger Phrase:</em> <strong>"F2 = qP leaves everything unchanged!"</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Exam Traps -->
+                            <div class="rev-card rev-card-trap">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-trap">⚠️ High-Frequency Exam Traps</span>
+                                        <h3 class="rev-card-title">Critical TRB Pitfalls &amp; Traps</h3>
+                                    </div>
+                                </div>
+                                <div class="rev-card-body">
+                                    <div class="rev-trap-container">
+                                        <ul class="rev-trap-list">
+                                            <li><strong>Hamiltonian Independence:</strong> In $H(q, p, t)$, all velocities $\dot{q}$ MUST be completely replaced by conjugate momenta $p$. A Hamiltonian containing $\dot{q}$ is mathematically invalid!</li>
+                                            <li><strong>Antisymmetry of Poisson Brackets:</strong> $[u, v] = -[v, u] \implies [u, u] = 0$. Note that $[q_j, p_k] = +\delta_{jk}$, but $[p_k, q_j] = -\delta_{jk}$.</li>
+                                            <li><strong>Liouville's Incompressibility:</strong> Phase space density $\rho(q, p, t)$ is conserved along trajectories ($d\rho/dt = 0$), but the phase boundary can deform drastically while preserving total volume!</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Quick-Revision Printable Sheet (Matches Master Unit 1 Architecture) -->
+                            <div class="rev-card rev-card-cheat" id="printable-cheat-sheet">
+                                <div class="rev-card-header">
+                                    <div class="rev-card-header-left">
+                                        <span class="rev-card-badge badge-cheat">🖨️ Printable Sheet</span>
+                                        <h3 class="rev-card-title">Quick-Revision Sheet — Hamiltonian Mechanics</h3>
+                                    </div>
+                                    <button class="print-action-btn" onclick="window.print()">
+                                        <span>🖨️ Print Sheet</span>
+                                    </button>
+                                </div>
+                                <div class="rev-card-body">
+                                    <div class="rev-cheat-grid">
+                                        <div class="rev-cheat-col">
+                                            <div class="rev-cheat-col-header">Canonical &amp; Energy Relations</div>
+                                            <div class="rev-cheat-col-body">
+                                                • <strong>Hamiltonian:</strong> $H = \sum p_j\dot{q}_j - L$
+                                                <br>• <strong>Equations:</strong> $\dot{q}_j = \frac{\partial H}{\partial p_j}, \; \dot{p}_j = -\frac{\partial H}{\partial q_j}$
+                                                <br>• <strong>Energy:</strong> $H = T + V = E$ (if $T = T_2, V = V(q)$)
+                                                <br>• <strong>Time Rate:</strong> $\frac{dH}{dt} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$
+                                                <br>• <strong>Harmonic Area:</strong> $\oint p\,dq = \frac{2\pi E}{\omega} = J$
+                                            </div>
+                                        </div>
+                                        <div class="rev-cheat-col">
+                                            <div class="rev-cheat-col-header">Generating Functions ($F_1\text{–}F_4$)</div>
+                                            <div class="rev-cheat-col-body">
+                                                • <strong>$F_1(q,Q)$:</strong> $p = \frac{\partial F_1}{\partial q}, \; P = -\frac{\partial F_1}{\partial Q}$
+                                                <br>• <strong>$F_2(q,P)$:</strong> $p = \frac{\partial F_2}{\partial q}, \; Q = \frac{\partial F_2}{\partial P}$
+                                                <br>• <strong>$F_3(p,Q)$:</strong> $q = -\frac{\partial F_3}{\partial p}, \; P = -\frac{\partial F_3}{\partial Q}$
+                                                <br>• <strong>$F_4(p,P)$:</strong> $q = -\frac{\partial F_4}{\partial p}, \; Q = \frac{\partial F_4}{\partial P}$
+                                                <br>• <strong>Symplectic:</strong> $\mathbf{M}^T\mathbf{J}\mathbf{M} = \mathbf{J}$
+                                            </div>
+                                        </div>
+                                        <div class="rev-cheat-col">
+                                            <div class="rev-cheat-col-header">⚡ Poisson Brackets &amp; H-J</div>
+                                            <div class="rev-cheat-col-body">
+                                                • <strong>PB Eq:</strong> $\frac{df}{dt} = [f, H] + \frac{\partial f}{\partial t}$
+                                                <br>• <strong>PBs:</strong> $[q_j, p_k] = \delta_{jk}, \; [L_x, L_y] = L_z$
+                                                <br>• <strong>Dirac Rule:</strong> $[u, v]_{\text{PB}} \leftrightarrow \frac{1}{i\hbar}[\hat{u}, \hat{v}]$
+                                                <br>• <strong>H-J Eq:</strong> $H(q, \partial S/\partial q, t) + \frac{\partial S}{\partial t} = 0$
+                                                <br>• <strong>Adiabatic:</strong> $E/\nu = \text{constant}$
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
