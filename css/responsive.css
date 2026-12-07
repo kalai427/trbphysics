@@ -63,29 +63,31 @@
 
     .nav-menu {
         position: fixed;
-        top: 76px;
+        top: var(--header-h, 64px);
         left: 0;
         right: 0;
+        margin: 0;
+        max-height: calc(100vh - var(--header-h, 64px));
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         background: #fff;
         flex-direction: column;
-        padding: var(--space-6);
+        align-items: stretch;
+        gap: 4px;
+        padding: var(--space-4) var(--space-5);
         border-top: 1px solid var(--neutral-200);
         box-shadow: var(--shadow-lg);
-        transform: translateY(-100%);
-        opacity: 0;
-        visibility: hidden;
-        transition: all var(--transition-base);
+        display: none;
+        z-index: 250;
     }
 
     .nav-menu.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
+        display: flex;
     }
 
     .nav-link {
-        justify-content: center;
-        padding: var(--space-4);
+        justify-content: space-between;
+        padding: 12px 14px;
     }
 
     .dropdown-menu {
@@ -119,7 +121,7 @@
     }
 
     .hero {
-        padding: calc(80px + var(--space-12)) 0 var(--space-16);
+        padding: calc(var(--header-h, 64px) + var(--space-6)) 0 var(--space-8);
         min-height: auto;
     }
 
@@ -128,8 +130,10 @@
     }
 
     .hero-stats {
-        flex-direction: column;
-        gap: var(--space-4);
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-2) var(--space-4);
     }
 
     .hero-actions {

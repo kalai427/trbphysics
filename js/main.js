@@ -51,14 +51,15 @@ function initNoticeBar() {
         }
     }
 
+    if (localStorage.getItem('trb_notice_dismissed') === '1') {
+        bar.style.display = 'none';
+        applyOffsets();
+        return;
+    }
     applyOffsets();
     window.addEventListener('resize', debounce(applyOffsets, 150));
     window.addEventListener('load', applyOffsets);
 
-    if (localStorage.getItem('trb_notice_dismissed') === '1') {
-        bar.style.display = 'none';
-        return;
-    }
     closeBtn.addEventListener('click', function () {
         bar.style.display = 'none';
         localStorage.setItem('trb_notice_dismissed', '1');
@@ -67,11 +68,10 @@ function initNoticeBar() {
 }
 
 /**
- * Mega Menu - Desktop hover and mobile touch support
+ * Mega Menu - Desktop hover and mobile inline accordion support
  */
 function initMegaMenu() {
     const megaMenuWrappers = document.querySelectorAll('.mega-menu-wrapper');
-    const isMobile = window.innerWidth <= 1024;
 
     megaMenuWrappers.forEach(wrapper => {
         const trigger = wrapper.querySelector('.mega-menu-trigger');
@@ -80,48 +80,27 @@ function initMegaMenu() {
 
         if (!trigger || !megaMenu) return;
 
-        // Mobile: Toggle on click
-        if (isMobile) {
-            trigger.addEventListener('click', function (e) {
+        // Mobile & Touch: Toggle inline accordion inside nav drawer
+        trigger.addEventListener('click', function (e) {
+            if (window.innerWidth <= 1024) {
                 e.preventDefault();
                 e.stopPropagation();
                 wrapper.classList.toggle('active');
+            }
+        });
 
-                // Create/show overlay
-                let overlay = document.querySelector('.mega-menu-overlay');
-                if (!overlay) {
-                    overlay = document.createElement('div');
-                    overlay.className = 'mega-menu-overlay';
-                    document.body.appendChild(overlay);
-                }
-
-                if (wrapper.classList.contains('active')) {
-                    overlay.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                } else {
-                    overlay.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-
-                // Close when clicking overlay
-                overlay.addEventListener('click', function () {
-                    wrapper.classList.remove('active');
-                    overlay.classList.remove('active');
-                    document.body.style.overflow = '';
-                });
-            });
-
-            // Mobile accordion for columns
-            columns.forEach(column => {
-                const header = column.querySelector('.mega-menu-column-header');
-                if (header) {
-                    header.addEventListener('click', function (e) {
+        // Mobile accordion for columns
+        columns.forEach(column => {
+            const header = column.querySelector('.mega-menu-column-header');
+            if (header) {
+                header.addEventListener('click', function (e) {
+                    if (window.innerWidth <= 1024) {
                         e.stopPropagation();
                         column.classList.toggle('active');
-                    });
-                }
-            });
-        }
+                    }
+                });
+            }
+        });
 
         // Desktop: Prevent menu from closing when hovering inside
         megaMenu.addEventListener('mouseenter', function () {
@@ -132,15 +111,10 @@ function initMegaMenu() {
             wrapper.classList.remove('hovering');
         });
 
-        // Close menu when clicking outside (desktop)
+        // Close menu when clicking outside
         document.addEventListener('click', function (e) {
             if (!wrapper.contains(e.target)) {
                 wrapper.classList.remove('active');
-                const overlay = document.querySelector('.mega-menu-overlay');
-                if (overlay) {
-                    overlay.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
             }
         });
 
@@ -156,11 +130,12 @@ function initMegaMenu() {
         });
     });
 
-    // Re-check on resize
+    // Reset states on resize across breakpoint
+    let wasMobile = window.innerWidth <= 1024;
     window.addEventListener('resize', debounce(function () {
-        const newIsMobile = window.innerWidth <= 1024;
-        if (newIsMobile !== isMobile) {
-            // Reset states on breakpoint change
+        const nowMobile = window.innerWidth <= 1024;
+        if (nowMobile !== wasMobile) {
+            wasMobile = nowMobile;
             megaMenuWrappers.forEach(wrapper => {
                 wrapper.classList.remove('active', 'hovering');
             });
@@ -178,10 +153,14 @@ function initMobileMenu() {
     const menuBtn = document.getElementById('mobile-menu-btn');
     const navMenu = document.getElementById('nav-menu');
 
-    if (menuBtn && navMenu) {
-        menuBtn.addEventListener('click', function () {
-            this.classList.toggle('active');
-            navMenu.classList.toggle('active');
+    if (menuBtn && navMenu && !menuBtn.dataset.mobileBound) {
+        menuBtn.dataset.mobileBound = '1';
+        menuBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = !navMenu.classList.contains('active');
+            this.classList.toggle('active', isOpen);
+            navMenu.classList.toggle('active', isOpen);
+            this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
 
         // Close menu when clicking outside
@@ -189,14 +168,17 @@ function initMobileMenu() {
             if (!menuBtn.contains(e.target) && !navMenu.contains(e.target)) {
                 menuBtn.classList.remove('active');
                 navMenu.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
             }
         });
 
-        // Close menu when clicking on a link
+        // Close menu when clicking on a real navigation link (keep drawer open for Courses accordion trigger)
         navMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
+                if (link.classList.contains('mega-menu-trigger')) return;
                 menuBtn.classList.remove('active');
                 navMenu.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }

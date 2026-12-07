@@ -139,6 +139,27 @@ mark { background: #fef08a; color: inherit; border-radius: 2px; padding: 0 1px; 
 
 /* --- Responsive --- */
 @media (max-width: 768px) {
-  .search-bar { width: 160px; padding: 5px 10px; }
-  .search-bar-dropdown { width: 300px; right: -20px; }
+  .search-bar-wrap {
+    order: 2;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 220px;
+    margin-left: auto;
+  }
+  .search-bar {
+    width: 100%;
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .search-bar-input {
+    font-size: 0.8125rem;
+  }
+  .search-bar-dropdown {
+    position: fixed;
+    top: var(--header-h, 64px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 65vh;
+  }
 }

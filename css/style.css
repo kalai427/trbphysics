@@ -127,7 +127,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Prevent MathJax from causing horizontal overflow during render */
+/* Prevent MathJax from causing horizontal overflow while keeping wide equations scrollable */
 mjx-container {
     overflow-x: hidden !important;
     overflow-y: hidden !important;
@@ -135,8 +135,21 @@ mjx-container {
 }
 mjx-container[display="true"] {
     display: block !important;
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0;
     width: 100% !important;
+}
+
+/* Touch-scrollable wrapper for wide tables on mobile */
+.table-scroll-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: var(--space-4) 0;
+    border-radius: var(--radius-lg);
 }
 
 a {
