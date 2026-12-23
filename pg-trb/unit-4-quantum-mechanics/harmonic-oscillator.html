@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Quantum Harmonic Oscillator for PG TRB Physics — energy levels, wave functions, ladder operators, zero-point energy, Hermite polynomials, and applications in molecular vibrations and phonons.">
     <meta name="keywords" content="Quantum Harmonic Oscillator, energy levels, ladder operators, zero-point energy, Hermite polynomials, TRB Physics, phonons">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -101,6 +102,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#oscillator-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Energy Levels and Wave Functions</a></li>
@@ -141,6 +143,56 @@
                                     <strong>Why QHO is universal:</strong> Near any potential minimum $x_0$, Taylor expansion gives $V(x) \approx V(x_0) + \frac{1}{2}V''(x_0)(x-x_0)^2$. The quadratic term is a harmonic oscillator with $\omega = \sqrt{V''(x_0)/m}$. So QHO is the first (and often exact) approximation to <em>any</em> bounded quantum system near equilibrium.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="oscillator-simulation">
+                        <h2 class="section-heading">
+                            <span class="section-number">✦</span>
+                            Quantum Harmonic Oscillator Simulation
+                        </h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Explore the oscillator eigenstates, their probability distributions, and equally spaced energy levels. Change the state or frequency and see how the system responds.</p>
+                            <article class="quantum-sim-card oscillator-sim-card" aria-labelledby="oscillator-sim-title">
+                                <div class="quantum-sim-heading">
+                                    <div>
+                                        <span class="quantum-sim-kicker">QUANTUM HARMONIC OSCILLATOR · EIGENSTATES</span>
+                                        <h3 id="oscillator-sim-title">Wavefunctions in a parabolic potential</h3>
+                                        <p>Hermite-Gaussian states sit inside a quadratic potential. Higher states have more nodes, while adjacent energy levels stay equally spaced.</p>
+                                    </div>
+                                    <span class="quantum-sim-badge">Electron model</span>
+                                </div>
+                                <div class="oscillator-sim-stage">
+                                    <canvas id="oscillator-state-canvas" role="img" aria-label="Quantum harmonic oscillator wavefunction in a parabolic potential with quantized energy levels">Your browser does not support canvas.</canvas>
+                                </div>
+                                <div class="quantum-controls oscillator-controls">
+                                    <div class="quantum-control">
+                                        <label for="oscillator-quantum-number">quantum number, n <output id="oscillator-n-output">1</output></label>
+                                        <input id="oscillator-quantum-number" type="range" min="0" max="5" value="1" step="1">
+                                        <div class="range-ends"><span>Ground state · 0</span><span>5</span></div>
+                                    </div>
+                                    <div class="quantum-control">
+                                        <label for="oscillator-frequency">frequency, f <output id="oscillator-frequency-output">2.0 THz</output></label>
+                                        <input id="oscillator-frequency" type="range" min="0.5" max="8" value="2" step="0.1">
+                                        <div class="range-ends"><span>0.5 THz</span><span>8 THz</span></div>
+                                    </div>
+                                </div>
+                                <div class="quantum-sim-actions">
+                                    <div class="sim-mode-group" role="group" aria-label="Choose the quantity to display">
+                                        <button class="sim-mode-button is-active" type="button" data-oscillator-view="wavefunction" aria-pressed="true">Wavefunction ψ</button>
+                                        <button class="sim-mode-button" type="button" data-oscillator-view="probability" aria-pressed="false">Probability |ψ|²</button>
+                                    </div>
+                                    <div class="sim-action-group">
+                                        <button class="sim-button sim-button-primary" id="oscillator-phase-toggle" type="button" aria-pressed="false">▶ Animate phase</button>
+                                    </div>
+                                </div>
+                                <div class="sim-readouts oscillator-readouts" aria-live="polite">
+                                    <div><span>Energy, Eₙ = (n + ½)hf</span><strong id="oscillator-energy">12.407 meV</strong></div>
+                                    <div><span>Adjacent level spacing, hf</span><strong id="oscillator-spacing">8.272 meV</strong></div>
+                                    <div><span>Oscillator length, √(ħ/mω)</span><strong id="oscillator-length">3.03 nm</strong></div>
+                                </div>
+                                <p class="quantum-sim-note">For an energy eigenstate, the time-dependent phase changes ψ but leaves |ψ|² stationary. The phase animation uses a slowed illustrative clock; the plotted coordinate is x divided by the oscillator length.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -640,7 +692,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-harmonic-oscillator-simulation.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

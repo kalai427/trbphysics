@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Particle in a Box for PG TRB Physics — infinite and finite potential well, energy eigenvalues, wave functions, zero-point energy, quantum numbers, with derivations and solved examples.">
     <meta name="keywords" content="Particle in a Box, infinite potential well, finite well, energy levels, TRB Physics, quantum mechanics, zero-point energy">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -101,6 +102,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#box-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Infinite Potential Well (1D)</a></li>
@@ -143,6 +145,56 @@
                                     <strong>Classical vs Quantum:</strong> Classically, a particle bounces back and forth with equal probability of being found anywhere. Quantum mechanically, the particle has a wave function with nodes — certain positions have zero probability of detection. Only specific (quantised) energies are allowed.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="box-simulation">
+                        <h2 class="section-heading">
+                            <span class="section-number">✦</span>
+                            Particle-in-a-Box Simulation
+                        </h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Choose a stationary state and change the box width. Compare the wavefunction with its probability density and watch the allowed energy levels move.</p>
+                            <article class="quantum-sim-card box-sim-card" aria-labelledby="box-sim-title">
+                                <div class="quantum-sim-heading">
+                                    <div>
+                                        <span class="quantum-sim-kicker">1D INFINITE WELL · STATIONARY STATES</span>
+                                        <h3 id="box-sim-title">Quantized states in a one-dimensional box</h3>
+                                        <p>The walls force ψ to zero at each end. Each allowed state fits an integer number of half-wavelengths inside the well.</p>
+                                    </div>
+                                    <span class="quantum-sim-badge">Electron</span>
+                                </div>
+                                <div class="box-sim-stage">
+                                    <canvas id="box-state-canvas" role="img" aria-label="Particle in a box wavefunction with potential walls and quantized energy levels">Your browser does not support canvas.</canvas>
+                                </div>
+                                <div class="quantum-controls box-controls">
+                                    <div class="quantum-control">
+                                        <label for="box-quantum-number">quantum number, n <output id="box-n-output">2</output></label>
+                                        <input id="box-quantum-number" type="range" min="1" max="6" value="2" step="1">
+                                        <div class="range-ends"><span>Ground state · 1</span><span>6</span></div>
+                                    </div>
+                                    <div class="quantum-control">
+                                        <label for="box-width">well width, L <output id="box-width-output">1.0 nm</output></label>
+                                        <input id="box-width" type="range" min="0.5" max="2" value="1" step="0.1">
+                                        <div class="range-ends"><span>0.5 nm</span><span>2.0 nm</span></div>
+                                    </div>
+                                </div>
+                                <div class="quantum-sim-actions">
+                                    <div class="sim-mode-group" role="group" aria-label="Choose the quantity to display">
+                                        <button class="sim-mode-button is-active" type="button" data-box-view="wavefunction" aria-pressed="true">Wavefunction ψ</button>
+                                        <button class="sim-mode-button" type="button" data-box-view="probability" aria-pressed="false">Probability |ψ|²</button>
+                                    </div>
+                                    <div class="sim-action-group">
+                                        <button class="sim-button sim-button-primary" id="box-phase-toggle" type="button" aria-pressed="false">▶ Animate phase</button>
+                                    </div>
+                                </div>
+                                <div class="sim-readouts box-readouts" aria-live="polite">
+                                    <div><span>Energy, Eₙ = n²h²/(8mL²)</span><strong id="box-energy">1.504 eV</strong></div>
+                                    <div><span>Internal nodes</span><strong id="box-nodes">1</strong></div>
+                                    <div><span>Wavelength, λ = 2L/n</span><strong id="box-wavelength">1.00 nm</strong></div>
+                                </div>
+                                <p class="quantum-sim-note">For a stationary energy eigenstate, |ψ|² does not change with time. The phase control animates the real part of ψ with an illustrative, slowed clock; the probability distribution remains fixed.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -679,7 +731,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/particle-in-box-simulation.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

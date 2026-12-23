@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Scattering Theory for PG TRB Physics — cross-section, partial waves, Born approximation, optical theorem, resonance, Breit-Wigner formula, and the quantum theory of potential scattering.">
     <meta name="keywords" content="Scattering theory, cross-section, partial wave, Born approximation, optical theorem, Breit-Wigner, TRB Physics, scattering amplitude">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -98,6 +99,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Overview &amp; Definitions</a></li>
+                            <li><a href="#scattering-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Cross-Section and Scattering Amplitude</a></li>
@@ -139,6 +141,23 @@
                                     <strong>Key link:</strong> The differential cross-section is $d\sigma/d\Omega = |f(\theta,\phi)|^2$ (probability flux ratio: scattered to incident). The total cross-section $\sigma = \int|f|^2 d\Omega$. The entire problem reduces to computing $f(\theta)$.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="scattering-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Quantum Barrier Scattering</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Change the incident energy and barrier width to see how a quantum particle can tunnel through a classically forbidden region.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="scattering" aria-labelledby="scattering-sim-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">1D SQUARE BARRIER · TRANSMISSION</span><h3 id="scattering-sim-title">Reflection and tunneling</h3><p>Explore transmission below and above the barrier height using the stationary one-dimensional square-barrier solution.</p></div><span class="quantum-sim-badge">Scattering</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Quantum particle incident on a potential barrier with reflected and transmitted probability"></canvas></div>
+                                <div class="quantum-controls topic-two-controls">
+                                    <div class="quantum-control"><label for="sc-energy">incident energy, E / V₀ <output data-readout="energy">0.70</output></label><input id="sc-energy" data-control="energy" type="range" min="0.2" max="2" value="0.7" step="0.02"><div class="range-ends"><span>0.2</span><span>2.0</span></div></div>
+                                    <div class="quantum-control"><label for="sc-width">barrier width, a / ℓ₀ <output data-readout="width">1.5</output></label><input id="sc-width" data-control="width" type="range" min="0.5" max="3" value="1.5" step="0.1"><div class="range-ends"><span>0.5</span><span>3.0</span></div></div>
+                                </div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>Transmission probability, T</span><strong data-readout="transmission">—</strong></div><div><span>Reflection probability, R</span><strong data-readout="reflection">—</strong></div><div><span>Probability conservation</span><strong data-readout="sum">R + T = 1</strong></div></div>
+                                <p class="quantum-sim-note">The exact square-barrier transmission formula is evaluated for a particle with E below or above V₀. Width is in units ℓ₀ = ħ/√(2mV₀); the plotted beam is schematic.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -614,7 +633,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>
