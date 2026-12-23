@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Wave-Particle Duality for PG TRB Physics — de Broglie hypothesis, Davisson-Germer experiment, phase and group velocity, Heisenberg uncertainty principle with formulas and solved examples.">
     <meta name="keywords" content="Wave-Particle Duality, de Broglie, Davisson-Germer, TRB Physics, phase velocity, group velocity, uncertainty principle">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -101,6 +102,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#quantum-simulations">Interactive Simulations</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 de Broglie Hypothesis</a></li>
@@ -145,6 +147,94 @@
                                     <strong>Historical Timeline:</strong> Planck (1900) energy quanta → Einstein (1905) photon → de Broglie (1924) matter waves → Davisson-Germer (1927) electron diffraction confirmed. Nobel Prizes: de Broglie (1929); Davisson &amp; G.P. Thomson (1937).
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="quantum-simulations">
+                        <h2 class="section-heading">
+                            <span class="section-number">✦</span>
+                            Wave–Particle Simulation Lab
+                        </h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Change the experimental conditions and watch quantum wave behavior produce particle-by-particle detections. Both simulations run locally in your browser.</p>
+
+                            <article class="quantum-sim-card" aria-labelledby="double-slit-title">
+                                <div class="quantum-sim-heading">
+                                    <div>
+                                        <span class="quantum-sim-kicker">EXPERIMENT 01 · COMPLEMENTARITY</span>
+                                        <h3 id="double-slit-title">The electron double slit</h3>
+                                        <p>Each electron arrives as one localized dot. Repeated detections reveal the interference pattern predicted by its wavefunction.</p>
+                                    </div>
+                                    <span class="quantum-sim-badge">Electron beam</span>
+                                </div>
+
+                                <div class="double-slit-stage">
+                                    <canvas id="double-slit-canvas" role="img" aria-label="Animated electron double-slit experiment showing an electron source, two slits, and detections accumulating into an interference pattern">Your browser does not support canvas.</canvas>
+                                    <div class="stage-caption"><span><i class="legend-dot legend-electron"></i>individual electron</span><span><i class="legend-dot legend-wave"></i>probability amplitude</span><span><i class="legend-dot legend-fringe"></i>built-up detections</span></div>
+                                </div>
+
+                                <div class="quantum-controls">
+                                    <div class="quantum-control">
+                                        <label for="slit-wavelength">de Broglie wavelength <output id="slit-wavelength-output">1.2 Å</output></label>
+                                        <input id="slit-wavelength" type="range" min="0.5" max="2.5" value="1.2" step="0.1">
+                                        <div class="range-ends"><span>0.5 Å</span><span>2.5 Å</span></div>
+                                    </div>
+                                    <div class="quantum-control">
+                                        <label for="slit-separation">slit separation <output id="slit-separation-output">0.8 nm</output></label>
+                                        <input id="slit-separation" type="range" min="0.4" max="1.6" value="0.8" step="0.1">
+                                        <div class="range-ends"><span>0.4 nm</span><span>1.6 nm</span></div>
+                                    </div>
+                                    <div class="quantum-control">
+                                        <label for="electron-count">detections to build <output id="electron-count-output">600</output></label>
+                                        <input id="electron-count" type="range" min="100" max="1800" value="600" step="100">
+                                        <div class="range-ends"><span>100</span><span>1,800</span></div>
+                                    </div>
+                                </div>
+                                <div class="quantum-sim-actions">
+                                    <div class="sim-mode-group" role="group" aria-label="Double-slit view">
+                                        <button class="sim-mode-button is-active" type="button" data-slit-mode="build">Build-up</button>
+                                        <button class="sim-mode-button" type="button" data-slit-mode="wave">Wave pattern</button>
+                                        <button class="sim-mode-button" type="button" data-slit-mode="particles">Particle clicks</button>
+                                    </div>
+                                    <div class="sim-action-group">
+                                        <button class="sim-button sim-button-primary" id="slit-run" type="button">▶ Run experiment</button>
+                                        <button class="sim-button" id="slit-reset" type="button">↺ Reset</button>
+                                    </div>
+                                </div>
+                                <div class="sim-readouts" aria-live="polite">
+                                    <div><span>Electrons detected</span><strong id="slit-detected">0</strong></div>
+                                    <div><span>Fringe spacing · Δy ≈ Lλ/d</span><strong id="slit-fringe-spacing">150 mm</strong></div>
+                                    <div><span>Which-path information</span><strong id="slit-which-path">Unavailable</strong></div>
+                                </div>
+                                <p class="quantum-sim-note">Idealized far-field model: the detection probability follows the two-slit interference pattern. Measuring which slit an electron passes through removes the interference; the dots are individual events, not tiny classical waves.</p>
+                            </article>
+
+                            <article class="quantum-sim-card de-broglie-card" aria-labelledby="debroglie-title">
+                                <div class="quantum-sim-heading">
+                                    <div>
+                                        <span class="quantum-sim-kicker">EXPERIMENT 02 · MATTER WAVES</span>
+                                        <h3 id="debroglie-title">Accelerate an electron</h3>
+                                        <p>Set the accelerating potential and see how electron momentum controls its matter wavelength.</p>
+                                    </div>
+                                    <span class="quantum-sim-badge">Non-relativistic</span>
+                                </div>
+                                <div class="debroglie-visual-wrap">
+                                    <canvas id="debroglie-canvas" role="img" aria-label="Electron matter wave with wavelength changing as accelerating voltage changes">Your browser does not support canvas.</canvas>
+                                </div>
+                                <div class="quantum-controls debo-controls">
+                                    <div class="quantum-control">
+                                        <label for="accelerating-voltage">accelerating voltage <output id="accelerating-voltage-output">100 V</output></label>
+                                        <input id="accelerating-voltage" type="range" min="10" max="500" value="100" step="5">
+                                        <div class="range-ends"><span>10 V</span><span>500 V</span></div>
+                                    </div>
+                                </div>
+                                <div class="sim-readouts debo-readouts" aria-live="polite">
+                                    <div><span>de Broglie wavelength</span><strong id="debroglie-wavelength">1.23 Å</strong></div>
+                                    <div><span>Electron momentum</span><strong id="debroglie-momentum">5.40 × 10⁻²⁴ kg·m/s</strong></div>
+                                    <div><span>Relationship</span><strong>λ = h / √(2mₑeV)</strong></div>
+                                </div>
+                                <p class="quantum-sim-note">As voltage rises, the electron gains momentum and its wavelength shrinks. The displayed approximation λ(Å) = 12.27/√V is accurate in this low-voltage, non-relativistic range.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -813,7 +903,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

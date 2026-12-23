@@ -1,66 +1,97 @@
 /* ===============================================
    TRB Physics - Main Stylesheet
-   Premium EdTech Design System
+   Scholarly Navy & Citation Gold Design System
+   (Generated & applied via UI/UX Pro Max)
    =============================================== */
 
 /* CSS Variables / Design Tokens */
 :root {
-    /* Primary Colors */
-    --primary-50: #e6f2ff;
-    --primary-100: #b3d9ff;
-    --primary-200: #80bfff;
-    --primary-300: #4da6ff;
-    --primary-400: #1a8cff;
-    --primary-500: #0066cc;
-    --primary-600: #0052a3;
-    --primary-700: #003d7a;
-    --primary-800: #002952;
-    --primary-900: #001429;
+    /* Semantic Design Tokens (from design-system/trb-physics/tokens.css) */
+    --color-primary: #1E3A5F;
+    --color-primary-hover: #162D4A;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #334155;
+    --color-on-secondary: #FFFFFF;
+    --color-accent: #B45309;
+    --color-accent-hover: #92400E;
+    --color-accent-soft: #FEF3C7;
+    --color-on-accent: #FFFFFF;
+    --color-background: #F8FAFC;
+    --color-foreground: #0F172A;
+    --color-card: #FFFFFF;
+    --color-card-foreground: #0F172A;
+    --color-muted: #E9EEF5;
+    --color-muted-foreground: #475569;
+    --color-border: #CBD5E1;
+    --color-border-subtle: #E2E8F0;
+    --color-destructive: #DC2626;
+    --color-on-destructive: #FFFFFF;
+    --color-ring: #1E3A5F;
 
-    /* Accent Colors */
-    --accent-purple: #7c3aed;
-    --accent-pink: #ec4899;
-    --accent-teal: #14b8a6;
-    --accent-orange: #f97316;
-    --accent-yellow: #eab308;
+    /* Primary Scale (Scholarly Navy) */
+    --primary-50: #F0F5FA;
+    --primary-100: #DCE7F3;
+    --primary-200: #B9CFE6;
+    --primary-300: #8AAFD4;
+    --primary-400: #4A79AC;
+    --primary-500: #254B7A;
+    --primary-600: #1E3A5F;
+    --primary-700: #162D4A;
+    --primary-800: #0F2138;
+    --primary-900: #0A1626;
 
-    /* Neutral Colors */
-    --neutral-50: #f8fafc;
-    --neutral-100: #f1f5f9;
-    --neutral-200: #e2e8f0;
-    --neutral-300: #cbd5e1;
-    --neutral-400: #94a3b8;
-    --neutral-500: #64748b;
+    /* Accent Colors (Editorial Subject Palette) */
+    --accent-gold: #B45309;
+    --accent-gold-light: #F59E0B;
+    --accent-purple: #1E3A5F;
+    --accent-pink: #991B1B;
+    --accent-teal: #0F766E;
+    --accent-orange: #B45309;
+    --accent-yellow: #D97706;
+    --accent-forest: #15803D;
+    --accent-crimson: #991B1B;
+
+    /* Neutral Colors (Ink & Paper) */
+    --neutral-50: #F8FAFC;
+    --neutral-100: #F1F5F9;
+    --neutral-200: #E2E8F0;
+    --neutral-300: #CBD5E1;
+    --neutral-400: #94A3B8;
+    --neutral-500: #64748B;
     --neutral-600: #475569;
     --neutral-700: #334155;
-    --neutral-800: #1e293b;
-    --neutral-900: #0f172a;
+    --neutral-800: #1E293B;
+    --neutral-900: #0F172A;
 
-    /* Semantic Colors */
-    --success: #10b981;
-    --success-600: #059669;
-    --warning: #f59e0b;
-    --error: #ef4444;
-    --info: #3b82f6;
+    /* Semantic Status Colors */
+    --success: #15803D;
+    --success-600: #166534;
+    --warning: #B45309;
+    --error: #DC2626;
+    --info: #1E3A5F;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, #0066cc 0%, #7c3aed 100%);
-    --gradient-hero: linear-gradient(135deg, #0066cc 0%, #4da6ff 50%, #7c3aed 100%);
-    --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 102, 204, 0.05) 100%);
-    --gradient-cta: linear-gradient(135deg, #0052a3 0%, #7c3aed 100%);
+    /* Gradients (Restrained Scholarly Depth) */
+    --gradient-primary: linear-gradient(135deg, #1E3A5F 0%, #2B5282 100%);
+    --gradient-hero: linear-gradient(145deg, #0E1F36 0%, #1E3A5F 58%, #16304E 100%);
+    --gradient-card: linear-gradient(180deg, rgba(30, 58, 95, 0) 0%, rgba(30, 58, 95, 0.03) 100%);
+    --gradient-cta: linear-gradient(135deg, #0F2138 0%, #1E3A5F 70%, #234670 100%);
+    --gradient-gold: linear-gradient(135deg, #B45309 0%, #D97706 100%);
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    --shadow-card: 0 4px 20px rgba(0, 102, 204, 0.08);
-    --shadow-card-hover: 0 12px 40px rgba(0, 102, 204, 0.15);
+    /* Shadows (Crisp Editorial Elevation) */
+    --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 10px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 12px 24px -6px rgba(15, 23, 42, 0.12), 0 4px 8px -4px rgba(15, 23, 42, 0.05);
+    --shadow-xl: 0 20px 32px -8px rgba(15, 23, 42, 0.14), 0 8px 12px -6px rgba(15, 23, 42, 0.05);
+    --shadow-2xl: 0 28px 56px -14px rgba(15, 23, 42, 0.22);
+    --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05);
+    --shadow-card-hover: 0 12px 28px -8px rgba(30, 58, 95, 0.16);
 
     /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Outfit', 'Inter', sans-serif;
+    --font-heading: 'Crimson Pro', 'Tiro Tamil', Georgia, 'Times New Roman', serif;
+    --font-body: 'Atkinson Hyperlegible', 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-primary: var(--font-body);
+    --font-display: var(--font-heading);
+    --font-tamil: 'Noto Sans Tamil', 'Tiro Tamil', var(--font-body);
 
     /* Spacing */
     --space-1: 0.25rem;
@@ -76,19 +107,22 @@
     --space-20: 5rem;
     --space-24: 6rem;
 
-    /* Border Radius */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.5rem;
+    /* Border Radius (Clean Editorial Geometry) */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.625rem;
+    --radius-xl: 0.875rem;
+    --radius-2xl: 1.125rem;
     --radius-full: 9999px;
 
     /* Transitions */
-    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-slow: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-bounce: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Layout Metrics */
+    --header-height: 112px;
 
     /* Z-Index Scale */
     --z-dropdown: 100;
@@ -112,30 +146,61 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
     -webkit-text-size-adjust: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
-    font-family: var(--font-primary);
+    font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.6;
-    color: var(--neutral-800);
-    background-color: #ffffff;
+    line-height: 1.65;
+    color: var(--color-foreground);
+    background-color: var(--color-background);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+/* Skip Link for Keyboard Accessibility */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    box-shadow: var(--shadow-lg);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: 16px;
+    outline: 3px solid var(--accent-gold-light);
+    outline-offset: 2px;
+}
+
+/* Visible Focus Indicators (WCAG 2.2 AA) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
 }
 
 /* Prevent MathJax from causing horizontal overflow during render */
 mjx-container {
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
     overflow-y: hidden !important;
     max-width: 100% !important;
 }
+
 mjx-container[display="true"] {
     display: block !important;
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
     width: 100% !important;
 }
 
@@ -169,10 +234,59 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-weight: 700;
     line-height: 1.2;
-    color: var(--neutral-900);
+    color: var(--color-foreground);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+/* Inline SVG icon helper */
+.ui-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.15em;
+}
+
+.ui-dot {
+    width: 0.8em;
+    height: 0.8em;
+    vertical-align: -0.08em;
+}
+
+.pi-icon .ui-icon,
+.unit-icon .ui-icon,
+.resource-type-icon .ui-icon,
+.contact-card-icon .ui-icon,
+.stat-icon .ui-icon {
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.btn .ui-icon,
+.topic-tab .ui-icon,
+.badge-icon .ui-icon {
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.section-heading .ui-icon,
+.pattern-card h2 .ui-icon,
+h2 .ui-icon,
+h3 .ui-icon {
+    width: 0.95em;
+    height: 0.95em;
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .section-heading .ui-icon,
+[data-theme="dark"] .pattern-card h2 .ui-icon,
+[data-theme="dark"] h2 .ui-icon,
+[data-theme="dark"] h3 .ui-icon {
+    color: #93C5FD;
 }
 
 /* ===============================================
@@ -180,47 +294,35 @@ h6 {
    =============================================== */
 .container {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 var(--space-6);
 }
 
 .gradient-text {
-    background: var(--gradient-primary);
+    color: var(--accent-gold-light);
+    background: linear-gradient(120deg, #FCD34D 0%, #F59E0B 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
 /* ===============================================
-   Icon System (CSS-based)
+   Icon System (SVG-mask based — crisp, zero emoji)
    =============================================== */
 [class^="icon-"]::before {
-    display: inline-block;
-    font-style: normal;
-    font-weight: normal;
-    line-height: 1;
-}
-
-.icon-mail::before {
-    content: "✉";
-}
-
-.icon-clock::before {
-    content: "🕐";
-}
-
-/* Social media brand icons — rendered as SVG masks so they inherit currentColor */
-.icon-youtube::before,
-.icon-telegram::before,
-.icon-whatsapp::before,
-.icon-twitter::before,
-.icon-instagram::before,
-.icon-facebook::before {
     content: "";
     display: inline-block;
     width: 1em;
     height: 1em;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    vertical-align: -0.125em;
     background-color: currentColor;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-position: center;
@@ -230,6 +332,60 @@ h6 {
     mask-size: contain;
 }
 
+.icon-mail::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+}
+
+.icon-clock::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E");
+}
+
+.icon-book::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+}
+
+.icon-file::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3C/svg%3E");
+}
+
+.icon-chevron-down::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: 2px;
+}
+
+.icon-arrow-right::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+}
+
+.icon-arrow-up::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5'/%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5'/%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3C/svg%3E");
+}
+
+.icon-download::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E");
+}
+
+.icon-play::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpolygon points='5 3 19 12 5 21 5 3'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpolygon points='5 3 19 12 5 21 5 3'/%3E%3C/svg%3E");
+}
+
+.icon-check::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+}
+
+/* Social media brand icons */
 .social-links a [class^="icon-"]::before {
     width: 14px;
     height: 14px;
@@ -270,40 +426,21 @@ h6 {
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/%3E%3C/svg%3E");
 }
 
-.icon-chevron-down::before {
-    content: "▼";
-    font-size: 0.6em;
-    margin-left: 4px;
-}
-
-.icon-arrow-right::before {
-    content: "→";
-}
-
-.icon-arrow-up::before {
-    content: "↑";
-}
-
-.icon-book::before {
-    content: "📖";
-}
-
-.icon-file::before {
-    content: "📄";
-}
-
-.icon-download::before {
-    content: "⬇";
-}
-
-.icon-play::before {
-    content: "▶";
-}
-
-.icon-check::before {
-    content: "✓";
-}
-
 .hidden {
     display: none !important;
+}
+
+/* Global Reduced Motion Support (WCAG / UI-UX Pro Max) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

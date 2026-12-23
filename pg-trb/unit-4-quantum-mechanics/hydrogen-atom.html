@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Hydrogen Atom for PG TRB Physics — Bohr model, Schrödinger solution, quantum numbers, orbitals, spectral series, and selection rules with full derivations.">
     <meta name="keywords" content="Hydrogen atom, quantum numbers, orbitals, Bohr model, Lyman series, Balmer series, TRB Physics, selection rules">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -98,6 +99,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#hydrogen-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Bohr Model</a></li>
@@ -138,6 +140,23 @@
                                     <strong>General hydrogen-like ions:</strong> Replace $e^2 \to Ze^2$ to get $E_n = -13.6\,Z^2/n^2$ eV, Bohr radius $a_0/Z$. So He$^+$ ($Z=2$): $E_1 = -54.4$ eV; Li$^{2+}$ ($Z=3$): $E_1 = -122.4$ eV. This is exact (within relativistic corrections).
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="hydrogen-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Hydrogen Orbital Simulation</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Choose hydrogen’s principal and orbital quantum numbers to compare radial probability distributions and identify radial nodes.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="hydrogen" aria-labelledby="hydrogen-sim-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">HYDROGEN · RADIAL PROBABILITY</span><h3 id="hydrogen-sim-title">Where is the electron likely to be?</h3><p>The radial distribution includes the spherical-shell factor 4πr², so its peaks show the most probable radius.</p></div><span class="quantum-sim-badge">Hydrogen atom</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Hydrogen atom radial probability distribution for the selected quantum state"></canvas></div>
+                                <div class="quantum-controls topic-two-controls">
+                                    <div class="quantum-control"><label for="h-n">principal quantum number, n <output data-readout="n">2</output></label><input id="h-n" data-control="n" type="range" min="1" max="4" value="2" step="1"><div class="range-ends"><span>1</span><span>4</span></div></div>
+                                    <div class="quantum-control"><label for="h-l">orbital quantum number, ℓ <output data-readout="l">0</output></label><input id="h-l" data-control="l" type="range" min="0" max="1" value="0" step="1"><div class="range-ends"><span>0</span><span>n−1</span></div></div>
+                                </div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>State</span><strong data-readout="state">2s</strong></div><div><span>Radial nodes, n − ℓ − 1</span><strong data-readout="nodes">1</strong></div><div><span>Most probable radius</span><strong data-readout="peak">—</strong></div></div>
+                                <p class="quantum-sim-note">Radial probability is plotted in units of the Bohr radius a₀. This radial plot does not show angular shape; s, p, d, and f orbitals differ in their angular wavefunctions.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -636,7 +655,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

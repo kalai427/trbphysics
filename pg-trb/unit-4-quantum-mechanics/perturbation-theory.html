@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Perturbation Theory for PG TRB Physics — time-independent and time-dependent perturbation theory, first and second order corrections, degenerate perturbation theory, and selection rules.">
     <meta name="keywords" content="Perturbation theory, time-independent, time-dependent, first order correction, degenerate perturbation, TRB Physics, Fermi golden rule">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -98,6 +99,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#perturbation-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Time-Independent PT (Non-degenerate)</a></li>
@@ -139,6 +141,23 @@
                                     <strong>When to use PT:</strong> $\lambda\langle\hat{H}'\rangle \ll E_n^{(0)} - E_m^{(0)}$ for all $m\neq n$. If unperturbed levels are nearly degenerate, use degenerate PT. If $\lambda$ is large, use variational method or numerical methods.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="perturbation-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Perturbation Theory Simulation</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Tilt an infinite square well with a weak linear perturbation and compare unperturbed, first-order, and second-order energy estimates.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="perturbation" aria-labelledby="perturbation-sim-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">TIME-INDEPENDENT · NON-DEGENERATE</span><h3 id="perturbation-sim-title">A weakly tilted infinite well</h3><p>V′(x) = εE₁(x/L). The perturbation lifts the left-right symmetry and shifts each level.</p></div><span class="quantum-sim-badge">Illustrative model</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Tilted infinite well and energy corrections from first- and second-order perturbation theory"></canvas></div>
+                                <div class="quantum-controls topic-two-controls">
+                                    <div class="quantum-control"><label for="pt-n">state, n <output data-readout="n">1</output></label><input id="pt-n" data-control="n" type="range" min="1" max="4" value="1" step="1"><div class="range-ends"><span>1</span><span>4</span></div></div>
+                                    <div class="quantum-control"><label for="pt-strength">perturbation strength, ε <output data-readout="strength">0.20</output></label><input id="pt-strength" data-control="strength" type="range" min="0" max="1" value="0.2" step="0.05"><div class="range-ends"><span>0</span><span>1.0</span></div></div>
+                                </div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>Unperturbed Eₙ / E₁</span><strong data-readout="base">1.000</strong></div><div><span>First-order correction</span><strong data-readout="first">+0.100</strong></div><div><span>Second-order estimate</span><strong data-readout="corrected">1.100</strong></div></div>
+                                <p class="quantum-sim-note">Energy corrections are shown in units of E₁. For V′(x) = εE₁x/L, the first-order shift is εE₁/2 for each state; the second-order sum is truncated at 40 intermediate box states.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -599,7 +618,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

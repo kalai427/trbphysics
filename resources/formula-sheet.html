@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Comprehensive physics formula sheet for PG TRB Physics — Classical Mechanics, Electromagnetism, Optics, Thermodynamics, Quantum Mechanics, Modern Physics, Mathematical Physics, Statistical Mechanics, and Electronics.">
     <meta name="keywords" content="Physics Formula Sheet, PG TRB Physics, Physics Formulas, Quantum Mechanics, Electromagnetism">
     <title>Physics Formula Sheet | PG TRB | TRB Physics</title>
     <link rel="canonical" href="https://trbphysics.in/resources/formula-sheet.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- KaTeX for math rendering -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -80,7 +80,7 @@
 
         /* ── Formula Grid ── */
         .formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .75rem; }
-        .formula-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; transition: border-color .15s, box-shadow .15s; }
+        .formula-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; color: var(--text); transition: border-color .15s, box-shadow .15s; }
         .formula-card:hover { border-color: rgba(5,150,105,.4); box-shadow: 0 2px 12px rgba(5,150,105,.08); }
         .formula-card.hidden { display: none; }
         .formula-name { font-size: .8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .5rem; display: flex; align-items: center; gap: .35rem; }
@@ -139,7 +139,7 @@
 <!-- Hero -->
 <div class="hero">
     <h1>⚛️ Physics Formula Sheet</h1>
-    <p>Comprehensive reference for PG TRB Physics — 9 topics, 150+ formulas with descriptions</p>
+    <p>Interactive revision reference aligned with all 10 PG TRB Physics syllabus units.</p>
     <div class="hero-badges">
         <span class="hero-badge">📐 Classical Mechanics</span>
         <span class="hero-badge">⚡ Electromagnetism</span>
@@ -174,6 +174,9 @@
         <a href="#math">📐 Mathematical Physics <span class="side-nav-count">14</span></a>
         <a href="#stat">🌀 Statistical Mechanics <span class="side-nav-count">12</span></a>
         <a href="#electronics">💡 Electronics <span class="side-nav-count">10</span></a>
+        <a href="#solid-state">💎 Solid State Physics <span class="side-nav-count"></span></a>
+        <a href="#nuclear">☢️ Nuclear &amp; Particle Physics <span class="side-nav-count"></span></a>
+        <a href="#experimental">🧪 Experimental Physics <span class="side-nav-count"></span></a>
     </nav>
 
     <!-- Content -->
@@ -311,7 +314,13 @@
                     <div class="formula-desc">{q_i, p_j} = δ_ij. Fundamental Poisson brackets for canonical variables.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Centre of Mass & Two-Body Motion</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="centre center of mass system particles position"><div class="formula-name">Centre of Mass</div><div class="formula-eq" data-katex="\vec{R}_{cm}=\frac{1}{M}\sum_i m_i\vec{r}_i,\quad M=\sum_i m_i"></div><div class="formula-desc">The system translates as if total mass M were concentrated at R_cm under the net external force.</div></div>
+                <div class="formula-card" data-search="reduced mass two body central force classical mechanics"><div class="formula-name">Reduced Mass</div><div class="formula-eq" data-katex="\mu=\frac{m_1m_2}{m_1+m_2}"></div><div class="formula-desc">Reduces a two-body central-force problem to one particle of mass μ in the relative coordinate.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              2. ELECTROMAGNETISM
@@ -416,7 +425,13 @@
                     <div class="formula-desc">EM energy flux (W/m²). Intensity = time-averaged Poynting magnitude.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Electrostatic Potentials & Dielectrics</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="poisson equation electrostatic potential charge density"><div class="formula-name">Poisson's Equation</div><div class="formula-eq" data-katex="\nabla^2V=-\frac{\rho}{\varepsilon_0}"></div><div class="formula-desc">Potential equation in a region containing charge density ρ.</div></div>
+                <div class="formula-card" data-search="electric displacement dielectric polarization permittivity"><div class="formula-name">Electric Displacement</div><div class="formula-eq" data-katex="\vec{D}=\varepsilon_0\vec{E}+\vec{P}=\varepsilon\vec{E}"></div><div class="formula-desc">For a linear isotropic dielectric, ε=ε₀εᵣ and P is the polarization.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              3. OPTICS
@@ -487,7 +502,13 @@
                     <div class="formula-desc">At Brewster's angle, reflected light is completely polarised (⊥ to plane of incidence).</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Polarisation & Interference</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="malus law analyzer polarizer transmitted intensity"><div class="formula-name">Malus's Law</div><div class="formula-eq" data-katex="I=I_0\cos^2\theta"></div><div class="formula-desc">Intensity transmitted by an ideal analyser; θ is the angle between transmission axes.</div></div>
+                <div class="formula-card" data-search="interference fringe visibility contrast coherence"><div class="formula-name">Fringe Visibility</div><div class="formula-eq" data-katex="\mathcal{V}=\frac{I_{max}-I_{min}}{I_{max}+I_{min}}"></div><div class="formula-desc">Measures interference contrast; V=1 for perfectly coherent, equal-intensity beams.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              4. THERMODYNAMICS
@@ -572,7 +593,13 @@
                     <div class="formula-desc">k = thermal conductivity (W/m·K). Heat flows from high T to low T. Stefan-Boltzmann: P = εσAT⁴.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Kinetic Theory & Transport</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="kinetic theory root mean square molecular speed gas"><div class="formula-name">RMS Molecular Speed</div><div class="formula-eq" data-katex="v_{rms}=\sqrt{\frac{3k_BT}{m}}=\sqrt{\frac{3RT}{M}}"></div><div class="formula-desc">m is molecular mass and M is molar mass; temperature is in kelvin.</div></div>
+                <div class="formula-card" data-search="mean free path gas molecule collision diameter number density"><div class="formula-name">Mean Free Path</div><div class="formula-eq" data-katex="\ell=\frac{1}{\sqrt{2}\pi d^2n}"></div><div class="formula-desc">For hard-sphere molecules of diameter d and number density n.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              5. QUANTUM MECHANICS
@@ -662,7 +689,13 @@
                     <div class="formula-desc">Transition rate from state i to f. ρ(E_f) = density of final states. Used in scattering, decay, absorption.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Quantum States & Measurements</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="quantum expectation value observable operator wavefunction"><div class="formula-name">Expectation Value</div><div class="formula-eq" data-katex="\langle A\rangle=\langle\psi|\hat{A}|\psi\rangle=\int\psi^*\hat{A}\psi\,d\tau"></div><div class="formula-desc">Mean result of repeated measurements of observable A in a normalised state ψ.</div></div>
+                <div class="formula-card" data-search="quantum wavefunction normalization probability density"><div class="formula-name">Wavefunction Normalisation</div><div class="formula-eq" data-katex="\int_{all\ space}|\psi(\vec{r},t)|^2\,d\tau=1"></div><div class="formula-desc">The probability of finding the particle somewhere in space is unity.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              6. MODERN PHYSICS
@@ -672,7 +705,7 @@
                 <div class="section-icon">☢️</div>
                 <div>
                     <div class="section-title">Modern Physics</div>
-                    <div class="section-sub">Special relativity, photoelectric effect, Compton scattering, nuclear physics, radioactivity</div>
+                    <div class="section-sub">Special relativity, photons, matter waves, and atomic models</div>
                 </div>
             </div>
 
@@ -732,7 +765,13 @@
                     <div class="formula-desc">Q > 0: exothermic (exoergic) reaction. Q < 0: endothermic — requires threshold energy.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Atomic Spectra & Magnetic Effects</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="rydberg formula hydrogen spectrum atomic transitions"><div class="formula-name">Rydberg Formula</div><div class="formula-eq" data-katex="\frac{1}{\lambda}=R_H\left(\frac{1}{n_f^2}-\frac{1}{n_i^2}\right),\quad n_i&gt;n_f"></div><div class="formula-desc">Hydrogen spectral lines; n_f identifies the series and n_i is the initial level.</div></div>
+                <div class="formula-card" data-search="zeeman effect energy shift lande factor magnetic field atomic"><div class="formula-name">Zeeman Energy Shift</div><div class="formula-eq" data-katex="\Delta E=g_J\mu_Bm_JB"></div><div class="formula-desc">First-order magnetic shift of a level with Landé factor g_J.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              7. MATHEMATICAL PHYSICS
@@ -742,8 +781,24 @@
                 <div class="section-icon">📐</div>
                 <div>
                     <div class="section-title">Mathematical Physics</div>
-                    <div class="section-sub">Vector calculus, complex analysis, Fourier series, Laplace transforms, special functions</div>
+                    <div class="section-sub">Vector algebra and calculus, linear algebra, complex analysis, transforms, and special functions</div>
                 </div>
+            </div>
+
+            <div class="sub-group">Vector Algebra</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="mathematical physics vector dot scalar product components angle"><div class="formula-name">Dot Product</div><div class="formula-eq" data-katex="\vec{A}\cdot\vec{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z"></div><div class="formula-desc">Scalar product; the result is the projection-weighted product of two vectors.</div></div>
+                <div class="formula-card" data-search="mathematical physics vector cross product magnitude direction"><div class="formula-name">Cross Product</div><div class="formula-eq" data-katex="|\vec{A}\times\vec{B}|=AB\sin\theta"></div><div class="formula-desc">Magnitude gives the parallelogram area; direction follows the right-hand rule.</div></div>
+                <div class="formula-card" data-search="bac cab vector triple product identity"><div class="formula-name">BAC–CAB Identity</div><div class="formula-eq" data-katex="\vec{A}\times(\vec{B}\times\vec{C})=\vec{B}(\vec{A}\cdot\vec{C})-\vec{C}(\vec{A}\cdot\vec{B})"></div><div class="formula-desc">Expands a vector triple product into a linear combination of the original vectors.</div></div>
+                <div class="formula-card" data-search="scalar triple product determinant volume vectors"><div class="formula-name">Scalar Triple Product</div><div class="formula-eq" data-katex="\vec{A}\cdot(\vec{B}\times\vec{C})=\det[\vec{A},\vec{B},\vec{C}]"></div><div class="formula-desc">Its absolute value is the volume of the parallelepiped formed by the three vectors.</div></div>
+                <div class="formula-card" data-search="lagrange identity cross dot vector product"><div class="formula-name">Lagrange Identity</div><div class="formula-eq" data-katex="|\vec{A}\times\vec{B}|^2+(\vec{A}\cdot\vec{B})^2=A^2B^2"></div><div class="formula-desc">Relates the squared magnitudes of the cross and dot products.</div></div>
+            </div>
+
+            <div class="sub-group">Differential Operators</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="gradient scalar field del phi partial derivatives"><div class="formula-name">Gradient</div><div class="formula-eq" data-katex="\nabla\phi=\frac{\partial\phi}{\partial x}\hat{\mathbf{i}}+\frac{\partial\phi}{\partial y}\hat{\mathbf{j}}+\frac{\partial\phi}{\partial z}\hat{\mathbf{k}}"></div><div class="formula-desc">Points in the direction of greatest increase; its magnitude is the maximum spatial rate of change.</div></div>
+                <div class="formula-card" data-search="divergence vector field partial derivatives source sink"><div class="formula-name">Divergence</div><div class="formula-eq" data-katex="\nabla\cdot\vec{F}=\frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z}"></div><div class="formula-desc">Measures local source or sink strength of a vector field.</div></div>
+                <div class="formula-card" data-search="curl vector field determinant rotation"><div class="formula-name">Curl</div><div class="formula-eq" data-katex="\nabla\times\vec{F}=\begin{vmatrix}\hat{\mathbf{i}}&amp;\hat{\mathbf{j}}&amp;\hat{\mathbf{k}}\\\partial_x&amp;\partial_y&amp;\partial_z\\F_x&amp;F_y&amp;F_z\end{vmatrix}"></div><div class="formula-desc">Measures local circulation; the direction is the axis of rotation.</div></div>
             </div>
 
             <div class="sub-group">Vector Calculus</div>
@@ -789,6 +844,13 @@
                 </div>
             </div>
 
+            <div class="sub-group">Linear Algebra</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="eigenvalue characteristic equation determinant matrix"><div class="formula-name">Characteristic Equation</div><div class="formula-eq" data-katex="\det(A-\lambda I)=0"></div><div class="formula-desc">Roots of the characteristic equation are the eigenvalues of matrix A.</div></div>
+                <div class="formula-card" data-search="matrix trace sum eigenvalues"><div class="formula-name">Trace and Eigenvalues</div><div class="formula-eq" data-katex="\operatorname{tr}(A)=\sum_i\lambda_i"></div><div class="formula-desc">The trace equals the sum of eigenvalues, counted with algebraic multiplicity.</div></div>
+                <div class="formula-card" data-search="matrix determinant product eigenvalues"><div class="formula-name">Determinant and Eigenvalues</div><div class="formula-eq" data-katex="\det(A)=\prod_i\lambda_i"></div><div class="formula-desc">The determinant equals the product of eigenvalues, counted with algebraic multiplicity.</div></div>
+            </div>
+
             <div class="sub-group">Complex Analysis &amp; Special Functions</div>
             <div class="formula-grid">
                 <div class="formula-card" data-search="cauchy residue theorem complex contour integral pole">
@@ -806,8 +868,20 @@
                     <div class="formula-eq" data-katex="\Gamma(n) = \int_0^\infty t^{n-1}e^{-t}\,dt = (n-1)!"></div>
                     <div class="formula-desc">Γ(n+1) = nΓ(n). Γ(1/2) = √π. Generalises factorial to non-integers and complex numbers.</div>
                 </div>
+                <div class="formula-card" data-search="beta function gamma function integral special functions">
+                    <div class="formula-name">Beta Function</div>
+                    <div class="formula-eq" data-katex="B(m,n)=\frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}"></div>
+                    <div class="formula-desc">Euler beta–gamma relation for positive m and n; useful in integrals and probability distributions.</div>
+                </div>
             </div>
-        </section>
+
+            <div class="sub-group">Differential Equations & Fourier Analysis</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="bessel differential equation cylindrical coordinates mathematical physics"><div class="formula-name">Bessel Equation</div><div class="formula-eq" data-katex="x^2y''+xy'+(x^2-\nu^2)y=0"></div><div class="formula-desc">Its regular solution is J_ν(x); common in cylindrical boundary-value problems.</div></div>
+                <div class="formula-card" data-search="hermite differential equation orthogonal polynomial quantum oscillator"><div class="formula-name">Hermite Equation</div><div class="formula-eq" data-katex="y''-2xy'+2ny=0"></div><div class="formula-desc">Solutions H_n(x) are Hermite polynomials used in oscillator wavefunctions.</div></div>
+                <div class="formula-card" data-search="parseval theorem fourier series mean square coefficients"><div class="formula-name">Parseval's Theorem</div><div class="formula-eq" data-katex="\frac{1}{L}\int_{-L}^{L}|f(x)|^2dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)"></div><div class="formula-desc">Relates the mean-square magnitude of a periodic function to its Fourier coefficients.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              8. STATISTICAL MECHANICS
@@ -863,7 +937,13 @@
                     <div class="formula-desc">For systems with variable particle number. Ω = grand potential. N̄ = −∂Ω/∂μ.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Thermodynamic Fluctuations</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="canonical ensemble internal energy partition function derivative"><div class="formula-name">Mean Energy from Z</div><div class="formula-eq" data-katex="U=-\frac{\partial\ln Z}{\partial\beta}"></div><div class="formula-desc">Canonical ensemble result, with β=1/(k_BT).</div></div>
+                <div class="formula-card" data-search="energy fluctuations canonical ensemble variance heat capacity"><div class="formula-name">Energy Fluctuation</div><div class="formula-eq" data-katex="\langle(\Delta E)^2\rangle=k_BT^2C_V"></div><div class="formula-desc">Canonical relation between energy variance and heat capacity.</div></div>
+            </div>
+</section>
 
         <!-- ════════════════════════════════════════
              9. ELECTRONICS
@@ -919,7 +999,84 @@
                     <div class="formula-desc">n_i = intrinsic carrier density. N_C, N_V = effective density of states in conduction/valence band. E_g = band gap.</div>
                 </div>
             </div>
-        </section>
+
+            <div class="sub-group">Amplifiers & Communication</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="negative feedback amplifier closed loop gain loop gain"><div class="formula-name">Negative-Feedback Gain</div><div class="formula-eq" data-katex="A_f=\frac{A}{1+A\beta}"></div><div class="formula-desc">Closed-loop gain for forward gain A and feedback fraction β.</div></div>
+                <div class="formula-card" data-search="amplitude modulation modulation index bandwidth communication"><div class="formula-name">AM Modulation Index & Bandwidth</div><div class="formula-eq" data-katex="m=\frac{A_m}{A_c},\quad BW=2f_m"></div><div class="formula-desc">For single-tone AM; avoid overmodulation by keeping m≤1.</div></div>
+            </div>
+</section>
+
+        <!-- Syllabus Unit VII: Solid State Physics -->
+        <section class="formula-section" id="solid-state">
+            <div class="section-header"><div class="section-icon">💎</div><div><div class="section-title">Solid State Physics</div><div class="section-sub">Crystal structure, diffraction, lattice dynamics, bands, and transport</div></div></div>
+            <div class="sub-group">Crystals &amp; Diffraction</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="solid state bragg law x ray diffraction crystal planes"><div class="formula-name">Bragg's Law</div><div class="formula-eq" data-katex="2d\sin\theta = n\lambda"></div><div class="formula-desc">Constructive X-ray reflection from crystal planes; d is plane spacing and n is an integer order.</div></div>
+                <div class="formula-card" data-search="miller indices interplanar spacing cubic crystal"><div class="formula-name">Cubic Interplanar Spacing</div><div class="formula-eq" data-katex="d_{hkl} = \frac{a}{\sqrt{h^2+k^2+l^2}}"></div><div class="formula-desc">For a cubic lattice of constant a and Miller indices (hkl).</div></div>
+                <div class="formula-card" data-search="crystal density unit cell atoms mass lattice constant"><div class="formula-name">Crystal Density</div><div class="formula-eq" data-katex="\rho = \frac{ZM}{N_A a^3}"></div><div class="formula-desc">Cubic unit cell: Z atoms per cell, molar mass M, and Avogadro constant N_A.</div></div>
+                <div class="formula-card" data-search="reciprocal lattice vector diffraction condition"><div class="formula-name">Laue Condition</div><div class="formula-eq" data-katex="\Delta\vec{k} = \vec{k}'-\vec{k} = \vec{G}"></div><div class="formula-desc">Elastic diffraction occurs when momentum transfer equals a reciprocal-lattice vector G.</div></div>
+            </div>
+            <div class="sub-group">Lattice &amp; Electronic Properties</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="debye frequency phonon density of states solid lattice"><div class="formula-name">Debye Temperature</div><div class="formula-eq" data-katex="\Theta_D = \frac{\hbar\omega_D}{k_B}"></div><div class="formula-desc">Characteristic phonon energy scale; at low temperature, lattice heat capacity follows a T³ law.</div></div>
+                <div class="formula-card" data-search="drude model conductivity relaxation time electron density"><div class="formula-name">Drude Conductivity</div><div class="formula-eq" data-katex="\sigma = \frac{ne^2\tau}{m},\quad \rho_{el}=\frac{1}{\sigma}"></div><div class="formula-desc">Classical free-electron model; n is carrier density and τ is mean relaxation time.</div></div>
+                <div class="formula-card" data-search="hall coefficient carrier density magnetic field solid state"><div class="formula-name">Hall Coefficient</div><div class="formula-eq" data-katex="R_H = \frac{E_y}{J_xB_z} = \frac{1}{nq}"></div><div class="formula-desc">Single carrier type approximation; sign identifies electron or hole dominated transport.</div></div>
+                <div class="formula-card" data-search="fermi energy free electron gas solid state"><div class="formula-name">Free-Electron Fermi Energy</div><div class="formula-eq" data-katex="E_F = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3}"></div><div class="formula-desc">Fermi energy at zero temperature for a three-dimensional free-electron gas.</div></div>
+            </div>
+
+            <div class="sub-group">Bands, Magnetism & Superconductivity</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="bloch theorem periodic crystal potential electron state"><div class="formula-name">Bloch Theorem</div><div class="formula-eq" data-katex="\psi_{n\vec{k}}(\vec{r})=u_{n\vec{k}}(\vec{r})e^{i\vec{k}\cdot\vec{r}},\quad u(\vec{r}+\vec{R})=u(\vec{r})"></div><div class="formula-desc">Electron eigenstates in a periodic crystal potential.</div></div>
+                <div class="formula-card" data-search="curie weiss law magnetic susceptibility ferromagnet"><div class="formula-name">Curie–Weiss Law</div><div class="formula-eq" data-katex="\chi=\frac{C}{T-T_C}"></div><div class="formula-desc">Magnetic susceptibility above the Curie temperature T_C.</div></div>
+                <div class="formula-card" data-search="BCS superconductivity energy gap critical temperature"><div class="formula-name">BCS Energy Gap</div><div class="formula-eq" data-katex="2\Delta(0)\approx3.52k_BT_c"></div><div class="formula-desc">Weak-coupling BCS prediction for the zero-temperature superconducting gap.</div></div>
+            </div>
+</section>
+
+        <!-- Syllabus Unit VIII: Nuclear & Particle Physics -->
+        <section class="formula-section" id="nuclear">
+            <div class="section-header"><div class="section-icon">☢️</div><div><div class="section-title">Nuclear &amp; Particle Physics</div><div class="section-sub">Nuclear models, reaction energetics, fission, and particle properties</div></div></div>
+            <div class="sub-group">Nuclear Models &amp; Reactions</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="semi empirical mass formula liquid drop model binding energy"><div class="formula-name">Semi-Empirical Mass Formula</div><div class="formula-eq" data-katex="B=a_vA-a_sA^{2/3}-a_c\frac{Z(Z-1)}{A^{1/3}}-a_a\frac{(A-2Z)^2}{A}+\delta(A,Z)"></div><div class="formula-desc">Volume, surface, Coulomb, asymmetry, and pairing terms in the liquid-drop model.</div></div>
+                <div class="formula-card" data-search="nuclear fission reactor multiplication factor criticality"><div class="formula-name">Reactor Multiplication Factor</div><div class="formula-eq" data-katex="k_{eff}=\frac{\text{neutrons in one generation}}{\text{neutrons in preceding generation}}"></div><div class="formula-desc">k_eff&lt;1 subcritical; k_eff=1 critical; k_eff&gt;1 supercritical.</div></div>
+                <div class="formula-card" data-search="nuclear radius mass number radius constant"><div class="formula-name">Nuclear Radius</div><div class="formula-eq" data-katex="R=R_0A^{1/3},\quad R_0\approx1.2\,\text{fm}"></div><div class="formula-desc">Empirical nuclear radius relation; implies approximately constant nuclear density.</div></div>
+                <div class="formula-card" data-search="alpha decay geiger nuttall law tunneling"><div class="formula-name">Geiger–Nuttall Law</div><div class="formula-eq" data-katex="\log_{10}\lambda = a + \frac{b}{\sqrt{E_\alpha}}"></div><div class="formula-desc">Empirical relation between alpha-decay rate and emitted alpha-particle energy.</div></div>
+                <div class="formula-card" data-search="particle physics de broglie energy momentum invariant"><div class="formula-name">Relativistic Energy–Momentum</div><div class="formula-eq" data-katex="E^2=p^2c^2+m^2c^4"></div><div class="formula-desc">For a massless particle, E=pc; for a particle at rest, E₀=mc².</div></div>
+            </div>
+
+            <div class="sub-group">Decay & Nuclear Reactions</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="radioactive mean lifetime decay constant half life"><div class="formula-name">Mean Lifetime</div><div class="formula-eq" data-katex="\tau=\frac{1}{\lambda}=\frac{t_{1/2}}{\ln2}"></div><div class="formula-desc">Average lifetime of an unstable nucleus before decay.</div></div>
+                <div class="formula-card" data-search="nuclear reaction threshold energy endothermic target mass"><div class="formula-name">Reaction Threshold Energy</div><div class="formula-eq" data-katex="E_{th}\approx -Q\left(1+\frac{m_a}{m_A}\right),\quad Q&lt;0"></div><div class="formula-desc">Approximate threshold for an endothermic reaction a+A→b+B with stationary target A.</div></div>
+                <div class="formula-card" data-search="nuclear mean free path target density cross section"><div class="formula-name">Nuclear Mean Free Path</div><div class="formula-eq" data-katex="\ell=\frac{1}{n\sigma}"></div><div class="formula-desc">For target number density n and reaction cross section σ.</div></div>
+            </div>
+</section>
+
+        <!-- Syllabus Unit X: Experimental Physics -->
+        <section class="formula-section" id="experimental">
+            <div class="section-header"><div class="section-icon">🧪</div><div><div class="section-title">Experimental Physics</div><div class="section-sub">Measurements, uncertainty, instruments, and standard experiments</div></div></div>
+            <div class="sub-group">Measurements &amp; Error Analysis</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="experimental physics uncertainty propagation independent errors"><div class="formula-name">Uncertainty Propagation</div><div class="formula-eq" data-katex="\sigma_f^2=\sum_i\left(\frac{\partial f}{\partial x_i}\right)^2\sigma_{x_i}^2"></div><div class="formula-desc">For independent uncertainties in measured variables x_i; propagate using partial derivatives.</div></div>
+                <div class="formula-card" data-search="mean standard error repeated measurements statistics uncertainty"><div class="formula-name">Mean &amp; Standard Error</div><div class="formula-eq" data-katex="\bar{x}=\frac{1}{N}\sum_i x_i,\quad s_{\bar{x}}=\frac{s}{\sqrt{N}}"></div><div class="formula-desc">The standard error of the mean decreases as 1/√N for repeated independent readings.</div></div>
+                <div class="formula-card" data-search="least squares linear fit slope intercept experimental data"><div class="formula-name">Least-Squares Straight Line</div><div class="formula-eq" data-katex="y=mx+c,\quad m=\frac{N\sum xy-\sum x\sum y}{N\sum x^2-(\sum x)^2}"></div><div class="formula-desc">Best-fit slope for paired measurements; calculate c=ȳ−m x̄.</div></div>
+            </div>
+            <div class="sub-group">Electrical &amp; Optical Measurements</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="wheatstone bridge balance unknown resistance experiment"><div class="formula-name">Wheatstone Bridge</div><div class="formula-eq" data-katex="\frac{P}{Q}=\frac{R}{S}\quad\text{(balance)}"></div><div class="formula-desc">At null deflection, determine an unknown resistance from the ratio arms.</div></div>
+                <div class="formula-card" data-search="potentiometer emf comparison null method internal resistance"><div class="formula-name">Potentiometer Comparison</div><div class="formula-eq" data-katex="\frac{E_1}{E_2}=\frac{l_1}{l_2}"></div><div class="formula-desc">At balance, emf is proportional to balancing length for the same potential gradient.</div></div>
+                <div class="formula-card" data-search="michelson interferometer wavelength fringe displacement mirror"><div class="formula-name">Michelson Interferometer</div><div class="formula-eq" data-katex="\lambda=\frac{2d}{N}"></div><div class="formula-desc">Moving a mirror by d shifts N fringes; used to determine wavelength.</div></div>
+                <div class="formula-card" data-search="diffraction grating resolving power spectral instrument"><div class="formula-name">Grating Resolving Power</div><div class="formula-eq" data-katex="\mathcal{R}=\frac{\lambda}{\Delta\lambda}=mN"></div><div class="formula-desc">m is diffraction order and N is the number of illuminated grating lines.</div></div>
+            </div>
+
+            <div class="sub-group">Uncertainty & Instrumentation</div>
+            <div class="formula-grid">
+                <div class="formula-card" data-search="relative error percentage error experimental measurement"><div class="formula-name">Relative & Percentage Error</div><div class="formula-eq" data-katex="\epsilon_r=\frac{|x_{meas}-x_{true}|}{|x_{true}|},\quad\epsilon_\%=100\epsilon_r"></div><div class="formula-desc">Relative error is dimensionless; percentage error expresses it as a percent.</div></div>
+                <div class="formula-card" data-search="chi square goodness fit experimental physics reduced chi square"><div class="formula-name">Reduced Chi-Square</div><div class="formula-eq" data-katex="\chi^2_\nu=\frac{1}{\nu}\sum_i\frac{(y_i-y_{fit,i})^2}{\sigma_i^2}"></div><div class="formula-desc">ν is degrees of freedom; values near 1 are consistent with stated uncertainty and model.</div></div>
+                <div class="formula-card" data-search="four probe resistivity semiconductor sample spacing"><div class="formula-name">Four-Probe Resistivity</div><div class="formula-eq" data-katex="\rho=2\pi s\frac{V}{I}"></div><div class="formula-desc">For equally spaced probes on a thick sample; finite samples need geometric correction factors.</div></div>
+            </div>
+</section>
     </main>
 </div>
 
@@ -944,6 +1101,14 @@ const searchCount = document.getElementById('search-count');
 const noResults = document.getElementById('no-results');
 const cards = document.querySelectorAll('.formula-card');
 const sections = document.querySelectorAll('.formula-section');
+
+// Keep the syllabus index counts accurate as the reference grows.
+sections.forEach(section => {
+    const link = document.querySelector(`.side-nav a[href="#${section.id}"]`);
+    const count = section.querySelectorAll('.formula-card').length;
+    const badge = link?.querySelector('.side-nav-count');
+    if (badge) badge.textContent = count;
+});
 
 searchInput.addEventListener('input', () => {
     const q = searchInput.value.toLowerCase().trim();

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Operators in Quantum Mechanics for PG TRB Physics — Hermitian operators, commutators, eigenstates, expectation values, uncertainty principle, and the operator postulates of QM.">
     <meta name="keywords" content="Operators quantum mechanics, Hermitian operator, commutator, uncertainty principle, eigenvalue, TRB Physics, expectation value">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -98,6 +99,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Definition &amp; Postulates</a></li>
+                            <li><a href="#operator-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Hermitian Operators</a></li>
@@ -143,6 +145,20 @@
                                     Classical Hamiltonian $H = p^2/2m + V \to \hat{H} = -(\hbar^2/2m)\nabla^2 + V(\hat{x})$.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="operator-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Quantum Operator Lab</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Apply common operators to a Gaussian test state and compare the input with the resulting function. Momentum makes the imaginary component visible; the ground state is an energy eigenstate.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="operators" aria-labelledby="operator-sim-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">OPERATORS ACT ON STATE VECTORS</span><h3 id="operator-sim-title">Apply an operator to ψ(x)</h3><p>For this illustration ψ(x) = π⁻¹ᐟ⁴e⁻ˣ²ᐟ², the dimensionless harmonic-oscillator ground state.</p></div><span class="quantum-sim-badge">Dimensionless</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Input Gaussian state and the result of applying the selected quantum operator"></canvas></div>
+                                <div class="quantum-controls topic-one-control"><div class="quantum-control"><label for="op-choice">operator, Ô</label><select id="op-choice" data-control="operator"><option value="position">Position, x̂</option><option value="momentum">Momentum, p̂ = −iħ∂/∂x</option><option value="hamiltonian">Hamiltonian, Ĥ</option></select></div></div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>Input state</span><strong>ψ₀(x)</strong></div><div><span>Operator action</span><strong data-readout="action">x̂ψ₀(x)</strong></div><div><span>Result</span><strong data-readout="result">odd function</strong></div></div>
+                                <p class="quantum-sim-note">The plotted curves use dimensionless oscillator units. For a real Gaussian, p̂ψ is purely imaginary; the graph shows its imaginary component separately from the real input.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -629,7 +645,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

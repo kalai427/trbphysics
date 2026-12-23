@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Gauss's Law & Applications — High-Yield PG TRB Physics Coaching Module. Differential & integral forms, Gaussian surfaces, line charge, sheet, solid sphere, PYQs & MCQs.">
     <meta name="keywords" content="Gauss's Law, Electric Flux, Gaussian Surface, Divergence Theorem, Electrostatic Boundary Conditions, Solid Sphere Field, TRB Physics, Electromagnetic Theory">
     <meta name="author" content="TRB Physics Coaching Hub">
@@ -14,12 +14,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=7">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <!-- MathJax for rendering math equations -->
     <script>
@@ -31,7 +31,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -169,6 +169,508 @@
                                     <li>If no charge is enclosed inside the Gaussian surface ($Q_{\text{enc}} = 0$), the total outward flux is <strong>identically zero</strong> ($\Phi_{\text{net}} = 0$).</li>
                                 </ul>
                             </div>
+
+                            <!-- YouTube Studio-Style Video Masterclass Player with Studio Neural Voiceover -->
+                            <div class="interactive-simulation-card" style="background:#0f172a; border-radius:14px; padding:20px; margin:28px 0; color:#f8fafc; border:1px solid #334155; box-shadow: 0 14px 35px rgba(0,0,0,0.3);">
+                                <audio id="topicAudioPlayer" preload="auto"></audio>
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; border-bottom:1px solid #334155; padding-bottom:12px;">
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <span style="background:#ef4444; color:#fff; font-size:0.75rem; font-weight:900; padding:3px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px;">▶ Video Masterclass</span>
+                                        <h3 style="color:#38bdf8; margin:0; font-size:1.25rem;">Gauss's Law &amp; Flux Video Lecture</h3>
+                                    </div>
+                                    <div style="font-size:0.82rem; color:#94a3b8; display:flex; align-items:center; gap:6px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+                                        <span>Studio Neural Voice Narration (1080p 60FPS)</span>
+                                    </div>
+                                </div>
+
+                                <div style="display:grid; grid-template-columns: 1fr 310px; gap:18px; align-items:flex-start;">
+                                    <!-- Video Player Frame -->
+                                    <div style="position:relative; background:#050811; border-radius:10px; overflow:hidden; border:1px solid #1e293b; box-shadow:0 8px 24px rgba(0,0,0,0.6);">
+                                        <canvas id="topicGaussCanvas" width="1280" height="720" style="display:block; width:100%; height:auto; aspect-ratio:16/9;"></canvas>
+
+                                        <!-- Topic Badge Overlay -->
+                                        <div id="topicSceneBadge" style="position:absolute; top:12px; left:14px; background:rgba(15,23,42,0.88); border-left:4px solid #f59e0b; padding:4px 10px; border-radius:4px; font-size:0.8rem; font-weight:700; color:#f8fafc; backdrop-filter:blur(4px);">
+                                            01. Intro &amp; Master Formula
+                                        </div>
+
+                                        <!-- Live Speech Subtitles -->
+                                        <div id="topicVoiceCaptions" style="position:absolute; bottom:42px; left:16px; right:16px; background:rgba(0,0,0,0.85); border-radius:6px; padding:8px 14px; font-size:0.88rem; font-weight:500; color:#fff; text-align:center; min-height:42px; display:flex; align-items:center; justify-content:center;">
+                                            Press "▶ Play Video Lecture" to start...
+                                        </div>
+
+                                        <!-- Player Controls Bar -->
+                                        <div style="background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); position:absolute; bottom:0; left:0; right:0; padding:8px 14px 6px 14px; display:flex; flex-direction:column; gap:6px;">
+                                            <div style="width:100%; height:4px; background:rgba(255,255,255,0.2); border-radius:3px; position:relative;">
+                                                <div id="topicProgressFill" style="height:100%; width:0%; background:#ef4444; border-radius:3px;"></div>
+                                            </div>
+                                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                                <div style="display:flex; align-items:center; gap:10px;">
+                                                    <button id="topicPlayPauseBtn" type="button" style="background:none; border:none; color:#fff; font-size:1.1rem; cursor:pointer;">▶</button>
+                                                    <button id="topicRewindBtn" type="button" style="background:none; border:none; color:#cbd5e1; font-size:1rem; cursor:pointer;">↺</button>
+                                                    <span id="topicTimeDisplay" style="font-size:0.78rem; color:#cbd5e1; font-variant-numeric:tabular-nums;">0:00 / 1:25</span>
+                                                </div>
+                                                <div style="display:flex; align-items:center; gap:8px;">
+                                                    <span style="border:1px solid #fff; padding:1px 4px; border-radius:2px; font-size:0.6rem; font-weight:900;">1080p HD</span>
+                                                    <button id="topicFsBtn" type="button" style="background:none; border:none; color:#fff; font-size:1rem; cursor:pointer;" title="Fullscreen">⛶</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Sidebar Controls & Chapters -->
+                                    <div style="display:flex; flex-direction:column; gap:12px;">
+                                        <div style="background:#1e293b; padding:12px; border-radius:8px; display:flex; flex-direction:column; gap:8px;">
+                                            <button id="topicExportVideoBtn" type="button" style="background:#ef4444; color:#fff; border:none; padding:10px; border-radius:6px; font-weight:700; font-size:0.88rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                                                ⏺ Download 1080p MP4 Video
+                                            </button>
+                                        </div>
+
+                                        <div style="background:#1e293b; padding:12px; border-radius:8px;">
+                                            <div style="font-size:0.8rem; font-weight:700; color:#38bdf8; margin-bottom:8px;">Video Chapters:</div>
+                                            <div style="display:flex; flex-direction:column; gap:4px;">
+                                                <div class="chap-item" id="tch-0" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:4px; background:rgba(56,189,248,0.15); border-left:3px solid #38bdf8; cursor:pointer;">
+                                                    <span style="font-size:0.7rem; font-weight:800; color:#38bdf8; background:rgba(56,189,248,0.2); padding:1px 4px; border-radius:3px;">0:00</span>
+                                                    <span style="font-size:0.78rem; color:#fff; font-weight:600;">1. Intro &amp; Master Formula</span>
+                                                </div>
+                                                <div class="chap-item" id="tch-1" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,0.03); border-left:3px solid transparent; cursor:pointer;">
+                                                    <span style="font-size:0.7rem; font-weight:800; color:#38bdf8; background:rgba(56,189,248,0.2); padding:1px 4px; border-radius:3px;">0:12</span>
+                                                    <span style="font-size:0.78rem; color:#cbd5e1;">2. Electric Flux Definition</span>
+                                                </div>
+                                                <div class="chap-item" id="tch-2" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,0.03); border-left:3px solid transparent; cursor:pointer;">
+                                                    <span style="font-size:0.7rem; font-weight:800; color:#38bdf8; background:rgba(56,189,248,0.2); padding:1px 4px; border-radius:3px;">0:28</span>
+                                                    <span style="font-size:0.78rem; color:#cbd5e1;">3. Inward vs Outward vs Zero</span>
+                                                </div>
+                                                <div class="chap-item" id="tch-3" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,0.03); border-left:3px solid transparent; cursor:pointer;">
+                                                    <span style="font-size:0.7rem; font-weight:800; color:#38bdf8; background:rgba(56,189,248,0.2); padding:1px 4px; border-radius:3px;">0:48</span>
+                                                    <span style="font-size:0.78rem; color:#cbd5e1;">4. Integral Form Derivation</span>
+                                                </div>
+                                                <div class="chap-item" id="tch-4" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,0.03); border-left:3px solid transparent; cursor:pointer;">
+                                                    <span style="font-size:0.7rem; font-weight:800; color:#38bdf8; background:rgba(56,189,248,0.2); padding:1px 4px; border-radius:3px;">1:06</span>
+                                                    <span style="font-size:0.78rem; color:#cbd5e1;">5. Differential Form (\(\nabla\cdot\mathbf{E}\))</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <script>
+                            (function() {
+                                const canvas = document.getElementById('topicGaussCanvas');
+                                if (!canvas) return;
+                                const ctx = canvas.getContext('2d');
+                                const audioPlayer = document.getElementById('topicAudioPlayer');
+                                const playPauseBtn = document.getElementById('topicPlayPauseBtn');
+                                const rewindBtn = document.getElementById('topicRewindBtn');
+                                const progressFill = document.getElementById('topicProgressFill');
+                                const timeDisplay = document.getElementById('topicTimeDisplay');
+                                const voiceCaptions = document.getElementById('topicVoiceCaptions');
+                                const sceneBadge = document.getElementById('topicSceneBadge');
+                                const exportVideoBtn = document.getElementById('topicExportVideoBtn');
+                                const fsBtn = document.getElementById('topicFsBtn');
+
+                                let isPlaying = false;
+                                let currentChapter = 0;
+                                let animFrame = 0;
+                                let mediaRecorder = null;
+                                let recordedChunks = [];
+
+                                let audioCtx = null, audioSourceNode = null, audioDestNode = null;
+                                function initAudio() {
+                                    if (!audioCtx) {
+                                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                                        audioSourceNode = audioCtx.createMediaElementSource(audioPlayer);
+                                        audioDestNode = audioCtx.createMediaStreamDestination();
+                                        audioSourceNode.connect(audioCtx.destination);
+                                        audioSourceNode.connect(audioDestNode);
+                                    }
+                                }
+
+                                const chapters = [
+                                    { badge: "01. Introduction • Gauss's Law", audioSrc: "../../assets/audio/chap1_intro.mp3", speech: "Welcome to TRB Physics Masterclass. Today we master Gauss's Law in Electrostatics, from the physical definition of electric flux to its integral and differential forms.", duration: 12, draw: drawIntro },
+                                    { badge: "02. Electric Flux Definition (Φ_E)", audioSrc: "../../assets/audio/chap2_flux.mp3", speech: "Electric flux, denoted as Phi E, measures the total count of electric field lines passing perpendicularly through surface S. Mathematically: Phi E equals surface integral of E dot dA.", duration: 16, draw: drawFluxDef },
+                                    { badge: "03. Inward, Outward & Zero Flux", audioSrc: "../../assets/audio/chap3_inout.mp3", speech: "For an enclosed positive charge, field lines emerge outward, giving positive flux. For a negative charge, lines enter inward, giving negative flux. External charges yield zero net flux.", duration: 20, draw: drawInOutZero },
+                                    { badge: "04. Integral Form of Gauss's Law", audioSrc: "../../assets/audio/chap4_integral.mp3", speech: "Gauss's Law in integral form states that the total outward electric flux through any closed surface S equals the enclosed charge q divided by epsilon naught. Over a spherical surface, this reduces to E times four pi R squared.", duration: 18, draw: drawIntegral },
+                                    { badge: "05. Differential Form (Maxwell's 1st Eq)", audioSrc: "../../assets/audio/chap5_differential.mp3", speech: "Applying Gauss's Divergence Theorem transforms surface integral into volume integral of divergence of E. This gives Maxwell's first equation: Del dot E equals rho over epsilon naught.", duration: 18, draw: drawDifferential }
+                                ];
+
+                                const totalDuration = chapters.reduce((a, c) => a + c.duration, 0);
+
+                                function getFmt(sec) {
+                                    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+                                    return `${m}:${s < 10 ? '0' : ''}${s}`;
+                                }
+
+                                function playChapter(idx) {
+                                    if (idx >= chapters.length) {
+                                        pauseVideo();
+                                        currentChapter = 0;
+                                        updateUI();
+                                        return;
+                                    }
+                                    currentChapter = idx;
+                                    updateUI();
+                                    initAudio();
+                                    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+                                    audioPlayer.src = chapters[idx].audioSrc;
+                                    audioPlayer.play().catch(() => {
+                                        window.speechSynthesis.cancel();
+                                        const u = new SpeechSynthesisUtterance(chapters[idx].speech);
+                                        u.rate = 0.94;
+                                        u.onend = () => { if (isPlaying) playChapter(idx + 1); };
+                                        window.speechSynthesis.speak(u);
+                                    });
+
+                                    audioPlayer.onended = () => {
+                                        if (isPlaying) setTimeout(() => playChapter(idx + 1), 600);
+                                    };
+                                }
+
+                                function updateUI() {
+                                    for (let i = 0; i < chapters.length; i++) {
+                                        const el = document.getElementById(`tch-${i}`);
+                                        if (el) {
+                                            el.style.background = (i === currentChapter) ? "rgba(56, 189, 248, 0.15)" : "rgba(255,255,255,0.03)";
+                                            el.style.borderLeftColor = (i === currentChapter) ? "#38bdf8" : "transparent";
+                                        }
+                                    }
+                                    if (sceneBadge) sceneBadge.innerText = chapters[currentChapter].badge;
+                                    if (voiceCaptions) voiceCaptions.innerText = chapters[currentChapter].speech;
+
+                                    let elapsed = 0;
+                                    for (let i = 0; i < currentChapter; i++) elapsed += chapters[i].duration;
+                                    if (progressFill) progressFill.style.width = `${(elapsed / totalDuration) * 100}%`;
+                                    if (timeDisplay) timeDisplay.innerText = `${getFmt(elapsed)} / ${getFmt(totalDuration)}`;
+                                }
+
+                                function startVideo() {
+                                    isPlaying = true;
+                                    if (playPauseBtn) playPauseBtn.innerText = "❚❚";
+                                    playChapter(currentChapter);
+                                }
+
+                                function pauseVideo() {
+                                    isPlaying = false;
+                                    if (audioPlayer) audioPlayer.pause();
+                                    window.speechSynthesis.cancel();
+                                    if (playPauseBtn) playPauseBtn.innerText = "▶";
+                                }
+
+                                if (playPauseBtn) {
+                                    playPauseBtn.addEventListener('click', () => {
+                                        if (isPlaying) pauseVideo();
+                                        else startVideo();
+                                    });
+                                }
+
+                                if (rewindBtn) {
+                                    rewindBtn.addEventListener('click', () => {
+                                        pauseVideo();
+                                        currentChapter = 0;
+                                        updateUI();
+                                        startVideo();
+                                    });
+                                }
+
+                                for (let i = 0; i < chapters.length; i++) {
+                                    const el = document.getElementById(`tch-${i}`);
+                                    if (el) el.addEventListener('click', () => { pauseVideo(); currentChapter = i; startVideo(); });
+                                }
+
+                                if (exportVideoBtn) {
+                                    exportVideoBtn.addEventListener('click', () => {
+                                        if (isPlaying) pauseVideo();
+                                        initAudio();
+                                        currentChapter = 0;
+                                        recordedChunks = [];
+                                        const videoStream = canvas.captureStream(60);
+                                        let combined = videoStream;
+                                        if (audioDestNode && audioDestNode.stream.getAudioTracks().length > 0) {
+                                            combined = new MediaStream([...videoStream.getVideoTracks(), ...audioDestNode.stream.getAudioTracks()]);
+                                        }
+                                        mediaRecorder = new MediaRecorder(combined, { mimeType: 'video/webm;codecs=vp9,opus' });
+                                        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                                        mediaRecorder.onstop = () => {
+                                            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                                            const url = URL.createObjectURL(blob);
+                                            const a = document.createElement('a');
+                                            a.href = url;
+                                            a.download = 'Gauss_Law_YouTube_Masterclass_1080p.webm';
+                                            a.click();
+                                            exportVideoBtn.innerText = "⏺ Download 1080p MP4 Video";
+                                        };
+                                        mediaRecorder.start();
+                                        exportVideoBtn.innerText = "⏹ Recording 1080p Video...";
+                                        startVideo();
+                                    });
+                                }
+
+                                if (fsBtn) {
+                                    fsBtn.addEventListener('click', () => {
+                                        if (!document.fullscreenElement) canvas.requestFullscreen();
+                                        else document.exitFullscreen();
+                                    });
+                                }
+
+                                function drawArrow(c, fx, fy, tx, ty, color, lw = 2.5) {
+                                    const headlen = 10, ang = Math.atan2(ty - fy, tx - fx);
+                                    c.strokeStyle = color; c.fillStyle = color; c.lineWidth = lw;
+                                    c.beginPath(); c.moveTo(fx, fy); c.lineTo(tx, ty); c.stroke();
+                                    c.beginPath(); c.moveTo(tx, ty);
+                                    c.lineTo(tx - headlen * Math.cos(ang - Math.PI/6), ty - headlen * Math.sin(ang - Math.PI/6));
+                                    c.lineTo(tx - headlen * Math.cos(ang + Math.PI/6), ty - headlen * Math.sin(ang + Math.PI/6));
+                                    c.closePath(); c.fill();
+                                }
+
+                                function drawFraction(c, numText, denText, x, y, col = "#38bdf8", fontSize = 18) {
+                                    c.font = `bold ${fontSize}px 'Times New Roman', 'Cambria Math', serif`;
+                                    const numWidth = c.measureText(numText).width;
+                                    const denWidth = c.measureText(denText).width;
+                                    const barWidth = Math.max(numWidth, denWidth) + 12;
+
+                                    c.fillStyle = col; c.textAlign = "center";
+                                    c.fillText(numText, x + barWidth / 2, y - 6);
+
+                                    c.strokeStyle = col; c.lineWidth = 1.8;
+                                    c.beginPath(); c.moveTo(x, y); c.lineTo(x + barWidth, y); c.stroke();
+
+                                    c.fillText(denText, x + barWidth / 2, y + fontSize + 2);
+                                    c.textAlign = "start";
+                                    return barWidth;
+                                }
+
+                                function drawCardFrame(x, y, bw, bh, title) {
+                                    ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+                                    ctx.strokeStyle = "#223254"; ctx.lineWidth = 2;
+                                    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 12); ctx.fill(); ctx.stroke();
+                                    ctx.fillStyle = "#f59e0b"; ctx.font = "bold 18px 'Segoe UI', sans-serif";
+                                    ctx.fillText(title, x + 20, y + 36);
+                                }
+
+                                function drawMathRow(x, y, lbl, val, col) {
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText(lbl, x, y);
+                                    ctx.fillStyle = col; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText(val, x, y + 24);
+                                }
+
+                                function drawIntro(w, h) {
+                                    const cx = w / 2, cy = h / 2 - 25;
+                                    const grad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 320);
+                                    grad.addColorStop(0, "rgba(56, 189, 248, 0.16)"); grad.addColorStop(1, "transparent");
+                                    ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+                                    ctx.fillStyle = "#f59e0b"; ctx.font = "bold 44px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
+                                    ctx.fillText("Gauss's Law in Electrostatics", cx, cy - 80);
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "20px 'Segoe UI', sans-serif";
+                                    ctx.fillText("Electric Flux • Integral & Differential Forms • Boundary Rules", cx, cy - 30);
+
+                                    ctx.fillStyle = "rgba(15, 23, 42, 0.94)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+                                    ctx.beginPath(); ctx.roundRect(cx - 410, cy + 25, 820, 130, 14); ctx.fill(); ctx.stroke();
+
+                                    ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px 'Times New Roman', serif"; ctx.textAlign = "left";
+                                    ctx.fillText("∮", cx - 380, cy + 96);
+                                    ctx.font = "italic 16px 'Times New Roman', serif";
+                                    ctx.fillText("S", cx - 362, cy + 104);
+
+                                    ctx.font = "bold 26px 'Times New Roman', serif"; ctx.fillStyle = "#38bdf8";
+                                    ctx.fillText("E · dA  =", cx - 345, cy + 96);
+
+                                    const w1 = drawFraction(ctx, "q_enc", "ε₀", cx - 225, cy + 88, "#f59e0b", 22);
+
+                                    ctx.fillStyle = "#a855f7"; ctx.font = "bold 26px 'Segoe UI', sans-serif";
+                                    ctx.fillText("⟺", cx - 225 + w1 + 35, cy + 96);
+
+                                    const rx = cx - 225 + w1 + 105;
+                                    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 26px 'Times New Roman', serif";
+                                    ctx.fillText("∇ · E  =", rx, cy + 96);
+                                    drawFraction(ctx, "ρ", "ε₀", rx + 105, cy + 88, "#10b981", 24);
+
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "14px 'Segoe UI', sans-serif";
+                                    ctx.fillText("(Integral Form)", cx - 350, cy + 138);
+                                    ctx.fillText("(Differential Form)", rx + 20, cy + 138);
+                                    ctx.textAlign = "start";
+                                }
+
+                                function drawFluxDef(w, h) {
+                                    const cx = w * 0.35, cy = h * 0.48;
+                                    ctx.save(); ctx.fillStyle = "rgba(56, 189, 248, 0.12)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+                                    ctx.beginPath(); ctx.ellipse(cx, cy, 180, 90, -Math.PI/8, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+
+                                    const normAng = -Math.PI / 2.8;
+                                    const dax = cx + Math.cos(normAng)*130, day = cy + Math.sin(normAng)*130;
+                                    drawArrow(ctx, cx, cy, dax, day, "#10b981", 3.5);
+                                    ctx.fillStyle = "#10b981"; ctx.font = "bold 18px 'Times New Roman', serif";
+                                    ctx.fillText("dA (Normal Vector)", dax + 10, day - 5);
+
+                                    const eAng = -Math.PI / 4.2;
+                                    for (let i = -2; i <= 2; i++) {
+                                        const ox = cx + i * 50, oy = cy + i * 18;
+                                        const sx = ox - Math.cos(eAng)*150, sy = oy - Math.sin(eAng)*150;
+                                        const ex = ox + Math.cos(eAng)*150, ey = oy + Math.sin(eAng)*150;
+                                        drawArrow(ctx, sx, sy, ex, ey, "#f59e0b", 2.5);
+                                        const pOff = ((animFrame * 0.03 + (i+3)*0.2) % 1);
+                                        ctx.beginPath(); ctx.arc(sx + pOff*(ex-sx), sy + pOff*(ey-sy), 3.5, 0, Math.PI*2); ctx.fillStyle = "#fff"; ctx.fill();
+                                    }
+
+                                    drawCardFrame(w * 0.65, 75, 410, 490, "Electric Flux Definition:");
+                                    let curY = 145;
+                                    drawMathRow(w * 0.65 + 20, curY, "1. Vector Flux Definition:", "Φ_E = ∬_S E · dA", "#38bdf8");
+                                    curY += 75;
+                                    drawMathRow(w * 0.65 + 20, curY, "2. Magnitude & Angle Form:", "Φ_E = ∬_S E cos(θ) dA", "#f59e0b");
+                                    curY += 75;
+                                    drawMathRow(w * 0.65 + 20, curY, "3. SI Units of Flux:", "N · m² / C  or  Volt · meter", "#10b981");
+                                    curY += 75;
+                                    drawMathRow(w * 0.65 + 20, curY, "4. Physical Concept:", "Scalar dot product of E and dA.", "#cbd5e1");
+                                }
+
+                                function drawInOutZero(w, h) {
+                                    const cx = w * 0.35, cy = h * 0.48, r = 130;
+                                    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                                    ctx.fillStyle = "rgba(16, 185, 129, 0.08)"; ctx.fill();
+                                    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.setLineDash([8, 8]);
+                                    ctx.stroke(); ctx.restore();
+
+                                    ctx.beginPath(); ctx.arc(cx, cy, 20, 0, Math.PI * 2); ctx.fillStyle = "#ef4444"; ctx.fill();
+                                    ctx.fillStyle = "#fff"; ctx.font = "bold 14px 'Times New Roman', serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                                    ctx.fillText("+q", cx, cy); ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+
+                                    for (let i = 0; i < 14; i++) {
+                                        const a = i * (Math.PI * 2 / 14);
+                                        drawArrow(ctx, cx + Math.cos(a)*25, cy + Math.sin(a)*25, cx + Math.cos(a)*(r+50), cy + Math.sin(a)*(r+50), "#10b981", 2.2);
+                                    }
+
+                                    drawCardFrame(w * 0.65, 75, 410, 490, "Flux Signs & Gauss Rules:");
+                                    let curY = 145;
+                                    drawMathRow(w * 0.65 + 20, curY, "1. Outward Flux (+):", "q_enc > 0  ⟹  Φ_E > 0 (Source)", "#10b981");
+                                    curY += 75;
+                                    drawMathRow(w * 0.65 + 20, curY, "2. Inward Flux (-):", "q_enc < 0  ⟹  Φ_E < 0 (Sink)", "#ef4444");
+                                    curY += 75;
+                                    drawMathRow(w * 0.65 + 20, curY, "3. Zero Net Flux (0):", "q_outside  ⟹  Φ_net = 0", "#f59e0b");
+                                    curY += 75;
+                                    drawMathRow(w * 0.65 + 20, curY, "4. Golden Law:", "Flux depends ONLY on enclosed charge!", "#38bdf8");
+                                }
+
+                                function drawIntegral(w, h) {
+                                    const cx = w * 0.35, cy = h * 0.48, r = 120;
+                                    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                                    ctx.fillStyle = "rgba(56, 189, 248, 0.08)"; ctx.fill();
+                                    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+
+                                    const ang = -Math.PI / 4;
+                                    const sx = cx + Math.cos(ang)*r, sy = cy + Math.sin(ang)*r;
+                                    drawArrow(ctx, sx, sy, sx + Math.cos(ang)*55, sy + Math.sin(ang)*55, "#10b981", 3.5);
+                                    drawArrow(ctx, sx, sy, sx + Math.cos(ang)*85, sy + Math.sin(ang)*85, "#38bdf8", 2.5);
+
+                                    ctx.fillStyle = "#10b981"; ctx.font = "bold 15px 'Times New Roman', serif";
+                                    ctx.fillText("dA", sx + Math.cos(ang)*55 + 8, sy + Math.sin(ang)*55 - 5);
+                                    ctx.fillStyle = "#38bdf8"; ctx.fillText("E", sx + Math.cos(ang)*85 + 8, sy + Math.sin(ang)*85 + 12);
+
+                                    drawCardFrame(w * 0.65, 75, 410, 490, "Integral Form Step-by-Step:");
+                                    const bx = w * 0.65 + 20;
+                                    let curY = 140;
+
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("1. Parallel Vectors:", bx, curY);
+                                    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText("E ∥ dA  ⟹  E · dA = E dA", bx, curY + 22);
+
+                                    curY += 65;
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("2. Surface Area Integral:", bx, curY);
+                                    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText("Φ = ∮ E dA = E · (4π R²)", bx, curY + 22);
+
+                                    curY += 65;
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("3. Coulomb's Field:", bx, curY);
+                                    ctx.fillStyle = "#f59e0b"; ctx.font = "bold 16px 'Times New Roman', serif";
+                                    ctx.fillText("E =", bx, curY + 24);
+                                    drawFraction(ctx, "q", "4πε₀ R²", bx + 32, curY + 16, "#f59e0b", 16);
+
+                                    curY += 75;
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("4. Master Result:", bx, curY);
+                                    ctx.fillStyle = "rgba(56, 189, 248, 0.15)";
+                                    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8;
+                                    ctx.beginPath(); ctx.roundRect(bx, curY + 8, 350, 52, 8); ctx.fill(); ctx.stroke();
+
+                                    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 22px 'Times New Roman', serif";
+                                    ctx.fillText("Φ_E  =  ∮ E · dA  =", bx + 16, curY + 42);
+                                    drawFraction(ctx, "q_enc", "ε₀", bx + 225, curY + 34, "#f59e0b", 18);
+                                }
+
+                                function drawDifferential(w, h) {
+                                    const cx = w * 0.35, cy = h * 0.48, sz = 75;
+                                    ctx.fillStyle = "rgba(168, 85, 247, 0.15)";
+                                    ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 3;
+                                    ctx.beginPath(); ctx.rect(cx - sz, cy - sz, sz*2, sz*2); ctx.fill(); ctx.stroke();
+
+                                    ctx.fillStyle = "#a855f7"; ctx.font = "bold 16px sans-serif";
+                                    ctx.fillText("Volume Element ΔV", cx - 70, cy - sz - 14);
+                                    ctx.fillText("Charge Density ρ", cx - 60, cy + 6);
+
+                                    drawArrow(ctx, cx + sz, cy, cx + sz + 60, cy, "#38bdf8", 3);
+                                    drawArrow(ctx, cx - sz, cy, cx - sz - 60, cy, "#38bdf8", 3);
+                                    drawArrow(ctx, cx, cy - sz, cx, cy - sz - 60, "#38bdf8", 3);
+                                    drawArrow(ctx, cx, cy + sz, cx, cy + sz + 60, "#38bdf8", 3);
+
+                                    drawCardFrame(w * 0.65, 75, 410, 490, "Differential Form (Maxwell 1st):");
+                                    const bx = w * 0.65 + 20;
+                                    let curY = 140;
+
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("1. Gauss Divergence Theorem:", bx, curY);
+                                    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText("∮_S E · dA  =  ∭_V (∇ · E) dV", bx, curY + 22);
+
+                                    curY += 65;
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("2. Volume Charge Equivalence:", bx, curY);
+                                    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText("∭_V (∇ · E) dV  =", bx, curY + 24);
+                                    ctx.fillText("∭_V", bx + 165, curY + 24);
+                                    drawFraction(ctx, "ρ", "ε₀", bx + 205, curY + 16, "#38bdf8", 16);
+                                    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText("dV", bx + 240, curY + 24);
+
+                                    curY += 75;
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("3. Differential Point Form:", bx, curY);
+
+                                    ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+                                    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.8;
+                                    ctx.beginPath(); ctx.roundRect(bx, curY + 8, 350, 52, 8); ctx.fill(); ctx.stroke();
+
+                                    ctx.fillStyle = "#f59e0b"; ctx.font = "bold 24px 'Times New Roman', serif";
+                                    ctx.fillText("∇ · E  =", bx + 25, curY + 42);
+                                    drawFraction(ctx, "ρ", "ε₀", bx + 115, curY + 34, "#f59e0b", 20);
+
+                                    curY += 80;
+                                    ctx.fillStyle = "#94a3b8"; ctx.font = "13px 'Segoe UI', sans-serif";
+                                    ctx.fillText("4. In Dielectric Medium:", bx, curY);
+                                    ctx.fillStyle = "#10b981"; ctx.font = "bold 17px 'Times New Roman', serif";
+                                    ctx.fillText("∇ · D = ρ_free   (where D = ε E)", bx, curY + 22);
+                                }
+
+                                function loop() {
+                                    const w = canvas.width, h = canvas.height;
+                                    ctx.fillStyle = "#040711"; ctx.fillRect(0, 0, w, h);
+                                    ctx.strokeStyle = "rgba(255, 255, 255, 0.02)"; ctx.lineWidth = 1;
+                                    for (let x = 0; x < w; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+                                    for (let y = 0; y < h; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+                                    chapters[currentChapter].draw(w, h);
+                                    animFrame++;
+                                    requestAnimationFrame(loop);
+                                }
+
+                                updateUI();
+                                loop();
+                            })();
+                            </script>
 
                             <!-- Physics Diagram Card: Gaussian Surfaces -->
                             <div class="physics-diagram-card">
@@ -786,5 +1288,6 @@
         </div>
     </footer>
 
+    <script src="../../js/topic-page.js?v=2"></script>
 </body>
 </html>

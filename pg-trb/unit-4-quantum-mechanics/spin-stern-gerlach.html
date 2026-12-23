@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Spin and Stern-Gerlach Experiment for PG TRB Physics — electron spin, Pauli matrices, spinors, addition of angular momenta, Clebsch-Gordan coefficients, and the Stern-Gerlach experiment.">
     <meta name="keywords" content="Electron spin, Pauli matrices, spinor, Stern-Gerlach, addition of angular momenta, Clebsch-Gordan, TRB Physics, spin-orbit coupling">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -98,6 +99,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#spin-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Stern-Gerlach Experiment</a></li>
@@ -138,6 +140,23 @@
                                     <strong>Why spin cannot be orbital:</strong> Orbital AM requires integer $l$ (single-valued spherical harmonics); spin-$\frac{1}{2}$ has half-integer quantum number. Spin was postulated by Goudsmit and Uhlenbeck (1925) to explain the anomalous Zeeman effect; Dirac's relativistic QM (1928) made it a necessary consequence.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="spin-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Stern–Gerlach Spin Measurement</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Rotate the analyzer relative to the prepared spin and measure a beam of spin-½ particles. Individual outcomes are discrete; their proportions follow the quantum probabilities.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="spin" aria-labelledby="spin-sim-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">SPIN-½ · PROJECTIVE MEASUREMENT</span><h3 id="spin-sim-title">One beam, two possible outcomes</h3><p>For angle θ between the prepared spin and analyzer axis, P(+) = cos²(θ/2) and P(−) = sin²(θ/2).</p></div><span class="quantum-sim-badge">Stern–Gerlach</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Stern-Gerlach apparatus splitting a spin beam into positive and negative outcomes"></canvas></div>
+                                <div class="quantum-controls topic-two-controls">
+                                    <div class="quantum-control"><label for="sg-angle">analyzer angle, θ <output data-readout="angle">45°</output></label><input id="sg-angle" data-control="angle" type="range" min="0" max="180" value="45" step="1"><div class="range-ends"><span>0° · same axis</span><span>180° · opposite</span></div></div>
+                                    <div class="quantum-control"><label for="sg-count">particles per run <output data-readout="count">400</output></label><input id="sg-count" data-control="count" type="range" min="100" max="1000" value="400" step="100"><div class="range-ends"><span>100</span><span>1,000</span></div></div>
+                                </div>
+                                <div class="quantum-sim-actions"><span class="quantum-sim-note">Each dot represents one measured particle.</span><div class="sim-action-group"><button class="sim-button sim-button-primary" data-action="measure" type="button">Measure beam</button></div></div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>Predicted P(+)</span><strong data-readout="pplus">85.4%</strong></div><div><span>Measured + / −</span><strong data-readout="measured">—</strong></div><div><span>Born rule</span><strong>cos²(θ/2), sin²(θ/2)</strong></div></div>
+                            </article>
                         </div>
                     </section>
 
@@ -621,7 +640,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

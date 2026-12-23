@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Schrödinger Equation for PG TRB Physics — time-dependent and time-independent forms, Born interpretation, normalization, probability current, expectation values with full derivations and solved examples.">
     <meta name="keywords" content="Schrödinger Equation, TDSE, TISE, wave function, Born interpretation, TRB Physics, quantum mechanics">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -102,6 +103,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Definition &amp; Overview</a></li>
+                            <li><a href="#schrodinger-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Time-Dependent Schrödinger Equation</a></li>
@@ -146,6 +148,23 @@
                                     <strong>Historical Context:</strong> Schrödinger developed his equation inspired by de Broglie's matter waves. Simultaneously, Heisenberg developed matrix mechanics (1925) — both approaches are mathematically equivalent (shown by Dirac). Schrödinger received the 1933 Nobel Prize jointly with Dirac.
                                 </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="schrodinger-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Free-Particle Wave-Packet Simulation</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Follow a localized quantum packet as it evolves. The packet spreads because it contains a range of momentum values, while its total probability stays normalized.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="wavepacket" aria-labelledby="wavepacket-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">TIME-DEPENDENT SCHRÖDINGER EQUATION</span><h3 id="wavepacket-title">A free Gaussian wave packet</h3><p>Adjust the initial position uncertainty and elapsed time to see the probability distribution broaden.</p></div><span class="quantum-sim-badge">Free particle</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Gaussian quantum wave packet spreading over time"></canvas></div>
+                                <div class="quantum-controls topic-two-controls">
+                                    <div class="quantum-control"><label for="wp-sigma">initial width, σ₀ <output data-readout="sigma">1.0</output></label><input id="wp-sigma" data-control="sigma" type="range" min="0.5" max="2" value="1" step="0.1"><div class="range-ends"><span>0.5</span><span>2.0</span></div></div>
+                                    <div class="quantum-control"><label for="wp-time">elapsed time, τ <output data-readout="time">0.0</output></label><input id="wp-time" data-control="time" type="range" min="0" max="5" value="0" step="0.1"><div class="range-ends"><span>0</span><span>5</span></div></div>
+                                </div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>Current packet width, σ(τ)</span><strong data-readout="width">1.00</strong></div><div><span>Position uncertainty, Δx</span><strong data-readout="uncertainty">1.00 units</strong></div><div><span>Momentum uncertainty, Δp</span><strong>ħ / (2σ₀)</strong></div></div>
+                                <p class="quantum-sim-note">Dimensionless free-packet model: σ(τ) = σ₀√[1 + (τ/2σ₀²)²]. The packet’s center is held fixed to focus on dispersion.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -803,7 +822,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>

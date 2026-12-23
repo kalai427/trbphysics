@@ -1,212 +1,334 @@
 /* ===============================================
-   Topic Page - Interactive Features
+   Topic Page - Interactive Reading Features
+   Editorial Textbook Reader (UI/UX Pro Max)
    =============================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
+    initTopReadingProgressBar();
     initTOCToggle();
     initFAQAccordion();
     initSectionNavigation();
+    initMobileQuickJumpDrawer();
     initFloatingNav();
     initReadingProgress();
     initSmoothScrolling();
 });
 
 /* ===============================================
-   Table of Contents Toggle
+   1. Top Viewport Reading Progress Bar
+   =============================================== */
+function initTopReadingProgressBar() {
+    var content = document.querySelector('.topic-content') || document.querySelector('main');
+    if (!content || document.querySelector('.reading-progress-rail')) return;
+
+    var rail = document.createElement('div');
+    rail.className = 'reading-progress-rail';
+    rail.setAttribute('aria-hidden', 'true');
+
+    var bar = document.createElement('div');
+    bar.className = 'reading-progress-bar';
+    rail.appendChild(bar);
+    document.body.appendChild(rail);
+
+    var ticking = false;
+    function updateBar() {
+        var rect = content.getBoundingClientRect();
+        var contentTop = rect.top + window.scrollY;
+        var total = Math.max(1, content.offsetHeight - window.innerHeight);
+        var ratio = (window.scrollY - contentTop) / total;
+        ratio = Math.max(0, Math.min(1, ratio));
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            window.requestAnimationFrame(updateBar);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateBar, { passive: true });
+    updateBar();
+}
+
+/* ===============================================
+   2. Smooth Collapsible Table of Contents
    =============================================== */
 function initTOCToggle() {
-    const tocToggle = document.querySelector('.toc-toggle');
-    const tocList = document.querySelector('.toc-list');
+    var tocToggle = document.querySelector('.toc-toggle');
+    var tocList = document.querySelector('.toc-list');
 
     if (!tocToggle || !tocList) return;
 
     tocToggle.addEventListener('click', function () {
-        const isExpanded = this.getAttribute('aria-expanded') === 'true';
-        this.setAttribute('aria-expanded', !isExpanded);
-        this.querySelector('.toggle-icon').textContent = isExpanded ? '+' : '−';
-        tocList.style.display = isExpanded ? 'none' : 'block';
+        var isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!isExpanded));
+        var icon = this.querySelector('.toggle-icon');
+        if (icon) icon.textContent = isExpanded ? '+' : '−';
+        tocList.classList.toggle('is-collapsed', isExpanded);
+        tocList.style.display = isExpanded ? 'none' : '';
     });
 }
 
 /* ===============================================
-   FAQ Accordion
+   3. FAQ Accordion
    =============================================== */
 function initFAQAccordion() {
-    const faqItems = document.querySelectorAll('.faq-item');
+    var faqItems = document.querySelectorAll('.faq-item');
 
-    faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
+    faqItems.forEach(function (item) {
+        var question = item.querySelector('.faq-question');
+        if (!question) return;
 
         question.addEventListener('click', function () {
-            const isActive = item.classList.contains('active');
+            var isActive = item.classList.contains('active');
 
-            // Close all other FAQs
-            faqItems.forEach(otherItem => {
+            faqItems.forEach(function (otherItem) {
                 if (otherItem !== item) {
                     otherItem.classList.remove('active');
-                    otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    var q = otherItem.querySelector('.faq-question');
+                    if (q) q.setAttribute('aria-expanded', 'false');
                 }
             });
 
-            // Toggle current FAQ
             item.classList.toggle('active');
-            this.setAttribute('aria-expanded', !isActive);
+            this.setAttribute('aria-expanded', String(!isActive));
         });
     });
 }
 
 /* ===============================================
-   Section Navigation - Active State Tracking
+   4. Scroll-Spy (Active Highlight for TOC + Sidebar + Mobile Drawer)
    =============================================== */
 function initSectionNavigation() {
-    const sections = document.querySelectorAll('.content-section');
-    const navLinks = document.querySelectorAll('.section-nav-list a');
+    var sections = document.querySelectorAll('.content-section[id]');
+    if (!sections.length) return;
 
-    if (!sections.length || !navLinks.length) return;
+    function getNavLinks() {
+        return document.querySelectorAll('.section-nav-list a, .toc-list a, .mobile-toc-list a');
+    }
 
-    const observerOptions = {
-        root: null,
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
+    function setActive(id) {
+        getNavLinks().forEach(function (link) {
+            var match = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('active', match);
+            if (match) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
         });
-    }, observerOptions);
+    }
 
-    sections.forEach(section => observer.observe(section));
+    if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    setActive(entry.target.getAttribute('id'));
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: '-18% 0px -65% 0px',
+            threshold: 0
+        });
+
+        sections.forEach(function (section) { observer.observe(section); });
+    }
+
+    // Ensure first section highlights on initial load if at top
+    if (sections[0]) {
+        setActive(sections[0].getAttribute('id'));
+    }
 }
 
 /* ===============================================
-   Floating Navigation Buttons
+   5. Mobile / Tablet Quick-Jump TOC Drawer
+   =============================================== */
+function initMobileQuickJumpDrawer() {
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-list > li > a'));
+    if (!tocLinks.length) {
+        // Fallback: build from .content-section[id] headings
+        var sections = Array.prototype.slice.call(document.querySelectorAll('.content-section[id]'));
+        if (sections.length < 2) return;
+        tocLinks = sections.map(function (sec) {
+            var heading = sec.querySelector('.section-heading, h2');
+            var a = document.createElement('a');
+            a.setAttribute('href', '#' + sec.id);
+            a.textContent = heading ? heading.textContent.trim() : sec.id;
+            return a;
+        });
+    }
+
+    // Create FAB pill button
+    var fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'mobile-toc-fab';
+    fab.setAttribute('aria-label', 'Open chapter contents');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>' +
+        '<line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>' +
+        '</svg><span>Contents</span>';
+
+    // Backdrop
+    var backdrop = document.createElement('div');
+    backdrop.className = 'mobile-toc-backdrop';
+
+    // Slide-up Drawer
+    var drawer = document.createElement('div');
+    drawer.className = 'mobile-toc-drawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', 'Chapter table of contents');
+
+    var header = document.createElement('div');
+    header.className = 'mobile-toc-drawer-header';
+    header.innerHTML = '<h3>Jump to Section</h3>';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'mobile-toc-close';
+    closeBtn.setAttribute('aria-label', 'Close contents menu');
+    closeBtn.innerHTML = '&times;';
+    header.appendChild(closeBtn);
+
+    var list = document.createElement('ul');
+    list.className = 'mobile-toc-list';
+
+    tocLinks.forEach(function (src) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = src.getAttribute('href');
+        a.textContent = src.textContent.trim();
+        a.addEventListener('click', function () {
+            closeDrawer();
+        });
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+
+    drawer.appendChild(header);
+    drawer.appendChild(list);
+
+    function openDrawer() {
+        backdrop.classList.add('open');
+        drawer.classList.add('open');
+        fab.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+    }
+
+    function closeDrawer() {
+        backdrop.classList.remove('open');
+        drawer.classList.remove('open');
+        fab.setAttribute('aria-expanded', 'false');
+    }
+
+    fab.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+            closeDrawer();
+            fab.focus();
+        }
+    });
+
+    document.body.appendChild(fab);
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+}
+
+/* ===============================================
+   6. Floating Navigation Buttons
    =============================================== */
 function initFloatingNav() {
-    const prevBtn = document.querySelector('.prev-section');
-    const nextBtn = document.querySelector('.next-section');
-    const scrollTopBtn = document.querySelector('.scroll-top');
-    const sections = document.querySelectorAll('.content-section');
+    var prevBtn = document.querySelector('.prev-section');
+    var nextBtn = document.querySelector('.next-section');
+    var scrollTopBtn = document.querySelector('.scroll-top');
+    var sections = document.querySelectorAll('.content-section');
 
     if (!prevBtn || !nextBtn || !scrollTopBtn) return;
 
-    let currentSectionIndex = 0;
+    var currentSectionIndex = 0;
 
-    // Update current section based on scroll position
     function updateCurrentSection() {
-        const scrollPosition = window.scrollY + 150;
-
-        sections.forEach((section, index) => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-
+        var scrollPosition = window.scrollY + 150;
+        sections.forEach(function (section, index) {
+            var sectionTop = section.offsetTop;
+            var sectionHeight = section.offsetHeight;
             if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 currentSectionIndex = index;
             }
         });
     }
 
-    // Scroll to previous section
     prevBtn.addEventListener('click', function () {
         updateCurrentSection();
         if (currentSectionIndex > 0) {
-            const targetSection = sections[currentSectionIndex - 1];
-            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            sections[currentSectionIndex - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
 
-    // Scroll to next section
     nextBtn.addEventListener('click', function () {
         updateCurrentSection();
         if (currentSectionIndex < sections.length - 1) {
-            const targetSection = sections[currentSectionIndex + 1];
-            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            sections[currentSectionIndex + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
 
-    // Scroll to top
     scrollTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Show/hide scroll top button
     window.addEventListener('scroll', function () {
-        if (window.scrollY > 500) {
-            scrollTopBtn.style.display = 'flex';
-        } else {
-            scrollTopBtn.style.display = 'none';
-        }
-    });
+        scrollTopBtn.style.display = window.scrollY > 500 ? 'flex' : 'none';
+    }, { passive: true });
 
-    // Initial state
     scrollTopBtn.style.display = 'none';
 }
 
 /* ===============================================
-   Reading Progress Indicator
+   7. Sidebar Reading Progress Indicator
    =============================================== */
 function initReadingProgress() {
-    const progressFill = document.querySelector('.progress-fill');
-    const progressPercent = document.querySelector('.progress-percent');
-    const topicContent = document.querySelector('.topic-content');
+    var progressFill = document.querySelector('.progress-fill');
+    var progressPercent = document.querySelector('.progress-percent');
+    var topicContent = document.querySelector('.topic-content');
 
     if (!progressFill || !progressPercent || !topicContent) return;
 
     function updateProgress() {
-        const contentTop = topicContent.offsetTop;
-        const contentHeight = topicContent.offsetHeight;
-        const scrollPosition = window.scrollY;
-        const windowHeight = window.innerHeight;
+        var contentTop = topicContent.offsetTop;
+        var contentHeight = topicContent.offsetHeight;
+        var scrollableHeight = Math.max(1, contentHeight - window.innerHeight);
+        var currentScroll = window.scrollY - contentTop;
+        var progress = Math.max(0, Math.min(100, (currentScroll / scrollableHeight) * 100));
 
-        // Calculate progress
-        const scrollableHeight = contentHeight - windowHeight;
-        const currentScroll = scrollPosition - contentTop;
-        let progress = (currentScroll / scrollableHeight) * 100;
-
-        // Clamp between 0 and 100
-        progress = Math.max(0, Math.min(100, progress));
-
-        progressFill.style.width = `${progress}%`;
-        progressPercent.textContent = `${Math.round(progress)}%`;
+        progressFill.style.width = progress + '%';
+        progressPercent.textContent = Math.round(progress) + '%';
     }
 
-    window.addEventListener('scroll', updateProgress);
-    updateProgress(); // Initial call
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
 }
 
 /* ===============================================
-   Smooth Scrolling for Anchor Links
+   8. Smooth Scrolling for Anchor Links
    =============================================== */
 function initSmoothScrolling() {
-    const anchorLinks = document.querySelectorAll('a[href^="#"]');
-
-    anchorLinks.forEach(link => {
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-
-            // Skip if it's just "#" or empty
-            if (href === '#' || href === '') return;
-
-            const targetId = href.substring(1);
-            const targetElement = document.getElementById(targetId);
-
+            var href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            var targetElement = document.getElementById(href.substring(1));
             if (targetElement) {
                 e.preventDefault();
                 targetElement.scrollIntoView({
-                    behavior: 'smooth',
+                    behavior: prefersReduced ? 'auto' : 'smooth',
                     block: 'start'
                 });
-
-                // Update URL without jumping
                 history.pushState(null, null, href);
             }
         });
@@ -214,67 +336,21 @@ function initSmoothScrolling() {
 }
 
 /* ===============================================
-   Copy Formula to Clipboard (Optional Feature)
-   =============================================== */
-function initFormulaCopy() {
-    const formulas = document.querySelectorAll('.formula');
-
-    formulas.forEach(formula => {
-        formula.style.cursor = 'pointer';
-        formula.title = 'Click to copy';
-
-        formula.addEventListener('click', async function () {
-            const text = this.textContent;
-
-            try {
-                await navigator.clipboard.writeText(text);
-
-                // Show feedback
-                const original = this.textContent;
-                this.textContent = 'Copied!';
-                this.style.background = '#dcfce7';
-
-                setTimeout(() => {
-                    this.textContent = original;
-                    this.style.background = '';
-                }, 1500);
-            } catch (err) {
-                console.error('Failed to copy formula:', err);
-            }
-        });
-    });
-}
-
-/* ===============================================
-   Print-Friendly Mode (Optional Feature)
+   9. Optional Helpers
    =============================================== */
 function printTopic() {
     window.print();
 }
 
-/* ===============================================
-   Keyboard Navigation Support
-   =============================================== */
 document.addEventListener('keydown', function (e) {
-    // Only activate if not in an input/textarea
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-    const sections = document.querySelectorAll('.content-section');
-
-    // 'j' key - scroll to next section
     if (e.key === 'j') {
-        const nextBtn = document.querySelector('.next-section');
+        var nextBtn = document.querySelector('.next-section');
         if (nextBtn) nextBtn.click();
-    }
-
-    // 'k' key - scroll to previous section
-    if (e.key === 'k') {
-        const prevBtn = document.querySelector('.prev-section');
+    } else if (e.key === 'k') {
+        var prevBtn = document.querySelector('.prev-section');
         if (prevBtn) prevBtn.click();
-    }
-
-    // 't' key - scroll to top
-    if (e.key === 't') {
+    } else if (e.key === 't') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 });

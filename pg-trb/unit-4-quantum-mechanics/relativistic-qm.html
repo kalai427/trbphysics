@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Relativistic Quantum Mechanics for PG TRB Physics — Klein-Gordon equation, Dirac equation, Dirac matrices, antiparticles, spin as a relativistic consequence, and the Dirac sea.">
     <meta name="keywords" content="Dirac equation, Klein-Gordon, relativistic quantum mechanics, antiparticles, positron, Dirac matrices, TRB Physics, negative energy">
     <meta name="author" content="TRB Physics">
@@ -13,12 +13,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../css/style.css?v=5">
-    <link rel="stylesheet" href="../../css/components.css?v=8">
-    <link rel="stylesheet" href="../../css/topic-page.css?v=3">
-    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="../../css/style.css?v=6">
+    <link rel="stylesheet" href="../../css/components.css?v=16">
+    <link rel="stylesheet" href="../../css/topic-page.css?v=11">
+    <link rel="stylesheet" href="../../css/quantum-simulations.css?v=1">
+    <link rel="stylesheet" href="../../css/search.css?v=2">
 
     <script>
         MathJax = {
@@ -29,7 +30,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="../../css/darkmode.css">
+    <link rel="stylesheet" href="../../css/darkmode.css?v=4">
 </head>
 
 <body>
@@ -98,6 +99,7 @@
                         </div>
                         <ol class="toc-list" id="toc-list">
                             <li><a href="#definition">1. Overview</a></li>
+                            <li><a href="#relativistic-simulation">Interactive Simulation</a></li>
                             <li><a href="#key-concepts">2. Key Concepts</a>
                                 <ol class="toc-sublist">
                                     <li><a href="#concept-1">2.1 Klein-Gordon Equation</a></li>
@@ -133,6 +135,20 @@
                                     Substituting quantum operators $E\to i\hbar\partial/\partial t$, $\mathbf{p}\to-i\hbar\nabla$ gives the <strong>Klein-Gordon equation</strong>. Dirac sought a first-order-in-time relativistic equation — the <strong>Dirac equation</strong>.
                                 </p>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section quantum-lab-section" id="relativistic-simulation">
+                        <h2 class="section-heading"><span class="section-number">✦</span>Relativistic Energy–Momentum Simulation</h2>
+                        <div class="section-content">
+                            <p class="quantum-lab-intro">Raise the momentum toward mc and compare the relativistic dispersion relation with its non-relativistic approximation.</p>
+                            <article class="quantum-sim-card" data-quantum-sim="relativity" aria-labelledby="relativity-sim-title">
+                                <div class="quantum-sim-heading"><div><span class="quantum-sim-kicker">KLEIN–GORDON / DIRAC DISPERSION</span><h3 id="relativity-sim-title">Energy branches and the classical limit</h3><p>The relativistic relation has positive and negative energy branches; the Schrödinger approximation follows only the low-momentum positive branch.</p></div><span class="quantum-sim-badge">Free particle</span></div>
+                                <div class="topic-quantum-stage"><canvas data-canvas role="img" aria-label="Relativistic positive and negative energy branches compared with the non-relativistic energy curve"></canvas></div>
+                                <div class="quantum-controls topic-one-control"><div class="quantum-control"><label for="rel-p">momentum, p / mc <output data-readout="p">1.00</output></label><input id="rel-p" data-control="p" type="range" min="0" max="3" value="1" step="0.05"><div class="range-ends"><span>0</span><span>3</span></div></div></div>
+                                <div class="sim-readouts topic-two-readouts"><div><span>Relativistic E / mc²</span><strong data-readout="energy">1.414</strong></div><div><span>Classical K / mc²</span><strong data-readout="classical">0.500</strong></div><div><span>Rest energy</span><strong>mc²</strong></div></div>
+                                <p class="quantum-sim-note">Dimensionless axes use p/mc and E/mc². The non-relativistic curve shows kinetic energy p²/(2m); add the rest energy mc² to compare total energies.</p>
+                            </article>
                         </div>
                     </section>
 
@@ -601,7 +617,8 @@
     </footer>
 
     <script src="../../js/main.js?v=4"></script>
-    <script src="../../js/topic-page.js?v=3"></script>
+    <script src="../../js/topic-page.js?v=2"></script>
+    <script src="../../js/quantum-topic-simulations.js?v=1"></script>
     <script src="../../js/search.js"></script>
 </body>
 </html>
